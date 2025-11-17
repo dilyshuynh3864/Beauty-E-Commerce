@@ -1,34 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
-      href="https://fonts.googleapis.com/css?family=Itim&display=swap"
+      href="https://fonts.googleapis.com/css?family=Itim|Dancing+Script&display=swap"
       rel="stylesheet"
     />
     <link href="main.css" rel="stylesheet" />
-    <title>Document</title>
+    <title>Login - Beauté d'Amies</title>
   </head>
 
-  <header class="header">
-    <div class="header-left">
-      <img src="logo.png" class="header-logo" alt="Beauté d'Amies logo" />
-    </div>
-
-    <h1 class="header-title">Beauté d’Amies</h1>
-
-    <div class="header-right">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" placeholder="Search" />
-      </div>
-      <span class="icon">🛒</span>
-      <span class="icon">☰</span>
-    </div>
-  </header>
   <body>
+    <nav>
+      <header class="container">
+        <div class="logo-section">
+          <div class="logo">
+            <img src="logo.png" alt="Beauté d'Amies Logo" class="logo-image" />
+          </div>
+        </div>
+        <h1 class="brand-title">Beauté d'Amies</h1>
+        <div class="header-controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search" />
+          </div>
+          <div class="cart-icon">🛒</div>
+          <div class="menu-icon">☰</div>
+        </div>
+      </header>
+    </nav>
     <div class="v31_504">
       <div class="name"></div>
-      <div class="v31_514"><span class="v31_515">About us:</span></div>
       <div class="v31_561"></div>
       <div class="v31_563"></div>
       <div class="v33_163">
@@ -42,7 +45,9 @@
       <span class="v33_175">Continue with your email for username</span
       ><span class="v33_178">Email or username:</span
       ><span class="v33_180">Password:</span
-      ><span class="v45_500">No account? Create one here</span>
+      ><span class="v45_500"
+        >No account? <a href="#" class="create-link">Create one here</a></span
+      >
       <div class="v33_293">
         <span class="v33_193"
           >Login to receive the latest updates and promotions from us</span
@@ -53,7 +58,7 @@
       </div>
       <div class="v33_305">
         <div class="v33_301">
-          <div class="v33_302"></div>
+          <a href="#" class="v33_302">Sign in</a>
           <div class="v33_303"></div>
         </div>
         <div class="v33_295">
@@ -61,6 +66,13 @@
           <div class="v33_297"></div>
         </div>
       </div>
+    </div>
+    <div class="about-section">
+      <h2>About us</h2>
+      <p>Chi Tu - sID</p>
+      <p>Thanh Dung Huynh - s3938224</p>
+      <p>Elly - sID</p>
+      <p>Hanh - sID</p>
     </div>
   </body>
 </html>
