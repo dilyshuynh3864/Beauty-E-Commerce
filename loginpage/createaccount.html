@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css?family=Itim|Dancing+Script&display=swap"
+    rel="stylesheet"
+  />
+  <link href="main.css" rel="stylesheet" />
+  <title>Create Account - Beauté d'Amies</title>
+
+  <style>
+    body {
+      font-family: "Avenir", sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    /* Page container */
+    .profile-container {
+      max-width: 1100px;
+      background: #f3dada;
+      margin: 40px auto;
+      padding: 35px 50px;
+      border-radius: 10px;
+    }
+
+    .profile-container h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+      font-family: Itim;
+    }
+
+    /* Form layout */
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 22px;
+      font-size: 18px;
+      font-family: Itim;
+    }
+
+    .form-row label {
+      width: 200px;
+      font-weight: bold;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row input[type="tel"],
+    .form-row select {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      background: #d49a9a;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .form-row input::placeholder {
+      color: #ffe7e7;
+    }
+
+    /* Gender */
+    .gender-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .gender-group input {
+      transform: scale(1.5);
+      margin-right: 8px;
+    }
+
+    /* Create Button */
+    .create-btn {
+      margin-top: 30px;
+      display: block;
+      width: 200px;
+      padding: 12px;
+      text-align: center;
+      background: #d49a9a;
+      border: none;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: auto;
+      font-family: Itim;
+      transition: 0.2s;
+    }
+
+    .create-btn:hover {
+      background: #c58989;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header (same as your login page) -->
+  <nav>
+    <header class="container">
+      <div class="logo-section">
+        <div class="logo">
+          <img src="logo.png" alt="Beauté d'Amies Logo" class="logo-image" />
+        </div>
+      </div>
+      <h1 class="brand-title">Beauté d'Amies</h1>
+      <div class="header-controls">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Search" />
+        </div>
+        <div class="cart-icon">🛒</div>
+        <div class="menu-icon">☰</div>
+      </div>
+    </header>
+  </nav>
+
+  <!-- Profile form -->
+  <div class="profile-container">
+    <h2>My Profile</h2>
+
+    <form action="#" method="post">
+      <div class="form-row">
+        <label>Username</label>
+        <input type="text" placeholder="Enter username">
+      </div>
+
+      <div class="form-row">
+        <label>Name</label>
+        <input type="text" placeholder="Enter your name">
+      </div>
+
+      <div class="form-row">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email">
+      </div>
+
+      <div class="form-row">
+        <label>Phone number</label>
+        <input type="tel" placeholder="Enter phone number">
+      </div>
+
+      <div class="form-row">
+        <label>Gender</label>
+        <div class="gender-group">
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Date of birth</label>
+        <div style="display:flex; gap:15px; width:100%;">
+          <select>
+            <option>Date</option>
+            <script>
+              for (let i = 1; i <= 31; i++) {
+                document.write(`<option>${i}</option>`);
+              }
+            </script>
+          </select>
+
+          <select>
+            <option>Month</option>
+            <option>January</option><option>February</option><option>March</option>
+            <option>April</option><option>May</option><option>June</option>
+            <option>July</option><option>August</option><option>September</option>
+            <option>October</option><option>November</option><option>December</option>
+          </select>
+
+          <select>
+            <option>Year</option>
+            <script>
+              for (let y = 2025; y >= 1950; y--) {
+                document.write(`<option>${y}</option>`);
+              }
+            </script>
+          </select>
+        </div>
+      </div>
+
+      <button class="create-btn" type="submit">Create</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <div class="about-section">
+    <h2>About us</h2>
+    <p>Chi Tu - sID</p>
+    <p>Thanh Dung Huynh - s3938224</p>
+    <p>Elly - sID</p>
+    <p>Hanh - sID</p>
+  </div>
+
+</body>
+</html>
