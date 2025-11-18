@@ -3,29 +3,42 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
+    --bg-color: #f5f5f5;
+    --hd-color: #d4a5a5;
 }
 
 body {
     font-family: 'Avenir', sans-serif;
-    background-color: #f5f5f5;
+    background-color: var(--bg-color);
 }
 
-nav {
-    background-color: #d4a5a5;
-}
- 
-/* Header Styles */
 header {
+    background-color: var(--hd-color);    
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;  
+        
+        &.container {
+            padding: 1px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    }
+}
+/* Header Styles */
+/* header > div {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    
-}
-header.container {
+    align-items: center;   
+} */
+/* header > div.container {
     padding: 1px 40px;
     max-width: 1200px;
     margin: 0 auto;
-}
+} */
 
 .logo {
     text-align: left;
@@ -93,7 +106,7 @@ header.container {
     top: 100px;
     right: 150px;
     background: white;
-    border: 2px solid #d4a5a5;
+    border: 2px solid var(--hd-color);
     border-radius: 8px;
     z-index: 1000;
     min-width: 200px;
@@ -110,7 +123,7 @@ header.container {
 }
 
 .menu-list li {
-    border-bottom: 1px solid #d4a5a5;
+    border-bottom: 1px solid var(--hd-color);
 }
 
 .menu-list li:last-child {
@@ -155,7 +168,7 @@ header.container {
 }
 
 .filter-dropdown {
-    background: #d4a5a5;
+    background: var(--hd-color);
     border: none;
     padding: 12px 20px;
     border-radius: 8px;
@@ -177,7 +190,7 @@ header.container {
 
 .filter-options {
     background: #e8d4d4;
-    border: 2px solid #d4a5a5;
+    border: 2px solid var(--hd-color);
     border-radius: 8px;
     padding: 20px;
     display: none;
@@ -235,7 +248,7 @@ header.container {
 
 .quantity-input {
     padding: 8px 12px;
-    border: 2px solid #d4a5a5;
+    border: 2px solid var(--hd-color);
     border-radius: 4px;
     font-size: 14px;
     width: 70px;
@@ -311,13 +324,13 @@ header.container {
 }
 
 .receipt-table th, .receipt-table td {
-    border: 2px solid #d4a5a5;
+    border: 2px solid var(--hd-color);
     padding: 12px;
     text-align: center;
 }
 
 .receipt-table th {
-    background: #d4a5a5;
+    background: var(--hd-color);
     font-weight: bold;
 }
 
@@ -343,7 +356,7 @@ header.container {
     justify-content: space-between;
     font-weight: bold;
     margin-bottom: 20px;
-    border-top: 2px solid #d4a5a5;
+    border-top: 2px solid var(--hd-color);
     padding-top: 10px;
 }
 
@@ -372,7 +385,7 @@ header.container {
 
 /* About Section */
 .about-section {
-    background: #d4a5a5;
+    background: var(--hd-color);
     padding: 10px;
     margin-top: 30px;
 }
