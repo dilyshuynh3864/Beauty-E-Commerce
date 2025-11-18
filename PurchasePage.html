@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="PurchasePage.css">
+    <link href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira" rel="stylesheet">
+
+</head>
+<body>
+        <header>
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="/Users/dilyshuynh/Library/Group Containers/group.com.readdle.documents/MusicWidget/Documents/Web BootCamp/Image/logo1.png"
+                        alt="Beauté d'Amies Logo" class="logo-image">
+                </div>
+            </div>
+            <h1 class="brand-title">Beauté d'Amies</h1>
+            <div class="header-controls">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="cart-icon">🛒</div>
+                <div class="menu-icon" id="menuToggle">☰ </div>
+                <div class="menu-dropdown" id="menuDropdown">
+                    <ul class="menu-list">
+                        <li><a href="HomePage.html"> Home</a> </li>
+                        <li><a href="ProductPage.html"> Products</a> </li>
+                        <li><a href="Discussion.html"> Discussion Forum</a></li>
+                        <li><a href="BlogPae.html"> Blog</a></li>
+                        <li><a href="CartPage.html"> Cart</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <main class="payment-container">
+            <!--Payment Method Section-->
+            <section class="payment-section">
+                <h2> Purchase Method</h2>
+                <div class="payment-methods">
+                    <button class="payment-btn">
+                        <img scr="visa.png" alt="Visa Logo" class="payment-logo">
+                    </button>
+                    <button class="payment-btn">
+                        <img scr="mastercard.png" alt="MasterCard Logo" class="payment-logo">
+                    </button>
+                    <button class="payment-btn">
+                        <img scr="applepay.png" alt="Apple Logo" class="payment-logo">
+                    </button>
+                    <button class="payment-btn">
+                        <img scr="googlepay.png" alt="Google Logo" class="payment-logo">
+                    </button>
+                </div>
+
+                <!--Card Details-->
+                <div class="card-details">
+                    <div class="form-group">
+                        <label for="card-number">Card Holder Name</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Name Number</label>
+                        <input type="text" id="card-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry-date">Expiration Date</label>
+                        <input type="text" id="expiry-date" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" required>
+                    </div>
+                    
+            </section>
+
+            <!--Three Column Section-->
+            <div class="three-column-section">
+                <!--Purchase Information-->
+                <section class="info-box">
+                    <h2> Purchase Information</h2>
+                    <button class="add-address-btn"> +Add address</button>
+                </section>
+
+                <!--Shpping Method-->
+                <section class="info-box">
+                    <h2> Shipping Method</h2>
+                    <select class="dropdown">
+                        <option> Standard Shipping</option>
+                        <option> Express Shipping</option>
+                        <option> Overnight Shipping</option>
+                    </select>
+                </section>
+
+                <!--Vouchers-->
+                <section class="info-box">
+                    <h2> Vouchers</h2>
+                    <button class="apply-voucher-btn"> Apply Voucher</button>
+                </section>
+            </div>
+
+            <!--Confirmation Section-->
+            <section class="confirmation-section">
+                <h2> Confirm</h2>
+                <div class="confirmation-grid">     
+                    <div class="confirmation-row">
+                        <span class="label"> Purchase method</span>
+                        <span class="value"><img scr="mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123</span>
+                    </div>
+                    <div class="confirmation-row">
+                        <span class="label"> Shipping Address</span>
+                        <span class="value"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</span>
+                    </div>
+                    <div class="confirmation-row">
+                        <span class="label"> Shipping Method</span>
+                        <span class="value"> Standard Shipping</span>
+                    </div>
+                    <div class="confirmation-row">
+                        <span class="label"> Vouchers</span>
+                        <span class="value"> 2 vouchers applied - 10% discount</span>
+                    </div>
+                    <div class="confirmation-row total-amount">
+                        <span class="label"> Total Amount</span>    
+                        <span class="value"> $2000</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="pay-now-btn">Pay Now</button>
+            </section>   
+        </main>
+
+        <div class="about-section">
+            <h2>About us</h2>
+            <p> chi Tu - sID</p>
+            <p> Thanh Dung Huynh - s3938224 </p>
+            <p> Elly - sID</p>
+            <p> Hanh - sID</p>
+        </div>  
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const menuDropdown = document.getElementById('menuDropdown');
+
+        menuToggle.addEventListener('click', () => {
+            menuDropdown.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.menu-icon') && !e.target.closest('.menu-dropdown')) {
+                menuDropdown.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.menu-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuDropdown.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
