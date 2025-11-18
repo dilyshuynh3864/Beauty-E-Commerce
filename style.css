@@ -65,18 +65,20 @@ body {
 }
 
 /* Header */
-.header {
-    background: var(--color-primary);
-    padding: var(--spacing-md) var(--spacing-lg);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--shadow-md);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(10px);
-    transition: var(--transition-base);
+header {
+    background-color: var(--hd-color);    
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;  
+        
+        &.container {
+            padding: 1px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    }
 }
 
 .header:hover {
