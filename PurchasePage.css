@@ -171,10 +171,10 @@ header {
 }
 
 .payment-btn {
-    background-color: white;
-    border: 2px solid var(--hd-color);
-    border-radius: 12px;
-    padding: 15px 20px;
+    background-color: var(--contentbg-color); 
+    border: none;
+    border-radius: 10px;
+    padding: 0px 1px;
     cursor: pointer;
     transition: all 0.3s;
 }
