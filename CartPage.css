@@ -6,6 +6,7 @@
 
     --bg-color: #f5f5f5;
     --hd-color: #d4a5a5;
+    --contentbg-color: #e8d4d4;
 }
 
 body {
@@ -97,7 +98,7 @@ header {
 }
 
 .cart-icon:hover, .menu-icon:hover {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
 }
 
 .menu-dropdown {
@@ -140,7 +141,7 @@ header {
 }
 
 .menu-list a:hover {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     color: #c97070;
 }
 
@@ -189,7 +190,7 @@ header {
 }
 
 .filter-options {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     border: 2px solid var(--hd-color);
     border-radius: 8px;
     padding: 20px;
@@ -202,7 +203,7 @@ header {
 
 /* Cart Item Styles */
 .cart-item {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
@@ -285,7 +286,7 @@ header {
 /* Receipt Styles */
 .receipt {
     width: 350px;
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     padding: 20px;
     border-radius: 8px;
     position: relative;
@@ -385,20 +386,23 @@ header {
 
 /* About Section */
 .about-section {
-    background: var(--hd-color);
-    padding: 10px;
-    margin-top: 30px;
+    background: white;
+    border-top: 2px solid var(--hd-color);
+    padding: 30px;
+    text-align: center;
+    margin-top: 40px;
 }
 
 .about-section h2 {
     font-size: 20px;
-    margin-bottom: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
 }
 
 .about-section p {
-    font-size: 24px;
-    margin-bottom: 10px;
-    text-align: center;
+    color: #666;
+    margin: 8px 0;
 }
 
 /* Responsive Design */
