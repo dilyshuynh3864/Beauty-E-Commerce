@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - Beauté d'Amies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <svg class="logo-image" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#fff" stroke="#8b5a5f" stroke-width="2"/>
+                <circle cx="50" cy="30" r="12" fill="#e8b4b8" opacity="0.8"/>
+                <circle cx="70" cy="40" r="12" fill="#e8b4b8" opacity="0.8"/>
+                <circle cx="70" cy="60" r="12" fill="#e8b4b8" opacity="0.8"/>
+                <circle cx="50" cy="70" r="12" fill="#e8b4b8" opacity="0.8"/>
+                <circle cx="30" cy="60" r="12" fill="#e8b4b8" opacity="0.8"/>
+                <circle cx="30" cy="40" r="12" fill="#e8b4b8" opacity="0.8"/>
+                <circle cx="50" cy="50" r="15" fill="#d4a5aa"/>
+                <circle cx="50" cy="50" r="10" fill="#c89499"/>
+                <circle cx="50" cy="45" r="2" fill="#fff"/>
+                <circle cx="45" cy="50" r="2" fill="#fff"/>
+                <circle cx="55" cy="50" r="2" fill="#fff"/>
+                <circle cx="50" cy="55" r="2" fill="#fff"/>
+            </svg>
+            <div class="logo-text">
+                <span class="logo-number">8686</span>
+                <span class="logo-name">Beauté<br>d'Amies</span>
+                <span class="logo-tagline">SINCE SEM C, 2025</span>
+            </div>
+        </div>
+        <h1 class="main-title">Beauté d'Amies</h1>
+        <div class="header-actions">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search">
+            </div>
+            <button class="cart-btn">🛒</button>
+            <button class="menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="page-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <button class="sidebar-btn search-btn active">
+                <span class="btn-icon">🔍</span>
+                Search
+            </button>
+            <button class="sidebar-btn filter-btn">
+                <span class="btn-icon">❤️</span>
+                Filtered By:
+            </button>
+        </aside>
+
+        <!-- Post Detail -->
+        <main class="post-detail">
+            <!-- Post Header -->
+            <div class="post-header-section">
+                <div class="post-meta-bar">
+                    <span class="post-badge">Blog Title</span>
+                    <span class="post-badge">Tag</span>
+                    <span class="post-badge">Date written</span>
+                </div>
+            </div>
+
+            <!-- Post Content -->
+            <article class="post-content-card">
+                <img src="images/breakout.png" alt="Blog post" class="post-featured-image">
+                <div class="post-text">
+                    <h2 class="post-title">Breakouts? What to do and how to prevent it.</h2>
+                    <button class="like-btn" aria-label="Like this post">❤️</button>
+                </div>
+            </article>
+
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <h3 class="comments-title">Comments</h3>
+                
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-user">User 1</span>
+                        <span class="comment-date">Date written</span>
+                    </div>
+                    <div class="comment-body">
+                        <p class="comment-text">Comment 1</p>
+                    </div>
+                </div>
+
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-user">User 2</span>
+                        <span class="comment-date">Date written</span>
+                    </div>
+                    <div class="comment-body">
+                        <p class="comment-text">Comment 2</p>
+                    </div>
+                </div>
+
+                <!-- Add Comment Form -->
+                <form class="comment-form">
+                    <textarea placeholder="Add your comment..." required></textarea>
+                    <button type="submit">Post Comment</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h4 class="footer-title">About us:</h4>
+    </footer>
+
+    <!-- Enhanced JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
