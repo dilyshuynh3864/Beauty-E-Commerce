@@ -46,7 +46,7 @@
         <div class="cart-items">
             <div class="filter-section">
                 <select class="filter-dropdown" id="filterDropdown">
-                    <option value="">⊞ Filtered by</option>
+                    <option value=""> Filtered by</option>
                     <option value="product">Product name</option>
                     <option value="color">Color</option>
                     <option value="size">Size</option>
@@ -61,15 +61,20 @@
             <!-- Cart Item 1 -->
             <div class="cart-item">
                 <input type="checkbox" class="checkbox" checked>
-                <img src= "/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/bee soap.png"
-                    alt="Bee Wax Soap" class="item-image">
+                <img src= "/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/bee soap.png" alt="Bee Wax Soap" class="item-image">
                 <div class="item-details">
                     <div class="item-info">
-                        <h3>Bee Wax Soap</h3>
+                        <label>Product Name</label><br>Bee Wax Soap</div>
+
+                    <div class="item-quantity">
+                        <label>Quantity </label>
+                        <input type="number" class="quantity-input" value="1" min="1">
                     </div>
-                    <div class="item-quantity">Quantity</div>
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <div class="item-price">Price<br>$40</div>
+
+                    <div class="item-price">
+                        <label>Price</label> 
+                        <br>$40
+                    </div>
                     <button class="delete-btn">🗑</button>
                 </div>
             </div>
@@ -81,11 +86,16 @@
                     alt="Holiday's gift set" class="item-image">
                 <div class="item-details">
                     <div class="item-info">
-                        <h3>Holiday's gift set</h3>
+                        <label>Product Name</label> <br>Holiday's gift set
                     </div>
-                    <div class="item-quantity">Quantity</div>
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <div class="item-price">Price<br>$2000</div>
+                    <div class="item-quantity">
+                        <label>Quantity </label>    
+                        <input type="number" class="quantity-input" value="1" min="1">
+                    </div>
+                    <div class="item-price">
+                        <label>Price</label> 
+                        <br>$2000
+                    </div>
                     <button class="delete-btn">🗑</button>
                 </div>
             </div>
@@ -132,8 +142,7 @@
                     </tr>
                 </tbody>
             </table>
-
-            <button class="confirm-btn">Confirm</button>
+                <button class="confirm-btn">Confirm</button>
         </div>
     </div>
 
@@ -144,6 +153,7 @@
         <p> Elly - sID</p>
         <p> Hanh - sID</p>
     </div>
+
     <script>
         const menuToggle = document.getElementById('menuToggle');
         const menuDropdown = document.getElementById('menuDropdown');
@@ -165,6 +175,72 @@
                 menuDropdown.classList.remove('active');
             });
         });
+
+        // Update receipt when quantity changes
+        const quantityInputs = document.querySelectorAll('.quantity-input');
+        const receiptTable = document.querySelector('.receipt-table tbody');
+
+        quantityInputs.forEach((input, index) => {
+            input.addEventListener('change', () => {
+                updateReceipt();
+            });
+        });
+
+        function updateReceipt() {
+            const cartItems = document.querySelectorAll('.cart-item');
+            let totalQuantity = 0;
+            let totalPrice = 0;
+
+            cartItems.forEach((item, index) => {
+                const quantity = parseInt(item.querySelector('.quantity-input').value) || 0;
+                const priceText = item.querySelector('.item-price').textContent;
+                const price = parseInt(priceText.match(/\$(\d+)/)[1]);
+                const itemTotal = quantity * price;
+
+                totalQuantity += quantity;
+                totalPrice += itemTotal;
+
+                // Update receipt row
+                const receiptRow = receiptTable.rows[index];
+                if (receiptRow) {
+                    receiptRow.cells[1].textContent = quantity;
+                    receiptRow.cells[2].textContent = '$' + itemTotal;
+                }
+            });
+
+            // Update total row
+            const totalRow = receiptTable.rows[receiptTable.rows.length - 1];
+            totalRow.cells[1].textContent = totalQuantity;
+            totalRow.cells[2].textContent = '$' + totalPrice;
+        }
+
+        // Delete item from cart and receipt
+       document.querySelector('.cart-items').addEventListener('click', function(e) {
+            if (e.target.classList.contains('delete-btn')) {
+                const cartItem = e.target.closest('.cart-item');
+                const index = Array.from(document.querySelectorAll('.cart-item')).indexOf(cartItem);
+
+                deleteItem(index);
+            }
+        });
+
+        function deleteItem(index) {
+            const cartItems = document.querySelectorAll('.cart-item');
+            const receiptRows = document.querySelectorAll('.receipt-table tbody tr:not(.receipt-total-row)');
+
+            // Remove cart item
+            if (cartItems[index]) {
+                cartItems[index].remove();
+            }
+
+            // Remove receipt row 
+            if (receiptRows[index]){
+                receiptRows[index].remove();
+            }
+
+            // Update totals after deletion
+            updateReceipt();
+        }
     </script>
 </body>
 

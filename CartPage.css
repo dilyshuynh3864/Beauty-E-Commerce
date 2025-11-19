@@ -29,17 +29,6 @@ header {
         }
     }
 }
-/* Header Styles */
-/* header > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;   
-} */
-/* header > div.container {
-    padding: 1px 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-} */
 
 .logo {
     text-align: left;
@@ -174,7 +163,7 @@ header {
     padding: 12px 20px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     color: #333;
     transition: background 0.3s;
@@ -227,11 +216,16 @@ header {
 }
 
 .item-details {
-    flex: 1;
     display: grid;
     grid-template-columns: 1fr 150px 150px 50px;
-    gap: 10px;
+    gap: 20px;
     align-items: center;
+}
+
+
+.item-info label, .item-quantity label, .item-price label {
+    font-weight: bold;
+    font-size: 18px;
 }
 
 
@@ -240,11 +234,6 @@ header {
     flex-direction: column;
     gap: 5px;
     align-items: center;
-}
-
-.item-quantity label {
-    font-size: 14px;
-    font-weight: bold;
 }
 
 .quantity-input {
@@ -265,8 +254,8 @@ header {
 .item-price {
     font-size: 16px;
     text-align: center;
+    
 }
-
 .delete-btn {
     background: #c97070;
     color: white;
@@ -281,6 +270,16 @@ header {
 
 .delete-btn:hover {
     background: #b85959;
+}
+
+.item-info, .item-quantity, .item-price {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-price {
+    text-align: center;
+    font-size: 16px;
 }
 
 /* Receipt Styles */
@@ -322,11 +321,12 @@ header {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 20px;
+    border: 2px solid #d9756b;
 }
 
 .receipt-table th, .receipt-table td {
     border: 2px solid var(--hd-color);
-    padding: 12px;
+    padding: 15px;
     text-align: center;
 }
 
@@ -334,6 +334,12 @@ header {
     background: var(--hd-color);
     font-weight: bold;
 }
+
+.receipt-table th {
+    background: var(--hd-color);
+    font-weight: bold;
+}
+
 
 .receipt-item-image {
     width: 80px;
@@ -365,6 +371,21 @@ header {
     background: #e8d4d4;
     font-weight: bold;
     font-size: 16px;
+}
+
+.receipt-table th:nth-child(1), 
+.receipt-table td:nth-child(1) {
+    width: 45%;
+}
+
+.receipt-table th:nth-child(2), 
+.receipt-table td:nth-child(2) {
+    width: 2%;
+}
+
+.receipt-table th:nth-child(3), 
+.receipt-table td:nth-child(3) {
+    width: 53%;
 }
 
 .confirm-btn {
