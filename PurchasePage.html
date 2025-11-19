@@ -75,7 +75,7 @@
                         <label for="cvv">CVV</label>
                         <input type="text" id="cvv" placeholder="123" required>
                     </div>
-                    
+                </div>
             </section>
 
             <!--Three Column Section-->
@@ -83,7 +83,7 @@
                 <!--Purchase Information-->
                 <section class="info-box">
                     <h2> Purchase Information</h2>
-                    <button class="add-address-btn"> +Add address</button>
+                    <button class="add-address-btn"> Add address</button>
                 </section>
 
                 <!--Shpping Method-->
@@ -141,6 +141,19 @@
             <p> Hanh - sID</p>
         </div>  
 
+    <!--Popup Overlay-->
+    <div id="popupOverlay" class="popup-overlay" ></div>
+
+    <!--Popup Window-->
+    <div id="popupBox" class="popup-box">
+        <div class="popup-header">
+            <h3 id="popupTitle">Title Here </h3>
+            <button class="add-new-address-btn">+ Add New Address</button>
+        </div>
+        <div id = "popupContent" ></div>
+        <button class="save-popup">Save</button>
+    </div>
+
     <script>
         const menuToggle = document.getElementById('menuToggle');
         const menuDropdown = document.getElementById('menuDropdown');
@@ -162,7 +175,91 @@
                 menuDropdown.classList.remove('active');
             });
         });
-    </script>
 
+        const popupOverlay = document.getElementById('popupOverlay');
+        const popupBox = document.getElementById('popupBox');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupContent = document.getElementById('popupContent');
+        const savePopupBtn = document.querySelector('.save-popup');
+        const addNewAddressBtn = document.querySelector(".add-new-address-btn");
+
+        function openPopup(title, contentHTML, showAddNewButton) {
+            popupTitle.textContent = title;
+            popupContent.innerHTML = contentHTML;
+
+            // Toggle nút "Add New Address" / "Add New Card"
+            if (showAddNewButton) {
+                addNewAddressBtn.style.display = "inline-block";
+            } else {
+                addNewAddressBtn.style.display = "none";
+            }
+
+            popupOverlay.style.display = 'block';
+            popupBox.style.display = 'block';
+        }
+
+        function savePopup() {
+            popupOverlay.style.display = 'none';
+            popupBox.style.display = 'none';
+        }
+
+        savePopupBtn.addEventListener('click', savePopup);
+        popupOverlay.addEventListener('click', savePopup);
+
+        document.querySelectorAll('.payment-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openPopup("My card", `
+                    <label><input type="checkbox"> <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default) </label> <br>
+                    <label><input type="checkbox"> <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/images.png" alt="Visa Logo" class="mc-icon"> *********456 </label> <br>
+                `, true);
+                addNewAddressBtn.textContent = "+ Add New Card";
+
+                /*
+                addNewAddressBtn.onclick = () => {
+                    popupContent.innerHTML += `
+                        <div class="new-card-form">
+                            <h4>Add New Card</h4>
+                            <input type="text" placeholder="Card Number"><br>
+                            <input type="text" placeholder="Name on Card"><br>
+                            <input type="text" placeholder="Expiry (MM/YY)"><br>
+                            <input type="text" placeholder="CVV"><br>
+                        </div>
+                    `;
+                };
+                */
+            });
+        });
+
+        document.querySelector('.add-address-btn').addEventListener('click', () => {
+            openPopup("My address", `
+                <label><input type="checkbox"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</label> <br>
+            `, true);
+            addNewAddressBtn.textContent = "+ Add New Address";
+
+            /*
+            addNewAddressBtn.onclick = () => {
+                popupContent.innerHTML += `
+                    <div class="new-address-form">
+                        <h4>Add New Address</h4>
+                        <input type="text" placeholder="Street"><br>
+                        <input type="text" placeholder="City"><br>
+                        <input type="text" placeholder="Ward"><br>
+                        <input type="text" placeholder="Phone Number"><br>
+                    </div>
+                `;
+            };
+            */
+        });
+
+        document.querySelector('.apply-voucher-btn').addEventListener('click', () => {
+            openPopup("Available Vouchers", `
+                <label><input type="checkbox"> Free Shipping</label><br>
+                <label><input type="checkbox"> 10% off for bill over $1000</label><br>
+                <label><input type="checkbox"> 20% off for bill over $2500</label><br>
+            `, false);
+        });
+
+    </script>
+  
 </body>
 </html>
