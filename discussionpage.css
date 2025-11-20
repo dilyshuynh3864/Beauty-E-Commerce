@@ -1,0 +1,468 @@
+/* Inherited variables from PurchasePage.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    --bg-color: #f5f5f5;; /* Light gray background (used for post/comment background) */
+    --hd-color: #d4a5a5; /* Header/Accent pink (used for borders/lines) */
+    --contentbg-color: #e8d4d4; /* Main content background pink (used for sidebar) */
+    --text-color: #333; /* Dark text color */
+    --dark-pink: #d9756b; /* Darker pink for buttons/borders */
+    --sidebar-color: #f0c8c8; /* Lighter sidebar pink to match image */
+}
+
+body {
+    font-family: 'Avenir', sans-serif;
+    background-color: var(--bg-color);
+}
+
+/* --- HEADER STYLES (Copied from PurchasePage.css) --- */
+header {
+    background-color: var(--hd-color);    
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;  
+        
+        &.container {
+            padding: 1px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    }
+}
+
+.logo-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.brand-title {
+    font-size: 60px;
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-color);
+    flex: 1;
+    text-align: center;
+}
+
+.header-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.search-box {
+    background: white;
+    border-radius: 25px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 220px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+}
+
+.cart-icon, .menu-icon {
+    width: 45px;
+    height: 45px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    transition: background 0.3s;
+}
+
+.menu-dropdown { /* Simplified position for discussion page */
+    display: none;
+    position: absolute;
+    top: 100px;
+    right: 150px;
+    background: white;
+    border: 2px solid var(--hd-color);
+    border-radius: 8px;
+    z-index: 1000;
+    min-width: 200px;
+}
+
+.menu-dropdown.active {
+    display: block;
+}   
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0
+}
+
+.menu-list li {
+    border-bottom: 1px solid var(--hd-color);
+}
+
+.menu-list a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- MAIN DISCUSSION LAYOUT --- */
+.discussion-container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 25px;
+}
+
+/* Left Sidebar */
+.left-sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Styles to match the pink block in the image */
+    background: var(--sidebar-color); 
+    padding: 15px 10px;
+    border-radius: 8px;
+    height: fit-content; /* Only takes up required height */
+}
+
+.side-btn {
+    background: white;
+    border: 1px solid var(--hd-color);
+    border-radius: 5px;
+    padding: 10px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.side-btn span {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.side-btn:hover {
+    background: var(--hd-color);
+    color: white;
+}
+
+/* Discussion Actions (Edit, Add, Delete) Block */
+.discussion-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.action-btn {
+    /* Custom colors from image */
+    background-color: var(--dark-pink); 
+    color: var(--text-color); /* Black text on buttons */
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 16px; 
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-grow: 1;
+    font-family: 'Avenir', sans-serif;
+}
+
+.action-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Main Discussion Post Section */
+.discussion-post-section {
+    flex-grow: 1;
+    background: var(--contentbg-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Final Post Container Styling (Light Mode) */
+.discussion-post {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid var(--hd-color);
+    border-radius: 8px;
+    padding: 20px 30px; 
+    /* CHANGED: Use --bg-color for the post background */
+    background: var(--bg-color); 
+    /* CHANGED: Use dark text color */
+    color: var(--text-color); 
+}
+
+/* Reddit-style Post Header */
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+    padding-bottom: 5px;
+    /* CHANGED: Use a pink border line */
+    border-bottom: 1px solid var(--hd-color); 
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}
+
+.post-meta .username {
+    /* CHANGED: Pink username */
+    color: var(--dark-pink);
+    font-weight: bold;
+}
+
+.user-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 5px;
+    background-color: #f7f7f7; /* Placeholder for user icon */
+}
+
+.join-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #b55a5a; /* Darker pink for 'Join' button */
+}
+
+/* Discussion Title */
+.post-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* Discussion Content Grid */
+.post-content-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr; /* Image column and content column */
+    gap: 20px;
+}
+
+.post-image-container {
+    grid-row: 1 / span 3;
+}
+
+.post-image {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Post Details (Written By) */
+.post-details {
+    align-self: end;
+    text-align: right;
+    font-size: 14px;
+    color: #555;
+    padding: 5px 0;
+}
+
+.written-by {
+    font-weight: bold;
+    color: var(--dark-pink);
+}
+
+/* Reddit-style Post Actions (Bottom) */
+.post-actions {
+    display: flex;
+    gap: 20px;
+    padding-top: 10px;
+    /* CHANGED: Use a pink border line */
+    border-top: 1px solid var(--hd-color); 
+}
+
+.vote-btn, .comment-btn, .share-btn {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    transition: background 0.2s;
+}
+
+/* Heart Button Hover Style */
+.vote-btn:hover {
+    background: #FFD1DC; /* Light pink background */
+    color: #E91E63; /* Deep pink color for text/heart */
+}
+
+.comment-btn:hover, .share-btn:hover {
+    background: var(--hd-color);
+    color: white;
+}
+
+/* --- NEW REDDIT-STYLE COMMENT SECTION (Light Mode) --- */
+
+.discussion-post h3 {
+    /* CHANGED: Use dark text color for the Comments heading */
+    color: var(--text-color); 
+    margin-bottom: 20px;
+}
+
+.comments-section-reddit {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.comment-thread {
+    margin-top: 10px;
+    padding: 10px 0;
+    /* --- MODIFIED: REMOVED vertical line and associated padding-left for top-level comments --- */
+    padding-left: 0;
+}
+
+/* Comment Header (Avatar, Username, Time) */
+.comment-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 14px;
+    /* CHANGED: Dark gray text */
+    color: #666; 
+}
+
+.comment-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    /* CHANGED: Use pink placeholder for avatar */
+    background-color: var(--hd-color); 
+    margin-right: 8px;
+}
+
+.comment-username {
+    font-weight: bold;
+    /* CHANGED: Pink username */
+    color: var(--dark-pink); 
+    margin-right: 8px;
+}
+
+.comment-time {
+    font-size: 12px;
+}
+
+/* Comment Body */
+.comment-body p {
+    margin: 5px 0 10px 0;
+    padding-left: 32px; 
+    font-size: 16px;
+    /* CHANGED: Use dark text */
+    color: var(--text-color);
+}
+
+/* Comment Actions */
+.comment-actions-reddit {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 32px;
+}
+
+/* Voting Button Style */
+/* .vote-btn-reddit {
+    background: none;
+    border: none;
+    /* CHANGED: Dark text */
+    /* color: #666;
+    font-size: 14px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.vote-btn-reddit:hover {
+    /* CHANGED: Pink hover color */
+    /* color: var(--dark-pink); 
+} */
+
+/* Reply Buttons */
+.action-reddit {
+    background: none;
+    border: none;
+    /* CHANGED: Dark text */
+    color: #666; 
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.action-reddit:hover {
+    /* CHANGED: Pink hover color */
+    color: var(--dark-pink);
+}
+
+/* Nested Reply Styling - KEPT the line */
+.comment-reply {
+    margin-top: 10px;
+    margin-left: 20px;
+    padding-left: 10px;
+    /* CHANGED: Pink indentation line */
+    border-left: 2px solid var(--hd-color); 
+}
+
+/* --- FOOTER STYLES (Copied from PurchasePage.css) --- */
+.about-section {
+    background: var(--hd-color); /* Using header color for footer to match image */
+    border-top: 2px solid var(--hd-color);
+    padding: 30px;
+    text-align: center;
+    margin-top: 40px;
+    color: var(--text-color); /* Ensure text is visible */
+    font-weight: bold;
+}
+
+.about-section h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    color: var(--text-color);
+    margin: 8px 0;
+}

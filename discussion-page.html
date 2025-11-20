@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beauté d'Amies - Discussion</title>
+    <link rel="stylesheet" href="DiscussionPage.css" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo-section">
+          <div class="logo">
+            <img
+              src="./images/logo1.png"
+              alt="Beauté d'Amies Logo"
+              class="logo-image"
+            />
+          </div>
+        </div>
+        <h1 class="brand-title">Beauté d'Amies</h1>
+        <div class="header-controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search" />
+          </div>
+          <div class="cart-icon">🛒</div>
+          <div class="menu-icon" id="menuToggle">☰</div>
+          <div class="menu-dropdown" id="menuDropdown">
+            <ul class="menu-list">
+              <li><a href="HomePage.html"> Home</a></li>
+              <li><a href="ProductPage.html"> Products</a></li>
+              <li><a href="Discussion.html"> Discussion Forum</a></li>
+              <li><a href="BlogPae.html"> Blog</a></li>
+              <li><a href="CartPage.html"> Cart</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="discussion-container">
+      <aside class="left-sidebar">
+        <button class="side-btn search-btn"><span>🔍</span> Search</button>
+        <button class="side-btn filter-btn"><span>▼</span> Filtered By</button>
+      </aside>
+
+      <section class="discussion-post-section">
+        <div class="discussion-post">
+          <div class="post-meta">
+            <span class="user-info">
+              <img src="user-icon.png" alt="User Icon" class="user-icon" />
+              <span class="username">@BeauteDAmies</span> • 8 hr. ago
+            </span>
+            <div class="discussion-actions">
+              <button class="action-btn edit-btn">Edit</button>
+              <button class="action-btn add-btn">Add</button>
+              <button class="action-btn delete-btn">Delete</button>
+            </div>
+          </div>
+
+          <h2 class="post-title">
+            Quick question. What is y'all daily skincare routine?
+          </h2>
+          <div>
+            <p class="post-text">
+              Hey everyone! I'm curious to know what your daily skincare
+              routines look like. Do you have specific products you swear by?
+              How do you tackle different skin concerns? Share your tips and
+              tricks!
+            </p>
+          </div>
+
+          <div class="post-actions">
+            <button class="vote-btn">❤️</button>
+            <button class="comment-btn">💬 Reply</button>
+          </div>
+        </div>
+
+        <div class="comments-section-reddit">
+          <h3>Comments</h3>
+
+          <div class="comment-thread">
+            <div class="comment-header">
+              <img
+                src="user-avatar-1.png"
+                alt="User 1 Avatar"
+                class="comment-avatar"
+              />
+              <span class="comment-username">@Dzun_Dzun</span>
+              <span class="comment-time">8 hr. ago</span>
+            </div>
+            <div class="comment-body">
+              <p>
+                I swear by double cleansing! First an oil cleanser to break down
+                sunscreen and makeup, then a gentle foaming cleanser. It made
+                the biggest difference to my blackheads.
+              </p>
+            </div>
+            <div class="comment-actions-reddit">
+              <button class="action-reddit">❤️ Like</button>
+              <button class="action-reddit">💬 Reply</button>
+            </div>
+
+            <div class="comment-reply">
+              <div class="comment-header">
+                <img
+                  src="user-avatar-2.png"
+                  alt="User 2 Avatar"
+                  class="comment-avatar"
+                />
+                <span class="comment-username">@HmH</span>
+                <span class="comment-time">7 hr. ago</span>
+              </div>
+              <div class="comment-body">
+                <p>
+                  I agree! Also, don't forget Vitamin C in the morning and
+                  Retinol in the evening. Game changers for texture.
+                </p>
+              </div>
+              <div class="comment-actions-reddit">
+                <button class="action-reddit">❤️ Like</button>
+                <button class="action-reddit">💬 Reply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-thread">
+            <div class="comment-header">
+              <img
+                src="user-avatar-3.png"
+                alt="User 3 Avatar"
+                class="comment-avatar"
+              />
+              <span class="comment-username">@Ellyxinkgai</span>
+              <span class="comment-time">8 hr. ago</span>
+            </div>
+            <div class="comment-body">
+              <p>
+                I just use cleanser and moisturizer, keeping it simple. My skin
+                reacts badly to too many active ingredients.
+              </p>
+            </div>
+            <div class="comment-actions-reddit">
+              <button class="action-reddit">❤️ Like</button>
+              <button class="action-reddit">💬 Reply</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="about-section">
+      <h2>About us:</h2>
+      <p>Ngoc Thanh Tu Vo - s4174911</p>
+      <p>Thanh Dung Huynh - s3938224</p>
+      <p>Elly Pham - sID</p>
+      <p>Thi Minh Hanh Ho - sID</p>
+    </div>
+
+    <script>
+      // Keeping the dropdown menu functionality from the original HTML
+      const menuToggle = document.getElementById("menuToggle");
+      const menuDropdown = document.getElementById("menuDropdown");
+
+      menuToggle.addEventListener("click", () => {
+        menuDropdown.classList.toggle("active");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (
+          !e.target.closest(".menu-icon") &&
+          !e.target.closest(".menu-dropdown")
+        ) {
+          menuDropdown.classList.remove("active");
+        }
+      });
+
+      document.querySelectorAll(".menu-list a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menuDropdown.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
