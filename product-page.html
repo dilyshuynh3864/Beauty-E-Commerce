@@ -1,67 +1,245 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Page – Beauté d’Amies</title>
+
+    <!-- GOOGLE FONTS -->
     <link
-      href="https://fonts.googleapis.com/css?family=Itim&display=swap"
+      href="https://fonts.googleapis.com/css?family=Dancing+Script|Avenir"
       rel="stylesheet"
     />
-    <link href="main.css" rel="stylesheet" />
-    <title>Product Page</title>
+
+    <!-- MAIN STYLE INHERITED -->
+    <link rel="stylesheet" href="PurchasePage.css" />
   </head>
+
   <body>
-    <header class="site-header">
-      <div class="header-left">
-        <img
-          src="./images/logo.png"
-          alt="Beauté d'Amies logo"
-          class="brand-logo"
-        />
-        <span class="brand-text">Beauté d’Amies</span>
-      </div>
-      <div class="header-right">
-        <div class="search-box">
-          <input type="text" placeholder="Search" />
+    <!-- ================= HEADER ================= -->
+    <header>
+      <div class="container">
+        <div class="logo-section">
+          <img
+            src="./images/logo1.png"
+            alt="Beauté d'Amies Logo"
+            class="logo-image"
+          />
         </div>
-        <img src="./images/cart.png" class="icon cart-icon" alt="cart" />
-        <img src="./images/menu.png" class="icon menu-icon" alt="menu" />
+
+        <h1 class="brand-title">Beauté d’Amies</h1>
+
+        <div class="header-controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search" />
+          </div>
+          <div class="cart-icon">🛒</div>
+          <div class="menu-icon">☰</div>
+        </div>
       </div>
     </header>
 
-    <section class="product-container">
-      <div class="product-image"></div>
-      <div class="product-info">
-        <h1 class="product-title">Holiday’s Gift Set</h1>
-        <p class="product-description">
-          A perfect gift set with Toner, Lotion, Perfume, Eye cream, Soap and
-          Moisturizer. Christmas scented for cozy feelings.
-        </p>
-
-        <div class="product-options">
-          <label class="option-label">Color / Size</label>
-          <div class="option-item">Red / Full Size</div>
+    <!-- ================= PRODUCT SECTION ================= -->
+    <main class="payment-container" style="display: flex; flex-direction: column; gap: 40px;">
+      <section class="product-section" 
+      style="
+      /* margin-top: 40px;
+      background: var(--contentbg-color);
+      border: 2px solid var(--hd-color);
+      padding: 20px; */
+      display: flex;           /* <-- THIS FIXES IT */
+      gap: 30px;               /* space between image + text */
+      align-items: flex-start;    /* <-- Align to top */
+    ">
+        <!-- Product Image -->
+        <div
+          style="
+            width: 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          "
+        >
+          <img
+            src="./images/set.png"
+            alt="Holiday Gift Set"
+            style="
+              width: 70%; /* reduced from 85% */
+              max-width: 250px; /* reduced from 350px */
+              border: 4px solid var(--contentbg-color);
+              border-radius: 12px;
+              display: block;
+            "
+          />
         </div>
 
-        <div class="product-buttons">
-          <button class="btn add-to-cart">Add to cart</button>
-          <button class="btn buy-now">Buy now</button>
+        <!-- Product Info -->
+        <div style="width: 55%">
+          <h2 style="font-size: 32px; margin-bottom: 15px">
+            Holiday’s Gift Set
+          </h2>
+
+          <section style="
+          margin-top: 40px;
+          background: var(--contentbg-color);
+          border: 2px solid var(--hd-color);
+          padding: 20px;
+        ">
+          <div style="margin-bottom: 15px">
+            <button
+              class="apply-voucher-btn"
+              style="background: #d9756b; color: black">
+              Red/ FULL size
+            </button>
+            <button
+              class="apply-voucher-btn"
+              style="background: #d9756b; color: black"
+            >
+              Red/ FULL size
+            </button>
+            <button
+              class="apply-voucher-btn"
+              style="background: #d9756b; color: black"
+            >
+              Color/Size
+            </button>
+          </div>
+
+          <p style="line-height: 1.4; max-width: 90%">
+            A perfect gift set with Toner, Lotion, Perfume, Eye cream, Soap and
+            Moisturize. Christmas scented, bringing you the perfect cozy
+            feelings.
+          </p>
+
+          <div style="margin-top: 20px; display: flex; gap: 15px">
+            <button class="add-address-btn" style="background: #d9756b; color: black">
+              Add to cart
+            </button>
+            <button class="apply-voucher-btn" style="background: #c97070; color: black">
+              Buy Now
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+        </section>
+      </section>
 
-    <section class="reviews-section">
-      <h2 class="reviews-title">Comments</h2>
+      <!-- ================= RATINGS + COMMENTS ================= -->
+      <section
+        style="
+          margin-top: 40px;
+          background: var(--contentbg-color);
+          border: 2px solid var(--hd-color);
+          padding: 20px;
+        "
+      >
+        <div style="font-weight: bold; font-size: 20px; margin-bottom: 10px">
+          Rating: ⭐⭐⭐⭐☆
+        </div>
 
-      <div class="review-card">
-        <div class="review-user">User 1</div>
-        <div class="review-text">Comment 1</div>
-        <div class="review-date">Date written</div>
-      </div>
+        <h3 style="font-size: 22px; margin-bottom: 20px">Comments</h3>
 
-      <div class="review-card">
-        <div class="review-user">User 2</div>
-        <div class="review-text">Comment 2</div>
-        <div class="review-date">Date written</div>
-      </div>
-    </section>
+        <!-- Comment 1 -->
+        <div
+          style="
+            border: 2px solid var(--hd-color);
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+          "
+        >
+          <!-- First row: user + comment + date -->
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              width: 100%;
+              gap: 10px;
+            "
+          >
+            <span style="font-weight: bold; white-space: nowrap"
+              >@golden_bakery</span
+            >
+
+            <span style="flex: 1; text-align: center">
+              Lovely packaging. Love the aesthetic. Perfect Christmas gift!
+            </span>
+
+            <span
+              style="
+                background: #ddd;
+                padding: 5px 10px;
+                border-radius: 4px;
+                white-space: nowrap;
+              "
+            >
+              18/11/2025
+            </span>
+          </div>
+
+          <!-- Second row: rating -->
+          <div style="font-weight: bold; font-size: 20px">⭐⭐⭐⭐☆</div>
+        </div>
+
+        <!-- Comment 2 -->
+        <div
+          style="
+            border: 2px solid var(--hd-color);
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+          "
+        >
+          <!-- First row: user + comment + date -->
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              width: 100%;
+              gap: 10px;
+            "
+          >
+            <span style="font-weight: bold; white-space: nowrap"
+              >@EllyXinkDep123</span
+            >
+
+            <span style="flex: 1; text-align: center">
+              Bought this as a Christmas gift for my sister, she tottally loved
+              it!
+            </span>
+
+            <span
+              style="
+                background: #ddd;
+                padding: 5px 10px;
+                border-radius: 4px;
+                white-space: nowrap;
+              "
+            >
+              16/11/2025
+            </span>
+          </div>
+
+          <!-- Second row: rating -->
+          <div style="font-weight: bold; font-size: 20px">⭐⭐⭐⭐☆</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="about-section">
+      <h2>About us:</h2>
+      <p>Beauté d’Amies – Since 2005</p>
+    </footer>
   </body>
 </html>
