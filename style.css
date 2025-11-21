@@ -583,7 +583,6 @@ header .container {
   font-size: 20px;
   font-weight: 700;
   color: var(--color-text-primary);
-  
 }
 
 .card-description {
@@ -647,13 +646,29 @@ header .container {
   box-shadow: var(--shadow-md);
 }
 
+.post-content-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-base);
+  /* ensure overflow is hidden so a full-span image respects card radius */
+  overflow: hidden;
+}
+
 .post-featured-image {
-  width: 100%;
-  max-width: 600px;
+  display: block;
+  /* span the full inner width of the card (edge-to-edge inside padding) */
+  width: calc(100% + (var(--spacing-xl) * 2));
+  max-width: none;
+  margin: 0 calc(var(--spacing-xl) * -1);
   height: auto;
   aspect-ratio: 16/9;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: 0; /* card already has rounded corners */
   box-shadow: var(--shadow-md);
   transition: var(--transition-base);
 }
