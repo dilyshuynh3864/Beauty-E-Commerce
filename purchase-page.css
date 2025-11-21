@@ -504,9 +504,9 @@ header {
     }
 
     .menu-dropdown {
-        top: 160px;
-        right: 20px;
-        width: 70%;
+        top: 55px;
+        right: 0px;
+        width: 200px;
     }
 
     /* ----- Main Container ----- */

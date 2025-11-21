@@ -121,6 +121,46 @@ header {
   font-weight: bold;
 }
 
+/* Menu List Item Hover Effects */
+.menu-list a:hover {
+  background: var(--contentbg-color);
+  color: var(--dark-pink);
+  padding-left: 25px;
+  transform: translateX(5px);
+}
+
+/* Additional styling for smoother transitions */
+.menu-list a {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Cart Icon and Menu Icon Hover Effects */
+.cart-icon:hover {
+  background: #ffebee;
+  color: var(--hd-color);
+  transform: scale(1.1);
+}
+
+.menu-icon:hover {
+  background: #f3e5f5;
+  color: var(--hd-color);
+  transform: scale(1.1);
+}
+
+/* Additional styling for better visual feedback */
+.cart-icon:active {
+  transform: scale(0.95);
+}
+
+.menu-icon:active {
+  transform: scale(0.95);
+}
+
 /* --- MAIN DISCUSSION LAYOUT --- */
 .discussion-container {
   padding: 40px;

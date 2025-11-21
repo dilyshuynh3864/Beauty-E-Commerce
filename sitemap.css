@@ -38,6 +38,7 @@ header {
     width: 150px;
     height: 150px;
     object-fit: contain;
+    cursor: pointer;
 }
 
 .brand-title {
@@ -46,6 +47,7 @@ header {
     color: #333;
     flex: 1;
     text-align: center;
+    cursor: pointer;
 }
 
 .header-controls {
@@ -53,6 +55,7 @@ header {
     gap: 15px;
     align-items: center;
     margin-left: auto;
+    position: relative;
 }
 
 .search-box {
@@ -93,8 +96,8 @@ header {
 .menu-dropdown {
     display: none;
     position: absolute;
-    top: 100px;
-    right: 150px;
+    top: 55px;
+    right: 0px;
     background: white;
     border: 2px solid var(--hd-color);
     border-radius: 8px;
@@ -230,32 +233,16 @@ header {
         margin: 20px auto;
     }
 
-    .sitemap-title {
-        font-size: 36px;
-        margin-bottom: 40px;
+    /* ----- Header ----- */
+    header > div.container {
+        flex-direction: row;
+        padding: 10px 20px;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
     }
 
-    .sitemap-row {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .sitemap-section {
-        padding: 30px 20px;
-        min-height: auto;
-    }
-
-    .section-title h1 {
-        font-size: 32px;
-        margin-bottom: 10px;
-    }
-
-    .section-links a {
-        font-size: 18px;
-    }
-
-    /* Header adjustments for mobile */
-   .logo-section {
+    .logo-section {
         display: flex;
         align-items: center;
     }
@@ -296,9 +283,33 @@ header {
     }
 
     .menu-dropdown {
-        top: 160px;
-        right: 20px;
-        width: 70%;
+        top: 55px;
+        right: 0px;
+        width: 200px;
+    }
+
+    .sitemap-title {
+        font-size: 36px;
+        margin-bottom: 40px;
+    }
+
+    .sitemap-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .sitemap-section {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .section-title h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .section-links a {
+        font-size: 18px;
     }
 
     /* About Section */
