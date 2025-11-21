@@ -7,106 +7,18 @@
       href="https://fonts.googleapis.com/css?family=Itim|Dancing+Script&display=swap"
       rel="stylesheet"
     />
-    <link href="loginpage.css" rel="stylesheet" />
+    <link href="homepage.css" rel="stylesheet" />
+    <link href="create-account.css" rel="stylesheet" />
     <title>Create Account - Beauté d'Amies</title>
-
-    <style>
-      body {
-        font-family: "Avenir", sans-serif;
-        background-color: #f5f5f5;
-      }
-
-      /* Page container */
-      .profile-container {
-        max-width: 1100px;
-        background: #f3dada;
-        margin: 40px auto;
-        padding: 35px 50px;
-        border-radius: 10px;
-      }
-
-      .profile-container h2 {
-        text-align: center;
-        font-size: 28px;
-        margin-bottom: 30px;
-        font-family: Itim;
-      }
-
-      /* Form layout */
-      .form-row {
-        display: flex;
-        align-items: center;
-        margin-bottom: 22px;
-        font-size: 18px;
-        font-family: Itim;
-      }
-
-      .form-row label {
-        width: 200px;
-        font-weight: bold;
-      }
-
-      .form-row input[type="text"],
-      .form-row input[type="email"],
-      .form-row input[type="tel"],
-      .form-row select {
-        width: 100%;
-        padding: 10px 15px;
-        border-radius: 8px;
-        border: none;
-        background: #d49a9a;
-        font-size: 16px;
-        color: #fff;
-      }
-
-      .form-row input::placeholder {
-        color: #ffe7e7;
-      }
-
-      /* Gender */
-      .gender-group {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
-
-      .gender-group input {
-        transform: scale(1.5);
-        margin-right: 8px;
-      }
-
-      /* Create Button */
-      .create-btn {
-        margin-top: 30px;
-        display: block;
-        width: 200px;
-        padding: 12px;
-        text-align: center;
-        background: #d49a9a;
-        border: none;
-        font-size: 18px;
-        border-radius: 8px;
-        cursor: pointer;
-        margin-left: auto;
-        font-family: Itim;
-        transition: 0.2s;
-      }
-
-      .create-btn:hover {
-        background: #c58989;
-        font-weight: bold;
-      }
-    </style>
   </head>
 
   <body>
-    <!-- Header (same as your login page) -->
-    <nav>
-      <header class="container">
+    <header>
+      <div class="container">
         <div class="logo-section">
           <div class="logo">
             <img
-              src="./images/logo.png"
+              src="./images/logo1.png"
               alt="Beauté d'Amies Logo"
               class="logo-image"
             />
@@ -119,10 +31,19 @@
             <input type="text" placeholder="Search" />
           </div>
           <div class="cart-icon">🛒</div>
-          <div class="menu-icon">☰</div>
+          <div class="menu-icon" id="menuToggle">☰</div>
+          <div class="menu-dropdown" id="menuDropdown">
+            <ul class="menu-list">
+              <li><a href="home-page.html"> Home</a></li>
+              <li><a href="product-page.html"> Products</a></li>
+              <li><a href="discussion-page.html"> Discussion Forum</a></li>
+              <li><a href="blog-page.html"> Blog</a></li>
+              <li><a href="CartPage.html"> Cart</a></li>
+            </ul>
+          </div>
         </div>
-      </header>
-    </nav>
+      </div>
+    </header>
 
     <!-- Profile form -->
     <div class="profile-container">
@@ -204,13 +125,36 @@
       </form>
     </div>
 
-    <!-- Footer -->
     <div class="about-section">
-      <h2>About us</h2>
-      <p>Chi Tu - sID</p>
+      <h2>About us:</h2>
+      <p>Ngoc Thanh Tu Vo - s4174911</p>
       <p>Thanh Dung Huynh - s3938224</p>
-      <p>Elly - sID</p>
-      <p>Hanh - sID</p>
+      <p>Elly Pham - s4162874</p>
+      <p>Thi Minh Hanh Ho - s4028021</p>
     </div>
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const menuDropdown = document.getElementById("menuDropdown");
+
+      menuToggle.addEventListener("click", () => {
+        menuDropdown.classList.toggle("active");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (
+          !e.target.closest(".menu-icon") &&
+          !e.target.closest(".menu-dropdown")
+        ) {
+          menuDropdown.classList.remove("active");
+        }
+      });
+
+      document.querySelectorAll(".menu-list a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menuDropdown.classList.remove("active");
+        });
+      });
+    </script>
   </body>
 </html>
