@@ -331,6 +331,86 @@ header {
 /* ========================================================== */
 /* ========= REVIEWS & COMMENTS SECTION (Adapted from Discussion Page) ========= */
 /* ========================================================== */
+/* Breadcrumbs Styling for Product Page */
+.breadcrumbs {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hd-color);
+  margin-bottom: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.breadcrumbs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-color);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #666;
+  transition: all 0.3s ease;
+  padding: 8px 4px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.breadcrumb-item:hover {
+  color: var(--dark-pink);
+  background: rgba(217, 117, 107, 0.1);
+  transform: translateY(-1px);
+}
+
+.breadcrumb-item.active {
+  color: var(--dark-pink);
+  font-weight: 600;
+  cursor: default;
+}
+
+.breadcrumb-item.active:hover {
+  background: none;
+  transform: none;
+}
+
+.breadcrumb-separator {
+  margin: 0 8px;
+  color: var(--hd-color);
+  font-size: 12px;
+  user-select: none;
+  opacity: 0.7;
+}
+
+.breadcrumb-icon {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+.breadcrumb-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Product-specific breadcrumb styling */
+.product-breadcrumb {
+  background: linear-gradient(
+    135deg,
+    rgba(244, 244, 244, 0.8),
+    rgba(255, 255, 255, 0.9)
+  );
+  border-bottom: 2px solid var(--contentbg-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
 
 .reviews-comments-section {
   background: white;
@@ -955,5 +1035,95 @@ header {
   .logo-image:hover {
     transform: scale(1.1);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Mobile Breadcrumbs */
+@media (max-width: 768px) {
+  .breadcrumbs-container {
+    padding: 0 15px;
+  }
+
+  .breadcrumb-nav {
+    font-size: 13px;
+    gap: 2px;
+  }
+
+  .breadcrumb-item {
+    padding: 6px 3px;
+  }
+
+  .breadcrumb-separator {
+    margin: 0 4px;
+    font-size: 10px;
+  }
+
+  .breadcrumb-icon {
+    font-size: 14px;
+    margin-right: 4px;
+  }
+
+  .breadcrumb-text {
+    font-size: 13px;
+  }
+
+  /* Responsive text handling */
+  .breadcrumb-item:not(.active) .breadcrumb-text {
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+  .breadcrumbs {
+    padding: 8px 0;
+  }
+
+  .breadcrumb-nav {
+    font-size: 12px;
+  }
+
+  .breadcrumb-text {
+    font-size: 12px;
+  }
+
+  /* Hide some breadcrumb text on very small screens, keep icons */
+  .breadcrumb-item:not(.active):not(:first-child) .breadcrumb-text {
+    display: none;
+  }
+
+  .breadcrumb-item:not(.active):not(:first-child) {
+    min-width: 24px;
+    justify-content: center;
+  }
+
+  /* Always show current page text */
+  .breadcrumb-item.active .breadcrumb-text {
+    display: inline;
+    max-width: 150px;
+  }
+}
+
+/* Tablet Portrait */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .breadcrumbs-container {
+    padding: 0 30px;
+  }
+
+  .breadcrumb-nav {
+    font-size: 14px;
+  }
+}
+
+/* Enhanced hover effects for desktop */
+@media (min-width: 769px) {
+  .breadcrumb-item:hover {
+    box-shadow: 0 2px 8px rgba(217, 117, 107, 0.2);
+  }
+
+  .breadcrumb-item:hover .breadcrumb-icon {
+    transform: scale(1.1);
   }
 }
