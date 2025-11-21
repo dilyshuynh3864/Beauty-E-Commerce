@@ -215,6 +215,54 @@ header .container {
   animation: fadeIn 0.5s ease-out;
 }
 
+/* Breadcrumb */
+.breadcrumb {
+  margin: var(--spacing-md) 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumb ol li + li::before {
+  content: "/";
+  padding: 0 12px;
+  color: var(--color-text-light);
+}
+
+.breadcrumb a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .breadcrumb {
+    font-size: 13px;
+  }
+}
+
+/* Profile link style - make cards clickable without default link styles */
+.profile-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  text-decoration: none;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
