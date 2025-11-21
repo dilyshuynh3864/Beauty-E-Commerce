@@ -221,16 +221,20 @@ header {
   width: 100%;
   margin-top: 24px;
   gap: 0;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 40px;
 }
 .account-mobile-container {
-  width: 98vw;
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1200px;
   min-width: 320px;
   margin: 0 auto 0 auto;
   background: transparent;
   border-radius: 16px;
   box-shadow: none;
-  padding: 18px 8px 18px 8px;
+  padding: 18px 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -249,41 +253,48 @@ header {
   .account-mobile-flex {
     flex-direction: row;
     align-items: stretch;
-    justify-content: center;
+    justify-content: space-between;
     width: 100%;
-    column-gap: 40px;
+    column-gap: 80px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 40px;
   }
   .account-mobile-container {
     flex-direction: row;
     align-items: stretch;
-    width: 98vw;
-    max-width: 1100px;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
     min-width: 700px;
-    padding: 32px 0 32px 0;
+    padding: 32px 0;
     background: transparent;
   }
   .account-sidebar {
-    width: 50%;
+    width: 340px;
     max-width: 340px;
     min-width: 260px;
     margin-bottom: 0;
     border-radius: 16px 0 0 16px;
     background: transparent;
     align-items: flex-start;
-    padding: 0 0 0 32px;
+    padding: 0;
     display: flex;
     flex-direction: column;
+    align-self: flex-start;
   }
   .main-panel {
-    width: 50%;
+    width: calc(100% - 420px);
     min-width: 340px;
-    max-width: 700px;
+    max-width: none;
     margin: 0;
     border-radius: 0 16px 16px 0;
-    padding: 32px 44px;
+    padding: 32px 0 32px 40px;
     display: flex;
     flex-direction: column;
     flex: 1;
+    align-self: flex-start;
   }
 }
 .avatar-username-row {
