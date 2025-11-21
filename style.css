@@ -958,7 +958,7 @@ header .container {
 
 /* Global footer styling (match CartPage.css) */
 .about-section {
-  background: white;
+  background: #d4a5a5;
   border-top: 2px solid var(--hd-color);
   padding: 30px;
   text-align: center;
@@ -968,12 +968,12 @@ header .container {
 .about-section h2 {
   font-size: 20px;
   font-weight: bold;
-  color: #333;
+  color: black;
   margin-bottom: 15px;
 }
 
 .about-section p {
-  color: #666;
+  color: black;
   margin: 8px 0;
 }
 
