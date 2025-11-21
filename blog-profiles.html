@@ -100,19 +100,23 @@
             <!-- Row 1 -->
             <div class="grid-row">
         <!-- Make-up Card -->
-       <div class="profile-link category-card makeup-card">
-          <span class="card-category-label">
-            <span class="category-icon">💄</span>
-            Make-up
-          </span>
-          <img src="images/makeup.png" alt="Makeup" class="card-image">
-          <div class="card-info">
-            <h4 class="card-title">Dung</h4>
-            <p class="card-description">Won top award in makeup at 2 years old</p>
+         <!-- <a href="blog-content.html"> -->
+          <div class="profile-link category-card makeup-card" data-href="blog-page.html" role="link" tabindex="0">
+            <span class="card-category-label">
+                <span class="category-icon">💄</span>
+                Make-up
+            </span>
+            <img src="images/makeup.png" alt="Makeup" class="card-image">
+            <div class="card-info">
+                <h4 class="card-title">Dung</h4>
+                <p class="card-description">Won top award in makeup at 2 years old</p>
+            </div>
+            <!-- mobile-only view button (appears under the card) -->
+            <a class="profile-view-btn" href="blog-page.html">View Dung's Posts</a>
+
           </div>
-          <!-- mobile-only view button (appears under the card) -->
-          <a class="profile-view-btn" href="blog-page.html">View Dung's Posts</a>
-        </div>
+         
+       
 
                 <!-- Skin-care Card -->
                 <div class="category-card skincare-card">
@@ -171,6 +175,37 @@
       <p>Thi Minh Hanh Ho - s4028021</p>
     </div>
     <!-- Enhanced JavaScript -->
+    <script>
+      // Make profile cards clickable on desktop only (viewport > 480px)
+      (function () {
+        function activateProfileLinks() {
+          document.querySelectorAll('.profile-link[data-href]').forEach((el) => {
+            // remove previous handlers if any
+            el.onclick = null;
+            el.onkeydown = null;
+            if (window.innerWidth > 480) {
+              el.addEventListener('click', function () {
+                window.location.href = el.dataset.href;
+              });
+              el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  window.location.href = el.dataset.href;
+                }
+              });
+            }
+          });
+        }
+
+        // activate on load
+        activateProfileLinks();
+        // re-activate on resize (debounced)
+        let t;
+        window.addEventListener('resize', function () {
+          clearTimeout(t);
+          t = setTimeout(activateProfileLinks, 150);
+        });
+      })();
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
