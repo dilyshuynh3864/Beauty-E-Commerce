@@ -329,6 +329,27 @@ header .container {
   border-color: var(--color-primary-dark);
 }
 
+/* Tweak for filter button: align icon and text horizontally, full width */
+.filter-btn {
+  flex-direction: row; /* place icon and label side-by-side */
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.filter-btn .btn-icon-img {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.filter-btn:hover {
+  transform: translateX(4px) translateY(-2px);
+  background: var(--color-secondary-light);
+}
+
 .sidebar-btn:active {
   transform: translateX(3px) translateY(0);
 }
@@ -346,6 +367,16 @@ header .container {
 
 .sidebar-btn:hover .btn-icon {
   transform: scale(1.2) rotate(10deg);
+}
+
+/* Small helper for image icons used inside buttons */
+.btn-icon-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
 }
 
 /* Blog Content - page1 */
