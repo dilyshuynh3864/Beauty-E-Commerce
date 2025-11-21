@@ -31,11 +31,11 @@
                 <div class="menu-icon" id="menuToggle">☰ </div>
                 <div class="menu-dropdown" id="menuDropdown">
                     <ul class="menu-list">
-                        <li><a href="HomePage.html"> Home</a> </li>
-                        <li><a href="ProductPage.html"> Products</a> </li>
-                        <li><a href="Discussion.html"> Discussion Forum</a></li>
-                        <li><a href="BlogPae.html"> Blog</a></li>
-                        <li><a href="CartPage.html"> Cart</a> </li>
+                        <li><a href="home-page.html"> Home</a> </li>
+                        <li><a href="product-page.html"> Products</a> </li>
+                        <li><a href="discussion-page.html"> Discussion Forum</a></li>
+                        <li><a href="blog-page.html"> Blog</a></li>
+                        <li><a href="cart-page.html"> Cart</a> </li>
                     </ul>
                 </div>
             </div>
@@ -107,6 +107,18 @@
         const cartIcon = document.querySelector('.cart-icon');
         cartIcon.addEventListener('click', () => {
             window.location.href = 'cart-page.html';
+        });
+
+        // Logo click handler
+        const logo = document.querySelector('.logo-image');
+        const brandTitle = document.querySelector('.brand-title');
+        
+        logo.addEventListener('click', () => {
+            window.location.href = 'home-page.html';
+        });
+        
+        brandTitle.addEventListener('click', () => {
+            window.location.href = 'home-page.html';
         });
 
         // Smooth scrolling for anchor links

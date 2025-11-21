@@ -30,11 +30,11 @@
                 <div class="menu-icon" id="menuToggle">☰ </div>
                 <div class="menu-dropdown" id="menuDropdown">
                     <ul class="menu-list">
-                        <li><a href="HomePage.html"> Home</a> </li>
-                        <li><a href="ProductPage.html"> Products</a> </li>
-                        <li><a href="Discussion.html"> Discussion Forum</a></li>
-                        <li><a href="BlogPae.html"> Blog</a></li>
-                        <li><a href="CartPage.html"> Cart</a> </li>
+                        <li><a href="home-page.html"> Home</a> </li>
+                        <li><a href="product-page.html"> Products</a> </li>
+                        <li><a href="discussion-page.html"> Discussion Forum</a></li>
+                        <li><a href="blog-page.html"> Blog</a></li>
+                        <li><a href="cart-page.html"> Cart</a> </li>
                     </ul>
                 </div>
             </div>
@@ -61,43 +61,51 @@
             <div class="cart-container">
                 <!-- Cart Item 1 -->
                 <div class="cart-item">
-                    <input type="checkbox" class="checkbox" checked>
-                    <img src="./images/bee soap.png" alt="Bee Wax Soap" class="item-image">
+                    <div class="cart-item-top">
+                        <input type="checkbox" class="checkbox" checked>
+                        <img src="./images/bee soap.png" alt="Bee Wax Soap" class="item-image">
+                    </div>
                     <div class="item-details">
                         <div class="item-info">
                             <div>Bee Wax</div>
                             <div>Soap</div>
                         </div>
-                        <div class="item-quantity">
-                            <label>Quantity</label>
-                            <input type="number" class="quantity-input" value="1" min="1">
+                        <div class="item-controls">
+                            <div class="item-quantity">
+                                <label>Quantity</label>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                            </div>
+                            <div class="item-price">
+                                <label>Price</label>
+                                <div class="item-price-value">$40</div>
+                            </div>
+                            <button class="delete-btn">🗑</button>
                         </div>
-                        <div class="item-price">
-                            <label>Price</label>
-                            <div class="item-price-value">$40</div>
-                        </div>
-                        <button class="delete-btn">🗑</button>
                     </div>
                 </div>
 
                 <!-- Cart Item 2 -->
                 <div class="cart-item">
-                    <input type="checkbox" class="checkbox" checked>
-                    <img src="./images/set.png" alt="Holiday's gift set" class="item-image">
+                    <div class="cart-item-top">
+                        <input type="checkbox" class="checkbox" checked>
+                        <img src="./images/set.png" alt="Holiday's gift set" class="item-image">
+                    </div>
                     <div class="item-details">
                         <div class="item-info">
                             <div>Holiday's</div>
                             <div>gift set</div>
                         </div>
-                        <div class="item-quantity">
-                            <label>Quantity</label>
-                            <input type="number" class="quantity-input" value="10" min="1">
+                        <div class="item-controls">
+                            <div class="item-quantity">
+                                <label>Quantity</label>
+                                <input type="number" class="quantity-input" value="10" min="1">
+                            </div>
+                            <div class="item-price">
+                                <label>Price</label>
+                                <div class="item-price-value">$2000</div>
+                            </div>
+                            <button class="delete-btn">🗑</button>
                         </div>
-                        <div class="item-price">
-                            <label>Price</label>
-                            <div class="item-price-value">$2000</div>
-                        </div>
-                        <button class="delete-btn">🗑</button>
                     </div>
                 </div>
             </div>
@@ -182,6 +190,18 @@
         const cartIcon = document.querySelector('.cart-icon');
         cartIcon.addEventListener('click', () => {
             window.location.href = 'cart-page.html';
+        });
+
+        // Logo click handler
+        const logo = document.querySelector('.logo-image');
+        const brandTitle = document.querySelector('.brand-title');
+        
+        logo.addEventListener('click', () => {
+            window.location.href = 'home-page.html';
+        });
+        
+        brandTitle.addEventListener('click', () => {
+            window.location.href = 'home-page.html';
         });
 
         // Update receipt when quantity changes or checkbox state changes
