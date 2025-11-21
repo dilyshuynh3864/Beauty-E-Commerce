@@ -3,38 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Holiday's Gift Set – Beauté d’Amies</title>
-
+    <title>Beauté d'Amies - Discussion</title>
+    <link rel="stylesheet" href="ProductPage.css" />
     <link
       href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira"
       rel="stylesheet"
     />
-
-    <link rel="stylesheet" href="productpage.css" />
   </head>
 
   <body>
-    <!-- Consistent Header Structure -->
     <header>
       <div class="container">
         <div class="logo-section">
-          <!-- Placeholder image path -->
-          <img
-            src="./images/logo1.png"
-            alt="Beauté d'Amies Logo"
-            class="logo-image"
-          />
+          <div class="logo" onclick="window.location.href='home-page.html'">
+            <img
+              src="./images/logo1.png"
+              alt="Beauté d'Amies Logo"
+              class="logo-image"
+            />
+          </div>
         </div>
-
-        <h1 class="brand-title">Beauté d’Amies</h1>
-
+        <h1 class="brand-title">Beauté d'Amies</h1>
         <div class="header-controls">
           <div class="search-box">
             <span>🔍</span>
             <input type="text" placeholder="Search" />
           </div>
-          <div class="cart-icon">🛒</div>
-          <div class="menu-icon">☰</div>
+          <div
+            class="cart-icon"
+            onclick="window.location.href='cart-page.html'"
+          >
+            🛒
+          </div>
+          <div class="menu-icon" id="menuToggle">☰</div>
+          <div class="menu-dropdown" id="menuDropdown">
+            <ul class="menu-list">
+              <li><a href="home-page.html"> Home</a></li>
+              <li><a href="product-page.html"> Products</a></li>
+              <li>
+                <a href="discussion-forum-page.html"> Discussion Forum</a>
+              </li>
+              <li><a href="blog-profiles.html"> Blog</a></li>
+              <li><a href="cart-page.html"> Cart</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </header>
@@ -133,5 +145,73 @@
       <p>Elly Pham - s4162874</p>
       <p>Thi Minh Hanh Ho - s4028021</p>
     </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Menu toggle functionality
+        const menuToggle = document.getElementById("menuToggle");
+        const menuDropdown = document.getElementById("menuDropdown");
+
+        // Toggle menu dropdown on click
+        menuToggle.addEventListener("click", function () {
+          menuDropdown.classList.toggle("active");
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener("click", function (e) {
+          if (
+            !e.target.closest(".menu-icon") &&
+            !e.target.closest(".menu-dropdown")
+          ) {
+            menuDropdown.classList.remove("active");
+          }
+        });
+
+        // Close menu when clicking on menu links
+        document.querySelectorAll(".menu-list a").forEach((link) => {
+          link.addEventListener("click", function () {
+            menuDropdown.classList.remove("active");
+          });
+        });
+
+        // Add to cart button functionality (optional enhancement)
+        const addToCartBtns = document.querySelectorAll(".add-to-cart-btn");
+        addToCartBtns.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            if (this.textContent.includes("Add to cart")) {
+              // Add visual feedback for add to cart
+              this.style.background = "#4caf50";
+              this.textContent = "Added!";
+              setTimeout(() => {
+                this.style.background = "";
+                this.textContent = "Add to cart";
+              }, 2000);
+            } else if (this.textContent.includes("Buy now")) {
+              // Navigate to cart or checkout page
+              window.location.href = "cart-page.html";
+            }
+          });
+        });
+
+        // Quantity input validation
+        const quantityInput = document.querySelector(".quantity-input");
+        if (quantityInput) {
+          quantityInput.addEventListener("change", function () {
+            if (this.value < 1) this.value = 1;
+            if (this.value > 10) this.value = 10;
+          });
+        }
+
+        // Option buttons functionality
+        const optionBtns = document.querySelectorAll(".option-btn");
+        optionBtns.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            // Remove active class from all buttons of the same type
+            optionBtns.forEach((b) => b.classList.remove("active"));
+            // Add active class to clicked button
+            this.classList.add("active");
+          });
+        });
+      });
+    </script>
   </body>
 </html>

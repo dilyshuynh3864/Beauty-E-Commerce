@@ -1,40 +1,41 @@
-/* ========================================================== */
-/* ========= GLOBAL VARIABLES AND BASE STYLES (From Discussion Page) ========= */
-/* ========================================================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 
-  --bg-color: #f5f5f5; /* Light gray background */
-  --hd-color: #d4a5a5; /* Header/Accent pink */
-  --contentbg-color: #e8d4d4; /* Main content background pink (used for product card) */
+  --bg-color: #f5f5f5; /* Light gray background (used for post/comment background) */
+  --hd-color: #d4a5a5; /* Header/Accent pink (used for borders/lines) */
+  --contentbg-color: #e8d4d4; /* Main content background pink (used for sidebar) */
   --text-color: #333; /* Dark text color */
   --dark-pink: #d9756b; /* Darker pink for buttons/borders */
+  --sidebar-color: #f0c8c8; /* Lighter sidebar pink to match image */
 }
 
 body {
   font-family: "Avenir", sans-serif;
   background-color: var(--bg-color);
-  color: var(--text-color);
 }
 
 /* --- HEADER STYLES --- */
 header {
   background-color: var(--hd-color);
-}
-header > div.container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1px 40px;
-  max-width: 1200px;
-  margin: 0 auto;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &.container {
+      padding: 1px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  }
 }
 
 .logo-image {
-  width: 80px; /* Consistent with previous product page */
-  height: 80px;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
 }
 
@@ -50,7 +51,9 @@ header > div.container {
   display: flex;
   gap: 15px;
   align-items: center;
+  margin-left: auto;
 }
+
 .search-box {
   background: white;
   border-radius: 25px;
@@ -60,6 +63,7 @@ header > div.container {
   gap: 10px;
   width: 220px;
 }
+
 .search-box input {
   border: none;
   outline: none;
@@ -67,6 +71,7 @@ header > div.container {
   width: 100%;
   font-size: 14px;
 }
+
 .cart-icon,
 .menu-icon {
   width: 45px;
@@ -80,9 +85,80 @@ header > div.container {
   font-size: 24px;
   transition: background 0.3s;
 }
-.cart-icon:hover,
-.menu-icon:hover {
+
+.menu-dropdown {
+  /* Simplified position for discussion page */
+  display: none;
+  position: absolute;
+  top: 100px;
+  right: 150px;
+  background: white;
+  border: 2px solid var(--hd-color);
+  border-radius: 8px;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.menu-dropdown.active {
+  display: block;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-list li {
+  border-bottom: 1px solid var(--hd-color);
+}
+
+.menu-list a {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Menu List Item Hover Effects */
+.menu-list a:hover {
   background: var(--contentbg-color);
+  color: var(--dark-pink);
+  padding-left: 25px;
+  transform: translateX(5px);
+}
+
+/* Additional styling for smoother transitions */
+.menu-list a {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Cart Icon and Menu Icon Hover Effects */
+.cart-icon:hover {
+  background: #ffebee;
+  color: var(--hd-color);
+  transform: scale(1.1);
+}
+
+.menu-icon:hover {
+  background: #f3e5f5;
+  color: var(--hd-color);
+  transform: scale(1.1);
+}
+
+/* Additional styling for better visual feedback */
+.cart-icon:active {
+  transform: scale(0.95);
+}
+
+.menu-icon:active {
+  transform: scale(0.95);
 }
 
 /* ========================================================== */
