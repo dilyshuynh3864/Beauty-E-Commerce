@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="CartPage.css">
+    <link rel="stylesheet" href="cart-page.css">
     <link
         href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira"
         rel="stylesheet">
@@ -55,48 +55,50 @@
                 </select>
 
                 <div class="filter-options" id="filterOptions"></div>
-
             </div>
 
-            <!-- Cart Item 1 -->
-            <div class="cart-item">
-                <input type="checkbox" class="checkbox" checked>
-                <img src= "/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/bee soap.png" alt="Bee Wax Soap" class="item-image">
-                <div class="item-details">
-                    <div class="item-info">
-                        <label>Product Name</label><br>Bee Wax Soap</div>
-
-                    <div class="item-quantity">
-                        <label>Quantity </label>
-                        <input type="number" class="quantity-input" value="1" min="1">
+            <!-- Cart Container -->
+            <div class="cart-container">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <input type="checkbox" class="checkbox" checked>
+                    <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/bee soap.png" alt="Bee Wax Soap" class="item-image">
+                    <div class="item-details">
+                        <div class="item-info">
+                            <div>Bee Wax</div>
+                            <div>Soap</div>
+                        </div>
+                        <div class="item-quantity">
+                            <label>Quantity</label>
+                            <input type="number" class="quantity-input" value="1" min="1">
+                        </div>
+                        <div class="item-price">
+                            <label>Price</label>
+                            <div class="item-price-value">$40</div>
+                        </div>
+                        <button class="delete-btn">🗑</button>
                     </div>
-
-                    <div class="item-price">
-                        <label>Price</label> 
-                        <br>$40
-                    </div>
-                    <button class="delete-btn">🗑</button>
                 </div>
-            </div>
 
-            <!-- Cart Item 2 -->
-            <div class="cart-item">
-                <input type="checkbox" class="checkbox" checked>
-                <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/set.png"
-                    alt="Holiday's gift set" class="item-image">
-                <div class="item-details">
-                    <div class="item-info">
-                        <label>Product Name</label> <br>Holiday's gift set
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <input type="checkbox" class="checkbox" checked>
+                    <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/set.png" alt="Holiday's gift set" class="item-image">
+                    <div class="item-details">
+                        <div class="item-info">
+                            <div>Holiday's</div>
+                            <div>gift set</div>
+                        </div>
+                        <div class="item-quantity">
+                            <label>Quantity</label>
+                            <input type="number" class="quantity-input" value="10" min="1">
+                        </div>
+                        <div class="item-price">
+                            <label>Price</label>
+                            <div class="item-price-value">$2000</div>
+                        </div>
+                        <button class="delete-btn">🗑</button>
                     </div>
-                    <div class="item-quantity">
-                        <label>Quantity </label>    
-                        <input type="number" class="quantity-input" value="1" min="1">
-                    </div>
-                    <div class="item-price">
-                        <label>Price</label> 
-                        <br>$2000
-                    </div>
-                    <button class="delete-btn">🗑</button>
                 </div>
             </div>
         </div>
@@ -148,10 +150,10 @@
 
     <div class="about-section">
         <h2>About us</h2>
-        <p> chi Tu - sID</p>
-        <p> Thanh Dung Huynh - s3938224 </p>
-        <p> Elly - sID</p>
-        <p> Hanh - sID</p>
+        <p>Ngoc Thanh Tu Vo - s4174911</p>
+        <p>Thanh Dung Huynh - s3938224</p>
+        <p>Elly Pham - s4162874</p>
+        <p>Thi Minh Hanh Ho - s4028021</p>
     </div>
 
     <script>
@@ -176,8 +178,9 @@
             });
         });
 
-        // Update receipt when quantity changes
+        // Update receipt when quantity changes or checkbox state changes
         const quantityInputs = document.querySelectorAll('.quantity-input');
+        const checkboxes = document.querySelectorAll('.checkbox');
         const receiptTable = document.querySelector('.receipt-table tbody');
 
         quantityInputs.forEach((input, index) => {
@@ -186,32 +189,49 @@
             });
         });
 
+        checkboxes.forEach((checkbox, index) => {
+            checkbox.addEventListener('change', () => {
+                updateReceipt();
+            });
+        });
+
         function updateReceipt() {
             const cartItems = document.querySelectorAll('.cart-item');
+            const receiptRows = document.querySelectorAll('.receipt-table tbody tr:not(.receipt-total-row)');
             let totalQuantity = 0;
             let totalPrice = 0;
 
             cartItems.forEach((item, index) => {
+                const checkbox = item.querySelector('.checkbox');
                 const quantity = parseInt(item.querySelector('.quantity-input').value) || 0;
-                const priceText = item.querySelector('.item-price').textContent;
+                const priceText = item.querySelector('.item-price-value').textContent;
                 const price = parseInt(priceText.match(/\$(\d+)/)[1]);
                 const itemTotal = quantity * price;
 
-                totalQuantity += quantity;
-                totalPrice += itemTotal;
-
-                // Update receipt row
-                const receiptRow = receiptTable.rows[index];
+                // Update receipt row based on checkbox state
+                const receiptRow = receiptRows[index];
                 if (receiptRow) {
-                    receiptRow.cells[1].textContent = quantity;
-                    receiptRow.cells[2].textContent = '$' + itemTotal;
+                    if (checkbox.checked) {
+                        // Show the row and include in totals
+                        receiptRow.style.display = '';
+                        receiptRow.cells[1].textContent = quantity;
+                        receiptRow.cells[2].textContent = '$' + itemTotal;
+                        
+                        totalQuantity += quantity;
+                        totalPrice += itemTotal;
+                    } else {
+                        // Hide the row and exclude from totals
+                        receiptRow.style.display = 'none';
+                    }
                 }
             });
 
             // Update total row
             const totalRow = receiptTable.rows[receiptTable.rows.length - 1];
-            totalRow.cells[1].textContent = totalQuantity;
-            totalRow.cells[2].textContent = '$' + totalPrice;
+            if (totalRow) {
+                totalRow.cells[1].textContent = totalQuantity;
+                totalRow.cells[2].textContent = '$' + totalPrice;
+            }
         }
 
         // Delete item from cart and receipt

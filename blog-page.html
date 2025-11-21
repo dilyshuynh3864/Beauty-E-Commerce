@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Blog - Beauté d'Amies</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="..." crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="..." crossorigin="anonymous"/>
   </head>
   <body>
     <!-- Header -->
@@ -32,7 +33,7 @@
               <li><a href="home-page.html"> Home</a></li>
               <li><a href="product-page.html"> Products</a></li>
               <li><a href="discussion-page.html"> Discussion Forum</a></li>
-              <li><a href="blog-page.html"> Blog</a></li>
+              <li><a href="blog-profiles.html"> Blog</a></li>
               <li><a href="CartPage.html"> Cart</a></li>
             </ul>
           </div>
@@ -63,6 +64,17 @@
       });
     </script>
 
+    <!-- Breadcrumb (aligned to header container) -->
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="home-page.html">Home</a></li>
+          <li><a href="blog-profiles.html">Blog</a></li>
+          <li aria-current="page">Dung posts</li>
+        </ol>
+      </nav>
+    </div>
+
     <!-- Main Content -->
     <div class="page-container">
       <!-- Sidebar -->
@@ -72,7 +84,7 @@
           Search
         </button>
         <button class="sidebar-btn filter-btn">
-          <span class="btn-icon">❤️</span>
+          <span class="btn-icon"><i class="fa-solid fa-filter" style="color: black"></i></span>
           Filtered By:
         </button>
       </aside>
@@ -80,32 +92,34 @@
       <!-- Blog Posts -->
       <main class="blog-content">
         <!-- Blog Post 1 -->
-        <article class="blog-card">
-          <img src="images/breakout.png" alt="Blog post" class="blog-image" />
+        <a href="blog-content.html">
+            <article class="blog-card">
+          <img src="images/serum.png" alt="Blog post" class="blog-image" />
           <div class="blog-info">
             <h3 class="blog-title">
-              Breakouts? What to do and how to prevent it.
+              Beyond Hydration: New Trends in Body-Care Serums
             </h3>
             <div class="blog-meta">
               <span class="blog-icon">📅</span>
-              <span class="blog-date">Date</span>
+              <span class="blog-date">November 18, 2025</span>
             </div>
-            <p class="blog-summary">Summary</p>
+            <p class="blog-summary">By Dung Huynh</p>
           </div>
         </article>
+        </a>
 
         <!-- Blog Post 2 -->
         <article class="blog-card">
           <img src="images/hair.png" alt="Blog post" class="blog-image" />
           <div class="blog-info">
             <h3 class="blog-title">
-              Too many products to choose from, we can guide you.
+              Minimalist Hair Routines for Maximum Shine.
             </h3>
             <div class="blog-meta">
               <span class="blog-icon">📅</span>
-              <span class="blog-date">Date</span>
+              <span class="blog-date">August 19, 2025</span>
             </div>
-            <p class="blog-summary">Summary</p>
+            <p class="blog-summary">By Dung Huynh</p>
           </div>
         </article>
       </main>

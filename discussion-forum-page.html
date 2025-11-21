@@ -1,52 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discussion Forum</title>
-    <link rel="stylesheet" href="discussionpage.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beauté d'Amies - Discussion</title>
+    <link rel="stylesheet" href="DiscussionPage.css" />
     <link
       href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira"
       rel="stylesheet"
     />
-</head>
-<body>
+  </head>
+
+  <body>
     <header>
-        <div class="container">
-          <div class="logo-section">
-            <div class="logo">
-              <img
-                src="./images/logo1.png"
-                alt="Beauté d'Amies Logo"
-                class="logo-image"
-              />
-            </div>
+      <div class="container">
+        <div class="logo-section">
+          <div class="logo">
+            <img
+              src="./images/logo1.png"
+              alt="Beauté d'Amies Logo"
+              class="logo-image"
+            />
           </div>
-          <h1 class="brand-title">Beauté d'Amies</h1>
-          <div class="header-controls">
-            <div class="search-box">
-              <span>🔍</span>
-              <input type="text" placeholder="Search" />
+        </div>
+        <h1 class="brand-title">Beauté d'Amies</h1>
+        <div class="header-controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search" />
+          </div>
+          <div class="cart-icon">🛒</div>
+          <div class="menu-icon" id="menuToggle">☰</div>
+          <div class="menu-dropdown" id="menuDropdown">
+            <ul class="menu-list">
+              <li><a href="home-page.html"> Home</a></li>
+              <li><a href="product-page.html"> Products</a></li>
+              <li>
+                <a href="discussion-forum-page.html"> Discussion Forum</a>
+              </li>
+              <li><a href="blog-page.html"> Blog</a></li>
+              <li><a href="CartPage.html"> Cart</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="discussion-container">
+      <aside class="left-sidebar">
+        <div class="filter-section">
+          <button class="side-btn filter-btn" id="filterToggle">
+            <span>▼</span> Filtered By
+          </button>
+          
+          <div class="filter-dropdown" id="filterDropdown">
+            <div class="filter-category">
+              <h4>Sort by Date</h4>
+              <div class="filter-options">
+                <label class="filter-option">
+                  <input type="radio" name="dateFilter" value="recent" checked>
+                  <span class="checkmark"></span>
+                  Most Recent Posts
+                </label>
+                <label class="filter-option">
+                  <input type="radio" name="dateFilter" value="oldest">
+                  <span class="checkmark"></span>
+                  Oldest Posts
+                </label>
+              </div>
             </div>
-            <div class="cart-icon">🛒</div>
-            <div class="menu-icon" id="menuToggle">☰</div>
-            <div class="menu-dropdown" id="menuDropdown">
-              <ul class="menu-list">
-                <li><a href="HomePage.html"> Home</a></li>
-                <li><a href="ProductPage.html"> Products</a></li>
-                <li><a href="Discussion.html"> Discussion Forum</a></li>
-                <li><a href="BlogPae.html"> Blog</a></li>
-                <li><a href="CartPage.html"> Cart</a></li>
-              </ul>
+            
+            <div class="filter-actions">
+              <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
+              <button class="clear-filter-btn" id="clearFilter">Clear All</button>
             </div>
           </div>
         </div>
-      </header>
-    <main class="discussion-container">
-        <aside class="left-sidebar">
-          <button class="side-btn search-btn"><span>🔍</span> Search</button>
-          <button class="side-btn filter-btn"><span>▼</span> Filtered By</button>
-        </aside>
+      </aside>
 
         <section class="discussion-post-section">
     <div class="discussion-post">
@@ -186,7 +215,7 @@
             </div>
             
     </div>
-    <div class="discussion-post">
+    <!-- <div class="discussion-post">
         <div class="post-meta">
             <div class="post-header">
                 <span class="user-info">
@@ -256,7 +285,7 @@
               </div>
             </div>
             
-    </div>
+    </div> -->
 </section>
 </main>
 <div class="about-section">
@@ -266,5 +295,81 @@
     <p>Elly Pham - s4162874</p>
       <p>Thi Minh Hanh Ho - s4028021</p>
   </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterToggle = document.getElementById('filterToggle');
+      const filterDropdown = document.getElementById('filterDropdown');
+      const applyFilterBtn = document.getElementById('applyFilter');
+      const clearFilterBtn = document.getElementById('clearFilter');
+    
+      // Toggle filter dropdown
+      filterToggle.addEventListener('click', function() {
+        filterDropdown.classList.toggle('active');
+        filterToggle.classList.toggle('active');
+      });
+    
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.filter-section')) {
+          filterDropdown.classList.remove('active');
+          filterToggle.classList.remove('active');
+        }
+      });
+    
+      // Apply filter functionality
+      applyFilterBtn.addEventListener('click', function() {
+        const selectedFilter = document.querySelector('input[name="dateFilter"]:checked').value;
+        applyDateFilter(selectedFilter);
+        filterDropdown.classList.remove('active');
+        filterToggle.classList.remove('active');
+      });
+    
+      // Clear filter functionality
+      clearFilterBtn.addEventListener('click', function() {
+        document.querySelector('input[name="dateFilter"][value="recent"]').checked = true;
+        applyDateFilter('recent');
+        filterDropdown.classList.remove('active');
+        filterToggle.classList.remove('active');
+      });
+    
+      // Function to apply date filter
+      function applyDateFilter(filterType) {
+        const posts = Array.from(document.querySelectorAll('.discussion-post'));
+        const container = document.querySelector('.discussion-post-section');
+        
+        // Sort posts based on filter type
+        posts.sort((a, b) => {
+          const dateA = getPostDate(a);
+          const dateB = getPostDate(b);
+          
+          if (filterType === 'recent') {
+            return dateB - dateA; // Newest first
+          } else {
+            return dateA - dateB; // Oldest first
+          }
+        });
+        
+        // Re-append sorted posts
+        posts.forEach(post => {
+          container.appendChild(post);
+        });
+      }
+    
+      // Function to extract date from post
+      function getPostDate(post) {
+        const timeText = post.querySelector('.username').textContent;
+        // Simple date extraction - adjust based on your date format
+        if (timeText.includes('hr. ago')) {
+          const hours = parseInt(timeText.match(/(\d+) hr\. ago/)[1]);
+          return new Date(Date.now() - (hours * 60 * 60 * 1000));
+        } else if (timeText.includes('/')) {
+          const dateMatch = timeText.match(/(\d{2}\/\d{2}\/\d{4})/);
+          return dateMatch ? new Date(dateMatch[1]) : new Date();
+        }
+        return new Date();
+      }
+    });
+    </script>
 </body>
 </html>

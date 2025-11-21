@@ -71,18 +71,28 @@ body {
 /* Header */
 header {
   background-color: var(--hd-color);
+}
 
-  > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* explicit, browser-valid container rules (original CSS used nested selectors which aren't valid CSS)
+   This ensures header content and other page sections align to the same inner width. */
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
 
-    &.container {
-      padding: 1px 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-  }
+/* Site-wide alignment container used to constrain page content to the same width as header */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .logo {
@@ -196,11 +206,66 @@ header {
   flex: 1;
   display: flex;
   gap: var(--spacing-lg);
-  max-width: 1400px;
+  /* Align page content with header: use same max-width as .container */
+  max-width: 1200px;
   width: 100%;
   margin: var(--spacing-xl) auto;
-  padding: 0 var(--spacing-lg);
+  /* match header/container horizontal padding so content starts/ends under logo/menu */
+  padding: 0 40px;
   animation: fadeIn 0.5s ease-out;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin: var(--spacing-md) 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumb ol li + li::before {
+  content: "/";
+  padding: 0 12px;
+  color: var(--color-text-light);
+}
+
+.breadcrumb a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .breadcrumb {
+    font-size: 13px;
+  }
+}
+
+/* Profile link style - make cards clickable without default link styles */
+.profile-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  text-decoration: none;
+}
+
+/* Mobile-only profile view button (hidden by default) */
+.profile-view-btn {
+  display: none;
 }
 
 @keyframes fadeIn {
@@ -269,6 +334,27 @@ header {
   border-color: var(--color-primary-dark);
 }
 
+/* Tweak for filter button: align icon and text horizontally, full width */
+.filter-btn {
+  flex-direction: row; /* place icon and label side-by-side */
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.filter-btn .btn-icon-img {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.filter-btn:hover {
+  transform: translateX(4px) translateY(-2px);
+  background: var(--color-secondary-light);
+}
+
 .sidebar-btn:active {
   transform: translateX(3px) translateY(0);
 }
@@ -286,6 +372,16 @@ header {
 
 .sidebar-btn:hover .btn-icon {
   transform: scale(1.2) rotate(10deg);
+}
+
+/* Small helper for image icons used inside buttons */
+.btn-icon-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
 }
 
 /* Blog Content - page1 */
@@ -361,6 +457,7 @@ header {
   font-weight: 700;
   line-height: 1.4;
   transition: var(--transition-fast);
+  align-items: center;
 }
 
 .blog-card:hover .blog-title {
@@ -482,6 +579,8 @@ header {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
+  /* inner content uses the page-container padding; remove duplicate horizontal padding */
+  padding: 0;
 }
 
 .grid-row {
@@ -522,7 +621,7 @@ header {
 }
 
 .bodycare-card {
-  background: linear-gradient(135deg, var(--color-accent) 0%, #9f6a6f 100%);
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #f9e0e3 100%);
 }
 
 .haircare-card {
@@ -542,10 +641,6 @@ header {
   color: var(--color-text-primary);
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.bodycare-card .card-category-label {
-  color: white;
 }
 
 .card-image {
@@ -574,18 +669,10 @@ header {
   color: var(--color-text-primary);
 }
 
-.bodycare-card .card-title {
-  color: white;
-}
-
 .card-description {
   font-size: 14px;
   color: var(--color-text-secondary);
   line-height: 1.6;
-}
-
-.bodycare-card .card-description {
-  color: rgba(255, 255, 255, 0.95);
 }
 
 /* Post Detail - page3 */
@@ -643,13 +730,29 @@ header {
   box-shadow: var(--shadow-md);
 }
 
+.post-content-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-base);
+  /* ensure overflow is hidden so a full-span image respects card radius */
+  overflow: hidden;
+}
+
 .post-featured-image {
-  width: 100%;
-  max-width: 600px;
+  display: block;
+  /* span the full inner width of the card (edge-to-edge inside padding) */
+  width: calc(100% + (var(--spacing-xl) * 2));
+  max-width: none;
+  margin: 0 calc(var(--spacing-xl) * -1);
   height: auto;
   aspect-ratio: 16/9;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  border-radius: 0; /* card already has rounded corners */
   box-shadow: var(--shadow-md);
   transition: var(--transition-base);
 }
@@ -844,11 +947,12 @@ header {
 }
 
 /* Footer */
-.about-section {
-  background: #d4a5a5;
-  padding: 20px;
-  margin-top: 30px;
-  text-align: center;
+.footer {
+  background: var(--color-primary);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: left;
+  margin-top: auto;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .about-section h2 {
@@ -1045,6 +1149,183 @@ header {
   .menu-btn {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* Additional mobile layout rules to match provided phone mockups */
+@media (max-width: 480px) {
+  /* Tighten container padding so content aligns nicely on small screens */
+  .container {
+    padding: 0 12px;
+  }
+
+  header .container {
+    padding: 6px 12px;
+  }
+
+  /* Header: smaller logo and title */
+  .logo-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-title {
+    font-size: 22px;
+    text-align: center;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .header-controls {
+    margin-left: 0;
+    gap: 8px;
+  }
+
+  .search-box {
+    display: none; /* hide search on very small screens to save space */
+  }
+
+  /* Page container becomes single column and uses tight padding */
+  .page-container {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    margin: 12px auto;
+  }
+
+  /* Blog list: compact row-style cards with thumbnail on the left */
+  .blog-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .blog-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .blog-info {
+    padding-right: 0;
+  }
+
+  .blog-title {
+    font-size: 16px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .blog-date {
+    font-size: 12px;
+  }
+
+  .blog-summary {
+    display: block;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  /* Profile / category grid should stack vertically */
+  .grid-row {
+    display: block;
+  }
+
+  /* hide category sidebar on mobile (discard view category) */
+  .category-sidebar {
+    display: none;
+  }
+
+  .category-card,
+  .profile-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-description {
+    font-size: 14px;
+  }
+
+  /* Make profile links look like big buttons beneath each card */
+  .profile-link .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* show mobile-only view button and style it */
+  .profile-view-btn {
+    display: block;
+    margin-top: 8px;
+    background: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    display: block;
+  }
+
+  /* Footer / about area becomes a full-width block */
+  .about-section {
+    padding: 20px 12px;
+    background: var(--color-primary);
+    color: var(--color-text-primary);
+    margin-top: 12px;
+  }
+
+  /* Post detail: make text and featured image scale nicely */
+  .post-content-card {
+    padding: 16px;
+  }
+
+  .post-featured-image {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .post-title {
+    font-size: 20px;
+    margin-top: 12px;
+  }
+
+  .post-byline {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+  }
+
+  /* Filter button: full width and placed above comments */
+  .sidebar-btn.filter-btn {
+    width: 100%;
+    padding: 10px 12px;
+    justify-content: flex-start;
+  }
+
+  /* Reduce heavy shadows for mobile to keep things flat */
+  .blog-card,
+  .category-card,
+  .post-content-card {
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.04);
   }
 }
 
