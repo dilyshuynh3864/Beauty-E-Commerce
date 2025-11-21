@@ -712,16 +712,354 @@ header {
   margin: 8px 0;
 }
 
-/* Mobile responsive */
+/* Mobile Design Styles - Add at the end of your CSS file */
+
+/* Mobile First - Base styles for mobile devices */
 @media (max-width: 768px) {
-  .left-sidebar {
-    position: static;
-    width: 100%;
-    margin-bottom: 20px;
-    padding: 0 15px;
+  /* Header Mobile Styles */
+  header > div.container {
+    padding: 10px 15px;
+    flex-wrap: wrap;
   }
 
-  .search-input-container {
+  .logo-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-title {
+    font-size: 24px;
+    margin: 0;
+    flex: none;
+    order: 1;
+  }
+
+  .header-controls {
+    order: 2;
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  .search-box {
+    display: none; /* Hide search on mobile to save space */
+  }
+
+  .cart-icon,
+  .menu-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .menu-dropdown {
+    top: 60px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    min-width: auto;
+  }
+
+  /* Main Container Mobile */
+  .discussion-container {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  /* Left Sidebar Mobile */
+  .left-sidebar {
     width: 100%;
+    order: 1;
+    background: var(--sidebar-color);
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  .side-btn.filter-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  /* Filter Dropdown Mobile */
+  .filter-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .filter-dropdown.active {
+    display: block;
+  }
+
+  .filter-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .apply-filter-btn,
+  .clear-filter-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Discussion Post Section Mobile */
+  .discussion-post-section {
+    order: 2;
+    padding: 15px;
+  }
+
+  .discussion-post {
+    padding: 15px 20px;
+    margin-bottom: 15px;
+  }
+
+  .post-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .discussion-actions {
+    align-self: stretch;
+    gap: 5px;
+  }
+
+  .action-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    flex: 1;
+  }
+
+  .post-title {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .post-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .post-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .vote-btn,
+  .comment-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  /* Comments Section Mobile */
+  .comment-thread {
+    padding: 8px 0;
+  }
+
+  .comment-header {
+    font-size: 12px;
+  }
+
+  .comment-avatar {
+    width: 20px;
+    height: 20px;
+  }
+
+  .comment-body p {
+    padding-left: 28px;
+    font-size: 14px;
+  }
+
+  .comment-actions-reddit {
+    padding-left: 28px;
+    gap: 8px;
+  }
+
+  .comment-reply {
+    margin-left: 15px;
+    padding-left: 8px;
+  }
+
+  /* About Section Mobile */
+  .about-section {
+    padding: 20px 15px;
+    margin-top: 20px;
+  }
+
+  .about-section h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .about-section p {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+}
+
+/* Small Mobile Devices (phones in portrait) */
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 20px;
+  }
+
+  .logo-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .header-controls {
+    gap: 8px;
+  }
+
+  .cart-icon,
+  .menu-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .discussion-container {
+    padding: 10px;
+  }
+
+  .left-sidebar {
+    padding: 12px;
+  }
+
+  .discussion-post-section {
+    padding: 12px;
+  }
+
+  .discussion-post {
+    padding: 12px 15px;
+  }
+
+  .post-title {
+    font-size: 18px;
+  }
+
+  .post-text {
+    font-size: 13px;
+  }
+
+  .action-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .discussion-actions {
+    gap: 3px;
+  }
+
+  .filter-category h4 {
+    font-size: 16px;
+  }
+
+  .filter-option span:last-child {
+    font-size: 14px;
+  }
+}
+
+/* Tablet Portrait */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .discussion-container {
+    padding: 25px;
+    gap: 20px;
+  }
+
+  .left-sidebar {
+    width: 250px;
+  }
+
+  .brand-title {
+    font-size: 36px;
+  }
+
+  .logo-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .search-box {
+    width: 180px;
+  }
+
+  .discussion-post {
+    padding: 20px 25px;
+  }
+
+  .post-title {
+    font-size: 24px;
+  }
+}
+
+/* Touch-friendly improvements for all mobile devices */
+@media (max-width: 768px) {
+  /* Larger touch targets */
+  .vote-btn,
+  .comment-btn,
+  .action-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .cart-icon,
+  .menu-icon {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .filter-option {
+    padding: 15px 12px;
+  }
+
+  .menu-list a {
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+
+  /* Better spacing for readability */
+  .post-text {
+    line-height: 1.6;
+  }
+
+  .comment-body p {
+    line-height: 1.5;
+  }
+
+  /* Improve scrolling on mobile */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Landscape phone orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .header-controls {
+    order: 3;
+  }
+
+  .search-box {
+    display: flex;
+    width: 150px;
+  }
+
+  .discussion-container {
+    flex-direction: row;
+  }
+
+  .left-sidebar {
+    width: 200px;
+    order: 0;
+  }
+
+  .discussion-post-section {
+    order: 1;
   }
 }
