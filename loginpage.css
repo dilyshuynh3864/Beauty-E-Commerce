@@ -1,3 +1,129 @@
+/* Header styles from cart-page.css for consistency */
+header {
+  background-color: #d4a5a5;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(5px, 1vw, 10px) clamp(20px, 4vw, 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  text-align: left;
+}
+
+.logo-image {
+  width: clamp(50px, 12vw, 150px);
+  height: clamp(50px, 12vw, 150px);
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.brand-title {
+  font-size: clamp(24px, 6vw, 60px);
+  font-family: "Dancing Script", cursive;
+  color: #333;
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-controls {
+  display: flex;
+  gap: clamp(8px, 2vw, 15px);
+  align-items: center;
+  margin-left: auto;
+  position: relative;
+}
+
+.search-box {
+  background: white;
+  border-radius: clamp(15px, 4vw, 25px);
+  padding: clamp(6px, 1.5vw, 10px) clamp(12px, 3vw, 20px);
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 10px);
+  width: clamp(120px, 25vw, 220px);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: clamp(11px, 2.5vw, 14px);
+}
+
+.cart-icon,
+.menu-icon {
+  width: clamp(30px, 6vw, 45px);
+  height: clamp(30px, 6vw, 45px);
+  background: white;
+  border-radius: clamp(6px, 1.5vw, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: clamp(16px, 4vw, 24px);
+  transition: background 0.3s;
+}
+
+.cart-icon:hover,
+.menu-icon:hover {
+  background: #e8d4d4;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 55px;
+  right: 0px;
+  background: white;
+  border: 2px solid #d4a5a5;
+  border-radius: 8px;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.menu-dropdown.active {
+  display: block;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-list li {
+  border-bottom: 1px solid #d4a5a5;
+}
+
+.menu-list li:last-child {
+  border-bottom: none;
+}
+
+.menu-list a {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.menu-list a:hover {
+  background: #e8d4d4;
+  color: #c97070;
+}
 .login-slogan-block {
   display: flex;
   flex-direction: column;
