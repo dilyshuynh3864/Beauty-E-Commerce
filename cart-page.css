@@ -684,9 +684,11 @@ header {
         font-size: clamp(14px, 4vw, 18px);
         font-weight: bold;
         line-height: 1.2;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
         text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
     }
 
     .item-controls {
