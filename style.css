@@ -6,6 +6,8 @@
   --color-accent: #8b5a5f;
   --color-secondary: #f4d4d8;
   --color-secondary-light: #edc4c8;
+  --contentbg-color: #e8d4d4; /* Main content background pink (used for sidebar) */
+  --text-color: #333; /* Dark text color */
 
   --color-text-primary: #2a2a2a;
   --color-text-secondary: #666;
@@ -955,7 +957,7 @@ header .container {
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.about-section h2 {
+/* .about-section h2 {
   font-size: 20px;
   margin-bottom: 15px;
   font-weight: bold;
@@ -965,6 +967,24 @@ header .container {
   font-size: 16px;
   margin-bottom: 10px;
   text-align: center;
+} */
+
+/* Make about-section a full-width footer block with consistent padding */
+.about-section {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-primary);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  margin-top: auto;
+  color: var(--color-text-primary);
+}
+
+/* Ensure about-section content aligns with the main container on wider screens */
+@media (min-width: 769px) {
+  .about-section {
+    padding-left: 40px; /* match .container horizontal padding */
+    padding-right: 40px;
+  }
 }
 
 /* Loading States */
@@ -1282,13 +1302,28 @@ header .container {
     display: block;
   }
 
-  /* Footer / about area becomes a full-width block */
-  .about-section {
-    padding: 20px 12px;
-    background: var(--color-primary);
-    color: var(--color-text-primary);
-    margin-top: 12px;
-  }
+/* --- FOOTER STYLES (Copied from PurchasePage.css) --- */
+.about-section {
+    background: var(--hd-color); /* Using header color for footer to match image */
+    border-top: 2px solid var(--hd-color);
+    padding: 30px;
+    text-align: center;
+    margin-top: 40px;
+    color: var(--text-color); /* Ensure text is visible */
+    font-weight: bold;
+}
+
+.about-section h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    color: var(--text-color);
+    margin: 8px 0;
+}
 
   /* Post detail: make text and featured image scale nicely */
   .post-content-card {
