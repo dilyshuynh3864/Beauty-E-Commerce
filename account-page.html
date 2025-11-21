@@ -350,7 +350,25 @@
           <!-- PURCHASE PANEL -->
           <div id="purchase-panel" style="display: none">
             <h2>My Purchase</h2>
-            <p>No purchases to display.</p>
+            <div class="purchase-tabs" style="display: flex; gap: 18px; margin-bottom: 18px;">
+              <button class="purchase-tab active" data-tab="all" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">All</button>
+              <button class="purchase-tab" data-tab="confirmed" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Confirmed</button>
+              <button class="purchase-tab" data-tab="shipping" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Shipping</button>
+              <button class="purchase-tab" data-tab="delivered" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Delivered</button>
+            </div>
+            <div class="purchase-list">
+              <!-- No products to display -->
+            </div>
+            <script>
+              // Purchase tab switching (demo, only one card)
+              document.querySelectorAll('.purchase-tab').forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                  document.querySelectorAll('.purchase-tab').forEach(function(t) { t.classList.remove('active'); });
+                  this.classList.add('active');
+                  // For demo, always show the card. For real, filter by data-status
+                });
+              });
+            </script>
           </div>
         </section>
       </div>
