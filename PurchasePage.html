@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="PurchasePage.css">
+    <link href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira" rel="stylesheet">
+
+</head>
+<body>
+        <header>
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/logo1.png"
+                        alt="Beauté d'Amies Logo" class="logo-image">
+                </div>
+            </div>
+            <h1 class="brand-title">Beauté d'Amies</h1>
+            <div class="header-controls">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="cart-icon">🛒</div>
+                <div class="menu-icon" id="menuToggle">☰ </div>
+                <div class="menu-dropdown" id="menuDropdown">
+                    <ul class="menu-list">
+                        <li><a href="HomePage.html"> Home</a> </li>
+                        <li><a href="ProductPage.html"> Products</a> </li>
+                        <li><a href="Discussion.html"> Discussion Forum</a></li>
+                        <li><a href="BlogPae.html"> Blog</a></li>
+                        <li><a href="CartPage.html"> Cart</a> </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <main class="payment-container">
+            <!--Payment Method Section-->
+            <section class="payment-section">
+                <h2> Purchase Method</h2>
+                <div class="payment-methods">
+                    <button class="payment-btn">
+                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/images.png" alt="Visa Logo" class="payment-logo">
+                    </button>
+                    <button class="payment-btn">
+                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
+                    </button>
+                    <button class="payment-btn">
+                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/apple.png" alt="Apple Logo" class="payment-logo">
+                    </button>
+                    <button class="payment-btn">
+                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/google.png" alt="Google Logo" class="payment-logo">
+                    </button>
+                </div>
+
+                <!--Card Details-->
+                <div class="card-details">
+                    <div class="form-group">
+                        <label for="card-number">Card Holder Name</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Name Number</label>
+                        <input type="text" id="card-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry-date">Expiration Date</label>
+                        <input type="text" id="expiry-date" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" required>
+                    </div>
+                </div>
+            </section>
+
+            <!--Three Column Section-->
+            <div class="three-column-section">
+                <!--Purchase Information-->
+                <section class="info-box">
+                    <h2> Purchase Information</h2>
+                    <button class="add-address-btn"> Add address</button>
+                </section>
+
+                <!--Shpping Method-->
+                <section class="info-box">
+                    <h2> Shipping Method</h2>
+                    <select class="dropdown">
+                        <option> Standard Shipping</option>
+                        <option> Express Shipping</option>
+                        <option> Overnight Shipping</option>
+                    </select>
+                </section>
+
+                <!--Vouchers-->
+                <section class="info-box">
+                    <h2> Vouchers</h2>
+                    <button class="apply-voucher-btn"> Apply Voucher</button>
+                </section>
+            </div>
+
+            <!--Confirmation Section-->
+            <section class="confirmation-section">
+                <h2> Confirm</h2>
+                <div class="confirmation-grid">     
+                    <div class="confirmation-row">
+                        <span class="label"> Purchase method</span>
+                        <span class="value"><img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123</span>
+                    </div>
+                    <div class="confirmation-row">
+                        <span class="label"> Shipping Address</span>
+                        <span class="value"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</span>
+                    </div>
+                    <div class="confirmation-row">
+                        <span class="label"> Shipping Method</span>
+                        <span class="value"> Standard Shipping</span>
+                    </div>
+                    <div class="confirmation-row">
+                        <span class="label"> Vouchers</span>
+                        <span class="value"> 2 vouchers applied - 10% discount</span>
+                    </div>
+                    <div class="confirmation-row total-amount">
+                        <span class="label"> Total Amount</span>    
+                        <span class="value"> $2000</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="pay-now-btn">Pay Now</button>
+            </section>   
+        </main>
+
+        <div class="about-section">
+            <h2>About us</h2>
+            <p> chi Tu - sID</p>
+            <p> Thanh Dung Huynh - s3938224 </p>
+            <p> Elly - sID</p>
+            <p> Hanh - sID</p>
+        </div>  
+
+    <!--Popup Overlay-->
+    <div id="popupOverlay" class="popup-overlay" ></div>
+
+    <!--Popup Window-->
+    <div id="popupBox" class="popup-box">
+        <div class="popup-header">
+            <h3 id="popupTitle">Title Here </h3>
+            <button class="add-new-address-btn">+ Add New Address</button>
+        </div>
+        <div id = "popupContent" ></div>
+        <button class="save-popup">Save</button>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const menuDropdown = document.getElementById('menuDropdown');
+
+        menuToggle.addEventListener('click', () => {
+            menuDropdown.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.menu-icon') && !e.target.closest('.menu-dropdown')) {
+                menuDropdown.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.menu-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuDropdown.classList.remove('active');
+            });
+        });
+
+        const popupOverlay = document.getElementById('popupOverlay');
+        const popupBox = document.getElementById('popupBox');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupContent = document.getElementById('popupContent');
+        const savePopupBtn = document.querySelector('.save-popup');
+        const addNewAddressBtn = document.querySelector(".add-new-address-btn");
+
+        function openPopup(title, contentHTML, showAddNewButton) {
+            popupTitle.textContent = title;
+            popupContent.innerHTML = contentHTML;
+
+            // Toggle nút "Add New Address" / "Add New Card"
+            if (showAddNewButton) {
+                addNewAddressBtn.style.display = "inline-block";
+            } else {
+                addNewAddressBtn.style.display = "none";
+            }
+
+            popupOverlay.style.display = 'block';
+            popupBox.style.display = 'block';
+        }
+
+        function savePopup() {
+            popupOverlay.style.display = 'none';
+            popupBox.style.display = 'none';
+        }
+
+        savePopupBtn.addEventListener('click', savePopup);
+        popupOverlay.addEventListener('click', savePopup);
+
+        document.querySelectorAll('.payment-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openPopup("My card", `
+                    <label><input type="checkbox"> <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default) </label> <br>
+                    <label><input type="checkbox"> <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/images.png" alt="Visa Logo" class="mc-icon"> *********456 </label> <br>
+                `, true);
+                addNewAddressBtn.textContent = "+ Add New Card";
+
+                /*
+                addNewAddressBtn.onclick = () => {
+                    popupContent.innerHTML += `
+                        <div class="new-card-form">
+                            <h4>Add New Card</h4>
+                            <input type="text" placeholder="Card Number"><br>
+                            <input type="text" placeholder="Name on Card"><br>
+                            <input type="text" placeholder="Expiry (MM/YY)"><br>
+                            <input type="text" placeholder="CVV"><br>
+                        </div>
+                    `;
+                };
+                */
+            });
+        });
+
+        document.querySelector('.add-address-btn').addEventListener('click', () => {
+            openPopup("My address", `
+                <label><input type="checkbox"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</label> <br>
+            `, true);
+            addNewAddressBtn.textContent = "+ Add New Address";
+
+            /*
+            addNewAddressBtn.onclick = () => {
+                popupContent.innerHTML += `
+                    <div class="new-address-form">
+                        <h4>Add New Address</h4>
+                        <input type="text" placeholder="Street"><br>
+                        <input type="text" placeholder="City"><br>
+                        <input type="text" placeholder="Ward"><br>
+                        <input type="text" placeholder="Phone Number"><br>
+                    </div>
+                `;
+            };
+            */
+        });
+
+        document.querySelector('.apply-voucher-btn').addEventListener('click', () => {
+            openPopup("Available Vouchers", `
+                <label><input type="checkbox"> Free Shipping</label><br>
+                <label><input type="checkbox"> 10% off for bill over $1000</label><br>
+                <label><input type="checkbox"> 20% off for bill over $2500</label><br>
+            `, false);
+        });
+
+    </script>
+  
+</body>
+</html>

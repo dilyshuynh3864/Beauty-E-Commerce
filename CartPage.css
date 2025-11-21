@@ -6,6 +6,7 @@
 
     --bg-color: #f5f5f5;
     --hd-color: #d4a5a5;
+    --contentbg-color: #e8d4d4;
 }
 
 body {
@@ -28,17 +29,6 @@ header {
         }
     }
 }
-/* Header Styles */
-/* header > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;   
-} */
-/* header > div.container {
-    padding: 1px 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-} */
 
 .logo {
     text-align: left;
@@ -97,7 +87,7 @@ header {
 }
 
 .cart-icon:hover, .menu-icon:hover {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
 }
 
 .menu-dropdown {
@@ -140,7 +130,7 @@ header {
 }
 
 .menu-list a:hover {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     color: #c97070;
 }
 
@@ -173,7 +163,7 @@ header {
     padding: 12px 20px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     color: #333;
     transition: background 0.3s;
@@ -189,7 +179,7 @@ header {
 }
 
 .filter-options {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     border: 2px solid var(--hd-color);
     border-radius: 8px;
     padding: 20px;
@@ -202,7 +192,7 @@ header {
 
 /* Cart Item Styles */
 .cart-item {
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
@@ -226,11 +216,16 @@ header {
 }
 
 .item-details {
-    flex: 1;
     display: grid;
     grid-template-columns: 1fr 150px 150px 50px;
-    gap: 10px;
+    gap: 20px;
     align-items: center;
+}
+
+
+.item-info label, .item-quantity label, .item-price label {
+    font-weight: bold;
+    font-size: 18px;
 }
 
 
@@ -239,11 +234,6 @@ header {
     flex-direction: column;
     gap: 5px;
     align-items: center;
-}
-
-.item-quantity label {
-    font-size: 14px;
-    font-weight: bold;
 }
 
 .quantity-input {
@@ -264,8 +254,8 @@ header {
 .item-price {
     font-size: 16px;
     text-align: center;
+    
 }
-
 .delete-btn {
     background: #c97070;
     color: white;
@@ -282,10 +272,20 @@ header {
     background: #b85959;
 }
 
+.item-info, .item-quantity, .item-price {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-price {
+    text-align: center;
+    font-size: 16px;
+}
+
 /* Receipt Styles */
 .receipt {
     width: 350px;
-    background: #e8d4d4;
+    background: var(--contentbg-color);
     padding: 20px;
     border-radius: 8px;
     position: relative;
@@ -321,11 +321,12 @@ header {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 20px;
+    border: 2px solid #d9756b;
 }
 
 .receipt-table th, .receipt-table td {
     border: 2px solid var(--hd-color);
-    padding: 12px;
+    padding: 15px;
     text-align: center;
 }
 
@@ -333,6 +334,12 @@ header {
     background: var(--hd-color);
     font-weight: bold;
 }
+
+.receipt-table th {
+    background: var(--hd-color);
+    font-weight: bold;
+}
+
 
 .receipt-item-image {
     width: 80px;
@@ -366,6 +373,21 @@ header {
     font-size: 16px;
 }
 
+.receipt-table th:nth-child(1), 
+.receipt-table td:nth-child(1) {
+    width: 45%;
+}
+
+.receipt-table th:nth-child(2), 
+.receipt-table td:nth-child(2) {
+    width: 2%;
+}
+
+.receipt-table th:nth-child(3), 
+.receipt-table td:nth-child(3) {
+    width: 53%;
+}
+
 .confirm-btn {
     width: 100%;
     background: #c97070;
@@ -385,20 +407,23 @@ header {
 
 /* About Section */
 .about-section {
-    background: var(--hd-color);
-    padding: 10px;
-    margin-top: 30px;
+    background: white;
+    border-top: 2px solid var(--hd-color);
+    padding: 30px;
+    text-align: center;
+    margin-top: 40px;
 }
 
 .about-section h2 {
     font-size: 20px;
-    margin-bottom: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
 }
 
 .about-section p {
-    font-size: 24px;
-    margin-bottom: 10px;
-    text-align: center;
+    color: #666;
+    margin: 8px 0;
 }
 
 /* Responsive Design */

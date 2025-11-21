@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account - Beauté d'Amies</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Itim|Dancing+Script&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: #f5f5f5;
+        font-family: "Avenir", sans-serif;
+        color: #222;
+        margin: 0;
+      }
+      .brand-title {
+        font-size: 50px;
+        font-family: "Dancing Script", cursive;
+        flex: 1;
+        text-align: center;
+        color: #333;
+      }
+      header {
+        background: #d4a5a5;
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+      }
+      .logo-section img {
+        width: 80px;
+        height: 80px;
+      }
+      .header-controls {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .search-box {
+        background: #fff;
+        border-radius: 18px;
+        padding: 7px 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cart-icon,
+      .menu-icon {
+        background: #fff;
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+
+      main {
+        max-width: 1260px;
+        margin: 30px auto 0 auto;
+        display: flex;
+        gap: 0;
+      }
+      .sidebar {
+        width: 360px;
+        background: transparent;
+        padding-right: 18px;
+      }
+      .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #d4a5a5;
+        margin: 28px 0 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+      }
+      .username {
+        font-family: Itim;
+        font-size: 22px;
+        text-align: center;
+      }
+      .side-btn {
+        width: 90%;
+        display: block;
+        margin: 18px auto;
+        background: #d4a5a5;
+        border: none;
+        border-radius: 8px;
+        font-family: Itim;
+        font-size: 20px;
+        padding: 12px 0;
+        cursor: pointer;
+        transition: 0.18s;
+      }
+      .side-btn.active,
+      .side-btn:active {
+        background: #c58989;
+        font-weight: bold;
+      }
+      .nav-list {
+        background: #e5b2b2;
+        width: 85%;
+        margin: 18px auto;
+        border-radius: 9px;
+        padding: 12px 0;
+      }
+      .nav-list button {
+        display: block;
+        width: 95%;
+        margin: 10px auto;
+        border: none;
+        background: transparent;
+        font-family: Itim;
+        font-size: 18px;
+        padding: 9px 0;
+        text-align: left;
+        cursor: pointer;
+        color: #222;
+      }
+      .nav-list button.active,
+      .nav-list button:active {
+        background: #d4a5a5;
+        border-radius: 7px;
+        font-weight: 700;
+      }
+
+      .main-panel {
+        flex: 1;
+        background: #f3dada;
+        border-radius: 10px;
+        margin: 24px 0;
+        padding: 32px 44px;
+        min-height: 600px;
+      }
+      .main-panel h2 {
+        font-family: Itim;
+        font-size: 26px;
+        margin-bottom: 28px;
+      }
+      .form-row {
+        margin-bottom: 17px;
+      }
+      .form-row label,
+      .detail-label {
+        display: inline-block;
+        width: 180px;
+        font-weight: bold;
+        font-family: Itim;
+      }
+      .form-row input,
+      .form-row select {
+        background: #d49a9a;
+        border: none;
+        border-radius: 7px;
+        color: #fff;
+        font-size: 16px;
+        padding: 8px 18px;
+        margin-left: 2px;
+      }
+      .form-row input::placeholder {
+        color: #ffe7e7;
+      }
+      .gender-group label {
+        margin-right: 24px;
+      }
+      .main-panel .add-btn {
+        background: #d49a9a;
+        border: none;
+        border-radius: 7px;
+        padding: 8px 23px;
+        font-family: Itim;
+        font-size: 16px;
+        cursor: pointer;
+        margin-bottom: 17px;
+      }
+      .main-panel .add-btn:hover {
+        background: #c58989;
+        font-weight: bold;
+      }
+      .main-panel .edit-btn,
+      .main-panel .review-btn {
+        background: #d49a9a;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 17px;
+        font-family: Itim;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .main-panel .edit-btn:hover {
+        background: #c58989;
+      }
+
+      /* Purchases */
+      .purchase-filter button {
+        margin-bottom: 9px;
+        margin-right: 12px;
+        background: #d49a9a;
+        border: none;
+        border-radius: 7px;
+        font-family: Itim;
+        padding: 8px 16px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .purchase-filter button.active {
+        background: #c58989;
+        font-weight: bold;
+      }
+      .purchase-info {
+        display: flex;
+        align-items: center;
+        margin-top: 13px;
+      }
+      .purchase-img {
+        width: 70px;
+        height: 70px;
+        border-radius: 7px;
+        margin-right: 18px;
+        object-fit: cover;
+      }
+      .purchase-details {
+        font-size: 20px;
+      }
+      .purchase-actions button {
+        margin-right: 12px;
+        margin-top: 9px;
+        background: #d49a9a;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 17px;
+        font-family: Itim;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .purchase-actions button:hover {
+        background: #c58989;
+      }
+
+      /* Footer */
+      .about-section {
+        background: #d4a5a5;
+        padding: 27px 0 13px 0;
+        text-align: center;
+        margin-top: 34px;
+      }
+      .about-section h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        font-weight: bold;
+        font-family: Itim;
+      }
+      .about-section ul {
+        list-style: none;
+        padding: 0;
+      }
+      .about-section li {
+        font-size: 16px;
+        margin-bottom: 6px;
+        font-family: Itim;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        main {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: 98%;
+          margin: 0 auto;
+        }
+        .main-panel {
+          margin: 10px auto;
+          width: 96%;
+        }
+      }
+      @media (max-width: 700px) {
+        header {
+          flex-direction: column;
+        }
+        .brand-title {
+          font-size: 26px;
+        }
+        .nav-list {
+          width: 97%;
+        }
+        .main-panel {
+          padding: 15px 8px;
+        }
+        .form-row label {
+          width: 100%;
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <img src="logo.png" alt="Beauté d'Amies Logo" />
+      </div>
+      <h1 class="brand-title">Beauté d'Amies</h1>
+      <div class="header-controls">
+        <div class="search-box">
+          <span>🔍</span><input type="text" placeholder="Search" />
+        </div>
+        <div class="cart-icon">🛒</div>
+        <div class="menu-icon">☰</div>
+      </div>
+    </header>
+    <main>
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="avatar">👤</div>
+        <div class="username">User's name</div>
+        <button class="side-btn" type="button">Notification</button>
+        <button class="side-btn active" type="button">My Account</button>
+        <div class="nav-list">
+          <button class="active" type="button" onclick="showPanel('profile')">
+            Profile
+          </button>
+          <button type="button" onclick="showPanel('bank')">
+            Banks & Cards
+          </button>
+          <button type="button" onclick="showPanel('address')">
+            Addresses
+          </button>
+          <button type="button" onclick="showPanel('password')">
+            Change Password
+          </button>
+          <button type="button" onclick="showPanel('privacy')">
+            Privacy Setting
+          </button>
+          <button type="button" onclick="showPanel('personal')">
+            Personal Information
+          </button>
+        </div>
+        <button class="side-btn" type="button" onclick="showPanel('purchase')">
+          My Purchase
+        </button>
+      </aside>
+      <!-- Main panel (Profile is default) -->
+      <section class="main-panel">
+        <div id="profile-panel" style="display: block">
+          <h2>My Profile</h2>
+          <div class="form-row">
+            <label>Username</label
+            ><input type="text" readonly value="elly123" />
+          </div>
+          <div class="form-row">
+            <label>Name</label><input type="text" readonly value="Elly Do" />
+          </div>
+          <div class="form-row">
+            <label>Email</label
+            ><input type="email" readonly value="ellydo@email.com" />
+          </div>
+          <div class="form-row">
+            <label>Phone number</label
+            ><input type="tel" readonly value="0901234567" />
+          </div>
+          <div class="form-row">
+            <label>Gender</label>
+            <span class="gender-group">
+              <input type="radio" checked disabled />Male
+              <input type="radio" disabled />Female
+            </span>
+          </div>
+          <div class="form-row">
+            <label>Date of birth</label>
+            <select disabled>
+              <option>12</option>
+            </select>
+            <select disabled>
+              <option>May</option>
+            </select>
+            <select disabled>
+              <option>2002</option>
+            </select>
+          </div>
+        </div>
+        <!-- BANK PANEL -->
+        <div id="bank-panel" style="display: none">
+          <h2>Banks & Cards</h2>
+          <button class="add-btn">+ Add card</button>
+          <div class="form-row">
+            <span class="detail-label">My Card:</span>
+            <span
+              ><img
+                src="mastercard.png"
+                alt="Mastercard"
+                style="height: 25px; vertical-align: middle"
+              />
+              ********123 (default)</span
+            >
+          </div>
+          <div class="form-row">
+            <span class="detail-label"></span>
+            <span
+              ><img
+                src="mastercard.png"
+                alt="Mastercard"
+                style="height: 25px; vertical-align: middle"
+              />
+              ********321</span
+            >
+          </div>
+        </div>
+        <!-- ADDRESS PANEL -->
+        <div id="address-panel" style="display: none">
+          <h2>Addresses</h2>
+          <button class="add-btn">+ Add address</button>
+          <div class="form-row">
+            <span class="detail-label">My address:</span>702 Nguyen Van Linh St,
+            Tan Thuan Ward, HCM city (default)<button class="edit-btn">
+              Edit
+            </button>
+          </div>
+        </div>
+        <!-- PERSONAL INFO PANEL -->
+        <div id="personal-panel" style="display: none">
+          <h2>Personal Information</h2>
+          <div class="form-row">
+            <label>Name:</label><input type="text" readonly value="Elly Do" />
+          </div>
+          <div class="form-row">
+            <label>Address:</label
+            ><input
+              type="text"
+              readonly
+              value="702 Nguyen Van Linh St, HCM city"
+            />
+          </div>
+          <div class="form-row">
+            <label>Phone number:</label
+            ><input type="tel" readonly value="0901234567" />
+          </div>
+        </div>
+        <!-- PASSWORD PANEL -->
+        <div id="password-panel" style="display: none">
+          <h2>Change Password</h2>
+          <div class="form-row">
+            <label>Your password:</label
+            ><input type="password" readonly value="••••••••" />
+          </div>
+          <div class="form-row">
+            <label>New password:</label
+            ><input type="password" placeholder="Enter new password" />
+          </div>
+          <div class="form-row">
+            <label>Confirm password:</label
+            ><input type="password" placeholder="Confirm new password" />
+          </div>
+          <button class="add-btn">Update password</button>
+        </div>
+        <!-- PRIVACY PANEL -->
+        <div id="privacy-panel" style="display: none">
+          <h2>Privacy Setting</h2>
+          <p>Manage your privacy preferences here.</p>
+        </div>
+        <!-- PURCHASE PANEL -->
+        <div id="purchase-panel" style="display: none">
+          <h2>My Purchase</h2>
+          <p>No purchases to display.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="about-section">
+      <h2>About us</h2>
+      <ul>
+        <li>Chi Tu - sID</li>
+        <li>Thanh Dung Huynh - s3938224</li>
+        <li>Elly - sID</li>
+        <li>Hanh - sID</li>
+      </ul>
+    </div>
+
+    <script>
+      function showPanel(name) {
+        var panels = document.querySelectorAll('[id$="-panel"]');
+        panels.forEach(function (p) {
+          p.style.display = "none";
+        });
+        var target = document.getElementById(name + "-panel");
+        if (!target) {
+          console.warn("Panel not found:", name + "-panel");
+          return;
+        }
+        target.style.display = "block";
+
+        // update nav-list active state
+        var navButtons = document.querySelectorAll(".nav-list button");
+        navButtons.forEach(function (btn) {
+          btn.classList.remove("active");
+          var onclick = btn.getAttribute("onclick") || "";
+          if (
+            onclick.indexOf("'" + name + "'") !== -1 ||
+            onclick.indexOf('"' + name + '"') !== -1
+          ) {
+            btn.classList.add("active");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
