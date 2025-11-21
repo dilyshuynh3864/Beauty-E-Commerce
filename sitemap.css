@@ -38,6 +38,7 @@ header {
     width: 150px;
     height: 150px;
     object-fit: contain;
+    cursor: pointer;
 }
 
 .brand-title {
@@ -46,6 +47,7 @@ header {
     color: #333;
     flex: 1;
     text-align: center;
+    cursor: pointer;
 }
 
 .header-controls {
