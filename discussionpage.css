@@ -350,6 +350,25 @@ header {
   border-color: #ccc;
 }
 
+/* Vote button styling */
+.vote-btn {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.vote-btn:hover {
+  background: #ffebee !important;
+  color: var(--dark-pink) !important;
+  border-color: var(--dark-pink);
+}
+
+.vote-btn.voted {
+  background: var(--dark-pink) !important;
+  color: white !important;
+  border-color: var(--dark-pink);
+  transform: scale(1.1);
+}
+
 /* Discussion Actions (Edit, Add, Delete) Block */
 .discussion-actions {
   display: flex;

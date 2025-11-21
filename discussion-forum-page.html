@@ -106,7 +106,7 @@
     
               <div class="post-actions">
                 <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
+                <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
               </div>
             </div>
             
@@ -140,7 +140,7 @@
     
               <div class="post-actions">
                 <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
+                <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
               </div>
             </div>
             
@@ -175,7 +175,7 @@
     
               <div class="post-actions">
                 <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
+                <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
               </div>
             </div>
             
@@ -210,82 +210,11 @@
     
               <div class="post-actions">
                 <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
+                <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
               </div>
             </div>
             
     </div>
-    <!-- <div class="discussion-post">
-        <div class="post-meta">
-            <div class="post-header">
-                <span class="user-info">
-                    <img src="user-icon.png" alt="User Icon" class="user-icon" />
-                    <span class="username">@tutu</span> • 15/11/2025
-                    </span>
-            </div>
-            <div class="discussion-actions">
-                <button class="action-btn edit-btn">Edit</button>
-                <button class="action-btn add-btn">Add</button>
-                <button class="action-btn delete-btn">Delete</button>
-              </div>
-              </div>
-              <h2 class="post-title">
-                Help! Why does my concealer ALWAYS crease? I've tried baking and setting spray.
-              </h2>
-              <div>
-                <p class="post-text">
-                    Hey makeup gurus! I'm at my wit's end trying to figure out why
-                    my concealer always creases, no matter what I do. I've tried
-                    baking it with powder and even using setting spray, but the
-                    creasing persists. My under-eye area is pretty dry, so I'm not
-                    sure if that's contributing to the issue. Any advice or product
-                    recommendations to help me achieve a smooth, crease-free finish
-                    would be greatly appreciated!
-                </p>
-              </div>
-    
-              <div class="post-actions">
-                <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
-              </div>
-            </div>
-            
-    </div>
-    <div class="discussion-post">
-        <div class="post-meta">
-            <div class="post-header">
-                <span class="user-info">
-                    <img src="user-icon.png" alt="User Icon" class="user-icon" />
-                    <span class="username">@EoLy`</span>  • 10/11/2025
-                    </span>
-            </div>
-            <div class="discussion-actions">
-                <button class="action-btn edit-btn">Edit</button>
-                <button class="action-btn add-btn">Add</button>
-                <button class="action-btn delete-btn">Delete</button>
-              </div>
-              </div>
-              <h2 class="post-title">
-                My small VIB Sale Haul! Excited to try the Charlotte Tilbury Flawless Filter.
-              </h2>
-              <div>
-                <p class="post-text">
-                    Hey beauty enthusiasts! I just had to share my small haul from
-                    the VIB Sale, and I'm super excited to try out the Charlotte
-                    Tilbury Flawless Filter. I've heard amazing things about it and
-                    can't wait to see how it enhances my complexion. Has anyone
-                    else tried this product? I'd love to hear your thoughts and
-                    tips on how to get the best results!
-                </p>
-              </div>
-    
-              <div class="post-actions">
-                <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
-              </div>
-            </div>
-            
-    </div> -->
 </section>
 </main>
 <div class="about-section">
@@ -331,6 +260,27 @@
         applyDateFilter('recent');
         filterDropdown.classList.remove('active');
         filterToggle.classList.remove('active');
+      });
+    
+      // Vote button functionality - ADD THIS NEW CODE
+      const voteButtons = document.querySelectorAll('.vote-btn');
+      
+      voteButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Toggle the voted state
+          this.classList.toggle('voted');
+          
+          // Change color based on voted state
+          if (this.classList.contains('voted')) {
+            this.style.backgroundColor = '#e91e63';
+            this.style.color = 'white';
+            this.style.transform = 'scale(1.1)';
+          } else {
+            this.style.backgroundColor = '';
+            this.style.color = '';
+            this.style.transform = 'scale(1)';
+          }
+        });
       });
     
       // Function to apply date filter
