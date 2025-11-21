@@ -1,3 +1,186 @@
+.login-slogan-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  width: 100%;
+  text-align: center;
+}
+
+.login-message {
+  margin-top: 8px;
+  color: #d49a9a;
+  font-size: 1rem;
+  font-family: Itim, cursive;
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .login-mobile-flex {
+    /* ...existing code... */
+  }
+  .login-slogan-block {
+    align-items: center;
+    justify-content: center;
+    min-width: 260px;
+    max-width: 320px;
+    margin-bottom: 0;
+    margin-right: 18px;
+    padding: 0;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    text-align: center;
+  }
+  .login-message {
+    text-align: center;
+  }
+}
+/* Flex container for slogan and form */
+.login-mobile-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.login-slogan {
+  font-family: "Itim", cursive;
+  font-size: 2rem;
+  color: #d49a9a;
+  text-align: center;
+  margin-bottom: 8px;
+  font-weight: bold;
+  padding: 0 10px;
+  letter-spacing: 0.5px;
+  width: 100%;
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .login-mobile-flex {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    min-height: 60vh;
+  }
+  .login-slogan {
+    min-width: 260px;
+    max-width: 420px;
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 8px;
+    margin-right: 18px;
+    padding: 0;
+    align-self: center;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}
+/* Mobile login form styles */
+.login-mobile-container {
+  width: 50vw;
+  max-width: 700px;
+  min-width: 320px;
+  margin: 40px auto 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.09);
+  padding: 44px 36px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 2rem;
+  font-family: Itim, cursive;
+  margin-bottom: 18px;
+  color: #d49a9a;
+}
+
+.login-mobile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-label {
+  font-size: 1rem;
+  font-family: Itim, cursive;
+  margin-bottom: 2px;
+  color: #333;
+}
+
+.login-input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d4a5a5;
+  font-size: 1rem;
+  background: #f3dada;
+  color: #333;
+}
+
+.login-input::placeholder {
+  color: #bfa3a3;
+}
+
+.login-btn {
+  margin-top: 10px;
+  padding: 12px;
+  background: #d49a9a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-family: Itim, cursive;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.login-btn:hover {
+  background: #c58989;
+}
+
+.login-extra {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 1rem;
+}
+.login-message {
+  margin-top: 10px;
+  color: #d49a9a;
+  font-size: 1rem;
+  font-family: Itim, cursive;
+}
+
+@media (max-width: 900px) {
+  .login-mobile-container {
+    width: 90vw;
+    max-width: 99vw;
+    min-width: unset;
+    margin: 18px 0 0 0;
+    padding: 24px 4vw 24px 4vw;
+    border-radius: 12px;
+  }
+  .login-title {
+    font-size: 1.4rem;
+  }
+  .login-label,
+  .login-input,
+  .login-btn,
+  .login-extra,
+  .login-message {
+    font-size: 0.98rem;
+  }
+}
 * {
   margin: 0;
   padding: 0;
