@@ -160,10 +160,10 @@ header {
     gap: clamp(10px, 2.5vw, 15px);
     margin-bottom: clamp(15px, 3vw, 20px);
     margin-left: auto;
-    width: 180px;
+    align-items: flex-end;
 }
 
-.filter-dropdown {
+.select-all-btn {
     background: var(--hd-color);
     border: none;
     padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 20px);
@@ -172,17 +172,20 @@ header {
     font-size: clamp(14px, 3vw, 18px);
     font-weight: bold;
     color: #333;
-    transition: background 0.3s;
-    width: clamp(150px, 25vw, 200px);
+    transition: all 0.3s;
+    width: clamp(100px, 20vw, 150px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.filter-dropdown:hover {
+.select-all-btn:hover {
     background: #c99999;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
-.filter-dropdown:focus {
-    outline: none;
-    background: #c99999;
+.select-all-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .filter-options {
@@ -246,11 +249,15 @@ header {
 }
 
 .item-details {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr clamp(80px, 12vw, 120px) clamp(80px, 12vw, 120px) clamp(50px, 8vw, 60px);
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+        "name-label quantity-label price-label delete-label"
+        "name-value quantity-value price-value delete-button";
+    gap: clamp(5px, 1vw, 8px) clamp(15px, 3vw, 25px);
+    align-items: center;
     flex: 1;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: clamp(20px, 4vw, 40px);
 }
 
 .item-controls {
@@ -258,51 +265,39 @@ header {
 }
 
 .item-info {
-    display: flex;
-    flex-direction: column;
-    min-width: clamp(100px, 20vw, 150px);
-    font-size: clamp(16px, 3vw, 18px);
+    display: contents;
+}
+
+.item-info label {
+    grid-area: name-label;
+    font-size: clamp(12px, 2.5vw, 20px);
     font-weight: bold;
-    color: #333;
+    letter-spacing: 0.5px;
+    text-align: left;
+}
+
+.item-name {
+    grid-area: name-value;
+    font-size: clamp(16px, 3vw, 18px);
     line-height: 1.2;
     word-wrap: break-word;
+    text-align: left;
 }
 
 .item-quantity {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: clamp(70px, 12vw, 100px);
+    display: contents;
 }
 
 .item-quantity label {
+    grid-area: quantity-label;
+    font-size: clamp(12px, 2.5vw, 20px);
     font-weight: bold;
-    font-size: clamp(14px, 2.5vw, 16px);
-    margin-bottom: clamp(3px, 1vw, 5px);
-    color: #333;
-}
-
-.item-price {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: clamp(60px, 10vw, 80px);
-}
-
-.item-price label {
-    font-weight: bold;
-    font-size: clamp(14px, 2.5vw, 16px);
-    margin-bottom: clamp(3px, 1vw, 5px);
-    color: #333;
-}
-
-.item-price-value {
-    font-size: clamp(16px, 3vw, 20px);
-    font-weight: bold;
-    color: #333;
+    letter-spacing: 0.5px;
+    text-align: center;
 }
 
 .quantity-input {
+    grid-area: quantity-value;
     padding: clamp(6px, 1.5vw, 8px) clamp(8px, 2vw, 12px);
     border: 2px solid var(--hd-color);
     border-radius: clamp(3px, 1vw, 4px);
@@ -310,6 +305,9 @@ header {
     width: clamp(50px, 10vw, 70px);
     cursor: pointer;
     text-align: center;
+    font-weight: bold;
+    justify-self: center;
+    align-self: center;
 }
 
 .quantity-input:focus {
@@ -318,7 +316,32 @@ header {
     background-color: #fff9f9;
 }
 
+.item-price {
+    display: contents;
+}
+
+.item-price label {
+    grid-area: price-label;
+    font-size: clamp(12px, 2.5vw, 20px);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.item-price-value {
+    grid-area: price-value;
+    font-size: clamp(16px, 3vw, 18px);
+    text-align: center;
+    justify-self: center;
+    align-self: center;
+}
+
+.delete-label {
+    grid-area: delete-label;
+}
+
 .delete-btn {
+    grid-area: delete-button;
     background: #c97070;
     color: white;
     border: none;
@@ -328,10 +351,10 @@ header {
     cursor: pointer;
     font-size: clamp(14px, 3vw, 18px);
     transition: all 0.3s;
-    justify-self: end;
     display: flex;
     align-items: center;
     justify-content: center;
+    justify-self: center;
 }
 
 .delete-btn:hover {
@@ -560,28 +583,27 @@ header {
         margin-bottom: 20px;
     }
 
-    .filter-dropdown {
-        width: 100%;
-        padding: 15px 20px;
+    .select-all-btn {
+        width: clamp(120px, 25vw, 160px);
+        padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 20px);
         background: var(--hd-color);
-        color: white;
+        color: #333;
         border: 2px solid var(--hd-color);
-        border-radius: 25px;
-        font-size: 16px;
+        border-radius: clamp(6px, 1.5vw, 8px);
+        font-size: clamp(13px, 2.8vw, 16px);
         font-weight: bold;
         cursor: pointer;
-        appearance: none;
-        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
-        background-repeat: no-repeat;
-        background-position: right 20px center;
-        background-size: 20px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         transition: all 0.2s;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    .filter-dropdown:hover {
+    .select-all-btn:hover {
         background: #c97070;
         border-color: #c97070;
+        color: white;
     }
 
     /* ----- Cart Items ----- */
@@ -602,7 +624,7 @@ header {
         grid-template-areas: 
             "checkbox image info"
             "controls controls controls";
-        gap: 15px 10px;
+        gap: 15px 8px;
         align-items: start;
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         transition: all 0.2s;
@@ -652,6 +674,19 @@ header {
         line-height: 1.2;
         word-wrap: break-word;
         overflow-wrap: break-word;
+    }
+
+    .item-info label {
+        display: none;
+    }
+
+    .item-name {
+        font-size: clamp(14px, 4vw, 18px);
+        font-weight: bold;
+        line-height: 1.2;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        text-align: left;
     }
 
     .item-controls {

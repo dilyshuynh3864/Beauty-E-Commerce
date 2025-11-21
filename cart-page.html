@@ -45,14 +45,7 @@
     <div class="container">
         <div class="cart-items">
             <div class="filter-section">
-                <select class="filter-dropdown" id="filterDropdown">
-                    <option value=""> Filtered by</option>
-                    <option value="product">Product name</option>
-                    <option value="color">Color</option>
-                    <option value="size">Size</option>
-                    <option value="quantity">Quantity</option>
-                    <option value="price">Price</option>
-                </select>
+                <button class="select-all-btn" id="selectAllBtn">Select All</button>
 
                 <div class="filter-options" id="filterOptions"></div>
             </div>
@@ -67,8 +60,8 @@
                     </div>
                     <div class="item-details">
                         <div class="item-info">
-                            <div>Bee Wax</div>
-                            <div>Soap</div>
+                            <label>Product's Name</label>
+                            <div class="item-name">Bee Wax Soap</div>
                         </div>
                         <div class="item-controls">
                             <div class="item-quantity">
@@ -79,6 +72,7 @@
                                 <label>Price</label>
                                 <div class="item-price-value">$40</div>
                             </div>
+                            <span class="delete-label"></span>
                             <button class="delete-btn">🗑</button>
                         </div>
                     </div>
@@ -92,8 +86,8 @@
                     </div>
                     <div class="item-details">
                         <div class="item-info">
-                            <div>Holiday's</div>
-                            <div>gift set</div>
+                            <label>Product's Name</label>
+                            <div class="item-name">Holiday's Gift Set</div>
                         </div>
                         <div class="item-controls">
                             <div class="item-quantity">
@@ -104,6 +98,7 @@
                                 <label>Price</label>
                                 <div class="item-price-value">$2000</div>
                             </div>
+                            <span class="delete-label"></span>
                             <button class="delete-btn">🗑</button>
                         </div>
                     </div>
@@ -202,6 +197,27 @@
         
         brandTitle.addEventListener('click', () => {
             window.location.href = 'home-page.html';
+        });
+
+        // Select All button functionality
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        selectAllBtn.addEventListener('click', () => {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = !allChecked;
+            });
+            
+            // Update button text based on state
+            if (allChecked) {
+                selectAllBtn.textContent = 'Select All';
+            } else {
+                selectAllBtn.textContent = 'Deselect All';
+            }
+            
+            // Update receipt after changing checkbox states
+            updateReceipt();
         });
 
         // Update receipt when quantity changes or checkbox state changes
