@@ -140,64 +140,71 @@ header {
 /* Sitemap Specific Styles */
 .sitemap-container {
     max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 40px;
+    margin: clamp(20px, 5vw, 40px) auto;
+    padding: 0 clamp(15px, 4vw, 40px);
 }
 
 .sitemap-title {
-    font-size: 48px;
+    font-size: clamp(28px, 8vw, 48px);
     font-weight: bold;
     color: #333;
     text-align: center;
-    margin-bottom: 60px;
+    margin-bottom: clamp(30px, 8vw, 60px);
     font-family: 'Itim', cursive;
 }
 
 .sitemap-content {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: clamp(20px, 5vw, 40px);
 }
 
 .sitemap-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: clamp(15px, 4vw, 40px);
 }
 
 .sitemap-section {
     background: var(--contentbg-color);
-    padding: 40px 30px;
-    border-radius: 20px;
+    padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 30px);
+    border-radius: clamp(12px, 3vw, 20px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    min-height: 200px;
+    min-height: clamp(150px, 25vw, 200px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .section-title {
-    font-size: 32px;
+    font-size: clamp(20px, 6vw, 32px);
     font-weight: bold;
     color: #333;
-    margin-bottom: 30px;
+    margin-bottom: clamp(15px, 4vw, 30px);
+    line-height: 1.2;
 }
 
 .section-links {
     list-style: none;
     padding: 0;
     margin: 0;
+    flex: 1;
 }
 
 .section-links li {
-    margin-bottom: 20px;
+    margin-bottom: clamp(10px, 3vw, 20px);
 }
 
 .section-links a {
-    font-size: 20px;
+    font-size: clamp(16px, 4vw, 20px);
     color: #4285f4;
     text-decoration: none;
     font-weight: 500;
     transition: all 0.2s;
     display: block;
-    padding: 8px 0;
+    padding: clamp(4px, 1.5vw, 8px) 0;
+    line-height: 1.4;
+    word-wrap: break-word;
 }
 
 .section-links a:hover {
@@ -209,21 +216,24 @@ header {
 /* About Section */
 .about-section {
   background: #d4a5a5;
-  padding: 20px;
-  margin-top: 30px;
+  padding: clamp(15px, 4vw, 30px);
+  margin-top: clamp(20px, 5vw, 40px);
   text-align: center;
+  border-radius: clamp(8px, 2vw, 15px);
 }
 
 .about-section h2 {
-  font-size: 20px;
-  margin-bottom: 15px;
+  font-size: clamp(18px, 5vw, 28px);
+  margin-bottom: clamp(10px, 3vw, 20px);
   font-weight: bold;
+  line-height: 1.2;
 }
 
 .about-section p {
-  font-size: 16px;
-  margin-bottom: 10px;
+  font-size: clamp(14px, 3.5vw, 18px);
+  margin-bottom: clamp(8px, 2vw, 15px);
   text-align: center;
+  line-height: 1.4;
 }
 
 /* Mobile Responsive */
@@ -286,49 +296,5 @@ header {
         top: 55px;
         right: 0px;
         width: 200px;
-    }
-
-    .sitemap-title {
-        font-size: 36px;
-        margin-bottom: 40px;
-    }
-
-    .sitemap-row {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .sitemap-section {
-        padding: 30px 20px;
-        min-height: auto;
-    }
-
-    .section-title h1 {
-        font-size: 32px;
-        margin-bottom: 10px;
-    }
-
-    .section-links a {
-        font-size: 18px;
-    }
-
-    /* About Section */
-    .about-section {
-    background: #d4a5a5;
-    padding: 20px;
-    margin-top: 30px;
-    text-align: center;
-    }
-
-    .about-section h2 {
-    font-size: 20px;
-    margin-bottom: 15px;
-    font-weight: bold;
-    }
-
-    .about-section p {
-    font-size: 16px;
-    margin-bottom: 10px;
-    text-align: center;
     }
 }
