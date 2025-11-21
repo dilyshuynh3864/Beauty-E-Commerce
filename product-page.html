@@ -13,43 +13,36 @@
 
   <body>
     <header>
-      <div class="container">
-        <div class="logo-section">
-          <div class="logo" onclick="window.location.href='home-page.html'">
-            <img
-              src="./images/logo1.png"
-              alt="Beauté d'Amies Logo"
-              class="logo-image"
-            />
-          </div>
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src= "./images/logo1.png"
+                        alt="Beauté d'Amies Logo" class="logo-image">
+                </div>
+            </div>
+            <h1 class="brand-title">Beauté d'Amies</h1>
+            <div class="header-controls">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="cart-icon">🛒</div>
+                <div class="menu-icon" id="menuToggle">☰ </div>
+                <div class="menu-dropdown" id="menuDropdown">
+                    <ul class="menu-list">
+                        <li><a href="home-page.html"> Home</a> </li>
+                        <li><a href="product-page.html"> Products</a> </li>
+                        <li><a href="discussion-page.html"> Discussion Forum</a></li>
+                        <li><a href="blog-profiles.html"> Blog</a></li>
+                        <li><a href="cart-page.html"> Cart</a> </li>
+                        <li><a href="login-page.html"> Login / Signup</a></li>
+                        <li><a href="account-page.html"> My Account</a>
+                    </ul>
+                </div>
+            </div>
         </div>
-        <h1 class="brand-title">Beauté d'Amies</h1>
-        <div class="header-controls">
-          <div class="search-box">
-            <span>🔍</span>
-            <input type="text" placeholder="Search" />
-          </div>
-          <div
-            class="cart-icon"
-            onclick="window.location.href='cart-page.html'"
-          >
-            🛒
-          </div>
-          <div class="menu-icon" id="menuToggle">☰</div>
-          <div class="menu-dropdown" id="menuDropdown">
-            <ul class="menu-list">
-              <li><a href="home-page.html"> Home</a></li>
-              <li><a href="product-page.html"> Products</a></li>
-              <li>
-                <a href="discussion-forum-page.html"> Discussion Forum</a>
-              </li>
-              <li><a href="blog-profiles.html"> Blog</a></li>
-              <li><a href="cart-page.html"> Cart</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
     </header>
+
     <!-- Product Page Breadcrumbs -->
     <nav class="breadcrumbs product-breadcrumb">
       <div class="breadcrumbs-container">
