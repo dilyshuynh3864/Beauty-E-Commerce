@@ -13,7 +13,7 @@
         <div class="container">
             <div class="logo-section">
                 <div class="logo">
-                    <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/logo1.png"
+                    <img src="./images/logo1.png"
                         alt="Beauté d'Amies Logo" class="logo-image">
                 </div>
             </div>
@@ -27,11 +27,11 @@
                 <div class="menu-icon" id="menuToggle">☰ </div>
                 <div class="menu-dropdown" id="menuDropdown">
                     <ul class="menu-list">
-                        <li><a href="HomePage.html"> Home</a> </li>
-                        <li><a href="ProductPage.html"> Products</a> </li>
-                        <li><a href="Discussion.html"> Discussion Forum</a></li>
-                        <li><a href="BlogPae.html"> Blog</a></li>
-                        <li><a href="CartPage.html"> Cart</a> </li>
+                        <li><a href="home-page.html"> Home</a> </li>
+                        <li><a href="product-page.html"> Products</a> </li>
+                        <li><a href="discussion-page.html"> Discussion Forum</a></li>
+                        <li><a href="blog-content.html"> Blog</a></li>
+                        <li><a href="cart-page.html"> Cart</a> </li>
                     </ul>
                 </div>
             </div>
@@ -44,16 +44,16 @@
                 <h2> Purchase Method</h2>
                 <div class="payment-methods">
                     <button class="payment-btn">
-                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/images.png" alt="Visa Logo" class="payment-logo">
+                        <img src="./images/images.png" alt="Visa Logo" class="payment-logo">
                     </button>
                     <button class="payment-btn">
-                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
+                        <img src="./images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
                     </button>
                     <button class="payment-btn">
-                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/apple.png" alt="Apple Logo" class="payment-logo">
+                        <img src="./images/apple.png" alt="Apple Logo" class="payment-logo">
                     </button>
                     <button class="payment-btn">
-                        <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/google.png" alt="Google Logo" class="payment-logo">
+                        <img src="./images/google.png" alt="Google Logo" class="payment-logo">
                     </button>
                 </div>
 
@@ -176,6 +176,12 @@
             });
         });
 
+        // Cart icon click handler
+        const cartIcon = document.querySelector('.cart-icon');
+        cartIcon.addEventListener('click', () => {
+            window.location.href = 'cart-page.html';
+        });
+
         const popupOverlay = document.getElementById('popupOverlay');
         const popupBox = document.getElementById('popupBox');
         const popupTitle = document.getElementById('popupTitle');
@@ -209,24 +215,11 @@
         document.querySelectorAll('.payment-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 openPopup("My card", `
-                    <label><input type="checkbox"> <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default) </label> <br>
-                    <label><input type="checkbox"> <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/images.png" alt="Visa Logo" class="mc-icon"> *********456 </label> <br>
+                    <label><input type="checkbox"> <img src="./images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default) </label> <br>
+                    <label><input type="checkbox"> <img src="./images/images.png" alt="Visa Logo" class="mc-icon"> *********456 </label> <br>
                 `, true);
                 addNewAddressBtn.textContent = "+ Add New Card";
 
-                /*
-                addNewAddressBtn.onclick = () => {
-                    popupContent.innerHTML += `
-                        <div class="new-card-form">
-                            <h4>Add New Card</h4>
-                            <input type="text" placeholder="Card Number"><br>
-                            <input type="text" placeholder="Name on Card"><br>
-                            <input type="text" placeholder="Expiry (MM/YY)"><br>
-                            <input type="text" placeholder="CVV"><br>
-                        </div>
-                    `;
-                };
-                */
             });
         });
 
@@ -235,20 +228,6 @@
                 <label><input type="checkbox"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</label> <br>
             `, true);
             addNewAddressBtn.textContent = "+ Add New Address";
-
-            /*
-            addNewAddressBtn.onclick = () => {
-                popupContent.innerHTML += `
-                    <div class="new-address-form">
-                        <h4>Add New Address</h4>
-                        <input type="text" placeholder="Street"><br>
-                        <input type="text" placeholder="City"><br>
-                        <input type="text" placeholder="Ward"><br>
-                        <input type="text" placeholder="Phone Number"><br>
-                    </div>
-                `;
-            };
-            */
         });
 
         document.querySelector('.apply-voucher-btn').addEventListener('click', () => {

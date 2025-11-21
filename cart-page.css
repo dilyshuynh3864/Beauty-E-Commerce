@@ -53,6 +53,7 @@ header {
     gap: 15px;
     align-items: center;
     margin-left: auto;
+    position: relative;
 }
 
 .search-box {
@@ -93,8 +94,8 @@ header {
 .menu-dropdown {
     display: none;
     position: absolute;
-    top: 100px;
-    right: 150px;
+    top: 55px;
+    right: 0px;
     background: white;
     border: 2px solid var(--hd-color);
     border-radius: 8px;
@@ -514,9 +515,9 @@ header {
     }
 
     .menu-dropdown {
-        top: 160px;
-        right: 20px;
-        width: 70%;
+        top: 55px;
+        right: 0px;
+        width: 200px;
     }
 
     /* ----- Container & Layout ----- */
