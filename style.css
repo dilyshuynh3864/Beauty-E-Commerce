@@ -71,18 +71,28 @@ body {
 /* Header */
 header {
   background-color: var(--hd-color);
+}
 
-  > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* explicit, browser-valid container rules (original CSS used nested selectors which aren't valid CSS)
+   This ensures header content and other page sections align to the same inner width. */
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
 
-    &.container {
-      padding: 1px 40px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-  }
+/* Site-wide alignment container used to constrain page content to the same width as header */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .logo {
@@ -196,10 +206,12 @@ header {
   flex: 1;
   display: flex;
   gap: var(--spacing-lg);
-  max-width: 1400px;
+  /* Align page content with header: use same max-width as .container */
+  max-width: 1200px;
   width: 100%;
   margin: var(--spacing-xl) auto;
-  padding: 0 var(--spacing-lg);
+  /* match header/container horizontal padding so content starts/ends under logo/menu */
+  padding: 0 40px;
   animation: fadeIn 0.5s ease-out;
 }
 
@@ -361,6 +373,7 @@ header {
   font-weight: 700;
   line-height: 1.4;
   transition: var(--transition-fast);
+  align-items: center;
 }
 
 .blog-card:hover .blog-title {
@@ -482,6 +495,8 @@ header {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
+  /* inner content uses the page-container padding; remove duplicate horizontal padding */
+  padding: 0;
 }
 
 .grid-row {
@@ -522,7 +537,7 @@ header {
 }
 
 .bodycare-card {
-  background: linear-gradient(135deg, var(--color-accent) 0%, #9f6a6f 100%);
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #f9e0e3 100%);
 }
 
 .haircare-card {
@@ -542,10 +557,6 @@ header {
   color: var(--color-text-primary);
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.bodycare-card .card-category-label {
-  color: white;
 }
 
 .card-image {
@@ -572,20 +583,13 @@ header {
   font-size: 20px;
   font-weight: 700;
   color: var(--color-text-primary);
-}
-
-.bodycare-card .card-title {
-  color: white;
+  
 }
 
 .card-description {
   font-size: 14px;
   color: var(--color-text-secondary);
   line-height: 1.6;
-}
-
-.bodycare-card .card-description {
-  color: rgba(255, 255, 255, 0.95);
 }
 
 /* Post Detail - page3 */
@@ -844,11 +848,12 @@ header {
 }
 
 /* Footer */
-.about-section {
-  background: #d4a5a5;
-  padding: 20px;
-  margin-top: 30px;
-  text-align: center;
+.footer {
+  background: var(--color-primary);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: left;
+  margin-top: auto;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .about-section h2 {
