@@ -16,7 +16,7 @@
         <div class="container">
             <div class="logo-section">
                 <div class="logo">
-                    <img src= "/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/logo1.png"
+                    <img src= "./images/logo1.png"
                         alt="Beauté d'Amies Logo" class="logo-image">
                 </div>
             </div>
@@ -62,7 +62,7 @@
                 <!-- Cart Item 1 -->
                 <div class="cart-item">
                     <input type="checkbox" class="checkbox" checked>
-                    <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/bee soap.png" alt="Bee Wax Soap" class="item-image">
+                    <img src="./images/bee soap.png" alt="Bee Wax Soap" class="item-image">
                     <div class="item-details">
                         <div class="item-info">
                             <div>Bee Wax</div>
@@ -83,7 +83,7 @@
                 <!-- Cart Item 2 -->
                 <div class="cart-item">
                     <input type="checkbox" class="checkbox" checked>
-                    <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/set.png" alt="Holiday's gift set" class="item-image">
+                    <img src="./images/set.png" alt="Holiday's gift set" class="item-image">
                     <div class="item-details">
                         <div class="item-info">
                             <div>Holiday's</div>
@@ -119,7 +119,7 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/bee soap.png"
+                            <img src="./images/bee soap.png"
                                 alt="Soap" class="receipt-item-image">
                             <p class="receipt-product-name">Bee Wax Soap</p>
                         </td>
@@ -129,7 +129,7 @@
 
                     <tr>
                         <td>
-                            <img src="/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/set.png"
+                            <img src="./images/set.png"
                                 alt="Gift Set" class="receipt-item-image">
                             <p class="receipt-product-name">Holiday's Gift Set</p>
                         </td>
@@ -176,6 +176,12 @@
             link.addEventListener('click', () => {
                 menuDropdown.classList.remove('active');
             });
+        });
+
+        // Cart icon click handler
+        const cartIcon = document.querySelector('.cart-icon');
+        cartIcon.addEventListener('click', () => {
+            window.location.href = 'cart-page.html';
         });
 
         // Update receipt when quantity changes or checkbox state changes
