@@ -476,3 +476,439 @@ header {
     justify-self: start;
   }
 }
+
+/* Mobile Design Styles - Enhanced Mobile Support */
+
+/* Mobile First - Base styles for mobile devices (up to 768px) */
+@media (max-width: 768px) {
+  /* Header Mobile Styles */
+  header > div.container {
+    padding: 10px 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .brand-title {
+    font-size: 28px;
+    text-align: left;
+    flex: none;
+    order: 1;
+    margin-left: 10px;
+  }
+
+  .header-controls {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .search-box {
+    display: none; /* Hide search on mobile to save space */
+  }
+
+  .cart-icon,
+  .menu-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .menu-dropdown {
+    top: 70px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    min-width: auto;
+    max-width: calc(100vw - 20px);
+  }
+
+  .menu-list a {
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+
+  /* Product Page Container Mobile */
+  .product-page-container {
+    margin: 15px auto;
+    padding: 0 15px;
+    gap: 20px;
+  }
+
+  /* Product Section Mobile */
+  .product-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-image-container {
+    padding: 12px;
+    order: 1;
+  }
+
+  .product-info {
+    order: 2;
+    padding: 0;
+  }
+
+  .product-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .product-price {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  /* Product Card Mobile */
+  .product-card {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .section-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .product-options {
+    gap: 8px;
+  }
+
+  .option-btn {
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 15px;
+    min-height: 44px; /* Touch-friendly */
+  }
+
+  .product-description {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Product Actions Mobile */
+  .product-actions {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    margin-top: 15px;
+  }
+
+  .quantity-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    min-height: 44px; /* Touch-friendly */
+  }
+
+  .add-to-cart-btn,
+  .buy-now-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    min-height: 48px; /* Touch-friendly */
+  }
+
+  /* Reviews Section Mobile */
+  .reviews-comments-section {
+    padding: 20px 15px;
+    margin-top: 15px;
+  }
+
+  .rating-display {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .comments-heading {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .comment-card {
+    padding: 12px;
+    margin-bottom: 12px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "user date"
+      "rating rating"
+      "text text";
+    gap: 8px 10px;
+  }
+
+  .comment-user {
+    font-size: 15px;
+  }
+
+  .comment-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .comment-date {
+    font-size: 12px;
+    padding: 3px 6px;
+    align-self: flex-start;
+    justify-self: end;
+  }
+
+  .comment-rating {
+    font-size: 16px;
+    justify-self: start;
+  }
+
+  .view-all-reviews-btn {
+    padding: 12px 15px;
+    font-size: 15px;
+    margin-top: 12px;
+    min-height: 44px; /* Touch-friendly */
+  }
+
+  /* Footer Mobile */
+  .about-section {
+    padding: 25px 15px;
+    font-size: 16px;
+  }
+
+  .about-section h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .about-section p {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+}
+
+/* Small Mobile Devices (phones in portrait - 480px and below) */
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 24px;
+  }
+
+  .logo-image {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cart-icon,
+  .menu-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .product-page-container {
+    margin: 10px auto;
+    padding: 0 10px;
+    gap: 15px;
+  }
+
+  .product-title {
+    font-size: 24px;
+  }
+
+  .product-price {
+    font-size: 20px;
+  }
+
+  .product-card {
+    padding: 12px;
+  }
+
+  .option-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .product-description {
+    font-size: 14px;
+  }
+
+  .add-to-cart-btn,
+  .buy-now-btn {
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+
+  .reviews-comments-section {
+    padding: 15px 10px;
+  }
+
+  .comments-heading {
+    font-size: 18px;
+  }
+
+  .comment-card {
+    padding: 10px;
+  }
+
+  .comment-text {
+    font-size: 13px;
+  }
+}
+
+/* Tablet Portrait (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .brand-title {
+    font-size: 48px;
+  }
+
+  .logo-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .search-box {
+    width: 180px;
+  }
+
+  .product-page-container {
+    padding: 0 30px;
+    gap: 25px;
+  }
+
+  .product-section {
+    grid-template-columns: 40% 60%;
+    gap: 30px;
+  }
+
+  .product-title {
+    font-size: 32px;
+  }
+
+  .product-card {
+    padding: 18px;
+  }
+
+  .reviews-comments-section {
+    padding: 25px;
+  }
+}
+
+/* Touch-friendly improvements for all mobile devices */
+@media (max-width: 768px) {
+  /* Larger touch targets */
+  .cart-icon,
+  .menu-icon,
+  .option-btn,
+  .add-to-cart-btn,
+  .buy-now-btn,
+  .view-all-reviews-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .quantity-input {
+    min-height: 44px;
+  }
+
+  .menu-list a {
+    padding: 15px 20px;
+    font-size: 16px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Better spacing for readability */
+  .product-description {
+    line-height: 1.6;
+  }
+
+  .comment-text {
+    line-height: 1.5;
+  }
+
+  /* Improve scrolling on mobile */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Better button styling for mobile */
+  .add-to-cart-btn:active,
+  .buy-now-btn:active,
+  .option-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Prevent zoom on input focus */
+  .quantity-input {
+    font-size: 16px;
+  }
+
+  /* Better image handling */
+  .product-image-container img {
+    max-height: 300px;
+    object-fit: cover;
+  }
+}
+
+/* Landscape phone orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .product-section {
+    grid-template-columns: 45% 55%;
+    gap: 20px;
+  }
+
+  .product-actions {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .quantity-input {
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .add-to-cart-btn,
+  .buy-now-btn {
+    flex: 1;
+  }
+}
+
+/* High DPI displays (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .logo-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  .product-image-container img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Accessibility improvements for mobile */
+@media (max-width: 768px) {
+  /* Better focus visibility */
+  .option-btn:focus,
+  .add-to-cart-btn:focus,
+  .buy-now-btn:focus,
+  .quantity-input:focus {
+    outline: 2px solid var(--dark-pink);
+    outline-offset: 2px;
+  }
+
+  /* Improved color contrast for small text */
+  .comment-date {
+    background: var(--contentbg-color);
+    color: var(--text-color);
+    border: 1px solid var(--hd-color);
+  }
+
+  /* Better spacing for touch targets */
+  .product-options {
+    gap: 12px;
+  }
+}
