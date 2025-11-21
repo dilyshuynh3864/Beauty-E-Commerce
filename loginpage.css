@@ -1,5 +1,6 @@
 
 
+/* Header Styles */
 header {
     background-color: var(--hd-color);    
 
@@ -9,7 +10,7 @@ header {
         align-items: center;  
         
         &.container {
-            padding: clamp(5px, 1vw, 10px) clamp(20px, 4vw, 40px);
+            padding: 1px 40px;
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -21,25 +22,24 @@ header {
 }
 
 .logo-image {
-    width: clamp(50px, 12vw, 150px);
-    height: clamp(50px, 12vw, 150px);
+    width: 150px;
+    height: 150px;
     object-fit: contain;
     cursor: pointer;
 }
 
 .brand-title {
-    font-size: clamp(24px, 6vw, 60px);
+    font-size: 60px;
     font-family: 'Dancing Script', cursive;
     color: #333;
     flex: 1;
     text-align: center;
     cursor: pointer;
-    line-height: 1.2;
 }
 
 .header-controls {
     display: flex;
-    gap: clamp(8px, 2vw, 15px);
+    gap: 15px;
     align-items: center;
     margin-left: auto;
     position: relative;
@@ -47,12 +47,12 @@ header {
 
 .search-box {
     background: white;
-    border-radius: clamp(15px, 4vw, 25px);
-    padding: clamp(6px, 1.5vw, 10px) clamp(12px, 3vw, 20px);
+    border-radius: 25px;
+    padding: 10px 20px;
     display: flex;
     align-items: center;
-    gap: clamp(6px, 1.5vw, 10px);
-    width: clamp(120px, 25vw, 220px);
+    gap: 10px;
+    width: 220px;
 }
 
 .search-box input {
@@ -60,19 +60,19 @@ header {
     outline: none;
     background: transparent;
     width: 100%;
-    font-size: clamp(11px, 2.5vw, 14px);
+    font-size: 14px;
 }
 
 .cart-icon, .menu-icon {
-    width: clamp(30px, 6vw, 45px);
-    height: clamp(30px, 6vw, 45px);
+    width: 45px;
+    height: 45px;
     background: white;
-    border-radius: clamp(6px, 1.5vw, 8px);
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: clamp(16px, 4vw, 24px);
+    font-size: 24px;
     transition: background 0.3s;
 }
 
@@ -128,11 +128,11 @@ header {
 .login-slogan-block {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   margin-bottom: 18px;
   width: 100%;
-  text-align: center;
+  text-align: left;
 }
 
 .login-message {
@@ -140,7 +140,7 @@ header {
   color: #d49a9a;
   font-size: 1rem;
   font-family: Itim, cursive;
-  text-align: center;
+  text-align: left;
 }
 
 @media (min-width: 700px) {
@@ -148,41 +148,46 @@ header {
     /* ...existing code... */
   }
   .login-slogan-block {
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: flex-start;
     min-width: 260px;
     max-width: 320px;
     margin-bottom: 0;
     margin-right: 18px;
     padding: 0;
-    align-self: center;
+    align-self: flex-start;
     display: flex;
     flex-direction: column;
     height: auto;
-    text-align: center;
+    text-align: left;
   }
   .login-message {
-    text-align: center;
+    text-align: left;
   }
 }
 /* Flex container for slogan and form */
 .login-mobile-flex {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
   width: 100%;
-  margin-top: 24px;
+  margin-top: 60px;
+  padding-left: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .login-slogan {
   font-family: "Itim", cursive;
   font-size: 2rem;
   color: #d49a9a;
-  text-align: center;
+  text-align: left;
+  margin-top: 80px;
   margin-bottom: 8px;
   font-weight: bold;
-  padding: 0 10px;
+  padding: 0 10px 0 0;
   letter-spacing: 0.5px;
   width: 100%;
   display: block;
@@ -191,21 +196,25 @@ header {
 @media (min-width: 700px) {
   .login-mobile-flex {
     flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: 40px;
     margin-top: 40px;
     min-height: 60vh;
+    padding-left: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
   }
   .login-slogan {
     min-width: 260px;
     max-width: 420px;
     font-size: 2.2rem;
-    text-align: center;
+    text-align: left;
     margin-bottom: 8px;
     margin-right: 18px;
     padding: 0;
-    align-self: center;
+    align-self: flex-start;
     display: block;
     height: auto;
     width: 100%;
@@ -418,13 +427,12 @@ header {
 }
 
 .header-controls {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  margin-left: auto;
-}
-
-.search-box {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-left: auto;
+    position: relative;
+}.search-box {
   background: white;
   border-radius: 25px;
   padding: 10px 20px;
@@ -462,18 +470,16 @@ header {
 }
 
 .menu-dropdown {
-  display: none;
-  position: absolute;
-  top: 100px;
-  right: 150px;
-  background: white;
-  border: 2px solid #d4a5a5;
-  border-radius: 8px;
-  z-index: 1000;
-  min-width: 200px;
-}
-
-.menu-dropdown.active {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0px;
+    background: white;
+    border: 2px solid #d4a5a5;
+    border-radius: 8px;
+    z-index: 1000;
+    min-width: 200px;
+}.menu-dropdown.active {
   display: block;
 }
 
