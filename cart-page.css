@@ -23,7 +23,7 @@ header {
         align-items: center;  
         
         &.container {
-            padding: 1px 40px;
+            padding: clamp(5px, 1vw, 10px) clamp(20px, 4vw, 40px);
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -35,24 +35,25 @@ header {
 }
 
 .logo-image {
-    width: 150px;
-    height: 150px;
+    width: clamp(50px, 12vw, 150px);
+    height: clamp(50px, 12vw, 150px);
     object-fit: contain;
     cursor: pointer;
 }
 
 .brand-title {
-    font-size: 60px;
+    font-size: clamp(24px, 6vw, 60px);
     font-family: 'Dancing Script', cursive;
     color: #333;
     flex: 1;
     text-align: center;
     cursor: pointer;
+    line-height: 1.2;
 }
 
 .header-controls {
     display: flex;
-    gap: 15px;
+    gap: clamp(8px, 2vw, 15px);
     align-items: center;
     margin-left: auto;
     position: relative;
@@ -60,12 +61,12 @@ header {
 
 .search-box {
     background: white;
-    border-radius: 25px;
-    padding: 10px 20px;
+    border-radius: clamp(15px, 4vw, 25px);
+    padding: clamp(6px, 1.5vw, 10px) clamp(12px, 3vw, 20px);
     display: flex;
     align-items: center;
-    gap: 10px;
-    width: 220px;
+    gap: clamp(6px, 1.5vw, 10px);
+    width: clamp(120px, 25vw, 220px);
 }
 
 .search-box input {
@@ -73,19 +74,19 @@ header {
     outline: none;
     background: transparent;
     width: 100%;
-    font-size: 14px;
+    font-size: clamp(11px, 2.5vw, 14px);
 }
 
 .cart-icon, .menu-icon {
-    width: 45px;
-    height: 45px;
+    width: clamp(30px, 6vw, 45px);
+    height: clamp(30px, 6vw, 45px);
     background: white;
-    border-radius: 8px;
+    border-radius: clamp(6px, 1.5vw, 8px);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 24px;
+    font-size: clamp(16px, 4vw, 24px);
     transition: background 0.3s;
 }
 
@@ -140,22 +141,24 @@ header {
 /* Container & Layout */
 .container {
     display: flex;
-    padding: 30px;
-    gap: 30px;
+    padding: clamp(15px, 4vw, 30px);
+    gap: clamp(15px, 4vw, 30px);
     max-width: 1200px;
     margin: 0 auto;
+    flex-wrap: wrap;
 }
 
 .cart-items {
     flex: 1;
+    min-width: min(300px, 100%);
 }
 
 /* Filter Section */
 .filter-section {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: clamp(10px, 2.5vw, 15px);
+    margin-bottom: clamp(15px, 3vw, 20px);
     margin-left: auto;
     width: 180px;
 }
@@ -163,13 +166,14 @@ header {
 .filter-dropdown {
     background: var(--hd-color);
     border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
+    padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 20px);
+    border-radius: clamp(6px, 1.5vw, 8px);
     cursor: pointer;
-    font-size: 18px;
+    font-size: clamp(14px, 3vw, 18px);
     font-weight: bold;
     color: #333;
     transition: background 0.3s;
+    width: clamp(150px, 25vw, 200px);
 }
 
 .filter-dropdown:hover {
@@ -197,32 +201,39 @@ header {
 .cart-container {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: clamp(15px, 3vw, 20px);
 }
 
 /* Individual Cart Item */
 .cart-item {
     background: var(--contentbg-color);
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 8px;
+    padding: clamp(15px, 3vw, 20px);
+    margin-bottom: clamp(15px, 3vw, 20px);
+    border-radius: clamp(6px, 1.5vw, 8px);
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: clamp(15px, 3vw, 20px);
+    border: 2px solid var(--hd-color);
+    transition: all 0.2s;
+}
+
+.cart-item:hover {
+    border-color: #c97070;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 /* Checkbox */
 .checkbox {
-    width: 20px;
-    height: 20px;
+    width: clamp(18px, 3vw, 24px);
+    height: clamp(18px, 3vw, 24px);
     cursor: pointer;
     flex-shrink: 0;
 }
 
 /* Images */
 .item-image {
-    width: 120px;
-    height: 120px;
+    width: clamp(80px, 15vw, 120px);
+    height: clamp(80px, 15vw, 120px);
     background: #ccc;
     border-radius: 8px;
     object-fit: cover;
@@ -239,7 +250,7 @@ header {
     flex: 1;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 40px;
+    gap: clamp(20px, 4vw, 40px);
 }
 
 .item-controls {
@@ -249,23 +260,25 @@ header {
 .item-info {
     display: flex;
     flex-direction: column;
-    min-width: 150px;
-    font-size: 18px;
+    min-width: clamp(100px, 20vw, 150px);
+    font-size: clamp(16px, 3vw, 18px);
     font-weight: bold;
     color: #333;
+    line-height: 1.2;
+    word-wrap: break-word;
 }
 
 .item-quantity {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 100px;
+    min-width: clamp(70px, 12vw, 100px);
 }
 
 .item-quantity label {
     font-weight: bold;
-    font-size: 16px;
-    margin-bottom: 5px;
+    font-size: clamp(14px, 2.5vw, 16px);
+    margin-bottom: clamp(3px, 1vw, 5px);
     color: #333;
 }
 
@@ -273,30 +286,30 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 80px;
+    min-width: clamp(60px, 10vw, 80px);
 }
 
 .item-price label {
     font-weight: bold;
-    font-size: 16px;
-    margin-bottom: 5px;
+    font-size: clamp(14px, 2.5vw, 16px);
+    margin-bottom: clamp(3px, 1vw, 5px);
     color: #333;
 }
 
 .item-price-value {
-    font-size: 20px;
+    font-size: clamp(16px, 3vw, 20px);
     font-weight: bold;
     color: #333;
 }
 
-
 .quantity-input {
-    padding: 8px 12px;
+    padding: clamp(6px, 1.5vw, 8px) clamp(8px, 2vw, 12px);
     border: 2px solid var(--hd-color);
-    border-radius: 4px;
-    font-size: 14px;
-    width: 70px;
+    border-radius: clamp(3px, 1vw, 4px);
+    font-size: clamp(12px, 2.5vw, 14px);
+    width: clamp(50px, 10vw, 70px);
     cursor: pointer;
+    text-align: center;
 }
 
 .quantity-input:focus {
@@ -309,13 +322,16 @@ header {
     background: #c97070;
     color: white;
     border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
+    width: clamp(30px, 5vw, 40px);
+    height: clamp(30px, 5vw, 40px);
+    border-radius: clamp(6px, 1.5vw, 8px);
     cursor: pointer;
-    font-size: 18px;
-    transition: background 0.3s;
+    font-size: clamp(14px, 3vw, 18px);
+    transition: all 0.3s;
     justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .delete-btn:hover {
@@ -324,17 +340,18 @@ header {
 
 /* Receipt Styles */
 .receipt {
-    width: 350px;
+    width: clamp(300px, 40vw, 350px);
     background: var(--contentbg-color);
-    padding: 20px;
-    border-radius: 8px;
+    padding: clamp(15px, 3vw, 20px);
+    border-radius: clamp(6px, 1.5vw, 8px);
     position: relative;
+    min-width: min(300px, 100%);
 }
 
 .receipt-header {
     text-align: center;
-    font-size: 24px;
-    margin-bottom: 20px;
+    font-size: clamp(18px, 4vw, 24px);
+    margin-bottom: clamp(15px, 3vw, 20px);
     font-weight: bold;
 }
 
