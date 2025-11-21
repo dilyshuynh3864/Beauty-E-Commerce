@@ -50,6 +50,7 @@
         </div>
       </div>
     </header>
+
     <main class="discussion-container">
       <aside class="left-sidebar">
         <div class="filter-section">
@@ -231,100 +232,123 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const filterToggle = document.getElementById('filterToggle');
-      const filterDropdown = document.getElementById('filterDropdown');
-      const applyFilterBtn = document.getElementById('applyFilter');
-      const clearFilterBtn = document.getElementById('clearFilter');
-    
-      // Toggle filter dropdown
-      filterToggle.addEventListener('click', function() {
-        filterDropdown.classList.toggle('active');
-        filterToggle.classList.toggle('active');
-      });
-    
-      // Close dropdown when clicking outside
-      document.addEventListener('click', function(e) {
-        if (!e.target.closest('.filter-section')) {
-          filterDropdown.classList.remove('active');
-          filterToggle.classList.remove('active');
-        }
-      });
-    
-      // Apply filter functionality
-      applyFilterBtn.addEventListener('click', function() {
-        const selectedFilter = document.querySelector('input[name="dateFilter"]:checked').value;
-        applyDateFilter(selectedFilter);
-        filterDropdown.classList.remove('active');
-        filterToggle.classList.remove('active');
-      });
-    
-      // Clear filter functionality
-      clearFilterBtn.addEventListener('click', function() {
-        document.querySelector('input[name="dateFilter"][value="recent"]').checked = true;
-        applyDateFilter('recent');
-        filterDropdown.classList.remove('active');
-        filterToggle.classList.remove('active');
-      });
-    
-      // Vote button functionality - ADD THIS NEW CODE
-      const voteButtons = document.querySelectorAll('.vote-btn');
+document.addEventListener('DOMContentLoaded', function() {
+  // Menu toggle functionality - ADD THIS CODE
+  const menuToggle = document.getElementById('menuToggle');
+  const menuDropdown = document.getElementById('menuDropdown');
+
+  menuToggle.addEventListener('click', function() {
+    menuDropdown.classList.toggle('active');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.menu-icon') && !e.target.closest('.menu-dropdown')) {
+      menuDropdown.classList.remove('active');
+    }
+  });
+
+  // Close menu when clicking on menu links
+  document.querySelectorAll('.menu-list a').forEach(link => {
+    link.addEventListener('click', function() {
+      menuDropdown.classList.remove('active');
+    });
+  });
+
+  // Your existing filter and vote functionality below...
+  const filterToggle = document.getElementById('filterToggle');
+  const filterDropdown = document.getElementById('filterDropdown');
+  const applyFilterBtn = document.getElementById('applyFilter');
+  const clearFilterBtn = document.getElementById('clearFilter');
+
+  // Toggle filter dropdown
+  filterToggle.addEventListener('click', function() {
+    filterDropdown.classList.toggle('active');
+    filterToggle.classList.toggle('active');
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.filter-section')) {
+      filterDropdown.classList.remove('active');
+      filterToggle.classList.remove('active');
+    }
+  });
+
+  // Apply filter functionality
+  applyFilterBtn.addEventListener('click', function() {
+    const selectedFilter = document.querySelector('input[name="dateFilter"]:checked').value;
+    applyDateFilter(selectedFilter);
+    filterDropdown.classList.remove('active');
+    filterToggle.classList.remove('active');
+  });
+
+  // Clear filter functionality
+  clearFilterBtn.addEventListener('click', function() {
+    document.querySelector('input[name="dateFilter"][value="recent"]').checked = true;
+    applyDateFilter('recent');
+    filterDropdown.classList.remove('active');
+    filterToggle.classList.remove('active');
+  });
+
+  // Vote button functionality
+  const voteButtons = document.querySelectorAll('.vote-btn');
+  
+  voteButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      // Toggle the voted state
+      this.classList.toggle('voted');
       
-      voteButtons.forEach(button => {
-        button.addEventListener('click', function() {
-          // Toggle the voted state
-          this.classList.toggle('voted');
-          
-          // Change color based on voted state
-          if (this.classList.contains('voted')) {
-            this.style.backgroundColor = '#e91e63';
-            this.style.color = 'white';
-            this.style.transform = 'scale(1.1)';
-          } else {
-            this.style.backgroundColor = '';
-            this.style.color = '';
-            this.style.transform = 'scale(1)';
-          }
-        });
-      });
-    
-      // Function to apply date filter
-      function applyDateFilter(filterType) {
-        const posts = Array.from(document.querySelectorAll('.discussion-post'));
-        const container = document.querySelector('.discussion-post-section');
-        
-        // Sort posts based on filter type
-        posts.sort((a, b) => {
-          const dateA = getPostDate(a);
-          const dateB = getPostDate(b);
-          
-          if (filterType === 'recent') {
-            return dateB - dateA; // Newest first
-          } else {
-            return dateA - dateB; // Oldest first
-          }
-        });
-        
-        // Re-append sorted posts
-        posts.forEach(post => {
-          container.appendChild(post);
-        });
-      }
-    
-      // Function to extract date from post
-      function getPostDate(post) {
-        const timeText = post.querySelector('.username').textContent;
-        // Simple date extraction - adjust based on your date format
-        if (timeText.includes('hr. ago')) {
-          const hours = parseInt(timeText.match(/(\d+) hr\. ago/)[1]);
-          return new Date(Date.now() - (hours * 60 * 60 * 1000));
-        } else if (timeText.includes('/')) {
-          const dateMatch = timeText.match(/(\d{2}\/\d{2}\/\d{4})/);
-          return dateMatch ? new Date(dateMatch[1]) : new Date();
-        }
-        return new Date();
+      // Change color based on voted state
+      if (this.classList.contains('voted')) {
+        this.style.backgroundColor = '#e91e63';
+        this.style.color = 'white';
+        this.style.transform = 'scale(1.1)';
+      } else {
+        this.style.backgroundColor = '';
+        this.style.color = '';
+        this.style.transform = 'scale(1)';
       }
     });
-    </script>
+  });
+
+  // Function to apply date filter
+  function applyDateFilter(filterType) {
+    const posts = Array.from(document.querySelectorAll('.discussion-post'));
+    const container = document.querySelector('.discussion-post-section');
+    
+    // Sort posts based on filter type
+    posts.sort((a, b) => {
+      const dateA = getPostDate(a);
+      const dateB = getPostDate(b);
+      
+      if (filterType === 'recent') {
+        return dateB - dateA; // Newest first
+      } else {
+        return dateA - dateB; // Oldest first
+      }
+    });
+    
+    // Re-append sorted posts
+    posts.forEach(post => {
+      container.appendChild(post);
+    });
+  }
+
+  // Function to extract date from post
+  function getPostDate(post) {
+    const timeText = post.querySelector('.username').textContent;
+    // Simple date extraction - adjust based on your date format
+    if (timeText.includes('hr. ago')) {
+      const hours = parseInt(timeText.match(/(\d+) hr\. ago/)[1]);
+      return new Date(Date.now() - (hours * 60 * 60 * 1000));
+    } else if (timeText.includes('/')) {
+      const dateMatch = timeText.match(/(\d{2}\/\d{2}\/\d{4})/);
+      return dateMatch ? new Date(dateMatch[1]) : new Date();
+    }
+    return new Date();
+  }
+});
+</script>
 </body>
 </html>
