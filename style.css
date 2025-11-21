@@ -844,54 +844,23 @@ header {
 }
 
 /* Footer */
-.footer {
-  background: var(--color-primary);
-  padding: var(--spacing-xl) var(--spacing-lg);
-  text-align: left;
-  margin-top: auto;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+.about-section {
+  background: #d4a5a5;
+  padding: 20px;
+  margin-top: 30px;
+  text-align: center;
 }
 
-.footer-title {
+.about-section h2 {
   font-size: 20px;
-  color: var(--color-text-primary);
-  font-weight: 700;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: 15px;
+  font-weight: bold;
 }
 
-.footer-content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--spacing-lg);
-  margin-top: var(--spacing-md);
-}
-
-.footer-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.footer-section h5 {
+.about-section p {
   font-size: 16px;
-  font-weight: 600;
-  margin-bottom: var(--spacing-xs);
-  color: var(--color-accent);
-}
-
-.footer-section p,
-.footer-section a {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: var(--transition-fast);
-  line-height: 1.6;
-}
-
-.footer-section a:hover {
-  color: var(--color-accent);
-  transform: translateX(3px);
-  display: inline-block;
+  margin-bottom: 10px;
+  text-align: center;
 }
 
 /* Loading States */

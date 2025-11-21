@@ -10,21 +10,21 @@ body {
   font-size: 14px;
 }
 
-nav {
+header {
   background-color: #d4a5a5;
 }
 
-/* Header Styles */
-header {
+.container {
+  padding: 1px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-header.container {
-  padding: 1px 40px;
-  max-width: 1200px;
-  margin: 0 auto;
+.logo-section {
+  text-align: left;
 }
 
 .logo {
@@ -87,6 +87,40 @@ header.container {
 .cart-icon:hover,
 .menu-icon:hover {
   background: #e8d4d4;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100px;
+  right: 150px;
+  background: white;
+  border: 2px solid #d4a5a5;
+  border-radius: 8px;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.menu-dropdown.active {
+  display: block;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-list li {
+  border-bottom: 1px solid #d4a5a5;
+}
+
+.menu-list a {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
 }
 .v31_504 {
   width: 100%;
