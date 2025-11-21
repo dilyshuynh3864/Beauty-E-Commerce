@@ -17,7 +17,7 @@
         <div class="container">
             <div class="logo-section">
                 <div class="logo">
-                    <img src= "/Users/dunghuynh/Desktop/group-project-wps-2025c-friends/images/logo1.png"
+                    <img src= "./images/logo1.png"
                         alt="Beauté d'Amies Logo" class="logo-image">
                 </div>
             </div>
@@ -102,6 +102,12 @@
                 }
             });
         }
+
+        // Cart icon click handler
+        const cartIcon = document.querySelector('.cart-icon');
+        cartIcon.addEventListener('click', () => {
+            window.location.href = 'cart-page.html';
+        });
 
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
