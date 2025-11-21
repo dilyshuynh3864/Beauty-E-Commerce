@@ -263,6 +263,11 @@ header .container {
   text-decoration: none;
 }
 
+/* Mobile-only profile view button (hidden by default) */
+.profile-view-btn {
+  display: none;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -1144,6 +1149,183 @@ header .container {
   .menu-btn {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* Additional mobile layout rules to match provided phone mockups */
+@media (max-width: 480px) {
+  /* Tighten container padding so content aligns nicely on small screens */
+  .container {
+    padding: 0 12px;
+  }
+
+  header .container {
+    padding: 6px 12px;
+  }
+
+  /* Header: smaller logo and title */
+  .logo-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-title {
+    font-size: 22px;
+    text-align: center;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .header-controls {
+    margin-left: 0;
+    gap: 8px;
+  }
+
+  .search-box {
+    display: none; /* hide search on very small screens to save space */
+  }
+
+  /* Page container becomes single column and uses tight padding */
+  .page-container {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    margin: 12px auto;
+  }
+
+  /* Blog list: compact row-style cards with thumbnail on the left */
+  .blog-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .blog-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .blog-info {
+    padding-right: 0;
+  }
+
+  .blog-title {
+    font-size: 16px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .blog-date {
+    font-size: 12px;
+  }
+
+  .blog-summary {
+    display: block;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  /* Profile / category grid should stack vertically */
+  .grid-row {
+    display: block;
+  }
+
+  /* hide category sidebar on mobile (discard view category) */
+  .category-sidebar {
+    display: none;
+  }
+
+  .category-card,
+  .profile-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-description {
+    font-size: 14px;
+  }
+
+  /* Make profile links look like big buttons beneath each card */
+  .profile-link .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* show mobile-only view button and style it */
+  .profile-view-btn {
+    display: block;
+    margin-top: 8px;
+    background: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    display: block;
+  }
+
+  /* Footer / about area becomes a full-width block */
+  .about-section {
+    padding: 20px 12px;
+    background: var(--color-primary);
+    color: var(--color-text-primary);
+    margin-top: 12px;
+  }
+
+  /* Post detail: make text and featured image scale nicely */
+  .post-content-card {
+    padding: 16px;
+  }
+
+  .post-featured-image {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .post-title {
+    font-size: 20px;
+    margin-top: 12px;
+  }
+
+  .post-byline {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+  }
+
+  /* Filter button: full width and placed above comments */
+  .sidebar-btn.filter-btn {
+    width: 100%;
+    padding: 10px 12px;
+    justify-content: flex-start;
+  }
+
+  /* Reduce heavy shadows for mobile to keep things flat */
+  .blog-card,
+  .category-card,
+  .post-content-card {
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.04);
   }
 }
 
