@@ -13,24 +13,13 @@
 }) %>
 
 <!-- Breadcrumbs -->
-<nav class="breadcrumbs">
-  <div class="breadcrumbs-container">
-    <div class="breadcrumb-nav">
-      <a href="home-page.html" class="breadcrumb-item">
-        <!-- <span class="breadcrumb-icon">🏠</span> -->
-        <span class="breadcrumb-text">Home</span>
-      </a>
-      <span class="breadcrumb-separator">›</span>
-      <span class="breadcrumb-item active">
-        <!-- <span class="breadcrumb-icon">💬</span> -->
-        <span class="breadcrumb-text">Discussion Forum</span>
-      </span>
-    </div>
-  </div>
-</nav>
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Discussion Forum', url: null }
+  ]
+}) %>
 
 <main class="discussion-container">
-  <!-- Filter Section -->
   <%- include('partials/filter-dropdown.ejs', {
     filterConfig: {
       categories: [
@@ -39,9 +28,18 @@
           name: 'dateFilter',
           type: 'radio',
           options: [
-            { text: 'Newest', value: 'newest' },
-            { text: 'Oldest', value: 'oldest' },
-            { text: 'Most Popular', value: 'popular' }
+            { text: 'Newest', value: 'recent' },
+            { text: 'Oldest', value: 'oldest' }
+          ]
+        },
+        {
+          title: 'Post Type',
+          name: 'postType',
+          type: 'checkbox',
+          options: [
+            { text: 'Questions', value: 'question', checked: false },
+            { text: 'Reviews', value: 'review', checked: false },
+            { text: 'Tips & Tricks', value: 'tips', checked: false }
           ]
         },
         {
@@ -49,7 +47,6 @@
           name: 'category',
           type: 'checkbox',
           options: [
-            { text: 'All Categories', value: 'all', checked: true },
             { text: 'Skincare', value: 'skincare', checked: false },
             { text: 'Makeup', value: 'makeup', checked: false },
             { text: 'Hair Care', value: 'haircare', checked: false },
@@ -59,54 +56,6 @@
       ]
     }
   }) %>
-
-  <!-- Dynamic Posts Section -->
-  <section class="discussion-post-section" id="postsContainer">
-    <% if (locals.error) { %>
-    <!-- Error State -->
-    <div class="error-state">
-      <div class="error-icon">⚠️</div>
-      <h3>Unable to Load Posts</h3>
-      <p><%= error %></p>
-      <button class="btn-primary" onclick="location.reload()">
-        🔄 Try Again
-      </button>
-    </div>
-    <% } else if (locals.posts && posts.length > 0) { %>
-    <!-- Posts Loop -->
-    <% posts.forEach((post, index) => { %>
-    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>">
-
-      <div class="post-meta">
-        <div class="post-header">
-          <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
-            <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
-            <%= post.formattedDate || 'Unknown date' %>
-            <!-- <span class="post-time">• <%= post.timeAgo || 'Just now' %></span> -->
-          </span>
-          <div class="post-category-container">
-            <%
-              // Safely handle category with fallback
-              const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
-              const categorySlug = category.slug || 'general';
-              const categoryName = category.name || 'General';
-              const categoryIcon = category.icon || '💬';
-              const categoryColor = category.color || '#f5f5f5';
-            %>
-            <span class="post-category <%= categorySlug %>">
-              <%= categoryIcon %> <%= categoryName %>
-            </span>
-          </div>
-        </div>
-
-        <div class="filter-actions">
-          <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
-          <button class="clear-filter-btn" id="clearFilter">Clear All</button>
-        </div>
-      </div>
-    </div>
-  </aside>
 
   <section class="discussion-post-section">
     <div class="discussion-post">
@@ -149,7 +98,6 @@
     </div>
     <% }); %>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -183,7 +131,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -218,7 +165,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -254,17 +200,7 @@
     </div>
     <% } %>
 
-    <% } else { %>
-    <!-- Empty State -->
-    <div class="empty-state">
-      <div class="empty-icon">💭</div>
-      <h3>No Posts Found</h3>
-      <p>No discussions available at the moment.</p>
-      <button class="btn-primary" onclick="location.reload()">
-        🔄 Refresh
-      </button>
-    </div>
-    <% } %>
+  
   </section>
 </main>
 
