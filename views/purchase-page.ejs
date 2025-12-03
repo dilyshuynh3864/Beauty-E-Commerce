@@ -1,159 +1,101 @@
-<%- include ('partials/head') %>
+<%- include ('partials/head') %> 
 <%- include ('partials/nav') %>
 
 <link rel="stylesheet" href="/css/purchase-page.css" />
 
 <main class="payment-container">
-  <!--Payment Method Section-->
-  <section class="payment-section">
-    <h2> Purchase Method</h2>
-    <div class="payment-methods">
-      <button class="payment-btn">
-        <img src="/images/images.png" alt="Visa Logo" class="payment-logo">
-      </button>
-      <button class="payment-btn">
-        <img src="/images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
-      </button>
-      <button class="payment-btn">
-        <img src="/images/apple.png" alt="Apple Logo" class="payment-logo">
-      </button>
-      <button class="payment-btn">
-        <img src="/images/google.png" alt="Google Logo" class="payment-logo">
-      </button>
-    </div>
+    <!--Payment Method Section-->
+    <section class="payment-section">
+        <h2> Purchase Method</h2>
+        <div class="payment-methods">
+            <button class="payment-btn">
+                <img src="/images/images.png" alt="Visa Logo" class="payment-logo">
+            </button>
+            <button class="payment-btn">
+                <img src="/images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
+            </button>
+            <button class="payment-btn">
+                <img src="/images/apple.png" alt="Apple Logo" class="payment-logo">
+            </button>
+            <button class="payment-btn">
+                <img src="/images/google.png" alt="Google Logo" class="payment-logo">
+            </button>
+        </div>
 
-    <!--Card Details-->
-    <div class="card-details">
-      <div class="form-group">
-        <label for="card-number">Card Holder Name</label>
-        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
-      </div>
-      <div class="form-group">
-        <label for="card-name">Card Number</label>
-        <input type="text" id="card-name" placeholder="John Doe" required>
-      </div>
-      <div class="form-group">
-        <label for="expiry-date">Expiration Date</label>
-        <input type="text" id="expiry-date" placeholder="MM/YY" required>
-      </div>
-      <div class="form-group">
-        <label for="cvv">CVV</label>
-        <input type="text" id="cvv" placeholder="123" required>
-      </div>
-    </div>
-  </section>
-
-  <!--Three Column Section-->
-  <div class="three-column-section">
-    <!--Purchase Information-->
-    <section class="info-box">
-      <h2>Shipping Address</h2>
-      <% 
-            const userAddresses = (typeof users !== 'undefined' && users && users.addresses) ? users.addresses : [];
-            %>
-
-      <% if (userAddresses.length > 0) { %>
-      <div class="address-list">
-        <% userAddresses.forEach((address, index) => { %>
-        <label class="address-option">
-          <div class="address-content">
-            <input type="radio" name="shippingAddress" value="<%= index %>" <%= index === 0 ? 'checked' : '' %>>
-            <% if (index === 0) { %>
-            <span class="address-label">(Default)</span>
-            <% } %>
-            <span class="address-text"><%= address.replace(/\\n/g, ', ') %></span>
-          </div>
-        </label>
-        <% }); %>
-      </div>
-      <% } else { %>
-      <p class="no-address">No saved addresses found</p>
-      <% } %>
-
-      <button type="button" class="add-address-btn">+ Add New Address</button>
+        <!--Card Details-->
+        <div class="card-details">
+            <div class="form-group">
+                <label for="card-number">Card Holder Name</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+            </div>
+            <div class="form-group">
+                <label for="card-name">Card Number</label>
+                <input type="text" id="card-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="expiry-date">Expiration Date</label>
+                <input type="text" id="expiry-date" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="123" required>
+            </div>
+        </div>
     </section>
 
-    <!--Shipping Method-->
-    <section class="info-box">
-      <h2> Shipping Method</h2>
-      <select class="dropdown" id="shipping-method-select">
-        <option value="standard" data-price="5.99"> Standard Shipping - $5.99</option>
-        <option value="express" data-price="12.99"> Express Shipping - $12.99</option>
-        <option value="overnight" data-price="24.99"> Overnight Shipping - $24.99</option>
-      </select>
-    </section>
+    <!--Three Column Section-->
+    <div class="three-column-section">
+        <!--Purchase Information-->
+        <section class="info-box">
+            <h2> Purchase Information</h2>
+            <button class="add-address-btn"> Add address</button>
+        </section>
 
-    <!--Vouchers-->
-    <section class="info-box">
-      <h2> Vouchers</h2>
-      <button class="apply-voucher-btn"> Apply Voucher</button>
-    </section>
-  </div>
+        <!--Shpping Method-->
+        <section class="info-box">
+            <h2> Shipping Method</h2>
+            <select class="dropdown">
+                <option> Standard Shipping</option>
+                <option> Express Shipping</option>
+                <option> Overnight Shipping</option>
+            </select>
+        </section>
 
-  <!--Confirmation Section-->
-  <% 
-    // Helper variables for confirmation display using database data
-    const defaultUserAddress = (typeof users !== 'undefined' && users && users.addresses && users.addresses.length > 0) 
-        ? users.addresses[0].replace(/\\n/g, ', ') 
-        : 'No address provided';
-    const userPaymentMethod = (typeof users !== 'undefined' && users && users.preferredPayment) 
-        ? users.preferredPayment 
-        : 'Not selected';
-    %>
-  <section class="confirmation-section">
-    <h2>Confirm Order</h2>
-    <div class="confirmation-grid">
-      <div class="confirmation-row">
-        <span class="label">Customer Name</span>
-        <span class="value">
-          <%= (typeof users !== 'undefined' && users && users.username) ? users.username : 'N/A' %>
-        </span>
-      </div>
-      <div class="confirmation-row">
-        <span class="label">Phone Number</span>
-        <span class="value">
-          <%= (typeof users !== 'undefined' && users && users.phone) ? users.phone : 'Not provided' %>
-        </span>
-      </div>
-      <div class="confirmation-row">
-        <span class="label">Email Address</span>
-        <span class="value">
-          <%= (typeof users !== 'undefined' && users && users.email) ? users.email : 'Not provided' %>
-        </span>
-      </div>
-      <div class="confirmation-row">
-        <span class="label">Shipping Address</span>
-        <span class="value"><%= defaultUserAddress %></span>
-      </div>
-      <div class="confirmation-row">
-        <span class="label">Shipping Method</span>
-        <span class="value" id="shipping-method-display">Standard Shipping - $5.99</span>
-      </div>
-      <div class="confirmation-row">
-        <span class="label">Purchase method</span>
-        <span class="value">
-          <% if (userPaymentMethod === 'credit-card') { %>
-          <img src="/images/mastercard.png" alt="Credit Card" class="mc-icon"> ****1234
-          <% } else if (userPaymentMethod === 'cod') { %>
-          Cash on Delivery
-          <% } else { %>
-          <%= userPaymentMethod %>
-          <% } %>
-        </span>
-      </div>
-      <div class="confirmation-row">
-        <span class="label">Vouchers</span>
-        <span class="value">No vouchers applied</span>
-      </div>
-      <div class="confirmation-row total-amount">
-        <span class="label">Total Amount</span>
-        <span class="value" id="total-amount-display">$<%= typeof totalAmount !== 'undefined' ? totalAmount.toFixed(2) : '0.00' %></span>
-      </div>
+        <!--Vouchers-->
+        <section class="info-box">
+            <h2> Vouchers</h2>
+            <button class="apply-voucher-btn"> Apply Voucher</button>
+        </section>
     </div>
 
-    <button type="submit" class="pay-now-btn">Pay Now</button>
+    <!--Confirmation Section-->
+    <section class="confirmation-section">
+        <h2> Confirm</h2>
+        <div class="confirmation-grid">     
+            <div class="confirmation-row">
+                <span class="label"> Purchase method</span>
+                <span class="value"><img src="/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123</span>
+            </div>
+            <div class="confirmation-row">
+                <span class="label"> Shipping Address</span>
+                <span class="value"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</span>
+            </div>
+            <div class="confirmation-row">
+                <span class="label"> Shipping Method</span>
+                <span class="value"> Standard Shipping</span>
+            </div>
+            <div class="confirmation-row">
+                <span class="label"> Vouchers</span>
+                <span class="value"> 2 vouchers applied - 10% discount</span>
+            </div>
+            <div class="confirmation-row total-amount">
+                <span class="label"> Total Amount</span>    
+                <span class="value"> $2000</span>
+            </div>
+        </div>
 
-  </section>
+        <button type="submit" class="pay-now-btn">Pay Now</button>
+    </section>   
 </main>
 
 <!--Popup Overlay-->
@@ -161,12 +103,12 @@
 
 <!--Popup Window-->
 <div id="popupBox" class="popup-box">
-  <div class="popup-header">
-    <h3 id="popupTitle">Title Here </h3>
-    <button class="add-new-address-btn">+ Add New Address</button>
-  </div>
-  <div id="popupContent"></div>
-  <button class="save-popup">Save</button>
+    <div class="popup-header">
+        <h3 id="popupTitle">Title Here </h3>
+        <button class="add-new-address-btn">+ Add New Address</button>
+    </div>
+    <div id="popupContent"></div>
+    <button class="save-popup">Save</button>
 </div>
 
 <!-- Header functions -->
