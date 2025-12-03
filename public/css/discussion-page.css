@@ -27,176 +27,26 @@
   gap: 25px;
 }
 
-/* UPDATED: Single column layout for discussion post page */
-.discussion-container.single-column {
-  display: block;
-  max-width: 1400px;
-  /* Increased from 800px */
-  padding: 20px 80px;
-  /* More side padding */
-}
-
-/* NEW: Two column layout for forum page */
-.discussion-container.two-column {
-  display: flex;
-  max-width: 1200px;
-}
-
-/* UPDATED: Single column post section - full width */
-.discussion-container.single-column .discussion-post-section {
-  background: var(--bg-color);
-  padding: 0;
-  box-shadow: none;
-  border-radius: 0;
-  width: 100%;
-  /* Ensure full width usage */
-}
-
-.discussion-post-section {
-  flex-grow: 1;
-  background: var(--contentbg-color);
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-/* Single column post section - full width */
-.discussion-container.single-column .discussion-post-section {
-  background: var(--bg-color);
-  padding: 0;
-  box-shadow: none;
-  border-radius: 0;
-}
-
-/* === SHARED POST STYLES === */
-.discussion-post {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  border: 1px solid var(--hd-color);
-  border-radius: 8px;
-  padding: 20px 30px;
-  background: var(--bg-color);
-  color: var(--text-color);
-  cursor: pointer;
+/* Vote button styling */
+.vote-btn {
   transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid transparent;
 }
 
-.discussion-post:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+.vote-btn:hover {
+  background: #ffebee !important;
+  color: var(--dark-pink) !important;
   border-color: var(--dark-pink);
 }
 
-.discussion-post:active {
-  transform: translateY(0) scale(0.98);
+.vote-btn.voted {
+  background: var(--dark-pink) !important;
+  color: white !important;
+  border-color: var(--dark-pink);
+  transform: scale(1.1);
 }
 
-/* === SHARED POST HEADER === */
-.post-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  color: #666;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--hd-color);
-}
-
-.post-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.user-info {
-  display: flex;
-  align-items: center;
-  font-weight: bold;
-  gap: 10px;
-}
-
-.username {
-  font-weight: 600;
-  color: var(--dark-pink);
-}
-
-.user-icon {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  margin-right: 5px;
-  background-color: #f7f7f7;
-}
-
-.post-time,
-.post-date {
-  color: #666;
-  font-size: 14px;
-}
-
-/* === SHARED POST CATEGORY === */
-.post-category-container {
-  display: flex;
-  align-items: center;
-}
-
-.post-category {
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  color: white;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background-color: var(--hd-color);
-}
-
-.post-category.skincare,
-.post-category.makeup,
-.post-category.haircare,
-.post-category.bodycare,
-.post-category.general {
-  background-color: var(--hd-color);
-}
-
-/* === SHARED POST CONTENT === */
-.post-title {
-  font-size: 18px;
-  margin: 15px 0;
-  color: #333;
-  line-height: 1.4;
-  font-weight: 700;
-}
-
-.post-content {
-  margin: 15px 0;
-}
-
-.post-text {
-  color: #555;
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-
-.read-more-btn {
-  background: none;
-  border: none;
-  color: var(--dark-pink);
-  font-weight: 600;
-  cursor: pointer;
-  padding: 5px 0;
-}
-
-.read-more-btn:hover {
-  text-decoration: underline;
-}
-
-/* === SHARED ACTION BUTTONS === */
+/* Discussion Actions (Edit, Add, Delete) Block */
 .discussion-actions {
   display: flex;
   justify-content: space-between;

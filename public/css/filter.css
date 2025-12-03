@@ -1,117 +1,144 @@
 .left-sidebar {
-    width: 250px;
+    width: 200px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     gap: 15px;
+    /* Styles to match the pink block in the image */
     background: var(--contentbg-color);
     padding: 15px 10px;
     border-radius: 8px;
     height: fit-content;
+    /* Only takes up required height */
 }
 
-/* Static Filter Dropdown - Always Visible */
-.filter-dropdown.static-filter {
-    position: static;
+.side-btn span {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.side-btn:hover {
+    background: var(--hd-color);
+    color: white;
+}
+
+/* Filter Section Styling */
+.filter-section {
+    position: relative;
+    width: 100%;
+}
+
+.side-btn.filter-btn {
+    width: 100%;
+    background: white;
+    color: black;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.side-btn.filter-btn:hover {
+    background: var(--bg-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(233, 30, 99, 0.4);
+}
+
+.side-btn.filter-btn span {
+    transition: transform 0.3s ease;
+    font-size: 14px;
+}
+
+.side-btn.filter-btn.active span {
+    transform: rotate(180deg);
+}
+
+/* Filter Dropdown */
+.filter-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 25px;
+    margin-top: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    border: 1px solid #e0e0e0;
+}
+
+.filter-dropdown.active {
     opacity: 1;
     visibility: visible;
-    transform: none;
-    margin-top: 0;
-    box-shadow: none;
-    border: none;
-    padding: 0;
-    background: transparent;
-}
-
-/* Filter Categories */
-.filter-category {
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 15px;
-    border: 1px solid #f0f0f0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transform: translateY(0);
 }
 
 .filter-category h4 {
     font-size: 14px;
     font-weight: 600;
     color: #333;
-    margin: 0 0 15px 0;
+    margin-bottom: 18px;
     padding-bottom: 10px;
     border-bottom: 2px solid #f0f0f0;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .filter-options {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    margin-bottom: 5px;
+    margin-bottom: 25px;
 }
 
-/* Filter Options */
+/* Custom Radio Button Styling */
 .filter-option {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     cursor: pointer;
-    padding: 12px 15px;
-    border-radius: 8px;
+    padding: 10px;
+    border-radius: 10px;
     transition: all 0.3s ease;
     position: relative;
     border: 1px solid transparent;
-    background: #f8f9ff;
-    gap: 15px; /* Add gap between input and text */
 }
 
 .filter-option:hover {
+    background: #f8f8f8;
     border-color: var(--dark-pink);
 }
 
-/* Input Container - Houses the input and checkmark */
-.input-container {
-    display: flex;
-    align-items: center;
-    position: relative;
-    flex-shrink: 0; /* Prevent shrinking */
-}
-
-.filter-option input[type="radio"],
-.filter-option input[type="checkbox"] {
+.filter-option input[type="radio"] {
     position: absolute;
     opacity: 0;
     cursor: pointer;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    z-index: 1;
 }
 
-/* Checkmark Styling */
 .checkmark {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     border: 2px solid #ddd;
     border-radius: 50%;
+    margin-right: 15px;
     position: relative;
     transition: all 0.3s ease;
-    flex-shrink: 0;
-    background: white;
-    display: inline-block;
-    cursor: pointer;
-}
-
-/* Radio Button Styling */
-.filter-option input[type="radio"]~.checkmark {
-    border-radius: 50%; /* Keep circular for radio */
 }
 
 .filter-option input[type="radio"]:checked~.checkmark {
     border-color: var(--dark-pink);
     background: var(--dark-pink);
-    box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
+    box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
 }
 
 .filter-option input[type="radio"]:checked~.checkmark::after {
@@ -119,116 +146,17 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     background: white;
     border-radius: 50%;
     transform: translate(-50%, -50%);
 }
 
-/* Checkbox Styling */
-.filter-option input[type="checkbox"]~.checkmark {
-    border-radius: 4px; /* Square with rounded corners for checkboxes */
-}
-
-.filter-option input[type="checkbox"]:checked~.checkmark {
-    border-color: var(--dark-pink);
-    background: var(--dark-pink);
-    box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
-}
-
-.filter-option input[type="checkbox"]:checked~.checkmark::after {
-    content: "✓";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    transform: translate(-50%, -50%);
-    line-height: 1;
-}
-
-/* Option Text  */
-.option-text {
+.filter-option span:last-child {
     font-size: 14px;
     color: #333;
     font-weight: 500;
-    flex: 1; /* Take remaining space */
-    text-align: left;
-    line-height: 1.4;
-    user-select: none; /* Prevent text selection */
-    cursor: pointer;
-    transition: color 0.3s ease;
-}
-
-/* Hover effects */
-.filter-option:hover .checkmark {
-    border-color: var(--dark-pink);
-    transform: scale(1.05);
-}
-
-.filter-option:hover .option-text {
-    color: var(--dark-pink);
-}
-
-/* Active/Selected state for text */
-.filter-option input[type="radio"]:checked~.option-text,
-.filter-option input[type="checkbox"]:checked~.option-text {
-    color: var(--dark-pink);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-/* Alternative: If the above selector doesn't work, use this approach */
-.filter-option:has(input[type="radio"]:checked) .option-text,
-.filter-option:has(input[type="checkbox"]:checked) .option-text {
-    color: var(--dark-pink);
-    font-weight: 600;
-}
-
-/* Fallback for browsers that don't support :has() */
-.filter-option.selected .option-text {
-    color: var(--dark-pink);
-    font-weight: 600;
-}
-
-/* Better spacing for range inputs */
-.filter-option input[type="range"] {
-    flex: 1;
-    margin-right: 10px;
-}
-
-.range-value {
-    font-weight: 600;
-    color: var(--dark-pink);
-    min-width: 60px;
-    text-align: right;
-}
-
-/* Better spacing for select dropdowns */
-.filter-option select {
-    flex: 1;
-    padding: 8px 12px;
-    border: 2px solid #ddd;
-    border-radius: 6px;
-    font-size: 14px;
-    background: white;
-    cursor: pointer;
-    transition: border-color 0.3s ease;
-}
-
-/* Focus states */
-.filter-option:focus-within {
-    background: #e3f2fd;
-    border-color: var(--dark-pink);
-    outline: 2px solid rgba(233, 30, 99, 0.2);
-}
-
-.filter-option:focus-within .checkmark {
-    border-color: var(--dark-pink);
-    box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
 }
 
 /* Filter Action Buttons */
@@ -242,7 +170,7 @@
 .apply-filter-btn,
 .clear-filter-btn {
     flex: 1;
-    padding: 15px 8px;
+    padding: 5px 8px;
     border: none;
     border-radius: 10px;
     font-size: 14px;
@@ -274,48 +202,31 @@
     border-color: #ccc;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .filter-option {
-        padding: 10px 12px;
-        gap: 12px;
-    }
-
-    .checkmark {
-        width: 18px;
-        height: 18px;
-    }
-
-    .filter-option input[type="radio"]:checked~.checkmark::after {
-        width: 8px;
-        height: 8px;
-    }
-
-    .filter-option input[type="checkbox"]:checked~.checkmark::after {
-        font-size: 12px;
-    }
-
-    .option-text {
-        font-size: 13px;
-    }
+/* Checkbox Support */
+.filter-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
 }
 
-/* Animation for better UX */
-@keyframes checkSelect {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-    }
-
-    50% {
-        transform: translate(-50%, -50%) scale(1.2);
-    }
-
-    100% {
-        transform: translate(-50%, -50%) scale(1);
-    }
+.filter-option input[type="checkbox"]~.checkmark {
+    border-radius: 4px;
+    /* Square for checkboxes */
 }
 
-.filter-option input[type="radio"]:checked~.checkmark::after,
+.filter-option input[type="checkbox"]:checked~.checkmark {
+    border-color: var(--dark-pink);
+    background: var(--dark-pink);
+    box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+}
+
 .filter-option input[type="checkbox"]:checked~.checkmark::after {
-    animation: checkSelect 0.2s ease-out;
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    transform: translate(-50%, -50%);
 }
