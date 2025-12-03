@@ -1,6 +1,23 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/discussion-page.css" />
 
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs">
+  <div class="breadcrumbs-container">
+    <div class="breadcrumb-nav">
+      <a href="home-page.html" class="breadcrumb-item">
+        <!-- <span class="breadcrumb-icon">🏠</span> -->
+        <span class="breadcrumb-text">Home</span>
+      </a>
+      <span class="breadcrumb-separator">›</span>
+      <span class="breadcrumb-item active">
+        <!-- <span class="breadcrumb-icon">💬</span> -->
+        <span class="breadcrumb-text">Discussion Forum</span>
+      </span>
+    </div>
+  </div>
+</nav>
+
 <main class="discussion-container">
   <aside class="left-sidebar">
     <div class="filter-section">
@@ -38,7 +55,7 @@
       <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
-            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
             <span class="username">@BeauteDAmies</span> • 8 hr. ago
           </span>
         </div>
@@ -71,7 +88,7 @@
       <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
-            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
             <span class="username">@ThenDzun</span> • 18/11/2025
           </span>
         </div>
@@ -96,7 +113,7 @@
 
       <div class="post-actions">
         <button class="vote-btn">❤️</button>
-        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
+        <button class="comment-btn" onclick="window.location.href='/discussion-page'">💬 Reply</button>
       </div>
     </div>
 
@@ -105,7 +122,7 @@
       <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
-            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
             <span class="username">@hmhminust</span> • 16/11/2025
           </span>
         </div>
@@ -131,7 +148,7 @@
 
       <div class="post-actions">
         <button class="vote-btn">❤️</button>
-        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
+        <button class="comment-btn" onclick="window.location.href='/discussion-page'">💬 Reply</button>
       </div>
     </div>
 
@@ -140,7 +157,7 @@
       <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
-            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
             <span class="username">@Ellyxinkgaihihi</span> • 16/11/2025
           </span>
         </div>
@@ -166,7 +183,7 @@
 
       <div class="post-actions">
         <button class="vote-btn">❤️</button>
-        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
+        <button class="comment-btn" onclick="window.location.href='/discussion-page'">💬 Reply</button>
       </div>
     </div>
 
@@ -183,7 +200,7 @@
 <!-- Vote (heart) -->
 <script src="/js/vote.js"></script>
 
-<!-- Vote (heart) -->
+<!-- Post (heart) -->
 <script src="/js/post.js"></script>
 
 <%- include ('partials/footer') %>
