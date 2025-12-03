@@ -1,22 +1,126 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-
-  --bg-color: #f5f5f5;
-  /* Light gray background (used for post/comment background) */
-  --hd-color: #d4a5a5;
-  /* Header/Accent pink (used for borders/lines) */
-  --contentbg-color: #e8d4d4;
-  /* Main content background pink (used for sidebar) */
-  --text-color: #333;
-  /* Dark text color */
-  --dark-pink: #d9756b;
-  /* Darker pink for buttons/borders */
-  --sidebar-color: #f0c8c8;
-  /* Lighter sidebar pink to match image */
+/* Panel visibility */
+.active-panel {
+  display: block;
+}
+.hidden-panel {
+  display: none;
 }
 
+/* Profile header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Edit button spacing */
+#edit-profile-btn.edit-btn {
+  margin-bottom: 18px;
+}
+
+/* Privacy notification box */
+.privacy-notification-box {
+  background: #d49a9a;
+  border-radius: 7px;
+  padding: 16px 18px 10px 18px;
+  margin-bottom: 16px;
+}
+.privacy-notification-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.privacy-notification-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.privacy-notification-label {
+  margin-left: 18px;
+}
+
+/* Privacy delete box */
+.privacy-delete-box {
+  background: #d49a9a;
+  border-radius: 7px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.privacy-delete-label {
+  font-weight: 500;
+}
+.privacy-delete-icon {
+  font-size: 1.7em;
+  color: #222;
+  margin-left: 8px;
+}
+/* Purchase Tabs Styles */
+.purchase-tabs {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.purchase-tab {
+  background: #d49a9a;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 28px;
+  font-family: Itim, cursive, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.purchase-tab.active,
+.purchase-tab:active {
+  background: #c58989;
+  font-weight: bold;
+}
+/* Toggle Switch Styles (from account-page.html) */
+.switch-label {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 20px;
+}
+.switch-label input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #eee;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.switch-label input:checked + .slider {
+  background-color: #4ade80;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+.switch-label input:checked + .slider:before {
+  transform: translateX(18px);
+}
 .dob-row {
   display: flex;
   flex-direction: row;
