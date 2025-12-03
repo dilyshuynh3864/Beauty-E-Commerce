@@ -7,17 +7,16 @@
         <ol>
           <li><a href="/">Home</a></li>
           <li><a href="/blog-profiles">Blog</a></li>
-          <li aria-current="page"><%= author.name %>'s posts</li>
+          <li aria-current="page">Dung posts</li>
         </ol>
       </nav>
     </div>
 
     <!-- Main Content -->
-    <div class="container">
-      <div class="page-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-          <button class="sidebar-btn search-btn">
+    <div class="page-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <button class="sidebar-btn search-btn">
           <span class="btn-icon">🔍</span>
           Search
         </button>
@@ -29,33 +28,44 @@
 
       <!-- Blog Posts -->
       <main class="blog-content">
-        <% if (posts && posts.length > 0) { %>
-          <% posts.forEach(post => { %>
-            <!-- Blog Post Card -->
-            <a href="/blog-content/<%= post.postId %>">
-              <article class="blog-card">
-                <img src="<%= post.featuredImage %>" alt="<%= post.title %>" class="blog-image" />
-                <div class="blog-info">
-                  <h3 class="blog-title"><%= post.title %></h3>
-                  <div class="blog-meta">
-                    <span class="blog-icon">📅</span>
-                    <span class="blog-date"><%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
-                  </div>
-                  <p class="blog-summary">By <%= post.authorName %></p>
-                </div>
-              </article>
-            </a>
-          <% }); %>
-        <% } else { %>
-          <p>No blog posts available for this author.</p>
-        <% } %>
+        <!-- Blog Post 1 -->
+        <a href="/blog-content">
+            <article class="blog-card">
+          <img src="images/serum.png" alt="Blog post" class="blog-image" />
+          <div class="blog-info">
+            <h3 class="blog-title">
+              Beyond Hydration: New Trends in Body-Care Serums
+            </h3>
+            <div class="blog-meta">
+              <span class="blog-icon">📅</span>
+              <span class="blog-date">November 18, 2025</span>
+            </div>
+            <p class="blog-summary">By Dung Huynh</p>
+          </div>
+        </article>
+        </a>
+
+        <!-- Blog Post 2 -->
+        <article class="blog-card">
+          <img src="images/hair.png" alt="Blog post" class="blog-image" />
+          <div class="blog-info">
+            <h3 class="blog-title">
+              Minimalist Hair Routines for Maximum Shine.
+            </h3>
+            <div class="blog-meta">
+              <span class="blog-icon">📅</span>
+              <span class="blog-date">August 19, 2025</span>
+            </div>
+            <p class="blog-summary">By Dung Huynh</p>
+          </div>
+        </article>
       </main>
-      </div>
     </div>
 
 <!-- Header functions -->
 <script src="/js/header.js"></script>
 <%- include('partials/footer') %>
-  
+    <!-- Enhanced JavaScript -->
+    <script src="script.js"></script>
   </body>
 
