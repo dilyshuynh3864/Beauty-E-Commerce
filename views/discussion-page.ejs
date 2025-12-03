@@ -1,0 +1,124 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/discussion-page.css" />
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs">
+  <div class="breadcrumbs-container">
+    <div class="breadcrumb-nav">
+      <a href="home-page.html" class="breadcrumb-item">
+        <!-- <span class="breadcrumb-icon">🏠</span> -->
+        <span class="breadcrumb-text">Home</span>
+      </a>
+      <span class="breadcrumb-separator">›</span>
+      <a href="discussion-forum-page.html" class="breadcrumb-item">
+        <!-- <span class="breadcrumb-icon">💬</span> -->
+        <span class="breadcrumb-text">Discussion Forum</span>
+      </a>
+      <span class="breadcrumb-separator">›</span>
+      <span class="breadcrumb-item active">
+        <!-- <span class="breadcrumb-icon">📄</span> -->
+        <span class="breadcrumb-text">Post Discussion</span>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<main class="discussion-container">
+  <section class="discussion-post-section">
+    <div class="discussion-post">
+      <div class="post-meta">
+        <span class="user-info">
+          <img src="user-icon.png" alt="User Icon" class="user-icon" />
+          <span class="username">@BeauteDAmies</span> • 8 hr. ago
+        </span>
+        <div class="discussion-actions">
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn add-btn">Add</button>
+          <button class="action-btn delete-btn">Delete</button>
+        </div>
+      </div>
+
+      <h2 class="post-title">
+        Quick question. What is y'all daily skincare routine?
+      </h2>
+      <div>
+        <p class="post-text">
+          Hey everyone! I'm curious to know what your daily skincare routines
+          look like. Do you have specific products you swear by? How do you
+          tackle different skin concerns? Share your tips and tricks!
+        </p>
+      </div>
+
+      <div class="post-actions">
+        <button class="vote-btn">❤️</button>
+        <button class="comment-btn">💬 Reply</button>
+      </div>
+    </div>
+
+    <div class="comments-section-reddit">
+      <h3>Comments</h3>
+
+      <div class="comment-thread">
+        <div class="comment-header">
+          <img src="user-avatar-1.png" alt="User 1 Avatar" class="comment-avatar" />
+          <span class="comment-username">@Dzun_Dzun</span>
+          <span class="comment-time">8 hr. ago</span>
+        </div>
+        <div class="comment-body">
+          <p>
+            I swear by double cleansing! First an oil cleanser to break down
+            sunscreen and makeup, then a gentle foaming cleanser. It made the
+            biggest difference to my blackheads.
+          </p>
+        </div>
+        <div class="comment-actions-reddit">
+          <button class="action-reddit">❤️ Like</button>
+          <button class="action-reddit">💬 Reply</button>
+        </div>
+
+        <div class="comment-reply">
+          <div class="comment-header">
+            <img src="user-avatar-2.png" alt="User 2 Avatar" class="comment-avatar" />
+            <span class="comment-username">@HmH</span>
+            <span class="comment-time">7 hr. ago</span>
+          </div>
+          <div class="comment-body">
+            <p>
+              I agree! Also, don't forget Vitamin C in the morning and Retinol
+              in the evening. Game changers for texture.
+            </p>
+          </div>
+          <div class="comment-actions-reddit">
+            <button class="action-reddit">❤️ Like</button>
+            <button class="action-reddit">💬 Reply</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-thread">
+        <div class="comment-header">
+          <img src="user-avatar-3.png" alt="User 3 Avatar" class="comment-avatar" />
+          <span class="comment-username">@Ellyxinkgai</span>
+          <span class="comment-time">8 hr. ago</span>
+        </div>
+        <div class="comment-body">
+          <p>
+            I just use cleanser and moisturizer, keeping it simple. My skin
+            reacts badly to too many active ingredients.
+          </p>
+        </div>
+        <div class="comment-actions-reddit">
+          <button class="action-reddit">❤️ Like</button>
+          <button class="action-reddit">💬 Reply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+
+<!-- Vote (heart) -->
+<script src="/js/vote.js"></script>
+
+<%- include ('partials/footer') %>
