@@ -37,42 +37,72 @@
         <main class="grid-content">
             <!-- Row 1 -->
             <div class="grid-row">
-              <% authors.slice(0, 2).forEach(author => { %>
-                <!-- Profile Card -->
-                <div class="profile-link category-card <%= author.category %>-card" data-href="/blog-page/<%= author.id %>" role="link" tabindex="0">
+        <!-- Make-up Card -->
+         <!-- <a href="blog-content.html"> -->
+          <div class="profile-link category-card makeup-card" data-href="/blog-page" role="link" tabindex="0">
+            <span class="card-category-label">
+                <span class="category-icon">💄</span>
+                Make-up
+            </span>
+            <img src="images/makeup.png" alt="Makeup" class="card-image">
+            <div class="card-info">
+                <h4 class="card-title">Dung</h4>
+                <p class="card-description">Won top award in makeup at 2 years old</p>
+            </div>
+            <!-- mobile-only view button (appears under the card) -->
+            <a class="profile-view-btn" href="/blog-page">View Dung's Posts</a>
+
+          </div>
+         
+       
+
+                <!-- Skin-care Card -->
+                <div class="category-card skincare-card">
                     <span class="card-category-label">
-                        <span class="category-icon"><%= author.icon %></span>
-                        <%= author.category.charAt(0).toUpperCase() + author.category.slice(1) %>
+                        <span class="category-icon">✨</span>
+                        Skin-care
                     </span>
-                    <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
+                    <img src="images/skincare.png" alt="Skincare" class="card-image">
                     <div class="card-info">
-                        <h4 class="card-title"><%= author.name.split(' ')[2] %></h4>
-                        <p class="card-description"><%= author.description %></p>
+                        <h4 class="card-title">Tu</h4>
+                        <p class="card-description">20+ years of mastery in developing skincare products</p>
                     </div>
-                    <!-- mobile-only view button (appears under the card) -->
-                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ')[2] %>'s Posts</a>
+                  <!-- mobile-only view button for Tu (visible on small screens only) -->
+                  <a class="profile-view-btn" href="/blog-page">View Tu's Posts</a>
                 </div>
-              <% }); %>
             </div>
 
             <!-- Row 2 -->
             <div class="grid-row">
-              <% authors.slice(2, 4).forEach(author => { %>
-                <!-- Profile Card -->
-                <div class="profile-link category-card <%= author.category %>-card" data-href="/blog-page/<%= author.id %>" role="link" tabindex="0">
+                <!-- Body-care Card -->
+                <div class="category-card bodycare-card">
                     <span class="card-category-label">
-                        <span class="category-icon"><%= author.icon %></span>
-                        <%= author.category.charAt(0).toUpperCase() + author.category.slice(1) %>
+                        <span class="category-icon">🧴</span>
+                        Body-care
                     </span>
-                    <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
+                    <img src="images/bodycare.png" alt="Body care" class="card-image">
                     <div class="card-info">
-                        <h4 class="card-title"><%= author.name.split(' ')[2] %></h4>
-                        <p class="card-description"><%= author.description %></p>
+                        <h4 class="card-title">Hanh</h4>
+                        <p class="card-description">Bodycare research background. 20 years of experience</p>
                     </div>
-                    <!-- mobile-only view button (appears under the card) -->
-                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ')[2] %>'s Posts</a>
+    <!-- mobile-only view button for Hanh (visible on small screens only) -->
+    <a class="profile-view-btn" href="/blog-page">View Hanh's Posts</a>
                 </div>
-              <% }); %>
+
+                <!-- Hair-care Card -->
+                <div class="category-card haircare-card">
+                    <span class="card-category-label">
+                        <span class="category-icon">💇</span>
+                        Hair-care
+                    </span>
+                    <img src="images/haircare.png" alt="Hair care" class="card-image">
+                    <div class="card-info">
+                        <h4 class="card-title">Elly</h4>
+                        <p class="card-description">It can help you transform your hair from dry to silky long hair</p>
+                    </div>
+    <!-- mobile-only view button for Elly (visible on small screens only) -->
+    <a class="profile-view-btn" href="/blog-page">View Elly's Posts</a>
+                </div>
             </div>
         </main>
     </div>
@@ -81,10 +111,8 @@
 <script src="/js/header.js"></script>
 <%- include('partials/footer') %>
 
-<script src="/js/blog-profiles.js"></script>
-
     <!-- Enhanced JavaScript -->
-    <!-- <script>
+    <script>
       // Make profile cards clickable on desktop only (viewport > 480px)
       (function () {
         function activateProfileLinks() {
@@ -114,7 +142,7 @@
           t = setTimeout(activateProfileLinks, 150);
         });
       })();
-    </script> -->
-   
+    </script>
+    <script src="script.js"></script>
   </body>
 
