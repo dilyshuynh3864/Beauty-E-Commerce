@@ -6,62 +6,49 @@
 <link rel="stylesheet" href="/css/filter.css" />
 
 <!-- Breadcrumbs -->
-<nav class="breadcrumbs">
-  <div class="breadcrumbs-container">
-    <div class="breadcrumb-nav">
-      <a href="home-page.html" class="breadcrumb-item">
-        <!-- <span class="breadcrumb-icon">🏠</span> -->
-        <span class="breadcrumb-text">Home</span>
-      </a>
-      <span class="breadcrumb-separator">›</span>
-      <span class="breadcrumb-item active">
-        <!-- <span class="breadcrumb-icon">💬</span> -->
-        <span class="breadcrumb-text">Discussion Forum</span>
-      </span>
-    </div>
-  </div>
-</nav>
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Discussion Forum', url: null }
+  ]
+}) %>
 
 <main class="discussion-container">
-  <aside class="left-sidebar">
-    <div class="filter-section">
-      <button class="side-btn filter-btn" id="filterToggle">
-        <span>▼</span> Filtered By
-      </button>
-    </div>
-    <% } else if (locals.posts && posts.length > 0) { %>
-    <!-- Posts Loop -->
-    <% posts.forEach((post, index) => { %>
-    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>" data-created-date="<%= post.createdAt %>">
-
-      <div class="post-meta" onclick="event.stopPropagation();">
-        <div class="post-header">
-          <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
-            <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
-            <%= post.formattedDate || 'Unknown date' %>
-          </span>
-        </div>
-
-        <div class="post-meta-right">
-          <%
-            // Safely handle category with fallback
-            const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
-            const categorySlug = category.slug || 'general';
-            const categoryName = category.name || 'General';
-            const categoryIcon = category.icon || '💬';
-          %>
-          <span class="post-category <%= categorySlug %>">
-            <%= categoryIcon %> <%= categoryName %>
-          </span>
-
-          <% if (locals.user && locals.user.userId === post.userId) { %>
-          <div class="discussion-actions">
-            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
-          </div>
-          <% } %>
-        </div>
-      </div>
+  <%- include('partials/filter-dropdown.ejs', {
+    filterConfig: {
+      categories: [
+        {
+          title: 'Sort by Date',
+          name: 'dateFilter',
+          type: 'radio',
+          options: [
+            { text: 'Newest', value: 'recent' },
+            { text: 'Oldest', value: 'oldest' }
+          ]
+        },
+        {
+          title: 'Post Type',
+          name: 'postType',
+          type: 'checkbox',
+          options: [
+            { text: 'Questions', value: 'question', checked: false },
+            { text: 'Reviews', value: 'review', checked: false },
+            { text: 'Tips & Tricks', value: 'tips', checked: false }
+          ]
+        },
+        {
+          title: 'Category',
+          name: 'category',
+          type: 'checkbox',
+          options: [
+            { text: 'Skincare', value: 'skincare', checked: false },
+            { text: 'Makeup', value: 'makeup', checked: false },
+            { text: 'Hair Care', value: 'haircare', checked: false },
+            { text: 'Body Care', value: 'bodycare', checked: false }
+          ]
+        }
+      ]
+    }
+  }) %>
 
   <section class="discussion-post-section">
     <div class="discussion-post">
@@ -104,7 +91,6 @@
     </div>
     <% }); %>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -138,7 +124,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -173,7 +158,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -209,17 +193,7 @@
     </div>
     <% } %>
 
-    <% } else { %>
-    <!-- Empty State -->
-    <div class="empty-state">
-      <div class="empty-icon">💭</div>
-      <h3>No Posts Found</h3>
-      <p>No discussions available at the moment.</p>
-      <button class="btn-primary" onclick="location.reload()">
-        🔄 Refresh
-      </button>
-    </div>
-    <% } %>
+  
   </section>
 </main>
 

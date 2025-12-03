@@ -1,8 +1,13 @@
 <%- include ('partials/head') %>
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/discussion-page.css" />
-<link rel="stylesheet" href="/css/discussion-post.css" />
-<link rel="stylesheet" href="/css/vote.css" />
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Discussion Forum', url: '/discussion-forum' },
+    { text: 'Post Discussion', url: null}
+  ]
+}) %>
 
 <!-- Dynamic Breadcrumbs -->
 <%- include('partials/breadcrumbs', {

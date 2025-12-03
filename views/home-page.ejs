@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 
-<%- include ('partials/head')
-%> <%- include ('partials/nav') %>
-=======
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
 
 <main class="home-container">
@@ -38,22 +34,45 @@
     </div>
   </section>
 
-  <aside class="left-sidebar">
-    <button class="side-btn filter-btn"><span>▼</span> Filtered By</button>
-  </aside>
+  <!-- Filter -->
+  <%- include('partials/filter-dropdown', {
+    filterConfig: {
+      categories: [
+        {
+          title: 'Collections',
+          name: 'collection',
+          type: 'radio',
+          options: [
+            { text: 'Best Sellers', value: 'bestsellers' },
+            { text: 'New Arrivals', value: 'new' },
+            { text: 'Limited Edition', value: 'limited' }
+          ]
+        },
+        {
+          title: 'Sort by Price',
+          name: 'priceSort',
+          type: 'radio',
+          options: [
+            { text: 'Low to High', value: 'price_asc' },
+            { text: 'High to Low', value: 'price_desc' }
+          ]
+        }
+      ]
+    }
+  }) %>
 
   <section class="featured-products-section">
     <h2 class="section-title">Beauté d'Amies's Recommendation</h2>
     <div class="products-grid">
       <div class="product-card">
-        <img src="./images/bee soap.png" alt="Bee Wax Soap" class="product-image" />
+        <img src="/images/bee soap.png" alt="Bee Wax Soap" class="product-image" />
         <h3>Bee Wax Soap</h3>
         <div class="product-rating">★★★★★</div>
         <span class="product-price">$40</span>
         <button class="add-to-cart-btn">Add to Cart</button>
       </div>
       <div class="product-card">
-        <img src="./images/perfume.jpg" alt="Perfume" class="product-image" />
+        <img src="/images/perfume.jpg" alt="Perfume" class="product-image" />
         <h3>Perfume</h3>
         <div class="product-rating">★★★★☆</div>
         <span class="product-price">$40</span>

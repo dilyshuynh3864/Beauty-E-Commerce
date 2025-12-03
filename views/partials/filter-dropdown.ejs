@@ -1,97 +1,50 @@
 <link rel="stylesheet" href="/css/filter.css" />
 
 <aside class="left-sidebar">
-  <!-- Forum Search Bar -->
-  <div class="forum-search-container">
-    <div class="forum-search-wrapper">
-      <input type="text" id="forumSearchInput" class="forum-search-input" placeholder="Search discussions..." aria-label="Search forum posts" />
-      <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search">✕</button>
-      <button class="search-icon-btn" id="searchBtn" aria-label="Search">🔍</button>
-    </div>
-    <div class="search-results-info" id="searchResultsInfo">
-      <span class="search-results-text">
-        <span id="searchResultsCount">0</span> results for "<span class="search-term" id="searchTerm"></span>"
-      </span>
-      <button class="clear-search-btn" id="clearSearchBtn">Clear Search</button>
-    </div>
-  </div>
-
-  <!-- Add New Post Button -->
-  <div class="add-post-button-container">
-    <button class="add-new-post-btn" id="addNewPostBtn" title="Create a new discussion post">
-      ➕ Add New Post
-    </button>
-  </div>
-
   <div class="filter-section">
-    <div class="filter-dropdown static-filter active" id="filterDropdown">
+    <button class="side-btn filter-btn" id="filterToggle">
+      <span>▼</span> Filtered By
+    </button>
+
+    <div class="filter-dropdown" id="filterDropdown">
       <% if (filterConfig && filterConfig.categories) { %>
       <% filterConfig.categories.forEach((category) => { %>
       <div class="filter-category">
         <h4><%= category.title %></h4>
         <div class="filter-options">
-          <% if (category.type === 'user-search') { %>
-          <!-- User Filter with Search -->
           <% category.options.forEach((option, index) => { %>
           <label class="filter-option">
-            <div class="input-container">
-              <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %> data-username="<%= option.currentUser || '' %>">
-              <span class="checkmark"></span>
-            </div>
-            <span class="option-text"><%= option.text %></span>
-          </label>
-          <% }); %>
-
-          <!-- Username Search Input -->
-          <div class="user-search-container">
-            <input type="text" id="usernameSearchInput" class="user-search-input" placeholder="Search by username..." aria-label="Search posts by username" />
-            <button class="user-search-btn" id="userSearchBtn" title="Search user posts">
-              🔍
-            </button>
-            <button class="user-search-clear" id="userSearchClear" title="Clear user search" style="display: none;">
-              ✕
-            </button>
-          </div>
-          <div class="user-search-results" id="userSearchResults" style="display: none;">
-            <span class="user-search-text">
-              Showing posts by: <strong id="selectedUsername"></strong>
-            </span>
-            <button class="clear-user-filter-btn" id="clearUserFilter">Clear</button>
-          </div>
-          <% } else { %>
-          <!-- Regular filter options -->
-          <% category.options.forEach((option, index) => { %>
-          <label class="filter-option">
-            <div class="input-container">
-              <% if (category.type === 'radio') { %>
-              <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %>>
-              <span class="checkmark"></span>
-              <% } else if (category.type === 'checkbox') { %>
-              <input type="checkbox" name="<%= category.name %>" value="<%= option.value %>" <%= option.checked ? 'checked' : '' %>>
-              <span class="checkmark"></span>
-              <% } else if (category.type === 'range') { %>
-              <input type="range" name="<%= category.name %>" min="<%= option.min %>" max="<%= option.max %>" value="<%= option.value %>" step="<%= option.step || 1 %>">
-              <span class="range-value">$<%= option.value %></span>
-              <% } else if (category.type === 'select') { %>
-              <select name="<%= category.name %>">
-                <% option.choices.forEach((choice) => { %>
-                <option value="<%= choice.value %>" <%= choice.selected ? 'selected' : '' %>>
-                  <%= choice.text %>
-                </option>
-                <% }); %>
-              </select>
-              <% } %>
-            </div>
+            <% if (category.type === 'radio') { %>
+            <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %>>
+            <% } else if (category.type === 'checkbox') { %>
+            <input type="checkbox" name="<%= category.name %>" value="<%= option.value %>" <%= option.checked ? 'checked' : '' %>>
+            <% } else if (category.type === 'range') { %>
+            <input type="range" name="<%= category.name %>" min="<%= option.min %>" max="<%= option.max %>" value="<%= option.value %>" step="<%= option.step || 1 %>">
+            <span class="range-value">$<%= option.value %></span>
+            <% } else if (category.type === 'select') { %>
+            <select name="<%= category.name %>">
+              <% option.choices.forEach((choice) => { %>
+              <option value="<%= choice.value %>" <%= choice.selected ? 'selected' : '' %>>
+                <%= choice.text %>
+              </option>
+              <% }); %>
+            </select>
+            <% } %>
             <% if (category.type !== 'range' && category.type !== 'select') { %>
-            <span class="option-text"><%= option.text %></span>
+            <span class="checkmark"></span>
+            <%= option.text %>
             <% } %>
           </label>
           <% }); %>
-          <% } %>
         </div>
       </div>
       <% }); %>
       <% } %>
+
+      <div class="filter-actions">
+        <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
+        <button class="clear-filter-btn" id="clearFilter">Clear All</button>
+      </div>
     </div>
   </div>
 </aside>
