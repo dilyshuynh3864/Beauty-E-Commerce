@@ -42,6 +42,10 @@ app.get("/account", (req, res) => {
   res.render("account-page"); // renders views/account-page.ejs
 });
 
+app.get("/purchase", (req, res) => {
+  res.render("purchase-page"); // renders views/purchase-page.ejs
+});
+
 // 4. Start the server and listen on port 3000
 app.listen(3000, () => {
   console.log("Server is running on http://localhost:3000");
