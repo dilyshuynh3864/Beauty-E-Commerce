@@ -1,0 +1,121 @@
+
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+
+<link rel="stylesheet" href="/css/cart-page.css" />
+
+<div class="container">
+        <div class="cart-items">
+            <div class="filter-section">
+                <button class="select-all-btn" id="selectAllBtn">Select All</button>
+
+                <div class="filter-options" id="filterOptions"></div>
+            </div>
+
+            <!-- Cart Container -->
+            <div class="cart-container">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <div class="cart-item-top">
+                        <input type="checkbox" class="checkbox" checked>
+                        <img src="./images/bee soap.png" alt="Bee Wax Soap" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-info">
+                            <label>Product's Name</label>
+                            <div class="item-name">Bee Wax Soap</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="item-quantity">
+                                <label>Quantity</label>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                            </div>
+                            <div class="item-price">
+                                <label>Price</label>
+                                <div class="item-price-value">$40</div>
+                            </div>
+                            <span class="delete-label"></span>
+                            <button class="delete-btn">🗑</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <div class="cart-item-top">
+                        <input type="checkbox" class="checkbox" checked>
+                        <img src="./images/set.png" alt="Holiday's gift set" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-info">
+                            <label>Product's Name</label>
+                            <div class="item-name">Holiday's Gift Set</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="item-quantity">
+                                <label>Quantity</label>
+                                <input type="number" class="quantity-input" value="10" min="1">
+                            </div>
+                            <div class="item-price">
+                                <label>Price</label>
+                                <div class="item-price-value">$2000</div>
+                            </div>
+                            <span class="delete-label"></span>
+                            <button class="delete-btn">🗑</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt -->
+        <div class="receipt">
+            <div class="receipt-header">Receipt</div>
+            <button class="close-btn">✕</button>
+
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <img src="./images/bee soap.png"
+                                alt="Soap" class="receipt-item-image">
+                            <p class="receipt-product-name">Bee Wax Soap</p>
+                        </td>
+                        <td>1</td>
+                        <td>$40</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <img src="./images/set.png"
+                                alt="Gift Set" class="receipt-item-image">
+                            <p class="receipt-product-name">Holiday's Gift Set</p>
+                        </td>
+                        <td>10</td>
+                        <td>$2000</td>
+                    </tr>
+
+                    <tr class="receipt-total-row">
+                        <td>Total</td>
+                        <td>11</td>
+                        <td>$2040</td>
+                    </tr>
+                </tbody>
+            </table>
+                <button class="confirm-btn">Confirm</button>
+        </div>
+    </div>
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+
+<%- include('partials/footer') %>
+
+
+
+          
