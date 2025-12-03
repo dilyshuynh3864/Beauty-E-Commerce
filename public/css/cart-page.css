@@ -126,7 +126,7 @@ header {
 
 .menu-list a {
     display: block;
-    padding: 12px 20px;
+    padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 20px);
     color: #333;
     text-decoration: none;
     font-weight: bold;
@@ -163,8 +163,13 @@ header {
     align-items: flex-end;
 }
 
-.select-all-btn {
-    background: var(--hd-color);
+.filter-buttons {
+    display: flex;
+    gap: clamp(10px, 2vw, 15px);
+    align-items: center;
+}
+
+.select-all-btn, .delete-all-btn {
     border: none;
     padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 20px);
     border-radius: clamp(6px, 1.5vw, 8px);
@@ -177,13 +182,28 @@ header {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+.select-all-btn {
+    background: var(--hd-color);
+}
+
+.delete-all-btn {
+    background: #ff6b6b;
+    color: white;
+}
+
 .select-all-btn:hover {
     background: #c99999;
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
-.select-all-btn:active {
+.delete-all-btn:hover {
+    background: #ff5252;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.select-all-btn:active, .delete-all-btn:active {
     transform: translateY(0);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
@@ -192,7 +212,7 @@ header {
     background: var(--contentbg-color);
     border: 2px solid var(--hd-color);
     border-radius: 8px;
-    padding: 20px;
+    padding: clamp(15px, 3vw, 20px);
     display: none;
 }
 
@@ -406,7 +426,7 @@ header {
 
 .receipt-table th, .receipt-table td {
     border: 2px solid var(--hd-color);
-    padding: 15px;
+    padding: clamp(10px, 2.5vw, 15px);
     text-align: center;
 }
 
@@ -473,7 +493,7 @@ header {
     background: #c97070;
     color: white;
     border: none;
-    padding: 12px;
+    padding: clamp(8px, 2vw, 12px);
     border-radius: 8px;
     font-size: 16px;
     cursor: pointer;
@@ -518,7 +538,7 @@ header {
     /* ----- Header ----- */
     header > div.container {
         flex-direction: row;
-        padding: 10px 20px;
+        padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
         gap: 10px;
         justify-content: space-between;
         align-items: center;
@@ -550,7 +570,7 @@ header {
 
     .search-box {
         width: 100px;
-        padding: 6px 12px;
+        padding: clamp(4px, 1.5vw, 6px) clamp(8px, 2vw, 12px);
         border-radius: 20px;
     }
 
@@ -573,8 +593,8 @@ header {
     /* ----- Container & Layout ----- */
     .container {
         flex-direction: column;
-        padding: 15px;
-        gap: 20px;
+        padding: clamp(10px, 2.5vw, 15px);
+        gap: clamp(15px, 3vw, 20px);
         max-width: 100%;
     }
 
@@ -582,13 +602,17 @@ header {
     .filter-section {
         margin-bottom: 20px;
     }
+    
+    .filter-buttons {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
 
-    .select-all-btn {
-        width: clamp(120px, 25vw, 160px);
+    .select-all-btn, .delete-all-btn {
+        width: 100%;
+        max-width: 200px;
         padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 20px);
-        background: var(--hd-color);
-        color: #333;
-        border: 2px solid var(--hd-color);
         border-radius: clamp(6px, 1.5vw, 8px);
         font-size: clamp(13px, 2.8vw, 16px);
         font-weight: bold;
@@ -598,6 +622,18 @@ header {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+    }
+    
+    .select-all-btn {
+        background: var(--hd-color);
+        color: #333;
+        border: 2px solid var(--hd-color);
+    }
+    
+    .delete-all-btn {
+        background: #ff6b6b;
+        color: white;
+        border: 2px solid #ff6b6b;
     }
 
     .select-all-btn:hover {
@@ -615,7 +651,7 @@ header {
 
     .cart-item {
         background: var(--contentbg-color);
-        padding: 15px;
+        padding: clamp(10px, 2.5vw, 15px);
         border: 2px solid var(--hd-color);
         border-radius: 12px;
         display: grid;
@@ -719,7 +755,7 @@ header {
 
     .quantity-input {
         width: clamp(35px, 8vw, 50px);
-        padding: 6px 4px;
+        padding: clamp(4px, 1vw, 6px) clamp(3px, 0.8vw, 4px);
         border: 2px solid var(--hd-color);
         border-radius: 6px;
         text-align: center;
@@ -790,7 +826,7 @@ header {
     .receipt {
         width: 100%;
         background: var(--contentbg-color);
-        padding: 20px;
+        padding: clamp(15px, 3vw, 20px);
         border: 2px solid var(--hd-color);
         border-radius: 12px;
         margin-top: 20px;
@@ -817,7 +853,7 @@ header {
 
     .receipt-table th,
     .receipt-table td {
-        padding: 12px 8px;
+        padding: clamp(8px, 2vw, 12px) clamp(6px, 1.5vw, 8px);
         border: 2px solid var(--hd-color);
         text-align: center;
         font-size: 14px;

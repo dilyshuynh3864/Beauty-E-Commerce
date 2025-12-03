@@ -47,7 +47,10 @@
     <div class="container">
         <div class="cart-items">
             <div class="filter-section">
-                <button class="select-all-btn" id="selectAllBtn">Select All</button>
+                <div class="filter-buttons">
+                    <button class="select-all-btn" id="selectAllBtn">Select All</button>
+                    <button class="delete-all-btn" id="deleteAllBtn">Delete All</button>
+                </div>
 
                 <div class="filter-options" id="filterOptions"></div>
             </div>
@@ -220,6 +223,39 @@
             
             // Update receipt after changing checkbox states
             updateReceipt();
+        });
+
+        // Delete All button functionality
+        const deleteAllBtn = document.getElementById('deleteAllBtn');
+        deleteAllBtn.addEventListener('click', () => {
+            const checkedItems = document.querySelectorAll('.cart-item .checkbox:checked');
+            
+            // Show confirmation dialog
+            const confirmed = confirm(`Are you sure you want to delete ${checkedItems.length} selected item(s) from your cart?`);
+            
+            if (confirmed) {
+                // Get the indices of checked items before deletion
+                const checkedIndices = [];
+                checkedItems.forEach(checkbox => {
+                    const cartItem = checkbox.closest('.cart-item');
+                    const index = Array.from(document.querySelectorAll('.cart-item')).indexOf(cartItem);
+                    checkedIndices.push(index);
+                });
+                
+                // Sort indices in descending order to avoid index shifting issues
+                checkedIndices.sort((a, b) => b - a);
+                
+                // Delete items by index
+                checkedIndices.forEach(index => {
+                    deleteItem(index);
+                });
+                
+                // Reset select all button if no items remain
+                const remainingItems = document.querySelectorAll('.cart-item');
+                if (remainingItems.length === 0) {
+                    selectAllBtn.textContent = 'Select All';
+                }
+            }
         });
 
         // Update receipt when quantity changes or checkbox state changes
