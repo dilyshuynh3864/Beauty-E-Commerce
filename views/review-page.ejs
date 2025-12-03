@@ -1,0 +1,66 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+
+<main class="review-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h2>Product Reviews</h2>
+      <p>
+        Read and share your experiences with our products. Your feedback helps
+        others make informed choices!
+      </p>
+    </div>
+  </section>
+
+  <section class="review-list-section">
+    <h2 class="section-title">Latest Reviews</h2>
+    <div class="review-grid">
+      <!-- Example review card -->
+      <div class="review-card">
+        <h3>Bee Wax Soap</h3>
+        <div class="review-rating">★★★★★</div>
+        <p class="review-text">
+          Amazing soap! My skin feels so soft and refreshed.
+        </p>
+        <span class="review-author">by Alice</span>
+      </div>
+      <div class="review-card">
+        <h3>Perfume</h3>
+        <div class="review-rating">★★★★☆</div>
+        <p class="review-text">Lovely scent, lasts all day!</p>
+        <span class="review-author">by Bob</span>
+      </div>
+      <div class="review-card">
+        <h3>Hydration Cream</h3>
+        <div class="review-rating">★★★★★</div>
+        <p class="review-text">Perfect for dry skin, highly recommend.</p>
+        <span class="review-author">by Carol</span>
+      </div>
+      <div class="review-card">
+        <h3>Detox Mask</h3>
+        <div class="review-rating">★★★★☆</div>
+        <p class="review-text">Great results after just one use.</p>
+        <span class="review-author">by Dave</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="submit-review-section">
+    <h2 class="section-title">Submit Your Review</h2>
+    <form class="review-form">
+      <input type="text" name="product" placeholder="Product Name" required />
+      <input type="text" name="author" placeholder="Your Name" required />
+      <textarea name="review" placeholder="Your Review" required></textarea>
+      <select name="rating" required>
+        <option value="">Rating</option>
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="1">★☆☆☆☆</option>
+      </select>
+      <button type="submit">Submit Review</button>
+    </form>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
