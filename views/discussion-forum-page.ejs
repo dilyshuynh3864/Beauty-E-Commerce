@@ -1,11 +1,13 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/discussion-page.css" />
+
 <main class="discussion-container">
   <aside class="left-sidebar">
     <div class="filter-section">
       <button class="side-btn filter-btn" id="filterToggle">
         <span>▼</span> Filtered By
       </button>
-      
+
       <div class="filter-dropdown" id="filterDropdown">
         <div class="filter-category">
           <h4>Sort by Date</h4>
@@ -22,7 +24,7 @@
             </label>
           </div>
         </div>
-        
+
         <div class="filter-actions">
           <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
           <button class="clear-filter-btn" id="clearFilter">Clear All</button>
@@ -31,145 +33,157 @@
     </div>
   </aside>
 
-    <section class="discussion-post-section">
-<div class="discussion-post">
-    <div class="post-meta">
+  <section class="discussion-post-section">
+    <div class="discussion-post">
+      <div class="post-meta">
         <div class="post-header">
-            <span class="user-info">
-                <img src="user-icon.png" alt="User Icon" class="user-icon" />
-                <span class="username">@BeauteDAmies</span> • 8 hr. ago
-                </span>
+          <span class="user-info">
+            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <span class="username">@BeauteDAmies</span> • 8 hr. ago
+          </span>
         </div>
         <div class="discussion-actions">
-            <button class="action-btn edit-btn">Edit</button>
-            <button class="action-btn add-btn">Add</button>
-            <button class="action-btn delete-btn">Delete</button>
-          </div>
-          </div>
-          <h2 class="post-title">
-            Quick question. What is y'all daily skincare routine?
-          </h2>
-          <div>
-            <p class="post-text">
-              Hey everyone! I'm curious to know what your daily skincare
-              routines look like. Do you have specific products you swear by?
-              How do you tackle different skin concerns? Share your tips and
-              tricks!
-            </p>
-          </div>
-
-          <div class="post-actions">
-            <button class="vote-btn">❤️</button>
-            <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
-          </div>
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn add-btn">Add</button>
+          <button class="action-btn delete-btn">Delete</button>
         </div>
-        
-</div>
-<div class="discussion-post">
-    <div class="post-meta">
+      </div>
+      <h2 class="post-title">
+        Quick question. What is y'all daily skincare routine?
+      </h2>
+      <div>
+        <p class="post-text">
+          Hey everyone! I'm curious to know what your daily skincare
+          routines look like. Do you have specific products you swear by?
+          How do you tackle different skin concerns? Share your tips and
+          tricks!
+        </p>
+      </div>
+
+      <div class="post-actions">
+        <button class="vote-btn">❤️</button>
+        <button class="comment-btn" onclick="window.location.href='/discussion-page'">💬 Reply</button>
+      </div>
+    </div>
+
+    </div>
+    <div class="discussion-post">
+      <div class="post-meta">
         <div class="post-header">
-            <span class="user-info">
-                <img src="user-icon.png" alt="User Icon" class="user-icon" />
-                <span class="username">@ThenDzun</span> • 18/11/2025
-                </span>
+          <span class="user-info">
+            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <span class="username">@ThenDzun</span> • 18/11/2025
+          </span>
         </div>
         <div class="discussion-actions">
-            <button class="action-btn edit-btn">Edit</button>
-            <button class="action-btn add-btn">Add</button>
-            <button class="action-btn delete-btn">Delete</button>
-          </div>
-          </div>
-          <h2 class="post-title">
-            Simple smokey eye for a rainy Friday night?
-          </h2>
-          <div>
-            <p class="post-text">
-                Hey beauties! With the weekend approaching and the rain
-                pouring outside, I'm in the mood for a cozy night in. I'm
-                thinking of doing a simple smokey eye look to match the vibe.
-                Any recommendations on shades or products that would work well
-                for a rainy Friday night? Let's get creative together!
-            </p>
-          </div>
-
-          <div class="post-actions">
-            <button class="vote-btn">❤️</button>
-            <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
-          </div>
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn add-btn">Add</button>
+          <button class="action-btn delete-btn">Delete</button>
         </div>
-        
-</div>
-<div class="discussion-post">
-    <div class="post-meta">
+      </div>
+      <h2 class="post-title">
+        Simple smokey eye for a rainy Friday night?
+      </h2>
+      <div>
+        <p class="post-text">
+          Hey beauties! With the weekend approaching and the rain
+          pouring outside, I'm in the mood for a cozy night in. I'm
+          thinking of doing a simple smokey eye look to match the vibe.
+          Any recommendations on shades or products that would work well
+          for a rainy Friday night? Let's get creative together!
+        </p>
+      </div>
+
+      <div class="post-actions">
+        <button class="vote-btn">❤️</button>
+        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
+      </div>
+    </div>
+
+    </div>
+    <div class="discussion-post">
+      <div class="post-meta">
         <div class="post-header">
-            <span class="user-info">
-                <img src="user-icon.png" alt="User Icon" class="user-icon" />
-                <span class="username">@hmhminust</span> • 16/11/2025
-                </span>
+          <span class="user-info">
+            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <span class="username">@hmhminust</span> • 16/11/2025
+          </span>
         </div>
         <div class="discussion-actions">
-            <button class="action-btn edit-btn">Edit</button>
-            <button class="action-btn add-btn">Add</button>
-            <button class="action-btn delete-btn">Delete</button>
-          </div>
-          </div>
-          <h2 class="post-title">
-            Looking for an affordable, non-pilling, mineral sunscreen for oily skin!
-          </h2>
-          <div>
-            <p class="post-text">
-                Hi skincare enthusiasts! I'm on the hunt for a mineral
-                sunscreen that won't break the bank and is perfect for my oily
-                skin. I've tried a few in the past, but they tend to pill up
-                throughout the day, which is super frustrating. If anyone has
-                recommendations for affordable, non-pilling mineral sunscreens,
-                please share! Your help would be greatly appreciated.
-            </p>
-          </div>
-
-          <div class="post-actions">
-            <button class="vote-btn">❤️</button>
-            <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
-          </div>
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn add-btn">Add</button>
+          <button class="action-btn delete-btn">Delete</button>
         </div>
-        
-</div>
-<div class="discussion-post">
-    <div class="post-meta">
+      </div>
+      <h2 class="post-title">
+        Looking for an affordable, non-pilling, mineral sunscreen for oily skin!
+      </h2>
+      <div>
+        <p class="post-text">
+          Hi skincare enthusiasts! I'm on the hunt for a mineral
+          sunscreen that won't break the bank and is perfect for my oily
+          skin. I've tried a few in the past, but they tend to pill up
+          throughout the day, which is super frustrating. If anyone has
+          recommendations for affordable, non-pilling mineral sunscreens,
+          please share! Your help would be greatly appreciated.
+        </p>
+      </div>
+
+      <div class="post-actions">
+        <button class="vote-btn">❤️</button>
+        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
+      </div>
+    </div>
+
+    </div>
+    <div class="discussion-post">
+      <div class="post-meta">
         <div class="post-header">
-            <span class="user-info">
-                <img src="user-icon.png" alt="User Icon" class="user-icon" />
-                <span class="username">@Ellyxinkgaihihi</span> • 16/11/2025
-                </span>
+          <span class="user-info">
+            <img src="user-icon.png" alt="User Icon" class="user-icon" />
+            <span class="username">@Ellyxinkgaihihi</span> • 16/11/2025
+          </span>
         </div>
         <div class="discussion-actions">
-            <button class="action-btn edit-btn">Edit</button>
-            <button class="action-btn add-btn">Add</button>
-            <button class="action-btn delete-btn">Delete</button>
-          </div>
-          </div>
-          <h2 class="post-title">
-            Is it okay to use Vitamin C serum in the same routine as my AHA exfoliant?
-          </h2>
-          <div>
-            <p class="post-text">
-                Hey skincare lovers! I've been using an AHA exfoliant in my
-                routine for a while now, and I'm considering adding a Vitamin C
-                serum to boost my skin's radiance. However, I'm a bit unsure if
-                it's safe to use both products in the same routine without
-                causing irritation. Has anyone tried this combination before?
-                I'd love to hear your experiences and any tips you might have!
-            </p>
-          </div>
-
-          <div class="post-actions">
-            <button class="vote-btn">❤️</button>
-            <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
-          </div>
+          <button class="action-btn edit-btn">Edit</button>
+          <button class="action-btn add-btn">Add</button>
+          <button class="action-btn delete-btn">Delete</button>
         </div>
-        
-</div>
-</section>
+      </div>
+      <h2 class="post-title">
+        Is it okay to use Vitamin C serum in the same routine as my AHA exfoliant?
+      </h2>
+      <div>
+        <p class="post-text">
+          Hey skincare lovers! I've been using an AHA exfoliant in my
+          routine for a while now, and I'm considering adding a Vitamin C
+          serum to boost my skin's radiance. However, I'm a bit unsure if
+          it's safe to use both products in the same routine without
+          causing irritation. Has anyone tried this combination before?
+          I'd love to hear your experiences and any tips you might have!
+        </p>
+      </div>
+
+      <div class="post-actions">
+        <button class="vote-btn">❤️</button>
+        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
+      </div>
+    </div>
+
+    </div>
+  </section>
 </main>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+
+<!-- Filter -->
+<script src="/js/discussion-forum-filter.js"></script>
+
+<!-- Vote (heart) -->
+<script src="/js/vote.js"></script>
+
+<!-- Vote (heart) -->
+<script src="/js/post.js"></script>
 
 <%- include ('partials/footer') %>

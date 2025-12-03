@@ -16,7 +16,7 @@ body {
 header {
   background-color: var(--hd-color);
 
-  > div {
+  >div {
     display: flex;
     justify-content: space-between;
     align-items: center;
