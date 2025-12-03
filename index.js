@@ -34,8 +34,16 @@ app.get("/login", (req, res) => {
   res.render("login-page"); // renders views/login-page.ejs
 });
 
-app.get("/blog", (req, res) => {
+app.get("/blog-profiles", (req, res) => {
   res.render("blog-profiles"); // renders views/blog-profiles.ejs
+});
+
+app.get("/blog-page", (req, res) => {
+  res.render("blog-page"); // renders views/blog-page.ejs
+});
+
+app.get("/blog-content", (req, res) => {
+  res.render("blog-content"); // renders views/blog-content.ejs
 });
 
 app.get("/account", (req, res) => {
