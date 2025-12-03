@@ -5,12 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Account - Beauté d'Amies</title>
     <link
-      href="https://fonts.googleapis.com/css?family=Itim|Dancing+Script&display=swap"
-      rel="stylesheet"
-    />
-    <link href="loginpage.css" rel="stylesheet" />
-    <link href="account-page.css" rel="stylesheet" />
-  </head>
+    <link href="public/css/account-page.css" rel="stylesheet" />
     <header>
         <div class="container">
             <div class="logo-section">
@@ -75,11 +70,11 @@
           </button>
         </aside>
         <section class="main-panel">
-          <div id="profile-panel" style="display: block">
-            <h2 style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div id="profile-panel" class="active-panel">
+            <h2 class="profile-header">
               My Profile
             </h2>
-            <button id="edit-profile-btn" class="edit-btn" type="button" style="margin-bottom: 18px;">Edit</button>
+            <button id="edit-profile-btn" class="edit-btn" type="button">Edit</button>
             </h2>
             <div class="form-row">
               <label>Username</label>
@@ -178,7 +173,7 @@
             </script>
           </div>
           <!-- BANK PANEL -->
-          <div id="bank-panel" style="display: none">
+          <div id="bank-panel" class="hidden-panel">
             <h2>Banks & Cards</h2>
             <button class="add-btn">+ Add card</button>
             <div class="form-row">
@@ -205,7 +200,7 @@
             </div>
           </div>
           <!-- ADDRESS PANEL -->
-          <div id="address-panel" style="display: none">
+          <div id="address-panel" class="hidden-panel">
             <h2>Addresses</h2>
             <button class="add-btn">+ Add address</button>
             <div class="form-row">
@@ -215,7 +210,7 @@
             </div>
           </div>
           <!-- PERSONAL INFO PANEL -->
-          <div id="personal-panel" style="display: none">
+          <div id="personal-panel" class="hidden-panel">
             <h2>Personal Information</h2>
             <div class="form-row">
               <label>Name:</label>
@@ -235,7 +230,7 @@
             </div>
           </div>
           <!-- PASSWORD PANEL -->
-          <div id="password-panel" style="display: none">
+          <div id="password-panel" class="hidden-panel">
             <h2>Change Password</h2>
             <div class="form-row">
               <label>Your password:</label>
@@ -252,80 +247,39 @@
             <button class="add-btn">Update password</button>
           </div>
           <!-- PRIVACY PANEL -->
-          <div id="privacy-panel" style="display: none">
+          <div id="privacy-panel" class="hidden-panel">
             <h2>Privacy Setting</h2>
-            <div style="background: #d49a9a; border-radius: 7px; padding: 16px 18px 10px 18px; margin-bottom: 16px;">
-              <div style="font-weight: bold; margin-bottom: 8px;">Notification:</div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                <span style="margin-left: 18px;">Sales</span>
+            <div class="privacy-notification-box">
+              <div class="privacy-notification-title">Notification:</div>
+              <div class="privacy-notification-row">
+                <span class="privacy-notification-label">Sales</span>
                 <label class="switch-label">
                   <input type="checkbox" class="notif-switch" id="notif-sales" checked>
                   <span class="slider"></span>
                 </label>
               </div>
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                <span style="margin-left: 18px;">Your order</span>
+              <div class="privacy-notification-row">
+                <span class="privacy-notification-label">Your order</span>
                 <label class="switch-label">
                   <input type="checkbox" class="notif-switch" id="notif-order" checked>
                   <span class="slider"></span>
                 </label>
               </div>
-              <div style="display: flex; align-items: center; justify-content: space-between;">
-                <span style="margin-left: 18px;">Blog</span>
+              <div class="privacy-notification-row">
+                <span class="privacy-notification-label">Blog</span>
                 <label class="switch-label">
                   <input type="checkbox" class="notif-switch" id="notif-blog" checked>
                   <span class="slider"></span>
                 </label>
               </div>
             </div>
-            <div style="background: #d49a9a; border-radius: 7px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" id="delete-account-btn">
-              <span style="font-weight: 500;">Delete account</span>
-              <span style="font-size: 1.7em; color: #222; margin-left: 8px;">
+            <div class="privacy-delete-box" id="delete-account-btn">
+              <span class="privacy-delete-label">Delete account</span>
+              <span class="privacy-delete-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"><path fill="#222" d="M7 21q-.825 0-1.413-.588T5 19V7H4V5h5V4h6v1h5v2h-1v12q0 .825-.588 1.413T17 21H7Zm10-14H7v12h10V7ZM9 17h2v-7H9v7Zm4 0h2v-7h-2v7Z"/></svg>
               </span>
             </div>
-            <style>
-              .switch-label {
-                position: relative;
-                display: inline-block;
-                width: 38px;
-                height: 20px;
-              }
-              .switch-label input {
-                opacity: 0;
-                width: 0;
-                height: 0;
-              }
-              .slider {
-                position: absolute;
-                cursor: pointer;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background-color: #eee;
-                border-radius: 12px;
-                transition: background 0.2s;
-              }
-              .switch-label input:checked + .slider {
-                background-color: #4ade80;
-              }
-              .slider:before {
-                position: absolute;
-                content: "";
-                height: 16px;
-                width: 16px;
-                left: 2px;
-                bottom: 2px;
-                background-color: #fff;
-                border-radius: 50%;
-                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-                transition: transform 0.2s;
-              }
-              .switch-label input:checked + .slider:before {
-                transform: translateX(18px);
-              }
-            </style>
+            
             <script>
               // Notification toggles
               document.querySelectorAll('.notif-switch').forEach(function(switchEl) {
@@ -350,11 +304,11 @@
           <!-- PURCHASE PANEL -->
           <div id="purchase-panel" style="display: none">
             <h2>My Purchase</h2>
-            <div class="purchase-tabs" style="display: flex; gap: 18px; margin-bottom: 18px;">
-              <button class="purchase-tab active" data-tab="all" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">All</button>
-              <button class="purchase-tab" data-tab="confirmed" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Confirmed</button>
-              <button class="purchase-tab" data-tab="shipping" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Shipping</button>
-              <button class="purchase-tab" data-tab="delivered" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Delivered</button>
+            <div class="purchase-tabs">
+              <button class="purchase-tab active" data-tab="all">All</button>
+              <button class="purchase-tab" data-tab="confirmed">Confirmed</button>
+              <button class="purchase-tab" data-tab="shipping">Shipping</button>
+              <button class="purchase-tab" data-tab="delivered">Delivered</button>
             </div>
             <div class="purchase-list">
               <!-- No products to display -->
