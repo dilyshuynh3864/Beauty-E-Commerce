@@ -1,188 +1,29 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Load existing vote counts on page load
-    loadVoteCounts();
+    const voteButtons = document.querySelectorAll(
+        ".vote-btn, .action-reddit"
+    );
 
-    /// Use event delegation for better performance and dynamic content
-    document.addEventListener('click', function (e) {
-        const button = e.target.closest('.vote-btn, .vote-comment');
-
-        if (button && (
+    voteButtons.forEach((button) => {
+        // Only add functionality to buttons that contain heart emoji or "Like"
+        if (
             button.textContent.includes("❤️") ||
-            button.textContent.includes("🤍") ||
-            button.classList.contains("vote-btn") ||
-            button.classList.contains("vote-comment")
-        )) {
-            e.preventDefault();
-            e.stopPropagation();
-            handleVoteClick(button);
+            button.textContent.includes("Like")
+        ) {
+            button.addEventListener("click", function () {
+                // Toggle the voted state
+                this.classList.toggle("voted");
+
+                // Change color based on voted state
+                if (this.classList.contains("voted")) {
+                    this.style.backgroundColor = "#e91e63";
+                    this.style.color = "white";
+                    this.style.transform = "scale(1.1)";
+                } else {
+                    this.style.backgroundColor = "";
+                    this.style.color = "";
+                    this.style.transform = "scale(1)";
+                }
+            });
         }
     });
-
-    async function handleVoteClick(button) {
-        try {
-            // Prevent double clicking
-            if (button.disabled) return;
-
-            // Show loading state
-            const originalContent = button.innerHTML;
-            const countSpan = button.querySelector('.vote-count');
-            if (countSpan) {
-                countSpan.textContent = '...';
-            }
-            button.disabled = true;
-
-            // Get post ID and comment ID
-            const postId = button.getAttribute('data-post-id') ||
-                button.closest('.discussion-post')?.getAttribute('data-post-id') ||
-                button.closest('[data-post-id]')?.getAttribute('data-post-id');
-
-            const commentId = button.getAttribute('data-comment-id');
-
-            if (!postId) {
-                console.error('No post ID found for button:', button);
-                button.innerHTML = originalContent;
-                button.disabled = false;
-                return;
-            }
-
-            console.log('Voting on:', {
-                postId: postId,
-                commentId: commentId,
-                type: commentId ? 'comment' : 'post'
-            });
-
-            // Determine if currently voted
-            const isVoted = button.classList.contains("voted");
-            const action = isVoted ? 'unlike' : 'like';
-
-            // Send vote to server
-            const response = await fetch('/api/vote', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    postId: parseInt(postId),
-                    commentId: commentId || null,
-                    action: action
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
-
-            if (data.success) {
-                // Update button state - NO ANIMATION
-                updateVoteButton(button, data.count, data.hasVoted);
-
-                console.log(`Vote ${action} successful for ${data.type} ${data.itemId}:`, data.count);
-
-                // Simple notification without animation
-                showNotification(`${data.type} ${action}d successfully!`, 'success');
-            } else {
-                throw new Error(data.error || 'Vote failed');
-            }
-
-        } catch (error) {
-            console.error('Vote error:', error);
-            showNotification(`Vote failed: ${error.message}`, 'error');
-
-            // Restore original button state
-            button.innerHTML = originalContent;
-        } finally {
-            // Re-enable button
-            button.disabled = false;
-        }
-    }
-
-    async function loadVoteCounts() {
-        try {
-            // Get post ID from current page
-            const postElements = document.querySelectorAll('.discussion-post[data-post-id]');
-
-            for (const postElement of postElements) {
-                const postId = postElement.getAttribute('data-post-id');
-
-                if (postId) {
-                    console.log('Loading votes for post:', postId);
-
-                    const response = await fetch(`/api/post/${postId}/votes`);
-                    if (!response.ok) {
-                        console.error('Failed to load votes:', response.status);
-                        continue;
-                    }
-
-                    const votesData = await response.json();
-
-                    // Update post vote button
-                    const postVoteBtn = postElement.querySelector('.vote-btn[data-post-id]');
-                    if (postVoteBtn && votesData.post) {
-                        updateVoteButton(postVoteBtn, votesData.post.count, votesData.post.hasVoted);
-                        console.log('Updated post vote button:', votesData.post);
-                    }
-
-                    // Update comment vote buttons
-                    Object.keys(votesData.comments || {}).forEach(commentKey => {
-                        const commentId = commentKey.replace('comment_', '');
-                        const commentVoteBtn = document.querySelector(`[data-comment-id="${commentId}"]`);
-                        if (commentVoteBtn && commentVoteBtn.classList.contains('vote-comment')) {
-                            const commentData = votesData.comments[commentKey];
-                            updateVoteButton(commentVoteBtn, commentData.count, commentData.hasVoted);
-                            console.log(`Updated comment ${commentId} vote button:`, commentData);
-                        }
-                    });
-                }
-            }
-        } catch (error) {
-            console.error('Error loading vote counts:', error);
-        }
-    }
-
-    // Updated updateVoteButton function for consistency
-    function updateVoteButton(button, count, hasVoted) {
-        // Find or create vote count span
-        let countSpan = button.querySelector('.vote-count');
-        if (!countSpan) {
-            countSpan = document.createElement('span');
-            countSpan.className = 'vote-count';
-            button.appendChild(countSpan);
-        }
-
-        // Update vote count
-        countSpan.textContent = count || 0;
-
-        // Update button state - consistent styling
-        if (hasVoted) {
-            button.classList.add("voted");
-            button.title = "Click to unlike";
-        } else {
-            button.classList.remove("voted");
-            button.title = "Click to like";
-        }
-
-        // Update heart emoji - create proper structure
-        const heartEmoji = hasVoted ? "❤️" : "🤍";
-        button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
-    }
-
-    // Simple notification function - NO ANIMATIONS
-    function showNotification(message, type = 'success') {
-        // Remove existing notifications
-        document.querySelectorAll('.vote-notification').forEach(notif => notif.remove());
-
-        // Create notification element
-        const notification = document.createElement('div');
-        notification.classList.add('vote-notification', type);
-        notification.textContent = message;
-
-        document.body.appendChild(notification);
-
-        // Auto remove after 2 seconds
-        setTimeout(() => {
-            notification.remove();
-        }, 2000);
-    }
 });
