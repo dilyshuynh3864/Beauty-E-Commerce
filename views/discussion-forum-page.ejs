@@ -2,53 +2,49 @@
 <link rel="stylesheet" href="/css/discussion-page.css" />
 
 <!-- Breadcrumbs -->
-<nav class="breadcrumbs">
-  <div class="breadcrumbs-container">
-    <div class="breadcrumb-nav">
-      <a href="home-page.html" class="breadcrumb-item">
-        <!-- <span class="breadcrumb-icon">🏠</span> -->
-        <span class="breadcrumb-text">Home</span>
-      </a>
-      <span class="breadcrumb-separator">›</span>
-      <span class="breadcrumb-item active">
-        <!-- <span class="breadcrumb-icon">💬</span> -->
-        <span class="breadcrumb-text">Discussion Forum</span>
-      </span>
-    </div>
-  </div>
-</nav>
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Discussion Forum', url: null }
+  ]
+}) %>
 
 <main class="discussion-container">
-  <aside class="left-sidebar">
-    <div class="filter-section">
-      <button class="side-btn filter-btn" id="filterToggle">
-        <span>▼</span> Filtered By
-      </button>
-
-      <div class="filter-dropdown" id="filterDropdown">
-        <div class="filter-category">
-          <h4>Sort by Date</h4>
-          <div class="filter-options">
-            <label class="filter-option">
-              <input type="radio" name="dateFilter" value="recent" checked>
-              <span class="checkmark"></span>
-              Most Recent Posts
-            </label>
-            <label class="filter-option">
-              <input type="radio" name="dateFilter" value="oldest">
-              <span class="checkmark"></span>
-              Oldest Posts
-            </label>
-          </div>
-        </div>
-
-        <div class="filter-actions">
-          <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
-          <button class="clear-filter-btn" id="clearFilter">Clear All</button>
-        </div>
-      </div>
-    </div>
-  </aside>
+  <%- include('partials/filter-dropdown.ejs', {
+    filterConfig: {
+      categories: [
+        {
+          title: 'Sort by Date',
+          name: 'dateFilter',
+          type: 'radio',
+          options: [
+            { text: 'Newest', value: 'recent' },
+            { text: 'Oldest', value: 'oldest' }
+          ]
+        },
+        {
+          title: 'Post Type',
+          name: 'postType',
+          type: 'checkbox',
+          options: [
+            { text: 'Questions', value: 'question', checked: false },
+            { text: 'Reviews', value: 'review', checked: false },
+            { text: 'Tips & Tricks', value: 'tips', checked: false }
+          ]
+        },
+        {
+          title: 'Category',
+          name: 'category',
+          type: 'checkbox',
+          options: [
+            { text: 'Skincare', value: 'skincare', checked: false },
+            { text: 'Makeup', value: 'makeup', checked: false },
+            { text: 'Hair Care', value: 'haircare', checked: false },
+            { text: 'Body Care', value: 'bodycare', checked: false }
+          ]
+        }
+      ]
+    }
+  }) %>
 
   <section class="discussion-post-section">
     <div class="discussion-post">
@@ -83,7 +79,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -117,7 +112,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -152,7 +146,6 @@
       </div>
     </div>
 
-    </div>
     <div class="discussion-post">
       <div class="post-meta">
         <div class="post-header">
@@ -187,7 +180,7 @@
       </div>
     </div>
 
-    </div>
+  
   </section>
 </main>
 
@@ -195,7 +188,7 @@
 <script src="/js/header.js"></script>
 
 <!-- Filter -->
-<script src="/js/discussion-forum-filter.js"></script>
+<script src="/js/filter.js"></script>
 
 <!-- Vote (heart) -->
 <script src="/js/vote.js"></script>

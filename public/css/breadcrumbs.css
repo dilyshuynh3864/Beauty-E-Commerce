@@ -1,0 +1,68 @@
+.breadcrumbs {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hd-color);
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.breadcrumbs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-color);
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #666;
+    transition: all 0.3s ease;
+    padding: 8px 4px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.breadcrumb-item:hover {
+    color: var(--dark-pink);
+    background: rgba(217, 117, 107, 0.1);
+    transform: translateY(-1px);
+}
+
+.breadcrumb-item.active {
+    color: var(--dark-pink);
+    font-weight: 600;
+    cursor: default;
+}
+
+.breadcrumb-item.active:hover {
+    background: none;
+    transform: none;
+}
+
+.breadcrumb-separator {
+    margin: 0 8px;
+    color: var(--hd-color);
+    font-size: 12px;
+    user-select: none;
+    opacity: 0.7;
+}
+
+.breadcrumb-icon {
+    font-size: 16px;
+    margin-right: 6px;
+}
+
+.breadcrumb-text {
+    font-size: 14px;
+    font-weight: 500;
+}

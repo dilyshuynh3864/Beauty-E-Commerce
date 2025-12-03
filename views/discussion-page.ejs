@@ -1,26 +1,12 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/discussion-page.css" />
 <!-- Breadcrumbs -->
-<nav class="breadcrumbs">
-  <div class="breadcrumbs-container">
-    <div class="breadcrumb-nav">
-      <a href="home-page.html" class="breadcrumb-item">
-        <!-- <span class="breadcrumb-icon">🏠</span> -->
-        <span class="breadcrumb-text">Home</span>
-      </a>
-      <span class="breadcrumb-separator">›</span>
-      <a href="discussion-forum-page.html" class="breadcrumb-item">
-        <!-- <span class="breadcrumb-icon">💬</span> -->
-        <span class="breadcrumb-text">Discussion Forum</span>
-      </a>
-      <span class="breadcrumb-separator">›</span>
-      <span class="breadcrumb-item active">
-        <!-- <span class="breadcrumb-icon">📄</span> -->
-        <span class="breadcrumb-text">Post Discussion</span>
-      </span>
-    </div>
-  </div>
-</nav>
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Discussion Forum', url: '/discussion-forum' },
+    { text: 'Post Discussion', url: null}
+  ]
+}) %>
 
 <main class="discussion-container">
   <section class="discussion-post-section">
