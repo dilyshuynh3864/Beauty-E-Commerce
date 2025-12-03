@@ -62,7 +62,7 @@
 
       <div class="post-actions">
         <button class="vote-btn">❤️</button>
-        <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
+        <button class="comment-btn" onclick="window.location.href='/discussion-page'">💬 Reply</button>
       </div>
     </div>
 
@@ -96,7 +96,7 @@
 
       <div class="post-actions">
         <button class="vote-btn">❤️</button>
-        <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
+        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
       </div>
     </div>
 
@@ -131,7 +131,7 @@
 
       <div class="post-actions">
         <button class="vote-btn">❤️</button>
-        <button class="comment-btn" onclick="window.location.href='discussion-page.html'">💬 Reply</button>
+        <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
       </div>
     </div>
 
@@ -173,5 +173,17 @@
     </div>
   </section>
 </main>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+
+<!-- Filter -->
+<script src="/js/discussion-forum-filter.js"></script>
+
+<!-- Vote (heart) -->
+<script src="/js/vote.js"></script>
+
+<!-- Vote (heart) -->
+<script src="/js/post.js"></script>
 
 <%- include ('partials/footer') %>
