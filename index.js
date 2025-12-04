@@ -1,6 +1,6 @@
 // 1. Import the express library
 const express = require("express");
-// const data = require("./data/data.json");
+// const data = require("/data/data.json");
 
 // 2. Configuration - Create an instance of the express application
 const app = express();
@@ -18,7 +18,7 @@ app.get("/review", (req, res) => {
   res.render("review-page"); // renders views/product-page.ejs
 });
 
-app.get("/discussion-forum", (req, res) => {
+app.get("/forum", (req, res) => {
   res.render("discussion-forum-page"); // renders views/discussion-forum-page.ejs
 });
 
