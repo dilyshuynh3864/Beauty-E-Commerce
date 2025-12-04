@@ -3,14 +3,14 @@
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
   breadcrumbs: [
-    { text: 'Discussion Forum', url: '/discussion-forum' },
+    { text: 'Discussion Forum', url: '/forum' },
     { text: 'Post Discussion', url: null}
   ]
 }) %>
 
 <main class="discussion-container">
   <section class="discussion-post-section">
-    <div class="discussion-post">
+    <div class="discussion-post" data-post-id="1">
       <div class="post-meta">
         <span class="user-info">
           <img src="user-icon.png" alt="User Icon" class="user-icon" />
@@ -106,5 +106,14 @@
 
 <!-- Vote (heart) -->
 <script src="/js/vote.js"></script>
+
+<!-- Edit -->
+<script src="/js/edit-post.js"></script>
+
+<!-- Add new post -->
+<script src="/js/add-post.js"></script>
+
+<!-- Delete post -->
+<script src="/js/delete-post.js"></script>
 
 <%- include ('partials/footer') %>
