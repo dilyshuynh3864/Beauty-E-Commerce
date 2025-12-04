@@ -1,0 +1,403 @@
+document.addEventListener('DOMContentLoaded', function () {
+    initializeAddPostFunctionality();
+});
+
+function initializeAddPostFunctionality() {
+    // Add event listeners to all add buttons
+    const addButtons = document.querySelectorAll('.add-btn');
+
+    addButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            openAddPostModal();
+        });
+    });
+}
+
+function openAddPostModal() {
+    console.log('Opening add post modal...');
+
+    // Create modal HTML
+    const modalHTML = `
+        <div class="add-post-modal-overlay" id="addPostModal">
+            <div class="add-post-modal">
+                <div class="modal-header">
+                    <h3>Create New Discussion Post</h3>
+                    <button class="modal-close-btn" onclick="closeAddPostModal()">&times;</button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="newPostTitle">Post Title *</label>
+                        <input type="text" 
+                               id="newPostTitle" 
+                               class="form-input" 
+                               placeholder="What would you like to discuss?"
+                               maxlength="100">
+                        <span class="char-count" id="titleCharCount">0/100</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newPostText">Post Content *</label>
+                        <textarea id="newPostText" 
+                                  class="form-textarea" 
+                                  placeholder="Share your thoughts, questions, or experiences..."
+                                  rows="6"
+                                  maxlength="1000"></textarea>
+                        <span class="char-count" id="textCharCount">0/1000</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postCategory">Category</label>
+                        <select id="postCategory" class="form-select">
+                            <option value="general">General Discussion</option>
+                            <option value="skincare">Skincare</option>
+                            <option value="makeup">Makeup</option>
+                            <option value="haircare">Hair Care</option>
+                            <option value="bodycare">Body Care</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postType">Post Type</label>
+                        <select id="postType" class="form-select">
+                            <option value="question">Question</option>
+                            <option value="review">Review</option>
+                            <option value="tips">Tips & Tricks</option>
+                            <option value="discussion">Discussion</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">
+                        Create Post
+                    </button>
+                    <button class="btn-secondary" onclick="closeAddPostModal()">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Add modal to page
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+    // Initialize modal functionality
+    initializeModalEvents();
+
+    // Focus on title input
+    setTimeout(() => {
+        document.getElementById('newPostTitle').focus();
+    }, 100);
+}
+
+function initializeModalEvents() {
+    const titleInput = document.getElementById('newPostTitle');
+    const textInput = document.getElementById('newPostText');
+    const titleCounter = document.getElementById('titleCharCount');
+    const textCounter = document.getElementById('textCharCount');
+
+    // Character counting
+    titleInput.addEventListener('input', function () {
+        const count = this.value.length;
+        titleCounter.textContent = `${count}/100`;
+        titleCounter.style.color = count > 90 ? '#dc3545' : '#666';
+    });
+
+    textInput.addEventListener('input', function () {
+        const count = this.value.length;
+        textCounter.textContent = `${count}/1000`;
+        textCounter.style.color = count > 950 ? '#dc3545' : '#666';
+    });
+
+    // Enter key handling
+    titleInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            textInput.focus();
+        }
+    });
+
+    // Escape key to close
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeAddPostModal();
+        }
+    });
+
+    // Click outside to close
+    document.getElementById('addPostModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeAddPostModal();
+        }
+    });
+}
+
+function createNewPost() {
+    console.log('Creating new post...');
+
+    // Get form values
+    const title = document.getElementById('newPostTitle').value.trim();
+    const text = document.getElementById('newPostText').value.trim();
+    const category = document.getElementById('postCategory').value;
+    const type = document.getElementById('postType').value;
+
+    // Validate inputs
+    if (!title) {
+        showValidationError('Please enter a post title.');
+        document.getElementById('newPostTitle').focus();
+        return;
+    }
+
+    if (!text) {
+        showValidationError('Please enter post content.');
+        document.getElementById('newPostText').focus();
+        return;
+    }
+
+    if (title.length < 5) {
+        showValidationError('Post title must be at least 5 characters long.');
+        document.getElementById('newPostTitle').focus();
+        return;
+    }
+
+    if (text.length < 10) {
+        showValidationError('Post content must be at least 10 characters long.');
+        document.getElementById('newPostText').focus();
+        return;
+    }
+
+    // Disable create button during submission
+    const createBtn = document.getElementById('createPostBtn');
+    createBtn.disabled = true;
+    createBtn.textContent = 'Creating...';
+
+    // Create post data
+    const postData = {
+        title: title,
+        text: text,
+        category: category,
+        type: type,
+        timestamp: new Date().toISOString()
+    };
+
+    // Add post to page immediately (optimistic update)
+    addPostToPage(postData);
+
+    // Save to server (you'll implement this)
+    savePostToServer(postData)
+        .then(() => {
+            console.log('Post created successfully');
+            closeAddPostModal();
+            showSuccessNotification('Post created successfully!');
+        })
+        .catch((error) => {
+            console.error('Error creating post:', error);
+            showErrorNotification('Failed to create post. Please try again.');
+            // Remove the optimistically added post on error
+            removeLastAddedPost();
+        })
+        .finally(() => {
+            createBtn.disabled = false;
+            createBtn.textContent = 'Create Post';
+        });
+}
+
+function addPostToPage(postData) {
+    console.log('Adding post to page:', postData);
+
+    // Generate unique post ID
+    const postId = 'post_' + Date.now();
+    const currentUser = '@CurrentUser'; // You'll get this from your user session
+    const timeAgo = 'Just now';
+
+    // Create post HTML
+    const postHTML = `
+        <div class="discussion-post new-post" data-post-id="${postId}">
+            <div class="post-meta">
+                <span class="user-info">
+                    <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
+                    <span class="username">${currentUser}</span> • ${timeAgo}
+                </span>
+                <div class="discussion-actions">
+                    <button class="action-btn edit-btn">Edit</button>
+                    <button class="action-btn add-btn">Add</button>
+                    <button class="action-btn delete-btn">Delete</button>
+                </div>
+            </div>
+
+            <h2 class="post-title">${escapeHtml(postData.title)}</h2>
+            <div>
+                <p class="post-text">${escapeHtml(postData.text)}</p>
+            </div>
+            
+            <div class="post-meta-tags">
+                <span class="post-category ${postData.category}">${formatCategory(postData.category)}</span>
+                <span class="post-type ${postData.type}">${formatPostType(postData.type)}</span>
+            </div>
+
+            <div class="post-actions">
+                <button class="vote-btn">❤️</button>
+                <button class="comment-btn">💬 Reply</button>
+            </div>
+        </div>
+    `;
+
+    // Add to top of discussion section
+    const discussionSection = document.querySelector('.discussion-post-section');
+    discussionSection.insertAdjacentHTML('afterbegin', postHTML);
+
+    // Re-initialize event listeners for new post
+    initializeAddPostFunctionality();
+
+    // Add edit functionality if it exists
+    if (typeof initializeEditFunctionality === 'function') {
+        initializeEditFunctionality();
+    }
+
+    // Scroll to new post
+    const newPost = document.querySelector('.discussion-post.new-post');
+    newPost.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Remove new-post class after animation
+    setTimeout(() => {
+        newPost.classList.remove('new-post');
+    }, 3000);
+}
+
+function removeLastAddedPost() {
+    const lastPost = document.querySelector('.discussion-post.new-post');
+    if (lastPost) {
+        lastPost.remove();
+    }
+}
+
+function closeAddPostModal() {
+    const modal = document.getElementById('addPostModal');
+    if (modal) {
+        modal.classList.add('closing');
+        setTimeout(() => {
+            modal.remove();
+        }, 300);
+    }
+}
+
+// Helper functions
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function formatCategory(category) {
+    const categories = {
+        'general': 'General',
+        'skincare': 'Skincare',
+        'makeup': 'Makeup',
+        'haircare': 'Hair Care',
+        'bodycare': 'Body Care'
+    };
+    return categories[category] || category;
+}
+
+function formatPostType(type) {
+    const types = {
+        'question': 'Question',
+        'review': 'Review',
+        'tips': 'Tips & Tricks',
+        'discussion': 'Discussion'
+    };
+    return types[type] || type;
+}
+
+function showValidationError(message) {
+    // Remove existing error
+    const existingError = document.querySelector('.validation-error');
+    if (existingError) {
+        existingError.remove();
+    }
+
+    // Create error message
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'validation-error';
+    errorDiv.textContent = message;
+
+    // Add to modal body
+    const modalBody = document.querySelector('.modal-body');
+    modalBody.insertBefore(errorDiv, modalBody.firstChild);
+
+    // Remove after 5 seconds
+    setTimeout(() => {
+        errorDiv.remove();
+    }, 5000);
+}
+
+function showSuccessNotification(message) {
+    createNotification(message, 'success');
+}
+
+function showErrorNotification(message) {
+    createNotification(message, 'error');
+}
+
+function createNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 100);
+
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    }, 3000);
+}
+
+async function savePostToServer(postData) {
+    console.log('Saving post to server:', postData);
+
+    // Simulate API call (replace with actual endpoint)
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            // Simulate 90% success rate
+            if (Math.random() > 0.1) {
+                resolve({ success: true, postId: 'server_' + Date.now() });
+            } else {
+                reject(new Error('Server error'));
+            }
+        }, 1000);
+    });
+
+    // Example real API call:
+    /*
+    try {
+        const response = await fetch('/api/discussion/posts', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(postData)
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        return await response.json();
+    } catch (error) {
+        console.error('Server save error:', error);
+        throw error;
+    }
+    */
+}
+
+// Make functions globally available
+window.closeAddPostModal = closeAddPostModal;
+window.createNewPost = createNewPost;
