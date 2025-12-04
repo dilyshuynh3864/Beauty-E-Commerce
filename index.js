@@ -1,18 +1,6 @@
 // 1. Import the express library
 const express = require("express");
-const fs = require("fs");
-const path = require("path");
-
-// Load products data
-const productsData = JSON.parse(
-  fs.readFileSync(path.join(__dirname, "public/data/products.json"), "utf8")
-);
-
-// In-memory cart storage (in production, use sessions/database)
-let cart = [
-  { productId: "P1000", quantity: 1 },
-  { productId: "P1001", quantity: 2 },
-];
+// const data = require("/data/data.json");
 
 // 2. Configuration - Create an instance of the express application
 const app = express();
