@@ -1,8 +1,5 @@
 // 1. Import the express library
 const express = require("express");
-<<<<<<< HEAD
-// const data = require("/data/data.json");
-=======
 const fs = require("fs");
 const path = require("path");
 
@@ -14,7 +11,6 @@ let cart = [
   { productId: "P1000", quantity: 1 },
   { productId: "P1001", quantity: 2 }
 ];
->>>>>>> c7d725b (Add mock data for cart)
 
 // 2. Configuration - Create an instance of the express application
 const app = express();
