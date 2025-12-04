@@ -54,7 +54,7 @@
 
 .action-btn {
   /* Custom colors from image */
-  background-color: var(--contentbg-color);
+  background-color: var(--dark-pink);
   color: var(--text-color);
   /* Black text on buttons */
   border: none;
@@ -80,25 +80,6 @@
   border-radius: 10px;
   padding: 20px;
   margin: 10px 0;
-  cursor: default !important;
-  pointer-events: auto;
-}
-
-.discussion-post.editing * {
-  cursor: default;
-}
-
-.discussion-post.editing .action-btn,
-.discussion-post.editing .edit-title-input,
-.discussion-post.editing .edit-text-input {
-  cursor: pointer !important;
-}
-
-.discussion-post.editing .discussion-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 15px;
 }
 
 /* Edit input fields */
@@ -145,23 +126,12 @@
 }
 
 .discussion-post.editing .action-btn.cancel-btn {
-  background: #6c757d;
-  color: white;
-  border: 2px solid #6c757d;
-}
-
-.discussion-post.editing .action-btn.cancel-btn:hover {
-  background: #5a6268;
-  border-color: #545b62;
-}
-
-.discussion-post.editing .action-btn.delete-btn {
   background: #dc3545;
   color: white;
   border: 2px solid #dc3545;
 }
 
-.discussion-post.editing .action-btn.delete-btn:hover {
+.discussion-post.editing .action-btn.cancel-btn:hover {
   background: #c82333;
   border-color: #bd2130;
 }
@@ -212,6 +182,12 @@
     transform: translateX(0);
     opacity: 1;
   }
+}
+
+/* Hide other action buttons during edit */
+.discussion-post.editing .add-btn,
+.discussion-post.editing .delete-btn {
+  display: none;
 }
 
 /* Add Post Modal */
@@ -972,24 +948,6 @@
   line-height: 1.4;
 }
 
-/* Post Content Styling */
-.post-content {
-  margin: 15px 0;
-  position: relative;
-  z-index: 2;
-}
-
-.post-content .post-text,
-.post-content .post-text-full {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-color);
-  margin: 0;
-  padding: 0;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-}
-
 .post-content {
   margin: 15px 0;
 }
@@ -1000,7 +958,6 @@
   margin-bottom: 10px;
 }
 
-/* Read More Button */
 .read-more-btn {
   background: none;
   border: none;
@@ -1008,14 +965,6 @@
   font-weight: 600;
   cursor: pointer;
   padding: 5px 0;
-  position: relative;
-  z-index: 10;
-  pointer-events: auto;
-}
-
-.read-more-btn:hover {
-  text-decoration: underline;
-  color: var(--hd-color);
 }
 
 .read-more-btn:hover {
@@ -1045,6 +994,8 @@
   border-radius: 4px;
 }
 
+
+
 .post-meta .username {
   /* CHANGED: Pink username */
   color: var(--dark-pink);
@@ -1056,27 +1007,8 @@
   height: 20px;
   border-radius: 50%;
   margin-right: 5px;
-  background-color: var(--hd-color);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-/* Hide broken image and show emoji */
-.user-icon::after {
-  content: "👤";
-  position: absolute;
-  color: white;
-  font-size: 14px;
-}
-
-/* Hide the actual broken image */
-.user-icon {
-  color: transparent;
-  font-size: 0;
+  background-color: #f7f7f7;
+  /* Placeholder for user icon */
 }
 
 .join-btn {

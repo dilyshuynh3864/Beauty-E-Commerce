@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
     initializeAddPostFunctionality();
-    initializeAddPost();
 });
 
 function initializeAddPostFunctionality() {
@@ -10,64 +9,9 @@ function initializeAddPostFunctionality() {
     addButtons.forEach(button => {
         button.addEventListener('click', function (e) {
             e.preventDefault();
-            checkAuthAndOpenModal();
+            openAddPostModal();
         });
     });
-}
-
-// Check if user is authenticated before opening modal
-async function checkAuthAndOpenModal() {
-    console.log('🔍 Checking authentication...');
-
-    // First check: Use server-provided authentication status (most reliable)
-    if (typeof window.isUserAuthenticated !== 'undefined') {
-        console.log('✅ Using server-provided auth status:', window.isUserAuthenticated);
-
-        if (window.isUserAuthenticated === true) {
-            console.log('✅ User is authenticated, opening modal...');
-            openAddPostModal();
-            return;
-        } else {
-            console.log('❌ User not authenticated (server check)');
-            showLoginPrompt();
-            return;
-        }
-    }
-
-    // Fallback: Check via API if window.isUserAuthenticated is not available
-    console.log('⚠️ Server auth status not available, checking via API...');
-    try {
-        const response = await fetch('/api/check-auth');
-        const data = await response.json();
-
-        console.log('API auth response:', data);
-
-        if (data.authenticated) {
-            // User is logged in, open the modal
-            console.log('✅ User authenticated via API, opening modal...');
-            window.isUserAuthenticated = true;
-            window.currentUser = data.user;
-            openAddPostModal();
-        } else {
-            // User is not logged in
-            console.log('❌ User not authenticated (API check)');
-            window.isUserAuthenticated = false;
-            showLoginPrompt();
-        }
-    } catch (error) {
-        console.error('❌ Authentication check error:', error);
-        // On error, assume not authenticated
-        showLoginPrompt();
-    }
-}
-
-// Show login prompt
-function showLoginPrompt() {
-    if (confirm('You need to be logged in to create a post. Would you like to login now?')) {
-        // Store current URL to redirect back after login
-        sessionStorage.setItem('redirectAfterLogin', window.location.pathname);
-        window.location.href = '/login';
-    }
 }
 
 function openAddPostModal() {
@@ -114,6 +58,15 @@ function openAddPostModal() {
                         </select>
                     </div>
                     
+                    <div class="form-group">
+                        <label for="postType">Post Type</label>
+                        <select id="postType" class="form-select">
+                            <option value="question">Question</option>
+                            <option value="review">Review</option>
+                            <option value="tips">Tips & Tricks</option>
+                            <option value="discussion">Discussion</option>
+                        </select>
+                    </div>
                 </div>
                 
                 <div class="modal-actions">
@@ -189,6 +142,7 @@ function createNewPost() {
     const title = document.getElementById('newPostTitle').value.trim();
     const text = document.getElementById('newPostText').value.trim();
     const category = document.getElementById('postCategory').value;
+    const type = document.getElementById('postType').value;
 
     // Validate inputs
     if (!title) {
@@ -225,25 +179,25 @@ function createNewPost() {
         title: title,
         text: text,
         category: category,
+        type: type,
         timestamp: new Date().toISOString()
     };
 
-    // Save to server FIRST, then add to page with real ID
+    // Add post to page immediately (optimistic update)
+    addPostToPage(postData);
+
+    // Save to server (you'll implement this)
     savePostToServer(postData)
-        .then((response) => {
-            console.log('Post created successfully on server:', response);
-            // Add post to page with the real post ID from server
-            addPostToPage({
-                ...postData,
-                postId: response.postId,
-                serverData: response
-            });
+        .then(() => {
+            console.log('Post created successfully');
             closeAddPostModal();
             showSuccessNotification('Post created successfully!');
         })
         .catch((error) => {
             console.error('Error creating post:', error);
             showErrorNotification('Failed to create post. Please try again.');
+            // Remove the optimistically added post on error
+            removeLastAddedPost();
         })
         .finally(() => {
             createBtn.disabled = false;
@@ -254,83 +208,39 @@ function createNewPost() {
 function addPostToPage(postData) {
     console.log('Adding post to page:', postData);
 
-    // Use the real post ID from server
-    const postId = postData.postId || postData.serverData?.postId;
-
-    if (!postId) {
-        console.error('No valid post ID received from server');
-        return;
-    }
-
-    // Get current user info from window.currentUser
-    const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
-    const currentAvatar = window.currentUser?.avatar || '/images/user-icon.png';
+    // Generate unique post ID
+    const postId = 'post_' + Date.now();
+    const currentUser = '@CurrentUser'; // You'll get this from your user session
     const timeAgo = 'Just now';
 
-    // Handle long content with excerpt (matching server-side logic)
-    const fullText = postData.text;
-    const isLongContent = fullText.length > 150;
-    const excerpt = isLongContent ? fullText.substring(0, 150) + '...' : fullText;
-
-    // Get category info
-    const categoryData = {
-        general: { name: 'General', icon: '💬' },
-        skincare: { name: 'Skincare', icon: '🧴' },
-        makeup: { name: 'Makeup', icon: '💄' },
-        haircare: { name: 'Hair Care', icon: '💇‍♀️' },
-        bodycare: { name: 'Body Care', icon: '🧼' }
-    };
-    const category = categoryData[postData.category] || categoryData.general;
-
-    // Create post HTML matching the exact structure from discussion-forum-page.ejs
+    // Create post HTML
     const postHTML = `
-        <div class="discussion-post new-post" 
-             data-post-id="${postId}" 
-             data-category="${postData.category}"
-             data-user-id="${window.currentUser?.userId || ''}"
-             data-created-date="${postData.timestamp}">
-
+        <div class="discussion-post new-post" data-post-id="${postId}">
             <div class="post-meta">
-                <div class="post-header">
-                    <span class="user-info">
-                        <img src="${currentAvatar}" alt="User Icon" class="user-icon" />
-                        <span class="username">${escapeHtml(currentUsername)}</span>
-                        ${timeAgo}
-                    </span>
-                    <div class="post-category-container">
-                        <span class="post-category ${postData.category}">
-                            ${category.icon} ${category.name}
-                        </span>
-                    </div>
-                </div>
-
+                <span class="user-info">
+                    <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
+                    <span class="username">${currentUser}</span> • ${timeAgo}
+                </span>
                 <div class="discussion-actions">
-                    <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+                    <button class="action-btn edit-btn">Edit</button>
+                    <button class="action-btn add-btn">Add</button>
+                    <button class="action-btn delete-btn">Delete</button>
                 </div>
             </div>
 
             <h2 class="post-title">${escapeHtml(postData.title)}</h2>
-
-            <div class="post-content">
-                <p class="post-text">${escapeHtml(excerpt)}</p>
-                ${isLongContent ? `
-                <p class="post-text-full" style="display: none;">${escapeHtml(fullText)}</p>
-                <button class="read-more-btn" onclick="toggleContent(this, '${postId}')">
-                    Read more...
-                </button>
-                ` : ''}
+            <div>
+                <p class="post-text">${escapeHtml(postData.text)}</p>
+            </div>
+            
+            <div class="post-meta-tags">
+                <span class="post-category ${postData.category}">${formatCategory(postData.category)}</span>
+                <span class="post-type ${postData.type}">${formatPostType(postData.type)}</span>
             </div>
 
             <div class="post-actions">
-                <button class="vote-btn" data-post-id="${postId}" title="Like this post">
-                    🤍 <span class="vote-count">0</span>
-                </button>
-                <button class="comment-btn" onclick="viewPost('${postId}')">
-                    💬 0
-                </button>
-                <button class="share-btn" onclick="sharePost('${postId}')">
-                    Share
-                </button>
+                <button class="vote-btn">❤️</button>
+                <button class="comment-btn">💬 Reply</button>
             </div>
         </div>
     `;
@@ -355,19 +265,6 @@ function addPostToPage(postData) {
     setTimeout(() => {
         newPost.classList.remove('new-post');
     }, 3000);
-
-    // Handle post creation success - initialize vote button with REAL post ID
-    handlePostCreationSuccess({ postId });
-}
-
-function handlePostCreationSuccess(newPost) {
-    // Initialize the vote button for the new post
-    if (window.initializeVoteButton && newPost.postId) {
-        setTimeout(() => {
-            console.log('Initializing vote button with real post ID:', newPost.postId);
-            window.initializeVoteButton(newPost.postId);
-        }, 100);
-    }
 }
 
 function removeLastAddedPost() {
@@ -405,15 +302,14 @@ function formatCategory(category) {
     return categories[category] || category;
 }
 
-function getCategoryIcon(category) {
-    const icons = {
-        'general': '💬',
-        'skincare': '🧴',
-        'makeup': '💄',
-        'haircare': '💇‍♀️',
-        'bodycare': '🧼'
+function formatPostType(type) {
+    const types = {
+        'question': 'Question',
+        'review': 'Review',
+        'tips': 'Tips & Tricks',
+        'discussion': 'Discussion'
     };
-    return icons[category] || '💬';
+    return types[type] || type;
 }
 
 function showValidationError(message) {
@@ -467,95 +363,41 @@ function createNotification(message, type) {
 async function savePostToServer(postData) {
     console.log('Saving post to server:', postData);
 
+    // Simulate API call (replace with actual endpoint)
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            // Simulate 90% success rate
+            if (Math.random() > 0.1) {
+                resolve({ success: true, postId: 'server_' + Date.now() });
+            } else {
+                reject(new Error('Server error'));
+            }
+        }, 1000);
+    });
+
+    // Example real API call:
+    /*
     try {
-        const response = await fetch('/api/posts', {
+        const response = await fetch('/api/discussion/posts', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({
-                title: postData.title,
-                body: postData.text,
-                category: postData.category
-            })
+            body: JSON.stringify(postData)
         });
-
+        
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
-
-        const data = await response.json();
-
-        if (data.success) {
-            return {
-                success: true,
-                postId: data.postId || data.post?.postId,
-                post: data.post
-            };
-        } else {
-            throw new Error(data.error || 'Failed to create post');
-        }
+        
+        return await response.json();
     } catch (error) {
-        console.error('Server error:', error);
+        console.error('Server save error:', error);
         throw error;
     }
+    */
 }
 
 // Make functions globally available
 window.closeAddPostModal = closeAddPostModal;
 window.createNewPost = createNewPost;
-
-// Fallback toggleContent function if forum.js hasn't loaded
-if (!window.toggleContent) {
-    window.toggleContent = function (button, postId) {
-        // Stop event propagation to prevent post redirect
-        if (event) {
-            event.stopPropagation();
-            event.preventDefault();
-        }
-
-        const post = document.querySelector(`[data-post-id="${postId}"]`);
-        if (!post) return;
-
-        const excerpt = post.querySelector('.post-text');
-        const fullContent = post.querySelector('.post-text-full');
-
-        if (fullContent && fullContent.style.display === 'none') {
-            // Expand
-            if (excerpt) excerpt.style.display = 'none';
-            fullContent.style.display = 'block';
-            button.textContent = 'Show less';
-        } else if (fullContent) {
-            // Collapse
-            if (excerpt) excerpt.style.display = 'block';
-            fullContent.style.display = 'none';
-            button.textContent = 'Read more...';
-        }
-    };
-}
-
-// Initialize Add Post functionality
-function initializeAddPost() {
-    console.log('🚀 Initializing Add Post functionality...');
-
-    // Listen for the new Add New Post button in sidebar
-    const addNewPostBtn = document.getElementById('addNewPostBtn');
-
-    if (addNewPostBtn) {
-        addNewPostBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            checkAuthAndOpenModal();
-        });
-        console.log('✅ Add New Post button (sidebar) initialized');
-    }
-
-    // Keep support for old add buttons in posts (for backwards compatibility)
-    document.addEventListener('click', function (event) {
-        if (event.target.classList.contains('add-btn')) {
-            event.preventDefault();
-            checkAuthAndOpenModal();
-        }
-    });
-
-    console.log('✅ Add Post initialization complete');
-}
