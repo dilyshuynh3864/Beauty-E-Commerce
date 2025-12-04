@@ -4,7 +4,7 @@
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
   breadcrumbs: [
-    { text: 'Discussion Forum', url: '/discussion-forum' },
+    { text: 'Discussion Forum', url: '/forum' },
     { text: 'Post Discussion', url: null}
   ]
 }) %>
@@ -19,21 +19,7 @@
 
 <main class="discussion-container single-column">
   <section class="discussion-post-section">
-    <% if (locals.error) { %>
-    <!-- Error State -->
-    <div class="error-state">
-      <div class="error-icon">❌</div>
-      <h2>Post Not Found</h2>
-      <p><%= error %></p>
-      <div class="error-actions">
-        <a href="/forum" class="btn-primary">← Back to Forum</a>
-        <button class="btn-secondary" onclick="location.reload()">🔄 Retry</button>
-      </div>
-    </div>
-    <% } else if (locals.post) { %>
-
-    <!-- Dynamic Post Content -->
-    <article class="discussion-post" data-post-id="<%= post.postId %>">
+    <div class="discussion-post" data-post-id="1">
       <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
@@ -212,5 +198,14 @@
 
 <!-- Vote (heart) -->
 <script src="/js/vote.js"></script>
+
+<!-- Edit -->
+<script src="/js/edit-post.js"></script>
+
+<!-- Add new post -->
+<script src="/js/add-post.js"></script>
+
+<!-- Delete post -->
+<script src="/js/delete-post.js"></script>
 
 <%- include ('partials/footer') %>
