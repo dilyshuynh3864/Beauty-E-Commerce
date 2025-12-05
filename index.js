@@ -14,8 +14,8 @@ app.get("/", (req, res) => {
   res.render("home-page");
 });
 
-app.get("/product", (req, res) => {
-  res.render("product-page"); // renders views/product-page.ejs
+app.get("/review", (req, res) => {
+  res.render("review-page"); // renders views/product-page.ejs
 });
 
 app.get("/discussion-forum", (req, res) => {
