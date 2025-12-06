@@ -471,9 +471,21 @@
     "discountPrice": null,
     "stockQuantity": 215,
     "averageRating": 3.8,
-    "numberOfReviews": 17,
-    "flags": [],
-    "variants": []
+    "reviews": 193,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
   },
   {
     "productId": "P1019",
@@ -1021,10 +1033,12 @@
     "imageUrls": ["/images/p1041_1.jpg"],
     "price": 15.49,
     "discountPrice": null,
-    "stockQuantity": 40,
-    "averageRating": 3.4,
-    "numberOfReviews": 183,
-    "flags": [],
+    "stock": 129,
+    "averageRating": 4.9,
+    "reviews": 964,
+    "flags": [
+      "limited-edition"
+    ],
     "variants": []
   },
   {
@@ -1093,11 +1107,23 @@
     "imageUrls": ["/images/p1044_1.jpg"],
     "price": 47.61,
     "discountPrice": null,
-    "stockQuantity": 34,
-    "averageRating": 4.2,
-    "numberOfReviews": 77,
-    "flags": [],
-    "variants": []
+    "stock": 235,
+    "averageRating": 5.0,
+    "reviews": 655,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
   },
   {
     "productId": "P1045",
@@ -1189,9 +1215,216 @@
     "imageUrls": ["/images/p1048_1.jpg"],
     "price": 8.84,
     "discountPrice": null,
-    "stockQuantity": 88,
+    "stock": 233,
     "averageRating": 4.8,
-    "numberOfReviews": 194,
+    "reviews": 151,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P008",
+    "name": "Vitamin C Serum",
+    "category": "skincare",
+    "subCategory": "toner",
+    "description": "A premium toner in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/8.jpg"
+    ],
+    "price": 51.73,
+    "discountPrice": null,
+    "stock": 87,
+    "averageRating": 3.9,
+    "reviews": 752,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P009",
+    "name": "Repair Hair Mask",
+    "category": "hair-care",
+    "subCategory": "oil",
+    "description": "A premium oil in the hair-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/hair-care/9.jpg"
+    ],
+    "price": 31.45,
+    "discountPrice": null,
+    "stock": 67,
+    "averageRating": 4.2,
+    "reviews": 705,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P010",
+    "name": "Volume Mascara",
+    "category": "makeup",
+    "subCategory": "eyeliner",
+    "description": "A premium eyeliner in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/10.jpg"
+    ],
+    "price": 28.74,
+    "discountPrice": null,
+    "stock": 145,
+    "averageRating": 4.8,
+    "reviews": 486,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P011",
+    "name": "Aloe Vera Body Wash",
+    "category": "body-care",
+    "subCategory": "cream",
+    "description": "A premium cream in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/11.jpg"
+    ],
+    "price": 11.97,
+    "discountPrice": 29.73,
+    "stock": 129,
+    "averageRating": 3.6,
+    "reviews": 422,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P012",
+    "name": "Shea Butter Body Cream",
+    "category": "body-care",
+    "subCategory": "cream",
+    "description": "A premium cream in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/12.jpg"
+    ],
+    "price": 44.28,
+    "discountPrice": 16.43,
+    "stock": 61,
+    "averageRating": 4.5,
+    "reviews": 552,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P013",
+    "name": "Calming Green Tea Toner",
+    "category": "skincare",
+    "subCategory": "toner",
+    "description": "A premium toner in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/13.jpg"
+    ],
+    "price": 11.8,
+    "discountPrice": null,
+    "stock": 153,
+    "averageRating": 4.5,
+    "reviews": 725,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P014",
+    "name": "Shea Butter Body Cream",
+    "category": "body-care",
+    "subCategory": "scrub",
+    "description": "A premium scrub in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/14.jpg"
+    ],
+    "price": 23.87,
+    "discountPrice": null,
+    "stock": 264,
+    "averageRating": 4.7,
+    "reviews": 860,
     "flags": [],
     "variants": []
   },
@@ -1213,9 +1446,1047 @@
     "imageUrls": ["/images/p1049_1.jpg"],
     "price": 48.29,
     "discountPrice": null,
-    "stockQuantity": 144,
-    "averageRating": 3.0,
-    "numberOfReviews": 121,
+    "stock": 239,
+    "averageRating": 3.6,
+    "reviews": 512,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P017",
+    "name": "Volume Mascara",
+    "category": "makeup",
+    "subCategory": "blush",
+    "description": "A premium blush in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/17.jpg"
+    ],
+    "price": 58.12,
+    "discountPrice": null,
+    "stock": 66,
+    "averageRating": 3.9,
+    "reviews": 931,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P018",
+    "name": "Keratin Conditioner",
+    "category": "hair-care",
+    "subCategory": "mask",
+    "description": "A premium mask in the hair-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/hair-care/18.jpg"
+    ],
+    "price": 54.3,
+    "discountPrice": 17.56,
+    "stock": 150,
+    "averageRating": 4.5,
+    "reviews": 607,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P019",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "mascara",
+    "description": "A premium mascara in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/19.jpg"
+    ],
+    "price": 47.09,
+    "discountPrice": 20.09,
+    "stock": 214,
+    "averageRating": 4.7,
+    "reviews": 142,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P020",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "mascara",
+    "description": "A premium mascara in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/20.jpg"
+    ],
+    "price": 40.47,
+    "discountPrice": null,
+    "stock": 140,
+    "averageRating": 4.6,
+    "reviews": 653,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P021",
+    "name": "Coffee Body Scrub",
+    "category": "body-care",
+    "subCategory": "scrub",
+    "description": "A premium scrub in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/21.jpg"
+    ],
+    "price": 41.34,
+    "discountPrice": null,
+    "stock": 283,
+    "averageRating": 4.8,
+    "reviews": 884,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P022",
+    "name": "Bloom Blush",
+    "category": "makeup",
+    "subCategory": "blush",
+    "description": "A premium blush in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/22.jpg"
+    ],
+    "price": 34.61,
+    "discountPrice": null,
+    "stock": 118,
+    "averageRating": 3.7,
+    "reviews": 270,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P023",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "foundation",
+    "description": "A premium foundation in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/23.jpg"
+    ],
+    "price": 25.14,
+    "discountPrice": null,
+    "stock": 112,
+    "averageRating": 3.9,
+    "reviews": 311,
+    "flags": [],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P024",
+    "name": "Soft Touch Foundation",
+    "category": "makeup",
+    "subCategory": "blush",
+    "description": "A premium blush in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/24.jpg"
+    ],
+    "price": 17.26,
+    "discountPrice": 18.27,
+    "stock": 194,
+    "averageRating": 3.6,
+    "reviews": 857,
+    "flags": [],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P025",
+    "name": "Coffee Body Scrub",
+    "category": "body-care",
+    "subCategory": "scrub",
+    "description": "A premium scrub in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/25.jpg"
+    ],
+    "price": 57.66,
+    "discountPrice": null,
+    "stock": 156,
+    "averageRating": 5.0,
+    "reviews": 909,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P026",
+    "name": "Aloe Vera Body Wash",
+    "category": "body-care",
+    "subCategory": "lotion",
+    "description": "A premium lotion in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/26.jpg"
+    ],
+    "price": 52.06,
+    "discountPrice": null,
+    "stock": 188,
+    "averageRating": 4.8,
+    "reviews": 983,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P027",
+    "name": "Lightweight Hair Oil",
+    "category": "hair-care",
+    "subCategory": "mask",
+    "description": "A premium mask in the hair-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/hair-care/27.jpg"
+    ],
+    "price": 53.65,
+    "discountPrice": null,
+    "stock": 232,
+    "averageRating": 4.9,
+    "reviews": 633,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P028",
+    "name": "Overnight Repair Mask",
+    "category": "skincare",
+    "subCategory": "serum",
+    "description": "A premium serum in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/28.jpg"
+    ],
+    "price": 28.39,
+    "discountPrice": null,
+    "stock": 68,
+    "averageRating": 3.5,
+    "reviews": 642,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P029",
+    "name": "Deep Moisture Cream",
+    "category": "skincare",
+    "subCategory": "moisturizer",
+    "description": "A premium moisturizer in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/29.jpg"
+    ],
+    "price": 50.1,
+    "discountPrice": 21.68,
+    "stock": 92,
+    "averageRating": 5.0,
+    "reviews": 246,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P030",
+    "name": "Repair Hair Mask",
+    "category": "hair-care",
+    "subCategory": "conditioner",
+    "description": "A premium conditioner in the hair-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/hair-care/30.jpg"
+    ],
+    "price": 32.42,
+    "discountPrice": null,
+    "stock": 80,
+    "averageRating": 5.0,
+    "reviews": 966,
+    "flags": [],
+    "variants": []
+  },
+  {
+    "productId": "P031",
+    "name": "Argan Oil Shampoo",
+    "category": "hair-care",
+    "subCategory": "shampoo",
+    "description": "A premium shampoo in the hair-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/hair-care/31.jpg"
+    ],
+    "price": 10.85,
+    "discountPrice": null,
+    "stock": 178,
+    "averageRating": 3.9,
+    "reviews": 509,
+    "flags": [],
+    "variants": []
+  },
+  {
+    "productId": "P032",
+    "name": "Calming Green Tea Toner",
+    "category": "skincare",
+    "subCategory": "cleanser",
+    "description": "A premium cleanser in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/32.jpg"
+    ],
+    "price": 19.56,
+    "discountPrice": 20.04,
+    "stock": 262,
+    "averageRating": 4.8,
+    "reviews": 920,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P033",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "foundation",
+    "description": "A premium foundation in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/33.jpg"
+    ],
+    "price": 43.74,
+    "discountPrice": 21.98,
+    "stock": 166,
+    "averageRating": 4.6,
+    "reviews": 30,
+    "flags": [],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P034",
+    "name": "Shea Butter Body Cream",
+    "category": "body-care",
+    "subCategory": "cream",
+    "description": "A premium cream in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/34.jpg"
+    ],
+    "price": 25.56,
+    "discountPrice": null,
+    "stock": 220,
+    "averageRating": 3.7,
+    "reviews": 120,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P035",
+    "name": "Deep Moisture Cream",
+    "category": "skincare",
+    "subCategory": "cleanser",
+    "description": "A premium cleanser in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/35.jpg"
+    ],
+    "price": 57.17,
+    "discountPrice": null,
+    "stock": 206,
+    "averageRating": 4.5,
+    "reviews": 885,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P036",
+    "name": "Coffee Body Scrub",
+    "category": "body-care",
+    "subCategory": "wash",
+    "description": "A premium wash in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/36.jpg"
+    ],
+    "price": 17.36,
+    "discountPrice": 23.38,
+    "stock": 202,
+    "averageRating": 4.6,
+    "reviews": 74,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P037",
+    "name": "Bloom Blush",
+    "category": "makeup",
+    "subCategory": "foundation",
+    "description": "A premium foundation in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/37.jpg"
+    ],
+    "price": 39.91,
+    "discountPrice": 28.3,
+    "stock": 146,
+    "averageRating": 4.0,
+    "reviews": 441,
+    "flags": [],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P038",
+    "name": "HydraGlow Cleanser",
+    "category": "skincare",
+    "subCategory": "mask",
+    "description": "A premium mask in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/38.jpg"
+    ],
+    "price": 24.17,
+    "discountPrice": null,
+    "stock": 25,
+    "averageRating": 3.6,
+    "reviews": 411,
+    "flags": [],
+    "variants": []
+  },
+  {
+    "productId": "P039",
+    "name": "Coffee Body Scrub",
+    "category": "body-care",
+    "subCategory": "wash",
+    "description": "A premium wash in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/39.jpg"
+    ],
+    "price": 51.67,
+    "discountPrice": null,
+    "stock": 21,
+    "averageRating": 4.1,
+    "reviews": 110,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P040",
+    "name": "Coconut Body Lotion",
+    "category": "body-care",
+    "subCategory": "wash",
+    "description": "A premium wash in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/40.jpg"
+    ],
+    "price": 39.43,
+    "discountPrice": null,
+    "stock": 216,
+    "averageRating": 3.5,
+    "reviews": 711,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P041",
+    "name": "Shea Butter Body Cream",
+    "category": "body-care",
+    "subCategory": "scrub",
+    "description": "A premium scrub in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/41.jpg"
+    ],
+    "price": 28.87,
+    "discountPrice": null,
+    "stock": 29,
+    "averageRating": 4.5,
+    "reviews": 350,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P042",
+    "name": "Volume Mascara",
+    "category": "makeup",
+    "subCategory": "eyeliner",
+    "description": "A premium eyeliner in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/42.jpg"
+    ],
+    "price": 47.75,
+    "discountPrice": null,
+    "stock": 243,
+    "averageRating": 3.8,
+    "reviews": 737,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P043",
+    "name": "Bloom Blush",
+    "category": "makeup",
+    "subCategory": "lipstick",
+    "description": "A premium lipstick in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/43.jpg"
+    ],
+    "price": 50.68,
+    "discountPrice": 21.72,
+    "stock": 32,
+    "averageRating": 3.6,
+    "reviews": 194,
+    "flags": [],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P044",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "lipstick",
+    "description": "A premium lipstick in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/44.jpg"
+    ],
+    "price": 21.62,
+    "discountPrice": 18.04,
+    "stock": 296,
+    "averageRating": 4.6,
+    "reviews": 202,
+    "flags": [
+      "limited-edition"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P045",
+    "name": "Shea Butter Body Cream",
+    "category": "body-care",
+    "subCategory": "scrub",
+    "description": "A premium scrub in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/45.jpg"
+    ],
+    "price": 38.02,
+    "discountPrice": null,
+    "stock": 241,
+    "averageRating": 3.5,
+    "reviews": 671,
+    "flags": [],
+    "variants": []
+  },
+  {
+    "productId": "P046",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "lipstick",
+    "description": "A premium lipstick in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/46.jpg"
+    ],
+    "price": 51.05,
+    "discountPrice": 19.16,
+    "stock": 53,
+    "averageRating": 4.7,
+    "reviews": 38,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": [
+      {
+        "shade": "Light"
+      },
+      {
+        "shade": "Medium"
+      },
+      {
+        "shade": "Dark"
+      }
+    ]
+  },
+  {
+    "productId": "P047",
+    "name": "Coconut Body Lotion",
+    "category": "body-care",
+    "subCategory": "wash",
+    "description": "A premium wash in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/47.jpg"
+    ],
+    "price": 10.71,
+    "discountPrice": null,
+    "stock": 238,
+    "averageRating": 4.7,
+    "reviews": 739,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P048",
+    "name": "Lightweight Hair Oil",
+    "category": "hair-care",
+    "subCategory": "oil",
+    "description": "A premium oil in the hair-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/hair-care/48.jpg"
+    ],
+    "price": 53.12,
+    "discountPrice": null,
+    "stock": 42,
+    "averageRating": 5.0,
+    "reviews": 393,
+    "flags": [],
+    "variants": []
+  },
+  {
+    "productId": "P049",
+    "name": "Aloe Vera Body Wash",
+    "category": "body-care",
+    "subCategory": "cream",
+    "description": "A premium cream in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/49.jpg"
+    ],
+    "price": 20.78,
+    "discountPrice": null,
+    "stock": 277,
+    "averageRating": 3.8,
+    "reviews": 918,
+    "flags": [
+      "best-seller"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P050",
+    "name": "Shea Butter Body Cream",
+    "category": "body-care",
+    "subCategory": "scrub",
+    "description": "A premium scrub in the body-care category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/body-care/50.jpg"
+    ],
+    "price": 49.19,
+    "discountPrice": 25.32,
+    "stock": 291,
+    "averageRating": 4.0,
+    "reviews": 699,
     "flags": [],
     "variants": []
   }
