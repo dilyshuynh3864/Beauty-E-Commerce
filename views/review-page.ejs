@@ -2,94 +2,94 @@
 <link rel="stylesheet" href="/css/review-page.css" />
 
 <!-- Product Page Breadcrumbs -->
-    <nav class="breadcrumbs product-breadcrumb">
-      <div class="breadcrumbs-container">
-        <div class="breadcrumb-nav">
-          <a href="home-page.html" class="breadcrumb-item">
-            <!-- <span class="breadcrumb-icon">🏠</span> -->
-            <span class="breadcrumb-text">Home</span>
-          </a>
-          <span class="breadcrumb-separator">›</span>
-          <a href="product-page.html" class="breadcrumb-item">
-            <!-- <span class="breadcrumb-icon">🛍️</span> -->
-            <span class="breadcrumb-text">Product Details</span>
-          </a>
+<nav class="breadcrumbs product-breadcrumb">
+  <div class="breadcrumbs-container">
+    <div class="breadcrumb-nav">
+      <a href="home-page.html" class="breadcrumb-item">
+        <!-- <span class="breadcrumb-icon">🏠</span> -->
+        <span class="breadcrumb-text">Home</span>
+      </a>
+      <span class="breadcrumb-separator">›</span>
+      <a href="product-page.html" class="breadcrumb-item">
+        <!-- <span class="breadcrumb-icon">🛍️</span> -->
+        <span class="breadcrumb-text">Product Details</span>
+      </a>
+    </div>
+  </div>
+</nav>
+<main class="product-page-container">
+  <!-- Product Section: Left (Image) and Right (Info) -->
+  <section class="product-section">
+    <div class="product-image-container">
+      <img
+        src="./images/set.png"
+        alt="Holiday Gift Set"
+        onerror="this.onerror=null;this.src='https://placehold.co/400x500/e8d4d4/333?text=Product+Image'"
+      />
+    </div>
+
+    <div class="product-info">
+      <h2 class="product-title">Holiday’s Gift set</h2>
+      <span class="product-price">$ 45.00</span>
+
+      <div class="product-card">
+        <p class="section-label">Options</p>
+        <div class="product-options">
+          <button class="option-btn">Color</button>
+          <button class="option-btn">Size</button>
+        </div>
+
+        <p class="section-label">Description</p>
+        <p class="product-description">
+          A perfect gift set with Toner, Lotion, Perfume, Eye cream, Soap and
+          Moisturize. Christmas scented, bringing you the perfect cozy feelings.
+          All natural and organic ingredients.
+        </p>
+
+        <div class="product-actions">
+          <input
+            type="number"
+            class="quantity-input"
+            value="1"
+            min="1"
+            max="10"
+          />
+          <button class="add-to-cart-btn">Add to cart</button>
+          <button class="add-to-cart-btn">Buy now</button>
         </div>
       </div>
-    </nav>
-    <main class="product-page-container">
-      <!-- Product Section: Left (Image) and Right (Info) -->
-      <section class="product-section">
-        <div class="product-image-container">
-          <img
-            src="./images/set.png"
-            alt="Holiday Gift Set"
-            onerror="this.onerror=null;this.src='https://placehold.co/400x500/e8d4d4/333?text=Product+Image'"
-          />
-        </div>
+    </div>
+  </section>
 
-        <div class="product-info">
-          <h2 class="product-title">Holiday’s Gift set</h2>
-          <span class="product-price">$ 45.00</span>
+  <!-- Reviews and Comments Section - Styled similarly to the discussion page -->
+  <section class="reviews-comments-section">
+    <div class="rating-display">Rating: ⭐⭐⭐⭐☆ (4.0/5)</div>
 
-          <div class="product-card">
-            <p class="section-label">Options</p>
-            <div class="product-options">
-              <button class="option-btn">Color</button>
-              <button class="option-btn">Size</button>
-            </div>
+    <h3 class="comments-heading">Comments</h3>
 
-            <p class="section-label">Description</p>
-            <p class="product-description">
-              A perfect gift set with Toner, Lotion, Perfume, Eye cream, Soap
-              and Moisturize. Christmas scented, bringing you the perfect cozy
-              feelings. All natural and organic ingredients.
-            </p>
+    <!-- Comment Card 1 -->
+    <div class="comment-card">
+      <span class="comment-user">@golden_bakery</span>
+      <span class="comment-text"
+        >Love the aesthetic. Perfect Christmas gift!</span
+      >
+      <span class="comment-date">18/11/2025</span>
+      <div class="comment-rating">⭐⭐⭐⭐☆</div>
+    </div>
 
-            <div class="product-actions">
-              <input
-                type="number"
-                class="quantity-input"
-                value="1"
-                min="1"
-                max="10"
-              />
-              <button class="add-to-cart-btn">Add to cart</button>
-              <button class="add-to-cart-btn">Buy now</button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- Comment Card 2 -->
+    <div class="comment-card">
+      <span class="comment-user">@EllyXinkDep123</span>
+      <span class="comment-text"
+        >Bought this as a Christmas gift for my sister, she totally loved
+        it!</span
+      >
+      <span class="comment-date">16/11/2025</span>
+      <div class="comment-rating">⭐⭐⭐⭐☆</div>
+    </div>
 
-      <!-- Reviews and Comments Section - Styled similarly to the discussion page -->
-      <section class="reviews-comments-section">
-        <div class="rating-display">Rating: ⭐⭐⭐⭐☆ (4.0/5)</div>
-
-        <h3 class="comments-heading">Comments</h3>
-
-        <!-- Comment Card 1 -->
-        <div class="comment-card">
-          <span class="comment-user">@golden_bakery</span>
-          <span class="comment-text"
-            >Love the aesthetic. Perfect Christmas gift!</span
-          >
-          <span class="comment-date">18/11/2025</span>
-          <div class="comment-rating">⭐⭐⭐⭐☆</div>
-        </div>
-
-        <!-- Comment Card 2 -->
-        <div class="comment-card">
-          <span class="comment-user">@EllyXinkDep123</span>
-          <span class="comment-text"
-            >Bought this as a Christmas gift for my sister, she totally loved
-            it!</span
-          >
-          <span class="comment-date">16/11/2025</span>
-          <div class="comment-rating">⭐⭐⭐⭐☆</div>
-        </div>
-
-        <!-- Comment Card 3 -->
-        <!-- <div class="comment-card">
+    <!-- Comment Card 3 -->
+    <!-- <div class="comment-card">
           <span class="comment-user">@BeautyFanatic</span>
           <span class="comment-text"
             >The scent is divine and the packaging is beautiful. Highly
@@ -99,9 +99,9 @@
           <div class="comment-rating">⭐⭐⭐⭐⭐</div>
         </div> -->
 
-        <button class="view-all-reviews-btn">View All Reviews</button>
-      </section>
-    </main>
+    <button class="view-all-reviews-btn">View All Reviews</button>
+  </section>
+</main>
 
 <%- include('partials/footer') %>
 
