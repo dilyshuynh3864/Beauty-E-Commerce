@@ -2,11 +2,8 @@
 
 <aside class="left-sidebar">
   <div class="filter-section">
-    <button class="side-btn filter-btn" id="filterToggle">
-      <span>▼</span> Filtered By
-    </button>
 
-    <div class="filter-dropdown" id="filterDropdown">
+    <div class="filter-dropdown static-filter active" id="filterDropdown">
       <% if (filterConfig && filterConfig.categories) { %>
       <% filterConfig.categories.forEach((category) => { %>
       <div class="filter-category">
@@ -14,25 +11,28 @@
         <div class="filter-options">
           <% category.options.forEach((option, index) => { %>
           <label class="filter-option">
-            <% if (category.type === 'radio') { %>
-            <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %>>
-            <% } else if (category.type === 'checkbox') { %>
-            <input type="checkbox" name="<%= category.name %>" value="<%= option.value %>" <%= option.checked ? 'checked' : '' %>>
-            <% } else if (category.type === 'range') { %>
-            <input type="range" name="<%= category.name %>" min="<%= option.min %>" max="<%= option.max %>" value="<%= option.value %>" step="<%= option.step || 1 %>">
-            <span class="range-value">$<%= option.value %></span>
-            <% } else if (category.type === 'select') { %>
-            <select name="<%= category.name %>">
-              <% option.choices.forEach((choice) => { %>
-              <option value="<%= choice.value %>" <%= choice.selected ? 'selected' : '' %>>
-                <%= choice.text %>
-              </option>
-              <% }); %>
-            </select>
-            <% } %>
+            <div class="input-container">
+              <% if (category.type === 'radio') { %>
+              <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %>>
+              <span class="checkmark"></span>
+              <% } else if (category.type === 'checkbox') { %>
+              <input type="checkbox" name="<%= category.name %>" value="<%= option.value %>" <%= option.checked ? 'checked' : '' %>>
+              <span class="checkmark"></span>
+              <% } else if (category.type === 'range') { %>
+              <input type="range" name="<%= category.name %>" min="<%= option.min %>" max="<%= option.max %>" value="<%= option.value %>" step="<%= option.step || 1 %>">
+              <span class="range-value">$<%= option.value %></span>
+              <% } else if (category.type === 'select') { %>
+              <select name="<%= category.name %>">
+                <% option.choices.forEach((choice) => { %>
+                <option value="<%= choice.value %>" <%= choice.selected ? 'selected' : '' %>>
+                  <%= choice.text %>
+                </option>
+                <% }); %>
+              </select>
+              <% } %>
+            </div>
             <% if (category.type !== 'range' && category.type !== 'select') { %>
-            <span class="checkmark"></span>
-            <%= option.text %>
+            <span class="option-text"><%= option.text %></span>
             <% } %>
           </label>
           <% }); %>
@@ -41,6 +41,7 @@
       <% }); %>
       <% } %>
 
+      <!-- Filter Actions -->
       <div class="filter-actions">
         <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
         <button class="clear-filter-btn" id="clearFilter">Clear All</button>
