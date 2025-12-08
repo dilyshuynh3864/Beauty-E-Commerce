@@ -5,7 +5,45 @@ const express = require("express");
 // 2. Configuration - Create an instance of the express application
 const app = express();
 
+const fs = require("fs");
+const path = require("path");
 app.use(express.static("public"));
+// API endpoint for paginated products
+app.get("/api/products", (req, res) => {
+  const offset = parseInt(req.query.offset) || 0;
+  const limit = parseInt(req.query.limit) || 12;
+  const productsPath = path.join(__dirname, "public/data/products.json");
+  console.log(
+    "[API] /api/products called. Path:",
+    productsPath,
+    "Offset:",
+    offset,
+    "Limit:",
+    limit
+  );
+  fs.readFile(productsPath, "utf8", (err, data) => {
+    if (err) {
+      console.error("[API] Failed to load products.json", err);
+      return res.status(500).json({ error: "Failed to load products" });
+    }
+    let products = [];
+    try {
+      products = JSON.parse(data);
+      console.log(`[API] Loaded ${products.length} products from JSON.`);
+    } catch (e) {
+      console.error("[API] Invalid products data", e);
+      return res.status(500).json({ error: "Invalid products data" });
+    }
+    const paginated = products.slice(offset, offset + limit);
+    console.log(
+      `[API] Returning ${paginated.length} products (offset ${offset}, limit ${limit})`
+    );
+    res.json({
+      products: paginated,
+      hasMore: offset + limit < products.length,
+    });
+  });
+});
 
 app.set("view engine", "ejs");
 
