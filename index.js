@@ -19,6 +19,7 @@ const fs = require("fs");
 const path = require("path");
 app.use(express.static("public"));
 <<<<<<< HEAD
+<<<<<<< HEAD
 // API endpoint for paginated products
 app.get("/api/products", (req, res) => {
   const offset = parseInt(req.query.offset) || 0;
@@ -58,6 +59,8 @@ app.get("/api/products", (req, res) => {
 =======
 app.use(express.json()); // For parsing JSON bodies
 >>>>>>> c7d725b (Add mock data for cart)
+=======
+>>>>>>> 414ab71 (Implement paginated product fetching and "Show More" button functionality; enhance product display logic and styles.)
 
 app.set("view engine", "ejs");
 

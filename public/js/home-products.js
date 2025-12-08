@@ -4,6 +4,7 @@ window.addEventListener("DOMContentLoaded", () => {
   let offset = 0;
   const rowCount = 2;
   const colCount = 4;
+<<<<<<< HEAD
   const initialBatch = rowCount * colCount; // 2 rows of 4 = 8
   const showMoreBatch = 3 * colCount; // 3 rows of 4 = 12
   let allProducts = [];
@@ -32,6 +33,22 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function renderProducts(products) {
     clearProductsGrid();
+=======
+  const productsPerBatch = rowCount * colCount * 1.5; // 3 rows of 4 = 12
+
+  async function fetchProducts(offset, limit) {
+    const res = await fetch(`/api/products?offset=${offset}&limit=${limit}`);
+    if (!res.ok) {
+      console.error("API request failed", res.status);
+      return { products: [], hasMore: false };
+    }
+    const data = await res.json();
+    console.log("Fetched products:", data);
+    return data;
+  }
+
+  function renderProducts(products) {
+>>>>>>> 414ab71 (Implement paginated product fetching and "Show More" button functionality; enhance product display logic and styles.)
     if (!products || products.length === 0) {
       const grid = productsGridContainers[0];
       const msg = document.createElement("div");
@@ -72,6 +89,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+<<<<<<< HEAD
   function showProductsByCategory(category) {
     currentCategory = category;
     offset = 0;
@@ -121,4 +139,21 @@ window.addEventListener("DOMContentLoaded", () => {
         toShow.length < filtered.length ? "block" : "none";
     });
   }
+=======
+  async function loadMoreProducts() {
+    showMoreBtn.disabled = true;
+    const { products, hasMore } = await fetchProducts(offset, productsPerBatch);
+    renderProducts(products);
+    offset += products.length;
+    showMoreBtn.disabled = false;
+    if (!hasMore) {
+      showMoreBtn.style.display = "none";
+    }
+  }
+
+  // Initial load
+  loadMoreProducts();
+
+  showMoreBtn.addEventListener("click", loadMoreProducts);
+>>>>>>> 414ab71 (Implement paginated product fetching and "Show More" button functionality; enhance product display logic and styles.)
 });
