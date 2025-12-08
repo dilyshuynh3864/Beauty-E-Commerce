@@ -17,6 +17,8 @@ let cart = [
 // 2. Configuration - Create an instance of the express application
 const app = express();
 
+const fs = require("fs");
+const path = require("path");
 app.use(express.static("public"));
 // API endpoint for paginated products
 app.get("/api/products", (req, res) => {
