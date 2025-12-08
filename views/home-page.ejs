@@ -94,9 +94,26 @@
       </div>
     </div>
   </section>
+  <div class="main-flex-row">
+    <div class="sidebar-col">
+      <%- include('partials/filter-dropdown', { filterConfig: { categories: [ {
+      title: 'Collections', name: 'collection', type: 'radio', options: [ {
+      text: 'Best Sellers', value: 'bestsellers' }, { text: 'New Arrivals',
+      value: 'new' }, { text: 'Limited Edition', value: 'limited' } ] }, {
+      title: 'Sort by Price', name: 'priceSort', type: 'radio', options: [ {
+      text: 'Low to High', value: 'price_asc' }, { text: 'High to Low', value:
+      'price_desc' } ] } ] } }) %>
+    </div>
+    <div class="products-col">
+      <section class="featured-products-section">
+        <h2 class="section-title">Beauté d'Amies's Recommendation</h2>
+        <div class="products-grid"></div>
+        <div class="products-grid"></div>
+        <button id="show-more-products" class="show-more-btn">Show More</button>
+      </section>
+    </div>
+  </div>
 </main>
 
-<!-- Header functions -->
-<script src="/js/header.js"></script>
 <%- include('partials/footer') %>
 <link rel="stylesheet" href="/css/purchase-page.css" />
