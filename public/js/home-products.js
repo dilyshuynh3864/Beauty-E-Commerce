@@ -278,4 +278,20 @@ window.addEventListener("DOMContentLoaded", () => {
         toShow.length < filtered.length ? "block" : "none";
     });
   }
+
+  async function loadMoreProducts() {
+    showMoreBtn.disabled = true;
+    const { products, hasMore } = await fetchProducts(offset, productsPerBatch);
+    renderProducts(products);
+    offset += products.length;
+    showMoreBtn.disabled = false;
+    if (!hasMore) {
+      showMoreBtn.style.display = "none";
+    }
+  }
+
+  // Initial load
+  loadMoreProducts();
+
+  showMoreBtn.addEventListener("click", loadMoreProducts);
 });
