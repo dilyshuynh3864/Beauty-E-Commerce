@@ -386,10 +386,16 @@ window.addEventListener("DOMContentLoaded", () => {
   function showProductsByCategory(category) {
     currentCategory = category;
     offset = 0;
-    const filtered = filterProductsByCategory(allProducts, category);
+    let filtered = filterProductsByCategory(allProducts, category);
+    // On initial load (category === "all"), only show 2 rows (8 products)
+    if (category === "all") {
+      filtered = filtered.slice(0, initialBatch);
+    }
     renderProducts(filtered);
     showMoreBtn.style.display =
-      filtered.length > productsPerBatch ? "block" : "none";
+      filtered.length < filterProductsByCategory(allProducts, category).length
+        ? "block"
+        : "none";
   }
 
   // Category buttons
@@ -412,4 +418,18 @@ window.addEventListener("DOMContentLoaded", () => {
     allProducts = products;
     showProductsByCategory("all");
   });
+
+  // Show More button logic
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener("click", () => {
+      let filtered = filterProductsByCategory(allProducts, currentCategory);
+      // If on initial load, offset is initialBatch, else offset is current displayed count
+      let currentCount = document.querySelectorAll(".product-card").length;
+      let nextCount = currentCount + showMoreBatch;
+      let toShow = filtered.slice(0, nextCount);
+      renderProducts(toShow);
+      showMoreBtn.style.display =
+        toShow.length < filtered.length ? "block" : "none";
+    });
+  }
 });
