@@ -5,19 +5,32 @@ window.addEventListener("DOMContentLoaded", () => {
   const rowCount = 2;
   const colCount = 4;
   const productsPerBatch = rowCount * colCount * 1.5; // 3 rows of 4 = 12
+  let allProducts = [];
+  let currentCategory = "all";
 
-  async function fetchProducts(offset, limit) {
-    const res = await fetch(`/api/products?offset=${offset}&limit=${limit}`);
+  async function fetchAllProducts() {
+    const res = await fetch(`/api/products?offset=0&limit=1000`);
     if (!res.ok) {
       console.error("API request failed", res.status);
-      return { products: [], hasMore: false };
+      return [];
     }
     const data = await res.json();
-    console.log("Fetched products:", data);
-    return data;
+    return data.products || [];
+  }
+
+  function filterProductsByCategory(products, category) {
+    if (category === "all") return products;
+    return products.filter(
+      (p) => p.category && p.category.toLowerCase() === category
+    );
+  }
+
+  function clearProductsGrid() {
+    productsGridContainers.forEach((grid) => (grid.innerHTML = ""));
   }
 
   function renderProducts(products) {
+    clearProductsGrid();
     if (!products || products.length === 0) {
       const grid = productsGridContainers[0];
       const msg = document.createElement("div");
@@ -58,19 +71,33 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  async function loadMoreProducts() {
-    showMoreBtn.disabled = true;
-    const { products, hasMore } = await fetchProducts(offset, productsPerBatch);
-    renderProducts(products);
-    offset += products.length;
-    showMoreBtn.disabled = false;
-    if (!hasMore) {
-      showMoreBtn.style.display = "none";
-    }
+  function showProductsByCategory(category) {
+    currentCategory = category;
+    offset = 0;
+    const filtered = filterProductsByCategory(allProducts, category);
+    renderProducts(filtered);
+    showMoreBtn.style.display =
+      filtered.length > productsPerBatch ? "block" : "none";
   }
 
-  // Initial load
-  loadMoreProducts();
+  // Category buttons
+  const categoryButtons = document.querySelectorAll(".category-card");
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const text = btn.textContent.toLowerCase();
+      let category = "all";
+      if (text.includes("make-up")) category = "makeup";
+      else if (text.includes("skin-care")) category = "skincare";
+      else if (text.includes("body care")) category = "body-care";
+      else if (text.includes("hair care")) category = "hair-care";
+      showProductsByCategory(category);
+    });
+  });
 
-  showMoreBtn.addEventListener("click", loadMoreProducts);
+  // Initial load
+  fetchAllProducts().then((products) => {
+    allProducts = products;
+    showProductsByCategory("all");
+  });
 });
