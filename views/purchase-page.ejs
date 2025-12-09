@@ -3,6 +3,11 @@
 
 <link rel="stylesheet" href="/css/purchase-page.css" />
 
+<%
+  // Safe variable initialization to prevent ReferenceError
+  const currentUser = (typeof users !== 'undefined' && users) ? users : null;
+%>
+
 <main class="payment-container">
     <!--Payment Method Section-->
     <section class="payment-section">
@@ -47,17 +52,39 @@
     <div class="three-column-section">
         <!--Purchase Information-->
         <section class="info-box">
-            <h2> Purchase Information</h2>
-            <button class="add-address-btn"> Add address</button>
+            <h2>Shipping Address</h2>
+            <% 
+            const userAddresses = (typeof users !== 'undefined' && users && users.addresses) ? users.addresses : [];
+            %>
+            
+            <% if (userAddresses.length > 0) { %>
+                <div class="address-list">
+                    <% userAddresses.forEach((address, index) => { %>
+                    <label class="address-option">
+                        <div class="address-content">
+                            <input type="radio" name="shippingAddress" value="<%= index %>" <%= index === 0 ? 'checked' : '' %>>
+                            <% if (index === 0) { %>
+                                <span class="address-label">(Default)</span>
+                            <% } %>
+                            <span class="address-text"><%= address.replace(/\\n/g, ', ') %></span>
+                        </div>
+                    </label>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <p class="no-address">No saved addresses found</p>
+            <% } %>
+            
+            <button type="button" class="add-address-btn">+ Add New Address</button>
         </section>
 
-        <!--Shpping Method-->
+        <!--Shipping Method-->
         <section class="info-box">
             <h2> Shipping Method</h2>
-            <select class="dropdown">
-                <option> Standard Shipping</option>
-                <option> Express Shipping</option>
-                <option> Overnight Shipping</option>
+            <select class="dropdown" id="shipping-method-select">
+                <option value="standard" data-price="5.99"> Standard Shipping - $5.99</option>
+                <option value="express" data-price="12.99"> Express Shipping - $12.99</option>
+                <option value="overnight" data-price="24.99"> Overnight Shipping - $24.99</option>
             </select>
         </section>
 
@@ -69,32 +96,68 @@
     </div>
 
     <!--Confirmation Section-->
+    <% 
+    // Helper variables for confirmation display using database data
+    const defaultUserAddress = (typeof users !== 'undefined' && users && users.addresses && users.addresses.length > 0) 
+        ? users.addresses[0].replace(/\\n/g, ', ') 
+        : 'No address provided';
+    const userPaymentMethod = (typeof users !== 'undefined' && users && users.preferredPayment) 
+        ? users.preferredPayment 
+        : 'Not selected';
+    %>
     <section class="confirmation-section">
-        <h2> Confirm</h2>
+        <h2>Confirm Order</h2>
         <div class="confirmation-grid">     
             <div class="confirmation-row">
-                <span class="label"> Purchase method</span>
-                <span class="value"><img src="/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123</span>
+                <span class="label">Customer Name</span>
+                <span class="value">
+                    <%= (typeof users !== 'undefined' && users && users.username) ? users.username : 'N/A' %>
+                </span>
             </div>
             <div class="confirmation-row">
-                <span class="label"> Shipping Address</span>
-                <span class="value"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</span>
+                <span class="label">Phone Number</span>
+                <span class="value">
+                    <%= (typeof users !== 'undefined' && users && users.phone) ? users.phone : 'Not provided' %>
+                </span>
             </div>
             <div class="confirmation-row">
-                <span class="label"> Shipping Method</span>
-                <span class="value"> Standard Shipping</span>
+                <span class="label">Email Address</span>
+                <span class="value">
+                    <%= (typeof users !== 'undefined' && users && users.email) ? users.email : 'Not provided' %>
+                </span>
             </div>
             <div class="confirmation-row">
-                <span class="label"> Vouchers</span>
-                <span class="value"> 2 vouchers applied - 10% discount</span>
+                <span class="label">Shipping Address</span>
+                <span class="value"><%= defaultUserAddress %></span>
+            </div>
+            <div class="confirmation-row">
+                <span class="label">Shipping Method</span>
+                <span class="value" id="shipping-method-display">Standard Shipping - $5.99</span>
+            </div>
+            <div class="confirmation-row">
+                <span class="label">Purchase method</span>
+                <span class="value">
+                    <% if (userPaymentMethod === 'credit-card') { %>
+                        <img src="/images/mastercard.png" alt="Credit Card" class="mc-icon"> ****1234
+                    <% } else if (userPaymentMethod === 'cod') { %>
+                        Cash on Delivery
+                    <% } else { %>
+                        <%= userPaymentMethod %>
+                    <% } %>
+                </span>
+            </div>
+            <div class="confirmation-row">
+                <span class="label">Vouchers</span>
+                <span class="value">No vouchers applied</span>
             </div>
             <div class="confirmation-row total-amount">
-                <span class="label"> Total Amount</span>    
-                <span class="value"> $2000</span>
+                <span class="label">Total Amount</span>    
+                <span class="value" id="total-amount-display">$<%= typeof totalAmount !== 'undefined' ? totalAmount.toFixed(2) : '0.00' %></span>
             </div>
         </div>
 
         <button type="submit" class="pay-now-btn">Pay Now</button>
+               
     </section>   
 </main>
 
