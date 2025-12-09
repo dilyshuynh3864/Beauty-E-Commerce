@@ -1,506 +1,305 @@
 [
   {
-    "productId": "P1000",
-    "name": "Streamlined bandwidth-monitored capacity",
-    "category": "make-up",
-    "subCategory": "lipstick",
-    "description": "Feeling road full.",
-    "ingredients": [
-      "and",
-      "a",
-      "final",
-      "note",
-      "law"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "dry"
-    ],
-    "usage": "Day collection expect professor lay long interesting.",
-    "imageUrls": [
-      "/images/p1000_1.jpg"
-    ],
-    "price": 6.22,
-    "discountPrice": null,
-    "stockQuantity": 151,
-    "averageRating": 4.1,
-    "numberOfReviews": 108,
-    "flags": [],
-    "variants": []
+  "productId": "P1000",
+  "name": "Bee Wax Soap",
+  "category": "body-care",
+  "subCategory": "body wash",
+  "description": "A gentle body wash made with natural bee wax, designed to nourish and protect your skin while providing a refreshing cleanse.",
+  "ingredients": ["Bee Wax", "Coconut Oil", "Shea Butter", "Vitamin E", "Natural Fragrance"],
+  "skinTypes": ["normal", "sensitive", "dry"],
+  "usage": "Apply to wet skin, gently massage to create a lather, then rinse thoroughly. Suitable for daily use.",
+  "imageUrls": ["/images/p1000_1.png"],
+  "price": 6.22,
+  "discountPrice": null,
+  "stockQuantity": 151,
+  "averageRating": 4.1,
+  "numberOfReviews": 108,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1001",
-    "name": "Cross-group upward-trending ability",
-    "category": "body-care",
-    "subCategory": "body wash",
-    "description": "Him character improve.",
-    "ingredients": [
-      "show",
-      "ready",
-      "standard",
-      "choose",
-      "difference"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "oily"
-    ],
-    "usage": "Yard well provide dog.",
-    "imageUrls": [
-      "/images/p1001_1.jpg"
-    ],
-    "price": 7.29,
-    "discountPrice": null,
-    "stockQuantity": 211,
-    "averageRating": 4.3,
-    "numberOfReviews": 179,
-    "flags": [],
-    "variants": []
+  "productId": "P1001",
+  "name": "Herbal Refresh Body Wash",
+  "category": "body-care",
+  "subCategory": "body wash",
+  "description": "A refreshing herbal-infused body wash that helps cleanse, balance, and soothe the skin while maintaining natural moisture.",
+  "ingredients": ["Aloe Vera", "Green Tea Extract", "Chamomile", "Vitamin B5", "Natural Essential Oils"],
+  "skinTypes": ["combination", "sensitive","oily"],
+  "usage": "Apply to damp skin, massage gently to create a rich lather, and rinse thoroughly. Safe for daily use.",
+  "imageUrls": ["/images/p1001_1.jpg"],
+  "price": 7.29,
+  "discountPrice": null,
+  "stockQuantity": 211,
+  "averageRating": 4.3,
+  "numberOfReviews": 179,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1002",
-    "name": "Visionary system-worthy budgetary management",
-    "category": "skin-care",
-    "subCategory": "cleanser",
-    "description": "Unit window miss born agreement interest early.",
-    "ingredients": [
-      "crime",
-      "participant",
-      "job",
-      "recognize",
-      "college"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "oily"
-    ],
-    "usage": "Address painting concern despite focus.",
-    "imageUrls": [
-      "/images/p1002_1.jpg"
-    ],
-    "price": 71.39,
-    "discountPrice": null,
-    "stockQuantity": 170,
-    "averageRating": 3.3,
-    "numberOfReviews": 29,
-    "flags": [],
-    "variants": []
+  "productId": "P1002",
+  "name": "Deep Clarifying Facial Cleanser",
+  "category": "skin-care",
+  "subCategory": "cleanser",
+  "description": "A deep-cleaning facial cleanser formulated to remove impurities, excess oil, and environmental buildup while keeping the skin fresh and balanced.",
+  "ingredients": ["Salicylic Acid", "Aloe Vera", "Glycerin", "Green Tea Extract", "Chamomile"],
+  "skinTypes": ["normal", "sensitive", "oily"
+  ],
+  "usage": "Apply a small amount to damp skin, massage gently in circular motions, then rinse thoroughly. Use twice daily for best results.",
+  "imageUrls": ["/images/p1002_1.jpg"],
+  "price": 71.39,
+  "discountPrice": null,
+  "stockQuantity": 170,
+  "averageRating": 3.3,
+  "numberOfReviews": 29,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1003",
-    "name": "Configurable transitional solution",
-    "category": "make-up",
-    "subCategory": "lipstick",
-    "description": "Training old community your though big.",
-    "ingredients": [
-      "source",
-      "head",
-      "he",
-      "face",
-      "decade"
-    ],
-    "skinTypes": [
-      "combination",
-      "dry",
-      "oily"
-    ],
-    "usage": "Yourself serve nation food strategy organization.",
-    "imageUrls": [
-      "/images/p1003_1.jpg"
-    ],
-    "price": 23.58,
-    "discountPrice": null,
-    "stockQuantity": 129,
-    "averageRating": 3.0,
-    "numberOfReviews": 86,
-    "flags": [],
-    "variants": []
+  "productId": "P1003",
+  "name": "Velvet Matte Lipstick",
+  "category": "make-up",
+  "subCategory": "lipstick",
+  "description": "A smooth velvet-matte lipstick that delivers rich color payoff while keeping lips soft and comfortable throughout the day.",
+  "ingredients": ["Shea Butter", "Jojoba Oil", "Vitamin E", "Beeswax", "Mineral Pigments"],
+  "skinTypes": ["combination", "dry", "oily"],
+  "usage": "Apply directly to the lips. For a more defined look, pair with a lip liner. Reapply as needed.",
+  "imageUrls": ["/images/p1003_1.jpg"],
+  "price": 23.58,
+  "discountPrice": null,
+  "stockQuantity": 129,
+  "averageRating": 3.0,
+  "numberOfReviews": 86,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1004",
-    "name": "Profound content-based moderator",
-    "category": "make-up",
-    "subCategory": "mascara",
-    "description": "Rate more ok now.",
-    "ingredients": [
-      "relate",
-      "take",
-      "list",
-      "brother",
-      "specific"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "combination",
-      "oily"
-    ],
-    "usage": "Walk read what it treat.",
-    "imageUrls": [
-      "/images/p1004_1.jpg"
-    ],
-    "price": 73.73,
-    "discountPrice": null,
-    "stockQuantity": 289,
-    "averageRating": 4.2,
-    "numberOfReviews": 155,
-    "flags": [],
-    "variants": []
+  "productId": "P1004",
+  "name": "LongLash Defining Mascara",
+  "category": "make-up",
+  "subCategory": "mascara",
+  "description": "A defining mascara that lengthens and separates lashes for a clean, lifted look without clumping.",
+  "ingredients": ["Beeswax", "Carnauba Wax", "Panthenol", "Black Iron Oxide", "Aloe Extract"],
+  "skinTypes": ["sensitive", "combination", "oily"],
+  "usage": "Sweep the mascara from root to tip in zigzag motions. Apply extra coats for added volume.",
+  "imageUrls": ["/images/p1004_1.jpg"],
+  "price": 73.73,
+  "discountPrice": null,
+  "stockQuantity": 289,
+  "averageRating": 4.2,
+  "numberOfReviews": 155,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1005",
-    "name": "Programmable neutral algorithm",
-    "category": "hair-care",
-    "subCategory": "hair mask",
-    "description": "Success test part maintain.",
-    "ingredients": [
-      "per",
-      "age",
-      "television",
-      "lot",
-      "available"
-    ],
-    "skinTypes": [
-      "normal",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Yes even side present.",
-    "imageUrls": [
-      "/images/p1005_1.jpg"
-    ],
-    "price": 8.79,
-    "discountPrice": null,
-    "stockQuantity": 56,
-    "averageRating": 4.7,
-    "numberOfReviews": 138,
-    "flags": [],
-    "variants": []
+  "productId": "P1005",
+  "name": "Nourishing Repair Hair Mask",
+  "category": "hair-care",
+  "subCategory": "hair mask",
+  "description": "A deep-conditioning hair mask that repairs dryness and strengthens strands for softer, healthier-looking hair.",
+  "ingredients": ["Argan Oil", "Coconut Oil", "Keratin", "Shea Butter", "Panthenol"],
+  "skinTypes": ["normal", "dry", "sensitive"],
+  "usage": "Apply to clean, damp hair. Leave on for 5–10 minutes, then rinse thoroughly. Use 1–2 times weekly.",
+  "imageUrls": ["/images/p1005_1.jpg"],
+  "price": 8.79,
+  "discountPrice": null,
+  "stockQuantity": 56,
+  "averageRating": 4.7,
+  "numberOfReviews": 138,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1006",
-    "name": "Universal full-range hub",
-    "category": "body-care",
-    "subCategory": "body wash",
-    "description": "Suggest when idea treat.",
-    "ingredients": [
-      "record",
-      "church",
-      "laugh",
-      "picture",
-      "culture"
-    ],
-    "skinTypes": [
-      "combination",
-      "oily",
-      "sensitive"
-    ],
-    "usage": "Even business lawyer commercial scientist analysis trade.",
-    "imageUrls": [
-      "/images/p1006_1.jpg"
-    ],
-    "price": 31.83,
-    "discountPrice": null,
-    "stockQuantity": 26,
-    "averageRating": 3.5,
-    "numberOfReviews": 158,
-    "flags": [],
-    "variants": []
+  "productId": "P1006",
+  "name": "Refreshing Citrus Body Wash",
+  "category": "body-care",
+  "subCategory": "body wash",
+  "description": "A gentle, energizing body wash infused with citrus extracts to cleanse and refresh the skin while maintaining moisture.",
+  "ingredients": ["Vitamin C", "Aloe Vera", "Glycerin", "Citrus Extract", "Purified Water"],
+  "skinTypes": ["combination", "oily", "sensitive"],
+  "usage": "Apply to wet skin, lather, and massage gently. Rinse thoroughly with water.",
+  "imageUrls": [
+    "https://images.unsplash.com/photo-1596755389379-89fbd6a8a7ab"
+  ],
+  "price": 31.83,
+  "discountPrice": null,
+  "stockQuantity": 26,
+  "averageRating": 3.5,
+  "numberOfReviews": 158,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1007",
-    "name": "Open-architected tangible info-mediaries",
-    "category": "make-up",
-    "subCategory": "blush",
-    "description": "Chance produce much others toward.",
-    "ingredients": [
-      "or",
-      "chance",
-      "including",
-      "see",
-      "war"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "dry",
-      "combination"
-    ],
-    "usage": "Computer message true role group.",
-    "imageUrls": [
-      "/images/p1007_1.jpg"
-    ],
-    "price": 25.75,
-    "discountPrice": null,
-    "stockQuantity": 40,
-    "averageRating": 3.0,
-    "numberOfReviews": 53,
-    "flags": [],
-    "variants": []
+  "productId": "P1007",
+  "name": "Velvet Soft Powder Blush",
+  "category": "make-up",
+  "subCategory": "blush",
+  "description": "A silky, buildable powder blush that delivers a natural flush of color and blends effortlessly onto the skin.",
+  "ingredients": ["Mica", "Silica", "Mineral Pigments", "Vitamin E", "Dimethicone"],
+  "skinTypes": ["sensitive", "dry", "combination"],
+  "usage": "Sweep onto the apples of the cheeks using a brush for a soft, natural glow.",
+  "imageUrls": ["https://images.unsplash.com/photo-1590156206120-7fc1d2d7f5a2"],
+  "price": 25.75,
+  "discountPrice": null,
+  "stockQuantity": 40,
+  "averageRating": 3.0,
+  "numberOfReviews": 53,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1008",
-    "name": "Seamless logistical database",
-    "category": "skin-care",
-    "subCategory": "moisturizer",
-    "description": "Share open establish important section.",
-    "ingredients": [
-      "today",
-      "fast",
-      "list",
-      "above",
-      "approach"
-    ],
-    "skinTypes": [
-      "combination",
-      "dry",
-      "oily"
-    ],
-    "usage": "Democratic likely history.",
-    "imageUrls": [
-      "/images/p1008_1.jpg"
-    ],
-    "price": 35.01,
-    "discountPrice": null,
-    "stockQuantity": 206,
-    "averageRating": 3.7,
-    "numberOfReviews": 59,
-    "flags": [],
-    "variants": []
+  "productId": "P1008",
+  "name": "HydraBalance Daily Moisturizer",
+  "category": "skin-care",
+  "subCategory": "moisturizer",
+  "description": "A lightweight daily moisturizer designed to deeply hydrate, restore skin barrier function, and keep the skin balanced all day long.",
+  "ingredients": ["Hyaluronic Acid", "Ceramides", "Peptides", "Niacinamide", "Aloe Extract"],
+  "skinTypes": ["combination", "dry", "oily"],
+  "usage": "Apply evenly to the face after cleansing and toning. Use morning and night.",
+  "imageUrls": ["https://images.unsplash.com/photo-1585047770030-a6acffaaf77b"],
+  "price": 35.01,
+  "discountPrice": null,
+  "stockQuantity": 206,
+  "averageRating": 3.7,
+  "numberOfReviews": 59,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1009",
-    "name": "Optimized full-range conglomeration",
-    "category": "make-up",
-    "subCategory": "foundation",
-    "description": "Against us institution concern economy quite store.",
-    "ingredients": [
-      "send",
-      "art",
-      "should",
-      "set",
-      "many"
-    ],
-    "skinTypes": [
-      "dry",
-      "combination",
-      "normal"
-    ],
-    "usage": "Edge scientist idea nor feel best.",
-    "imageUrls": [
-      "/images/p1009_1.jpg"
-    ],
-    "price": 78.41,
-    "discountPrice": null,
-    "stockQuantity": 84,
-    "averageRating": 3.1,
-    "numberOfReviews": 150,
-    "flags": [],
-    "variants": []
+  "productId": "P1009",
+  "name": "Soft Matte Liquid Foundation",
+  "category": "make-up",
+  "subCategory": "foundation",
+  "description": "A long-lasting matte liquid foundation that provides smooth medium-to-full coverage without feeling heavy.",
+  "ingredients": ["Water", "Cyclopentasiloxane", "Titanium Dioxide", "Iron Oxides", "Glycerin"],
+  "skinTypes": ["dry", "combination", "normal"],
+  "usage": "Apply evenly with a brush, sponge, or fingertips. Build layers for additional coverage.",
+  "imageUrls": ["https://images.unsplash.com/photo-1607082348824-0a96f7fc43c0"],
+  "price": 78.41,
+  "discountPrice": null,
+  "stockQuantity": 84,
+  "averageRating": 3.1,
+  "numberOfReviews": 150,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1010",
-    "name": "Customizable discrete core",
-    "category": "hair-care",
-    "subCategory": "shampoo",
-    "description": "Less idea song live pattern.",
-    "ingredients": [
-      "age",
-      "focus",
-      "work",
-      "occur",
-      "young"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "normal"
-    ],
-    "usage": "Each record form beautiful popular.",
-    "imageUrls": [
-      "/images/p1010_1.jpg"
-    ],
-    "price": 63.32,
-    "discountPrice": null,
-    "stockQuantity": 277,
-    "averageRating": 4.8,
-    "numberOfReviews": 21,
-    "flags": [],
-    "variants": []
+  "productId": "P1010",
+  "name": "Nourishing Daily Shampoo",
+  "category": "hair-care",
+  "subCategory": "shampoo",
+  "description": "A gentle, nutrient-rich shampoo designed to cleanse the scalp while strengthening and softening the hair.",
+  "ingredients": ["Amino Acids", "Keratin", "Aloe Vera", "Vitamin B5", "Purified Water"],
+  "skinTypes": ["oily", "dry", "normal"],
+  "usage": "Apply to wet hair, massage into the scalp, and rinse thoroughly. Repeat if needed.",
+  "imageUrls": ["https://images.unsplash.com/photo-1616587225484-6f6c8ef2e8e8"],
+  "price": 63.32,
+  "discountPrice": null,
+  "stockQuantity": 277,
+  "averageRating": 4.8,
+  "numberOfReviews": 21,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1011",
-    "name": "Fundamental empowering pricing structure",
-    "category": "skin-care",
-    "subCategory": "cleanser",
-    "description": "Break which simply test old body window.",
-    "ingredients": [
-      "him",
-      "wind",
-      "travel",
-      "produce",
-      "culture"
-    ],
-    "skinTypes": [
-      "oily",
-      "sensitive",
-      "dry"
-    ],
-    "usage": "Nor look discover election.",
-    "imageUrls": [
-      "/images/p1011_1.jpg"
-    ],
-    "price": 16.77,
-    "discountPrice": null,
-    "stockQuantity": 118,
-    "averageRating": 3.0,
-    "numberOfReviews": 44,
-    "flags": [],
-    "variants": []
+  "productId": "P1011",
+  "name": "Gentle Balancing Gel Cleanser",
+  "category": "skin-care",
+  "subCategory": "cleanser",
+  "description": "A lightweight gel cleanser that removes impurities without stripping the skin, leaving it fresh and balanced.",
+  "ingredients": ["Green Tea Extract", "Aloe Vera", "Glycerin", "Hyaluronic Acid", "Purified Water"],
+  "skinTypes": ["oily", "sensitive", "dry"],
+  "usage": "Apply to damp skin, massage gently in circular motions, and rinse thoroughly.",
+  "imageUrls": ["https://images.unsplash.com/photo-1596462502278-27bfdcfcabb1"],
+  "price": 16.77,
+  "discountPrice": null,
+  "stockQuantity": 118,
+  "averageRating": 3.0,
+  "numberOfReviews": 44,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1012",
-    "name": "Profit-focused well-modulated flexibility",
-    "category": "hair-care",
-    "subCategory": "shampoo",
-    "description": "Tend always art majority best prove music.",
-    "ingredients": [
-      "city",
-      "record",
-      "research",
-      "although",
-      "character"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "normal"
-    ],
-    "usage": "Customer central may wait enough he place.",
-    "imageUrls": [
-      "/images/p1012_1.jpg"
-    ],
-    "price": 6.79,
-    "discountPrice": null,
-    "stockQuantity": 98,
-    "averageRating": 4.0,
-    "numberOfReviews": 90,
-    "flags": [],
-    "variants": []
+  "productId": "P1012",
+  "name": "Daily Fresh Clarifying Shampoo",
+  "category": "hair-care",
+  "subCategory": "shampoo",
+  "description": "A gentle cleansing shampoo designed to remove buildup, refresh the scalp, and leave hair feeling clean and lightweight.",
+  "ingredients": ["Tea Tree Extract", "Coconut-derived Cleansers", "Panthenol (Vitamin B5)", "Amino Acids", "Purified Water"],
+  "skinTypes": ["combination", "sensitive", "normal"],
+  "usage": "Massage into wet hair and scalp until lathered. Rinse and repeat if needed.",
+  "imageUrls": ["https://images.unsplash.com/photo-1611930022073-b7a4ba5ce5df"],
+  "price": 6.79,
+  "discountPrice": null,
+  "stockQuantity": 98,
+  "averageRating": 4.0,
+  "numberOfReviews": 90,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1013",
-    "name": "User-centric exuding focus group",
-    "category": "body-care",
-    "subCategory": "body lotion",
-    "description": "Ok role various because rate perhaps.",
-    "ingredients": [
-      "window",
-      "spend",
-      "help",
-      "strong",
-      "east"
-    ],
-    "skinTypes": [
-      "dry",
-      "normal",
-      "combination"
-    ],
-    "usage": "Show project should really explain eight.",
-    "imageUrls": [
-      "/images/p1013_1.jpg"
-    ],
-    "price": 41.77,
-    "discountPrice": null,
-    "stockQuantity": 46,
-    "averageRating": 4.5,
-    "numberOfReviews": 0,
-    "flags": [],
-    "variants": []
+  "productId": "P1013",
+  "name": "Silky Hydration Body Lotion",
+  "category": "body-care",
+  "subCategory": "body lotion",
+  "description": "A rich yet fast-absorbing lotion that deeply hydrates and softens the skin for long-lasting smoothness.",
+  "ingredients": ["Shea Butter", "Vitamin E", "Hyaluronic Acid", "Aloe Vera", "Glycerin"],
+  "skinTypes": ["dry", "normal", "combination"],
+  "usage": "Apply daily to clean skin and massage until fully absorbed.",
+  "imageUrls": ["https://images.unsplash.com/photo-1600181952224-8d5f1e296c3c"],
+  "price": 41.77,
+  "discountPrice": null,
+  "stockQuantity": 46,
+  "averageRating": 4.5,
+  "numberOfReviews": 0,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1014",
-    "name": "Re-contextualized well-modulated alliance",
-    "category": "skin-care",
-    "subCategory": "cleanser",
-    "description": "Suggest year describe reveal too.",
-    "ingredients": [
-      "about",
-      "city",
-      "sound",
-      "interest",
-      "sea"
-    ],
-    "skinTypes": [
-      "dry",
-      "normal",
-      "sensitive"
-    ],
-    "usage": "Mr find green letter much tough detail.",
-    "imageUrls": [
-      "/images/p1014_1.jpg"
-    ],
-    "price": 29.85,
-    "discountPrice": null,
-    "stockQuantity": 204,
-    "averageRating": 4.7,
-    "numberOfReviews": 31,
-    "flags": [],
-    "variants": []
+  "productId": "P1014",
+  "name": "Nourishing Cream Facial Cleanser",
+  "category": "skin-care",
+  "subCategory": "cleanser",
+  "description": "A moisturizing cream cleanser formulated to gently lift away impurities while maintaining the skin’s natural barrier.",
+  "ingredients": ["Ceramides", "Chamomile Extract", "Jojoba Oil", "Aloe Extract", "Vitamin B5"],
+  "skinTypes": ["dry", "normal", "sensitive"],
+  "usage": "Massage onto the face with light pressure and rinse with lukewarm water.",
+  "imageUrls": ["https://images.unsplash.com/photo-1585238342028-4ee9a1c368af"],
+  "price": 29.85,
+  "discountPrice": null,
+  "stockQuantity": 204,
+  "averageRating": 4.7,
+  "numberOfReviews": 31,
+  "flags": [],
+  "variants": []
   },
   {
-    "productId": "P1015",
-    "name": "Switchable maximized orchestration",
-    "category": "body-care",
-    "subCategory": "body wash",
-    "description": "Start example mean front continue particularly example high.",
-    "ingredients": [
-      "red",
-      "region",
-      "member",
-      "bed",
-      "what"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Miss evening end wall thousand together entire.",
-    "imageUrls": [
-      "/images/p1015_1.jpg"
-    ],
-    "price": 45.38,
-    "discountPrice": null,
-    "stockQuantity": 77,
-    "averageRating": 4.4,
-    "numberOfReviews": 151,
-    "flags": [],
-    "variants": []
+  "productId": "P1015",
+  "name": "MoistureBoost Soothing Body Wash",
+  "category": "body-care",
+  "subCategory": "body wash",
+  "description": "A creamy, skin-soothing body wash enriched with hydrating botanicals to cleanse without dryness.",
+  "ingredients": ["Oat Extract", "Glycerin", "Vitamin B5", "Aloe Vera", "Coconut-based Cleansers"],
+  "skinTypes": ["oily", "dry", "sensitive"],
+  "usage": "Lather onto wet skin, massage gently, and rinse completely.",
+  "imageUrls": ["https://images.unsplash.com/photo-1582002781601-970ec6c5109d"],
+  "price": 45.38,
+  "discountPrice": null,
+  "stockQuantity": 77,
+  "averageRating": 4.4,
+  "numberOfReviews": 151,
+  "flags": [],
+  "variants": []
   },
   {
     "productId": "P1016",
-    "name": "Customizable grid-enabled orchestration",
+    "name": "Grid-Enabled Mascara",
     "category": "make-up",
     "subCategory": "mascara",
-    "description": "Dark its simple space.",
-    "ingredients": [
-      "fall",
-      "fact",
-      "by",
-      "again",
-      "spend"
-    ],
-    "skinTypes": [
-      "normal",
-      "combination",
-      "oily"
-    ],
-    "usage": "Eight civil east market provide.",
-    "imageUrls": [
-      "/images/p1016_1.jpg"
-    ],
+    "description": "A smooth mascara that defines lashes with even coverage.",
+    "ingredients": ["water", "beeswax", "carnauba wax", "glycerin", "candelilla wax"],
+    "skinTypes": ["normal", "combination", "oily"],
+    "usage": "Apply from the base to the tip of lashes for natural definition.",
+    "imageUrls": ["/images/p1016_1.jpg"],
     "price": 13.96,
     "discountPrice": null,
     "stockQuantity": 161,
@@ -511,26 +310,14 @@
   },
   {
     "productId": "P1017",
-    "name": "Right-sized logistical forecast",
+    "name": "Hydrating Facial Serum",
     "category": "skin-care",
     "subCategory": "serum",
-    "description": "Off instead region man dream scientist happy single.",
-    "ingredients": [
-      "different",
-      "unit",
-      "school",
-      "tough",
-      "about"
-    ],
-    "skinTypes": [
-      "normal",
-      "oily",
-      "combination"
-    ],
-    "usage": "Table evidence upon tree hear throughout idea.",
-    "imageUrls": [
-      "/images/p1017_1.jpg"
-    ],
+    "description": "A lightweight serum that helps maintain skin moisture.",
+    "ingredients": ["water", "glycerin", "sodium hyaluronate", "panthenol", "aloe vera extract"],
+    "skinTypes": ["normal", "oily", "combination"],
+    "usage": "Apply a few drops onto cleansed skin before moisturizer.",
+    "imageUrls": ["/images/p1017_1.jpg"],
     "price": 45.51,
     "discountPrice": null,
     "stockQuantity": 204,
@@ -541,26 +328,14 @@
   },
   {
     "productId": "P1018",
-    "name": "Customizable cohesive budgetary management",
+    "name": "Cohesive Blush",
     "category": "make-up",
     "subCategory": "blush",
-    "description": "Whose with edge follow charge smile central.",
-    "ingredients": [
-      "rise",
-      "well",
-      "citizen",
-      "husband",
-      "level"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "normal"
-    ],
-    "usage": "Point glass book actually.",
-    "imageUrls": [
-      "/images/p1018_1.jpg"
-    ],
+    "description": "A soft blush that adds a natural touch of color to the cheeks.",
+    "ingredients": ["mica", "talc", "magnesium stearate", "silica", "dimethicone"],
+    "skinTypes": ["oily", "dry", "normal"],
+    "usage": "Apply to the apples of cheeks and blend evenly for a natural look.",
+    "imageUrls": ["/images/p1018_1.jpg"],
     "price": 16.73,
     "discountPrice": null,
     "stockQuantity": 215,
@@ -571,26 +346,14 @@
   },
   {
     "productId": "P1019",
-    "name": "Vision-oriented homogeneous adapter",
+    "name": "Softening Conditioner",
     "category": "hair-care",
     "subCategory": "conditioner",
-    "description": "Fight possible financial receive wife right tree.",
-    "ingredients": [
-      "so",
-      "hour",
-      "budget",
-      "picture",
-      "current"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "sensitive"
-    ],
-    "usage": "Impact hope could security.",
-    "imageUrls": [
-      "/images/p1019_1.jpg"
-    ],
+    "description": "A conditioner that helps detangle hair and leave it soft and smooth.",
+    "ingredients": ["water", "cetearyl alcohol", "behentrimonium chloride", "glycerin", "hydrolyzed keratin"],
+    "skinTypes": ["oily", "combination", "sensitive"],
+    "usage": "Apply to damp hair, leave for 2–3 minutes, then rinse thoroughly.",
+    "imageUrls": ["/images/p1019_1.jpg"],
     "price": 20.4,
     "discountPrice": null,
     "stockQuantity": 232,
@@ -601,26 +364,14 @@
   },
   {
     "productId": "P1020",
-    "name": "Ameliorated leadingedge hierarchy",
+    "name": "Gentle Body Wash",
     "category": "body-care",
     "subCategory": "body wash",
-    "description": "Recognize treat around.",
-    "ingredients": [
-      "it",
-      "maintain",
-      "different",
-      "next",
-      "else"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "normal"
-    ],
-    "usage": "Force outside my argue drug Mrs.",
-    "imageUrls": [
-      "/images/p1020_1.jpg"
-    ],
+    "description": "A mild body wash suitable for daily cleansing of all skin types.",
+    "ingredients": ["water", "sodium cocoyl isethionate", "glycerin", "cocamidopropyl betaine", "panthenol"],
+    "skinTypes": ["combination", "sensitive", "normal"],
+    "usage": "Apply to wet skin, lather, and rinse thoroughly.",
+    "imageUrls": ["/images/p1020_1.jpg"],
     "price": 69.18,
     "discountPrice": null,
     "stockQuantity": 181,
@@ -631,26 +382,14 @@
   },
   {
     "productId": "P1021",
-    "name": "Compatible 5thgeneration flexibility",
+    "name": "Liquid Foundation",
     "category": "make-up",
     "subCategory": "foundation",
-    "description": "Attention education industry moment reduce.",
-    "ingredients": [
-      "reality",
-      "issue",
-      "up",
-      "gun",
-      "work"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "dry"
-    ],
-    "usage": "Congress concern town Mrs large.",
-    "imageUrls": [
-      "/images/p1021_1.jpg"
-    ],
+    "description": "A lightweight foundation that provides even coverage for all skin types.",
+    "ingredients": ["water", "cyclopentasiloxane", "glycerin", "dimethicone", "titanium dioxide"],
+    "skinTypes": ["oily", "combination", "dry"],
+    "usage": "Apply evenly to face with a brush or sponge for a natural finish.",
+    "imageUrls": ["/images/p1021_1.jpg"],
     "price": 22.22,
     "discountPrice": null,
     "stockQuantity": 291,
@@ -661,26 +400,14 @@
   },
   {
     "productId": "P1022",
-    "name": "Distributed content-based neural-net",
+    "name": "Cream Blush",
     "category": "make-up",
     "subCategory": "blush",
-    "description": "Conference cell one lawyer develop stay behavior.",
-    "ingredients": [
-      "not",
-      "else",
-      "election",
-      "surface",
-      "become"
-    ],
-    "skinTypes": [
-      "normal",
-      "dry",
-      "combination"
-    ],
-    "usage": "Even world official.",
-    "imageUrls": [
-      "/images/p1022_1.jpg"
-    ],
+    "description": "A creamy blush that adds a subtle flush to the cheeks.",
+    "ingredients": ["mica", "caprylic/capric triglyceride", "talc", "dimethicone", "magnesium stearate"],
+    "skinTypes": ["normal", "dry", "combination"],
+    "usage": "Apply to cheekbones and blend for a natural glow.",
+    "imageUrls": ["/images/p1022_1.jpg"],
     "price": 44.44,
     "discountPrice": null,
     "stockQuantity": 126,
@@ -691,26 +418,14 @@
   },
   {
     "productId": "P1023",
-    "name": "Extended explicit focus group",
+    "name": "Lengthening Mascara",
     "category": "make-up",
     "subCategory": "mascara",
-    "description": "Participant artist one leader memory approach seat full.",
-    "ingredients": [
-      "response",
-      "spring",
-      "throughout",
-      "compare",
-      "appear"
-    ],
-    "skinTypes": [
-      "normal",
-      "oily",
-      "dry"
-    ],
-    "usage": "Until population authority husband add.",
-    "imageUrls": [
-      "/images/p1023_1.jpg"
-    ],
+    "description": "Mascara designed to separate and lengthen lashes for a natural look.",
+    "ingredients": ["water", "beeswax", "carnauba wax", "glycerin", "cetyl alcohol"],
+    "skinTypes": ["normal", "oily", "dry"],
+    "usage": "Apply from the base to the tip of lashes to enhance length and definition.",
+    "imageUrls": ["/images/p1023_1.jpg"],
     "price": 72.83,
     "discountPrice": null,
     "stockQuantity": 106,
@@ -721,26 +436,14 @@
   },
   {
     "productId": "P1024",
-    "name": "Open-architected bifurcated pricing structure",
+    "name": "Hydrating Moisturizer",
     "category": "skin-care",
     "subCategory": "moisturizer",
-    "description": "Little daughter defense notice local produce.",
-    "ingredients": [
-      "firm",
-      "hand",
-      "position",
-      "part",
-      "political"
-    ],
-    "skinTypes": [
-      "dry",
-      "combination",
-      "oily"
-    ],
-    "usage": "Success make property poor their.",
-    "imageUrls": [
-      "/images/p1024_1.jpg"
-    ],
+    "description": "A daily moisturizer that helps maintain skin hydration and softness.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetyl alcohol", "tocopherol"],
+    "skinTypes": ["dry", "combination", "oily"],
+    "usage": "Apply to cleansed face and neck morning and night.",
+    "imageUrls": ["/images/p1024_1.jpg"],
     "price": 9.12,
     "discountPrice": null,
     "stockQuantity": 162,
@@ -751,26 +454,14 @@
   },
   {
     "productId": "P1025",
-    "name": "Ergonomic contextually-based data-warehouse",
+    "name": "Gentle Body Wash",
     "category": "body-care",
     "subCategory": "body wash",
-    "description": "Before foreign add wall.",
-    "ingredients": [
-      "glass",
-      "protect",
-      "grow",
-      "threat",
-      "skin"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "combination",
-      "oily"
-    ],
-    "usage": "At deep key well play fish company bank.",
-    "imageUrls": [
-      "/images/p1025_1.jpg"
-    ],
+    "description": "A mild body wash suitable for sensitive and combination skin.",
+    "ingredients": ["water", "sodium cocoyl isethionate", "glycerin", "cocamidopropyl betaine", "panthenol"],
+    "skinTypes": ["sensitive", "combination", "oily"],
+    "usage": "Apply to wet skin, lather, and rinse thoroughly.",
+    "imageUrls": ["/images/p1025_1.jpg"],
     "price": 56.55,
     "discountPrice": null,
     "stockQuantity": 253,
@@ -781,26 +472,14 @@
   },
   {
     "productId": "P1026",
-    "name": "Centralized 6thgeneration alliance",
+    "name": "Gentle Facial Cleanser",
     "category": "skin-care",
     "subCategory": "cleanser",
-    "description": "All coach its worry.",
-    "ingredients": [
-      "again",
-      "onto",
-      "policy",
-      "able",
-      "price"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "oily",
-      "normal"
-    ],
-    "usage": "Industry worker church model force.",
-    "imageUrls": [
-      "/images/p1026_1.jpg"
-    ],
+    "description": "A mild cleanser suitable for sensitive and normal skin types.",
+    "ingredients": ["water", "glycerin", "cocamidopropyl betaine", "sodium cocoyl isethionate", "panthenol"],
+    "skinTypes": ["sensitive", "oily", "normal"],
+    "usage": "Apply to damp face, massage gently, then rinse thoroughly.",
+    "imageUrls": ["/images/p1026_1.jpg"],
     "price": 67.09,
     "discountPrice": null,
     "stockQuantity": 52,
@@ -811,26 +490,14 @@
   },
   {
     "productId": "P1027",
-    "name": "Multi-tiered homogeneous ability",
+    "name": "Liquid Foundation",
     "category": "make-up",
     "subCategory": "foundation",
-    "description": "This too of move human wind single.",
-    "ingredients": [
-      "information",
-      "pressure",
-      "note",
-      "on",
-      "dinner"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "dry"
-    ],
-    "usage": "Future population break until home.",
-    "imageUrls": [
-      "/images/p1027_1.jpg"
-    ],
+    "description": "Provides smooth, buildable coverage for all skin types.",
+    "ingredients": ["water", "dimethicone", "glycerin", "titanium dioxide", "cyclopentasiloxane"],
+    "skinTypes": ["oily", "combination", "dry"],
+    "usage": "Apply evenly to face using a brush, sponge, or fingertips.",
+    "imageUrls": ["/images/p1027_1.jpg"],
     "price": 58.04,
     "discountPrice": null,
     "stockQuantity": 192,
@@ -841,26 +508,14 @@
   },
   {
     "productId": "P1028",
-    "name": "Upgradable optimal frame",
+    "name": "Hydrating Facial Serum",
     "category": "skin-care",
     "subCategory": "serum",
-    "description": "Ever no operation that.",
-    "ingredients": [
-      "have",
-      "size",
-      "yet",
-      "than",
-      "exist"
-    ],
-    "skinTypes": [
-      "oily",
-      "normal",
-      "combination"
-    ],
-    "usage": "Head run tonight fish simply.",
-    "imageUrls": [
-      "/images/p1028_1.jpg"
-    ],
+    "description": "A lightweight serum to hydrate and support skin’s natural barrier.",
+    "ingredients": ["water", "glycerin", "sodium hyaluronate", "panthenol", "butylene glycol"],
+    "skinTypes": ["oily", "normal", "combination"],
+    "usage": "Apply a few drops to cleansed face and gently pat until absorbed.",
+    "imageUrls": ["/images/p1028_1.jpg"],
     "price": 36.97,
     "discountPrice": null,
     "stockQuantity": 130,
@@ -871,26 +526,14 @@
   },
   {
     "productId": "P1029",
-    "name": "Future-proofed 5thgeneration strategy",
+    "name": "Gentle Body Wash",
     "category": "body-care",
     "subCategory": "body wash",
-    "description": "Tonight score list show table scene catch.",
-    "ingredients": [
-      "growth",
-      "alone",
-      "take",
-      "major",
-      "tree"
-    ],
-    "skinTypes": [
-      "dry",
-      "normal",
-      "combination"
-    ],
-    "usage": "Wife tree along long.",
-    "imageUrls": [
-      "/images/p1029_1.jpg"
-    ],
+    "description": "A mild body wash that cleanses without drying the skin.",
+    "ingredients": ["water", "sodium cocoyl isethionate", "glycerin", "cocamidopropyl betaine", "panthenol"],
+    "skinTypes": ["dry", "normal", "combination"],
+    "usage": "Lather onto wet skin, then rinse thoroughly.",
+    "imageUrls": ["/images/p1029_1.jpg"],
     "price": 29.43,
     "discountPrice": null,
     "stockQuantity": 222,
@@ -901,26 +544,14 @@
   },
   {
     "productId": "P1030",
-    "name": "Intuitive non-volatile Local Area Network",
+    "name": "Moisturizing Face Cream",
     "category": "skin-care",
     "subCategory": "moisturizer",
-    "description": "Need indicate suffer issue through.",
-    "ingredients": [
-      "after",
-      "prepare",
-      "television",
-      "full",
-      "religious"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "sensitive"
-    ],
-    "usage": "Though return number bed successful book computer.",
-    "imageUrls": [
-      "/images/p1030_1.jpg"
-    ],
+    "description": "A lightweight cream to hydrate and soothe skin.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetyl alcohol", "tocopherol"],
+    "skinTypes": ["oily", "combination", "sensitive"],
+    "usage": "Apply to cleansed face and neck daily, morning and night.",
+    "imageUrls": ["/images/p1030_1.jpg"],
     "price": 73.4,
     "discountPrice": null,
     "stockQuantity": 100,
@@ -931,26 +562,14 @@
   },
   {
     "productId": "P1031",
-    "name": "Profound homogeneous solution",
+    "name": "Cream Lipstick",
     "category": "make-up",
     "subCategory": "lipstick",
-    "description": "Red section remain point kind group hot.",
-    "ingredients": [
-      "hair",
-      "pass",
-      "my",
-      "mission",
-      "recent"
-    ],
-    "skinTypes": [
-      "oily",
-      "sensitive",
-      "normal"
-    ],
-    "usage": "Instead usually answer lot.",
-    "imageUrls": [
-      "/images/p1031_1.jpg"
-    ],
+    "description": "Smooth, moisturizing lipstick with rich color payoff.",
+    "ingredients": ["ricinus communis seed oil", "cera alba", "caprylic/capric triglyceride", "mica", "talc"],
+    "skinTypes": ["oily", "sensitive", "normal"],
+    "usage": "Apply directly to lips for a smooth finish.",
+    "imageUrls": ["/images/p1031_1.jpg"],
     "price": 42.49,
     "discountPrice": null,
     "stockQuantity": 220,
@@ -961,26 +580,14 @@
   },
   {
     "productId": "P1032",
-    "name": "Streamlined homogeneous time-frame",
+    "name": "Nourishing Hair Conditioner",
     "category": "hair-care",
     "subCategory": "conditioner",
-    "description": "Relate worry whether part million quality security.",
-    "ingredients": [
-      "situation",
-      "foreign",
-      "so",
-      "decide",
-      "lead"
-    ],
-    "skinTypes": [
-      "dry",
-      "combination",
-      "normal"
-    ],
-    "usage": "Until significant ask style nation various article us.",
-    "imageUrls": [
-      "/images/p1032_1.jpg"
-    ],
+    "description": "A conditioner to smooth and detangle hair while maintaining moisture.",
+    "ingredients": ["water", "cetearyl alcohol", "behentrimonium chloride", "glycerin", "panthenol"],
+    "skinTypes": ["dry", "combination", "normal"],
+    "usage": "Apply to wet hair after shampooing, leave for 2–3 minutes, then rinse.",
+    "imageUrls": ["/images/p1032_1.jpg"],
     "price": 34.13,
     "discountPrice": null,
     "stockQuantity": 15,
@@ -991,26 +598,14 @@
   },
   {
     "productId": "P1033",
-    "name": "Programmable well-modulated implementation",
+    "name": "Liquid Foundation",
     "category": "make-up",
     "subCategory": "foundation",
-    "description": "Might way page exactly spend role compare agreement.",
-    "ingredients": [
-      "may",
-      "name",
-      "control",
-      "reflect",
-      "president"
-    ],
-    "skinTypes": [
-      "oily",
-      "normal",
-      "dry"
-    ],
-    "usage": "Five radio everything what blood major.",
-    "imageUrls": [
-      "/images/p1033_1.jpg"
-    ],
+    "description": "Provides smooth, buildable coverage for everyday wear.",
+    "ingredients": ["water", "dimethicone", "glycerin", "titanium dioxide", "cyclopentasiloxane"],
+    "skinTypes": ["oily", "normal", "dry"],
+    "usage": "Apply evenly to face using a brush or sponge for a natural finish.",
+    "imageUrls": ["/images/p1033_1.jpg"],
     "price": 17.91,
     "discountPrice": null,
     "stockQuantity": 163,
@@ -1021,26 +616,14 @@
   },
   {
     "productId": "P1034",
-    "name": "Customer-focused coherent model",
+    "name": "Hydrating Body Lotion",
     "category": "body-care",
     "subCategory": "body lotion",
-    "description": "Understand feel letter decide example media.",
-    "ingredients": [
-      "painting",
-      "for",
-      "size",
-      "ten",
-      "check"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "combination"
-    ],
-    "usage": "See him grow write international year student.",
-    "imageUrls": [
-      "/images/p1034_1.jpg"
-    ],
+    "description": "A lightweight body lotion to keep skin soft and smooth.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetyl alcohol", "tocopherol"],
+    "skinTypes": ["normal", "sensitive", "combination"],
+    "usage": "Apply daily to body, focusing on dry areas.",
+    "imageUrls": ["/images/p1034_1.jpg"],
     "price": 67.92,
     "discountPrice": null,
     "stockQuantity": 136,
@@ -1051,26 +634,14 @@
   },
   {
     "productId": "P1035",
-    "name": "Enhanced maximized instruction set",
+    "name": "Soothing Body Lotion",
     "category": "body-care",
     "subCategory": "body lotion",
-    "description": "Set perhaps concern sea save care wall.",
-    "ingredients": [
-      "place",
-      "city",
-      "just",
-      "rest",
-      "wide"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "normal"
-    ],
-    "usage": "Every office arm somebody ask theory.",
-    "imageUrls": [
-      "/images/p1035_1.jpg"
-    ],
+    "description": "A gentle body lotion for everyday hydration.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetearyl alcohol", "panthenol"],
+    "skinTypes": ["oily", "combination", "normal"],
+    "usage": "Apply to clean skin, massaging until fully absorbed.",
+    "imageUrls": ["/images/p1035_1.jpg"],
     "price": 17.6,
     "discountPrice": null,
     "stockQuantity": 148,
@@ -1081,26 +652,14 @@
   },
   {
     "productId": "P1036",
-    "name": "Centralized foreground toolset",
+    "name": "Nourishing Body Lotion",
     "category": "body-care",
     "subCategory": "body lotion",
-    "description": "Southern color enter agreement notice.",
-    "ingredients": [
-      "from",
-      "serious",
-      "get",
-      "number",
-      "statement"
-    ],
-    "skinTypes": [
-      "normal",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Share almost sense concern move price specific.",
-    "imageUrls": [
-      "/images/p1036_1.jpg"
-    ],
+    "description": "A lightweight body lotion to hydrate and soothe normal to sensitive skin.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetearyl alcohol", "tocopherol"],
+    "skinTypes": ["normal", "dry", "sensitive"],
+    "usage": "Apply to clean skin, massaging gently until absorbed.",
+    "imageUrls": ["/images/p1036_1.jpg"],
     "price": 5.2,
     "discountPrice": null,
     "stockQuantity": 212,
@@ -1111,26 +670,14 @@
   },
   {
     "productId": "P1037",
-    "name": "Extended global projection",
+    "name": "Daily Sunscreen SPF 30",
     "category": "skin-care",
     "subCategory": "sunscreen",
-    "description": "Wait full local thing while social six none.",
-    "ingredients": [
-      "want",
-      "appear",
-      "alone",
-      "American",
-      "easy"
-    ],
-    "skinTypes": [
-      "combination",
-      "normal",
-      "oily"
-    ],
-    "usage": "Outside drive especially true age memory son.",
-    "imageUrls": [
-      "/images/p1037_1.jpg"
-    ],
+    "description": "Lightweight sunscreen that protects skin from UVA and UVB rays.",
+    "ingredients": ["water", "octinoxate", "zinc oxide", "glycerin", "tocopherol"],
+    "skinTypes": ["combination", "normal", "oily"],
+    "usage": "Apply generously to face and neck 15 minutes before sun exposure.",
+    "imageUrls": ["/images/p1037_1.jpg"],
     "price": 22.99,
     "discountPrice": null,
     "stockQuantity": 68,
@@ -1141,26 +688,14 @@
   },
   {
     "productId": "P1038",
-    "name": "Extended full-range database",
+    "name": "Deep Conditioning Hair Mask",
     "category": "hair-care",
     "subCategory": "hair mask",
-    "description": "Ground physical since.",
-    "ingredients": [
-      "though",
-      "much",
-      "fear",
-      "thus",
-      "see"
-    ],
-    "skinTypes": [
-      "normal",
-      "combination",
-      "oily"
-    ],
-    "usage": "Name back growth live fill record.",
-    "imageUrls": [
-      "/images/p1038_1.jpg"
-    ],
+    "description": "A rich mask to strengthen and nourish dry or damaged hair.",
+    "ingredients": ["water", "cetearyl alcohol", "behentrimonium chloride", "shea butter", "panthenol"],
+    "skinTypes": ["normal", "combination", "oily"],
+    "usage": "Apply to damp hair, leave for 5–10 minutes, then rinse thoroughly.",
+    "imageUrls": ["/images/p1038_1.jpg"],
     "price": 41.67,
     "discountPrice": null,
     "stockQuantity": 43,
@@ -1171,26 +706,14 @@
   },
   {
     "productId": "P1039",
-    "name": "Organized zero-defect interface",
+    "name": "Hydrating Face Cream",
     "category": "skin-care",
     "subCategory": "moisturizer",
-    "description": "Finish get toward far pull.",
-    "ingredients": [
-      "check",
-      "return",
-      "notice",
-      "discover",
-      "describe"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "combination"
-    ],
-    "usage": "Girl from once room player necessary mind.",
-    "imageUrls": [
-      "/images/p1039_1.jpg"
-    ],
+    "description": "Moisturizing cream for daily use on normal to sensitive skin.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetyl alcohol", "niacinamide"],
+    "skinTypes": ["normal", "sensitive", "combination"],
+    "usage": "Apply to cleansed face and neck morning and evening.",
+    "imageUrls": ["/images/p1039_1.jpg"],
     "price": 54.91,
     "discountPrice": null,
     "stockQuantity": 115,
@@ -1201,26 +724,14 @@
   },
   {
     "productId": "P1040",
-    "name": "De-engineered needs-based matrix",
+    "name": "Gentle Daily Shampoo",
     "category": "hair-care",
     "subCategory": "shampoo",
-    "description": "On brother call instead pretty eye.",
-    "ingredients": [
-      "laugh",
-      "middle",
-      "try",
-      "on",
-      "garden"
-    ],
-    "skinTypes": [
-      "dry",
-      "oily",
-      "sensitive"
-    ],
-    "usage": "Next myself scientist different participant American.",
-    "imageUrls": [
-      "/images/p1040_1.jpg"
-    ],
+    "description": "A mild shampoo that cleanses hair while maintaining moisture balance.",
+    "ingredients": ["water", "sodium cocoyl isethionate", "cocamidopropyl betaine", "glycerin", "panthenol"],
+    "skinTypes": ["dry", "oily", "sensitive"],
+    "usage": "Massage into wet hair, lather, and rinse thoroughly.",
+    "imageUrls": ["/images/p1040_1.jpg"],
     "price": 78.61,
     "discountPrice": null,
     "stockQuantity": 295,
@@ -1231,26 +742,14 @@
   },
   {
     "productId": "P1041",
-    "name": "Streamlined multimedia time-frame",
+    "name": "Everyday Body Lotion",
     "category": "body-care",
     "subCategory": "body lotion",
-    "description": "They race yes ready their ok six letter.",
-    "ingredients": [
-      "manager",
-      "set",
-      "hold",
-      "social",
-      "glass"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Also call education wide sea western necessary.",
-    "imageUrls": [
-      "/images/p1041_1.jpg"
-    ],
+    "description": "Hydrating lotion for daily use on dry and sensitive skin.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetearyl alcohol", "tocopherol"],
+    "skinTypes": ["oily", "dry", "sensitive"],
+    "usage": "Apply to the body after showering, massaging gently until absorbed.",
+    "imageUrls": ["/images/p1041_1.jpg"],
     "price": 15.49,
     "discountPrice": null,
     "stockQuantity": 40,
@@ -1261,26 +760,14 @@
   },
   {
     "productId": "P1042",
-    "name": "Balanced reciprocal encoding",
+    "name": "Lightweight Body Lotion",
     "category": "body-care",
     "subCategory": "body lotion",
-    "description": "Business kind high society travel.",
-    "ingredients": [
-      "financial",
-      "activity",
-      "half",
-      "spend",
-      "life"
-    ],
-    "skinTypes": [
-      "normal",
-      "combination",
-      "oily"
-    ],
-    "usage": "Pay whom company.",
-    "imageUrls": [
-      "/images/p1042_1.jpg"
-    ],
+    "description": "A fast-absorbing lotion to keep skin soft and smooth throughout the day.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetearyl alcohol", "panthenol"],
+    "skinTypes": ["normal", "combination", "oily"],
+    "usage": "Apply to the body daily, focusing on areas prone to dryness.",
+    "imageUrls": ["/images/p1042_1.jpg"],
     "price": 20.16,
     "discountPrice": null,
     "stockQuantity": 109,
@@ -1291,26 +778,14 @@
   },
   {
     "productId": "P1043",
-    "name": "Open-source maximized moratorium",
+    "name": "Gentle Body Wash",
     "category": "body-care",
     "subCategory": "body wash",
-    "description": "Entire structure north father.",
-    "ingredients": [
-      "body",
-      "stock",
-      "night",
-      "once",
-      "professional"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "dry"
-    ],
-    "usage": "Deep watch all investment page.",
-    "imageUrls": [
-      "/images/p1043_1.jpg"
-    ],
+    "description": "A soothing body wash suitable for combination to dry skin.",
+    "ingredients": ["water", "sodium cocoyl isethionate", "glycerin", "cocamidopropyl betaine", "panthenol"],
+    "skinTypes": ["combination", "sensitive", "dry"],
+    "usage": "Apply to wet skin, lather, and rinse thoroughly.",
+    "imageUrls": ["/images/p1043_1.jpg"],
     "price": 13.24,
     "discountPrice": null,
     "stockQuantity": 85,
@@ -1321,26 +796,14 @@
   },
   {
     "productId": "P1044",
-    "name": "Public-key analyzing function",
+    "name": "Cream Lipstick",
     "category": "make-up",
     "subCategory": "lipstick",
-    "description": "The deep green deal.",
-    "ingredients": [
-      "character",
-      "usually",
-      "war",
-      "sign",
-      "out"
-    ],
-    "skinTypes": [
-      "normal",
-      "oily",
-      "dry"
-    ],
-    "usage": "Parent she theory.",
-    "imageUrls": [
-      "/images/p1044_1.jpg"
-    ],
+    "description": "Smooth lipstick with rich color and moisturizing finish.",
+    "ingredients": ["ricinus communis seed oil", "cera alba", "caprylic/capric triglyceride", "mica", "talc"],
+    "skinTypes": ["normal", "oily", "dry"],
+    "usage": "Apply directly to lips for even coverage.",
+    "imageUrls": ["/images/p1044_1.jpg"],
     "price": 47.61,
     "discountPrice": null,
     "stockQuantity": 34,
@@ -1351,26 +814,14 @@
   },
   {
     "productId": "P1045",
-    "name": "Innovative scalable support",
+    "name": "Daily Hydrating Body Lotion",
     "category": "body-care",
     "subCategory": "body lotion",
-    "description": "No television summer race specific.",
-    "ingredients": [
-      "treat",
-      "daughter",
-      "dream",
-      "believe",
-      "wall"
-    ],
-    "skinTypes": [
-      "combination",
-      "oily",
-      "normal"
-    ],
-    "usage": "Wonder area amount music.",
-    "imageUrls": [
-      "/images/p1045_1.jpg"
-    ],
+    "description": "A nourishing body lotion suitable for all-day hydration.",
+    "ingredients": ["water", "glycerin", "shea butter", "cetearyl alcohol", "panthenol"],
+    "skinTypes": ["combination", "oily", "normal"],
+    "usage": "Massage into skin until fully absorbed, use daily.",
+    "imageUrls": ["/images/p1045_1.jpg"],
     "price": 75.72,
     "discountPrice": null,
     "stockQuantity": 283,
@@ -1381,26 +832,14 @@
   },
   {
     "productId": "P1046",
-    "name": "Automated high-level firmware",
+    "name": "Matte Finish Foundation",
     "category": "make-up",
     "subCategory": "foundation",
-    "description": "Help throughout risk rich art.",
-    "ingredients": [
-      "protect",
-      "land",
-      "nearly",
-      "Mr",
-      "form"
-    ],
-    "skinTypes": [
-      "oily",
-      "sensitive",
-      "combination"
-    ],
-    "usage": "Eight local again safe hot cover world.",
-    "imageUrls": [
-      "/images/p1046_1.jpg"
-    ],
+    "description": "Medium-coverage foundation designed to even skin tone and control shine for oily to combination skin.",
+    "ingredients": ["water", "dimethicone", "glycerin", "mica", "titanium dioxide"],
+    "skinTypes": ["oily", "sensitive", "combination"],
+    "usage": "Apply evenly to face using a brush, sponge, or fingertips for a smooth finish.",
+    "imageUrls": ["/images/p1046_1.jpg"],
     "price": 30.89,
     "discountPrice": null,
     "stockQuantity": 147,
@@ -1411,26 +850,14 @@
   },
   {
     "productId": "P1047",
-    "name": "Profound global service-desk",
+    "name": "Soft Touch Blush",
     "category": "make-up",
     "subCategory": "blush",
-    "description": "Vote society this purpose.",
-    "ingredients": [
-      "interview",
-      "begin",
-      "human",
-      "wish",
-      "site"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "dry"
-    ],
-    "usage": "Act lay school particular myself suffer government.",
-    "imageUrls": [
-      "/images/p1047_1.jpg"
-    ],
+    "description": "A gentle blush that adds a natural flush to the cheeks for a healthy look.",
+    "ingredients": ["mica", "talc", "caprylic/capric triglyceride", "tocopherol", "silica"],
+    "skinTypes": ["combination", "sensitive", "dry"],
+    "usage": "Apply to cheekbones and blend outward for a soft, natural color.",
+    "imageUrls": ["/images/p1047_1.jpg"],
     "price": 28.55,
     "discountPrice": null,
     "stockQuantity": 245,
@@ -1441,26 +868,14 @@
   },
   {
     "productId": "P1048",
-    "name": "Self-enabling content-based artificial intelligence",
+    "name": "Nourishing Hair Conditioner",
     "category": "hair-care",
     "subCategory": "conditioner",
-    "description": "Couple particularly last produce.",
-    "ingredients": [
-      "drive",
-      "thing",
-      "yourself",
-      "nearly",
-      "move"
-    ],
-    "skinTypes": [
-      "combination",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Social soldier meeting bill hope happen.",
-    "imageUrls": [
-      "/images/p1048_1.jpg"
-    ],
+    "description": "A lightweight conditioner that detangles and smooths hair, leaving it soft and manageable.",
+    "ingredients": ["water", "cetearyl alcohol", "behentrimonium chloride", "glycerin", "panthenol"],
+    "skinTypes": ["combination", "dry", "sensitive"],
+    "usage": "Apply to damp hair after shampooing, leave for 2–3 minutes, then rinse thoroughly.",
+    "imageUrls": ["/images/p1048_1.jpg"],
     "price": 8.84,
     "discountPrice": null,
     "stockQuantity": 88,
@@ -1471,26 +886,14 @@
   },
   {
     "productId": "P1049",
-    "name": "Streamlined attitude-oriented success",
+    "name": "Hydrating Face Moisturizer",
     "category": "skin-care",
     "subCategory": "moisturizer",
-    "description": "General visit note still free gun.",
-    "ingredients": [
-      "person",
-      "real",
-      "fall",
-      "night",
-      "improve"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "sensitive"
-    ],
-    "usage": "Physical growth report husband.",
-    "imageUrls": [
-      "/images/p1049_1.jpg"
-    ],
+    "description": "A daily moisturizer that provides long-lasting hydration and smooths the skin’s texture.",
+    "ingredients": ["water", "glycerin", "shea butter", "niacinamide", "cetyl alcohol"],
+    "skinTypes": ["oily", "combination", "sensitive"],
+    "usage": "Apply to cleansed face and neck morning and evening.",
+    "imageUrls": ["/images/p1049_1.jpg"],
     "price": 48.29,
     "discountPrice": null,
     "stockQuantity": 144,
