@@ -94,7 +94,6 @@ window.addEventListener("DOMContentLoaded", () => {
   let offset = 0;
   const rowCount = 2;
   const colCount = 4;
-<<<<<<< HEAD
   const initialBatch = rowCount * colCount; // 2 rows of 4 = 8
   const showMoreBatch = 3 * colCount; // 3 rows of 4 = 12
   let allProducts = [];
@@ -123,22 +122,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function renderProducts(products) {
     clearProductsGrid();
-=======
-  const productsPerBatch = rowCount * colCount * 1.5; // 3 rows of 4 = 12
-
-  async function fetchProducts(offset, limit) {
-    const res = await fetch(`/api/products?offset=${offset}&limit=${limit}`);
-    if (!res.ok) {
-      console.error("API request failed", res.status);
-      return { products: [], hasMore: false };
-    }
-    const data = await res.json();
-    console.log("Fetched products:", data);
-    return data;
-  }
-
-  function renderProducts(products) {
->>>>>>> 414ab71 (Implement paginated product fetching and "Show More" button functionality; enhance product display logic and styles.)
     if (!products || products.length === 0) {
       const msg = document.createElement("div");
       msg.textContent = "No products found.";
@@ -283,18 +266,28 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-<<<<<<< HEAD
   function showProductsByCategory(category) {
     currentCategory = category;
     offset = 0;
+    const filters = collectFilterData();
+    // Only show initial batch until filter is applied
     let filtered = filterProductsByCategory(allProducts, category);
-    // On initial load (category === "all"), only show 2 rows (8 products)
+    // If sub-category is selected, filter further
+    if (arguments.length > 1 && arguments[1]) {
+      currentSubCategory = arguments[1];
+      filtered = filtered.filter(
+        (p) =>
+          p.subCategory && p.subCategory.toLowerCase() === currentSubCategory
+      );
+    } else {
+      currentSubCategory = null;
+    }
     if (category === "all") {
       filtered = filtered.slice(0, initialBatch);
     }
     renderProducts(filtered);
     showMoreBtn.style.display =
-      filtered.length < filterProductsByCategory(allProducts, category).length
+      filterProductsByCategory(allProducts, category).length > initialBatch
         ? "block"
         : "none";
   }
@@ -310,6 +303,26 @@ window.addEventListener("DOMContentLoaded", () => {
       else if (text.includes("skin-care")) category = "skincare";
       else if (text.includes("body care")) category = "body-care";
       else if (text.includes("hair care")) category = "hair-care";
+      showProductsByCategory(category);
+      // Show sub-category buttons if available
+      if (subCategories[category]) {
+        subCategoryContainer.innerHTML = "";
+        subCategoryContainer.style.display = "flex";
+        subCategories[category].forEach((subCat) => {
+          const btn = document.createElement("button");
+          btn.className = "sub-category-btn";
+          btn.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
+          btn.addEventListener("click", () => {
+            currentSubCategory = subCat;
+            showProductsByCategory(category, subCat);
+          });
+          subCategoryContainer.appendChild(btn);
+        });
+      } else {
+        subCategoryContainer.innerHTML = "";
+        subCategoryContainer.style.display = "none";
+      }
+      currentSubCategory = null;
       showProductsByCategory(category);
     });
   });
@@ -333,21 +346,4 @@ window.addEventListener("DOMContentLoaded", () => {
         toShow.length < filtered.length ? "block" : "none";
     });
   }
-=======
-  async function loadMoreProducts() {
-    showMoreBtn.disabled = true;
-    const { products, hasMore } = await fetchProducts(offset, productsPerBatch);
-    renderProducts(products);
-    offset += products.length;
-    showMoreBtn.disabled = false;
-    if (!hasMore) {
-      showMoreBtn.style.display = "none";
-    }
-  }
-
-  // Initial load
-  loadMoreProducts();
-
-  showMoreBtn.addEventListener("click", loadMoreProducts);
->>>>>>> 414ab71 (Implement paginated product fetching and "Show More" button functionality; enhance product display logic and styles.)
 });
