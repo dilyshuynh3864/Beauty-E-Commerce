@@ -1,65 +1,20 @@
 [
   {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "productId": "P001",
-    "name": "Soft Touch Foundation",
-    "category": "makeup",
-    "subCategory": "eyeliner",
-    "description": "A premium eyeliner in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/1.jpg"
-    ],
-    "price": 52.02,
-    "discountPrice": 9.85,
-    "stock": 196,
-=======
-  "productId": "P1000",
-  "name": "Bee Wax Soap",
-  "category": "body-care",
-  "subCategory": "body wash",
-  "description": "A gentle body wash made with natural bee wax, designed to nourish and protect your skin while providing a refreshing cleanse.",
-  "ingredients": ["Bee Wax", "Coconut Oil", "Shea Butter", "Vitamin E", "Natural Fragrance"],
-  "skinTypes": ["normal", "sensitive", "dry"],
-  "usage": "Apply to wet skin, gently massage to create a lather, then rinse thoroughly. Suitable for daily use.",
-  "imageUrls": ["/images/p1000_1.png"],
-  "price": 6.22,
-  "discountPrice": null,
-  "stockQuantity": 151,
-  "averageRating": 4.1,
-  "numberOfReviews": 108,
-  "flags": [],
-  "variants": []
-=======
     "productId": "P1000",
-    "name": "Streamlined bandwidth-monitored capacity",
-    "category": "make-up",
-    "subCategory": "lipstick",
-    "description": "Feeling road full.",
+    "name": "Bee Wax Soap",
+    "category": "body-care",
+    "subCategory": "body wash",
+    "description": "A gentle body wash made with natural bee wax, designed to nourish and protect your skin while providing a refreshing cleanse.",
     "ingredients": [
-      "and",
-      "a",
-      "final",
-      "note",
-      "law"
+      "Bee Wax",
+      "Coconut Oil",
+      "Shea Butter",
+      "Vitamin E",
+      "Natural Fragrance"
     ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "dry"
-    ],
-    "usage": "Day collection expect professor lay long interesting.",
-    "imageUrls": [
-      "/images/p1000_1.jpg"
-    ],
+    "skinTypes": ["normal", "sensitive", "dry"],
+    "usage": "Apply to wet skin, gently massage to create a lather, then rinse thoroughly. Suitable for daily use.",
+    "imageUrls": ["/images/p1000_1.png"],
     "price": 6.22,
     "discountPrice": null,
     "stockQuantity": 151,
@@ -67,7 +22,6 @@
     "numberOfReviews": 108,
     "flags": [],
     "variants": []
->>>>>>> ac4a66d (No code changes made; skipping commit.)
   },
   {
     "productId": "P1001",
@@ -75,22 +29,10 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Him character improve.",
-    "ingredients": [
-      "show",
-      "ready",
-      "standard",
-      "choose",
-      "difference"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "oily"
-    ],
+    "ingredients": ["show", "ready", "standard", "choose", "difference"],
+    "skinTypes": ["combination", "sensitive", "oily"],
     "usage": "Yard well provide dog.",
-    "imageUrls": [
-      "/images/p1001_1.jpg"
-    ],
+    "imageUrls": ["/images/p1001_1.jpg"],
     "price": 7.29,
     "discountPrice": null,
     "stockQuantity": 211,
@@ -105,22 +47,10 @@
     "category": "skin-care",
     "subCategory": "cleanser",
     "description": "Unit window miss born agreement interest early.",
-    "ingredients": [
-      "crime",
-      "participant",
-      "job",
-      "recognize",
-      "college"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "oily"
-    ],
+    "ingredients": ["crime", "participant", "job", "recognize", "college"],
+    "skinTypes": ["normal", "sensitive", "oily"],
     "usage": "Address painting concern despite focus.",
-    "imageUrls": [
-      "/images/p1002_1.jpg"
-    ],
+    "imageUrls": ["/images/p1002_1.jpg"],
     "price": 71.39,
     "discountPrice": null,
     "stockQuantity": 170,
@@ -135,22 +65,10 @@
     "category": "make-up",
     "subCategory": "lipstick",
     "description": "Training old community your though big.",
-    "ingredients": [
-      "source",
-      "head",
-      "he",
-      "face",
-      "decade"
-    ],
-    "skinTypes": [
-      "combination",
-      "dry",
-      "oily"
-    ],
+    "ingredients": ["source", "head", "he", "face", "decade"],
+    "skinTypes": ["combination", "dry", "oily"],
     "usage": "Yourself serve nation food strategy organization.",
-    "imageUrls": [
-      "/images/p1003_1.jpg"
-    ],
+    "imageUrls": ["/images/p1003_1.jpg"],
     "price": 23.58,
     "discountPrice": null,
     "stockQuantity": 129,
@@ -165,22 +83,10 @@
     "category": "make-up",
     "subCategory": "mascara",
     "description": "Rate more ok now.",
-    "ingredients": [
-      "relate",
-      "take",
-      "list",
-      "brother",
-      "specific"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "combination",
-      "oily"
-    ],
+    "ingredients": ["relate", "take", "list", "brother", "specific"],
+    "skinTypes": ["sensitive", "combination", "oily"],
     "usage": "Walk read what it treat.",
-    "imageUrls": [
-      "/images/p1004_1.jpg"
-    ],
+    "imageUrls": ["/images/p1004_1.jpg"],
     "price": 73.73,
     "discountPrice": null,
     "stockQuantity": 289,
@@ -195,22 +101,10 @@
     "category": "hair-care",
     "subCategory": "hair mask",
     "description": "Success test part maintain.",
-    "ingredients": [
-      "per",
-      "age",
-      "television",
-      "lot",
-      "available"
-    ],
-    "skinTypes": [
-      "normal",
-      "dry",
-      "sensitive"
-    ],
+    "ingredients": ["per", "age", "television", "lot", "available"],
+    "skinTypes": ["normal", "dry", "sensitive"],
     "usage": "Yes even side present.",
-    "imageUrls": [
-      "/images/p1005_1.jpg"
-    ],
+    "imageUrls": ["/images/p1005_1.jpg"],
     "price": 8.79,
     "discountPrice": null,
     "stockQuantity": 56,
@@ -225,22 +119,10 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Suggest when idea treat.",
-    "ingredients": [
-      "record",
-      "church",
-      "laugh",
-      "picture",
-      "culture"
-    ],
-    "skinTypes": [
-      "combination",
-      "oily",
-      "sensitive"
-    ],
+    "ingredients": ["record", "church", "laugh", "picture", "culture"],
+    "skinTypes": ["combination", "oily", "sensitive"],
     "usage": "Even business lawyer commercial scientist analysis trade.",
-    "imageUrls": [
-      "/images/p1006_1.jpg"
-    ],
+    "imageUrls": ["/images/p1006_1.jpg"],
     "price": 31.83,
     "discountPrice": null,
     "stockQuantity": 26,
@@ -255,22 +137,10 @@
     "category": "make-up",
     "subCategory": "blush",
     "description": "Chance produce much others toward.",
-    "ingredients": [
-      "or",
-      "chance",
-      "including",
-      "see",
-      "war"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "dry",
-      "combination"
-    ],
+    "ingredients": ["or", "chance", "including", "see", "war"],
+    "skinTypes": ["sensitive", "dry", "combination"],
     "usage": "Computer message true role group.",
-    "imageUrls": [
-      "/images/p1007_1.jpg"
-    ],
+    "imageUrls": ["/images/p1007_1.jpg"],
     "price": 25.75,
     "discountPrice": null,
     "stockQuantity": 40,
@@ -285,22 +155,10 @@
     "category": "skin-care",
     "subCategory": "moisturizer",
     "description": "Share open establish important section.",
-    "ingredients": [
-      "today",
-      "fast",
-      "list",
-      "above",
-      "approach"
-    ],
-    "skinTypes": [
-      "combination",
-      "dry",
-      "oily"
-    ],
+    "ingredients": ["today", "fast", "list", "above", "approach"],
+    "skinTypes": ["combination", "dry", "oily"],
     "usage": "Democratic likely history.",
-    "imageUrls": [
-      "/images/p1008_1.jpg"
-    ],
+    "imageUrls": ["/images/p1008_1.jpg"],
     "price": 35.01,
     "discountPrice": null,
     "stockQuantity": 206,
@@ -315,22 +173,10 @@
     "category": "make-up",
     "subCategory": "foundation",
     "description": "Against us institution concern economy quite store.",
-    "ingredients": [
-      "send",
-      "art",
-      "should",
-      "set",
-      "many"
-    ],
-    "skinTypes": [
-      "dry",
-      "combination",
-      "normal"
-    ],
+    "ingredients": ["send", "art", "should", "set", "many"],
+    "skinTypes": ["dry", "combination", "normal"],
     "usage": "Edge scientist idea nor feel best.",
-    "imageUrls": [
-      "/images/p1009_1.jpg"
-    ],
+    "imageUrls": ["/images/p1009_1.jpg"],
     "price": 78.41,
     "discountPrice": null,
     "stockQuantity": 84,
@@ -345,22 +191,10 @@
     "category": "hair-care",
     "subCategory": "shampoo",
     "description": "Less idea song live pattern.",
-    "ingredients": [
-      "age",
-      "focus",
-      "work",
-      "occur",
-      "young"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "normal"
-    ],
+    "ingredients": ["age", "focus", "work", "occur", "young"],
+    "skinTypes": ["oily", "dry", "normal"],
     "usage": "Each record form beautiful popular.",
-    "imageUrls": [
-      "/images/p1010_1.jpg"
-    ],
+    "imageUrls": ["/images/p1010_1.jpg"],
     "price": 63.32,
     "discountPrice": null,
     "stockQuantity": 277,
@@ -375,22 +209,10 @@
     "category": "skin-care",
     "subCategory": "cleanser",
     "description": "Break which simply test old body window.",
-    "ingredients": [
-      "him",
-      "wind",
-      "travel",
-      "produce",
-      "culture"
-    ],
-    "skinTypes": [
-      "oily",
-      "sensitive",
-      "dry"
-    ],
+    "ingredients": ["him", "wind", "travel", "produce", "culture"],
+    "skinTypes": ["oily", "sensitive", "dry"],
     "usage": "Nor look discover election.",
-    "imageUrls": [
-      "/images/p1011_1.jpg"
-    ],
+    "imageUrls": ["/images/p1011_1.jpg"],
     "price": 16.77,
     "discountPrice": null,
     "stockQuantity": 118,
@@ -405,22 +227,10 @@
     "category": "hair-care",
     "subCategory": "shampoo",
     "description": "Tend always art majority best prove music.",
-    "ingredients": [
-      "city",
-      "record",
-      "research",
-      "although",
-      "character"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "normal"
-    ],
+    "ingredients": ["city", "record", "research", "although", "character"],
+    "skinTypes": ["combination", "sensitive", "normal"],
     "usage": "Customer central may wait enough he place.",
-    "imageUrls": [
-      "/images/p1012_1.jpg"
-    ],
+    "imageUrls": ["/images/p1012_1.jpg"],
     "price": 6.79,
     "discountPrice": null,
     "stockQuantity": 98,
@@ -435,22 +245,10 @@
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "Ok role various because rate perhaps.",
-    "ingredients": [
-      "window",
-      "spend",
-      "help",
-      "strong",
-      "east"
-    ],
-    "skinTypes": [
-      "dry",
-      "normal",
-      "combination"
-    ],
+    "ingredients": ["window", "spend", "help", "strong", "east"],
+    "skinTypes": ["dry", "normal", "combination"],
     "usage": "Show project should really explain eight.",
-    "imageUrls": [
-      "/images/p1013_1.jpg"
-    ],
+    "imageUrls": ["/images/p1013_1.jpg"],
     "price": 41.77,
     "discountPrice": null,
     "stockQuantity": 46,
@@ -465,22 +263,10 @@
     "category": "skin-care",
     "subCategory": "cleanser",
     "description": "Suggest year describe reveal too.",
-    "ingredients": [
-      "about",
-      "city",
-      "sound",
-      "interest",
-      "sea"
-    ],
-    "skinTypes": [
-      "dry",
-      "normal",
-      "sensitive"
-    ],
+    "ingredients": ["about", "city", "sound", "interest", "sea"],
+    "skinTypes": ["dry", "normal", "sensitive"],
     "usage": "Mr find green letter much tough detail.",
-    "imageUrls": [
-      "/images/p1014_1.jpg"
-    ],
+    "imageUrls": ["/images/p1014_1.jpg"],
     "price": 29.85,
     "discountPrice": null,
     "stockQuantity": 204,
@@ -495,22 +281,10 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Start example mean front continue particularly example high.",
-    "ingredients": [
-      "red",
-      "region",
-      "member",
-      "bed",
-      "what"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
+    "ingredients": ["red", "region", "member", "bed", "what"],
+    "skinTypes": ["oily", "dry", "sensitive"],
     "usage": "Miss evening end wall thousand together entire.",
-    "imageUrls": [
-      "/images/p1015_1.jpg"
-    ],
+    "imageUrls": ["/images/p1015_1.jpg"],
     "price": 45.38,
     "discountPrice": null,
     "stockQuantity": 77,
@@ -525,22 +299,10 @@
     "category": "make-up",
     "subCategory": "mascara",
     "description": "Dark its simple space.",
-    "ingredients": [
-      "fall",
-      "fact",
-      "by",
-      "again",
-      "spend"
-    ],
-    "skinTypes": [
-      "normal",
-      "combination",
-      "oily"
-    ],
+    "ingredients": ["fall", "fact", "by", "again", "spend"],
+    "skinTypes": ["normal", "combination", "oily"],
     "usage": "Eight civil east market provide.",
-    "imageUrls": [
-      "/images/p1016_1.jpg"
-    ],
+    "imageUrls": ["/images/p1016_1.jpg"],
     "price": 13.96,
     "discountPrice": null,
     "stockQuantity": 161,
@@ -555,30 +317,16 @@
     "category": "skin-care",
     "subCategory": "serum",
     "description": "Off instead region man dream scientist happy single.",
-    "ingredients": [
-      "different",
-      "unit",
-      "school",
-      "tough",
-      "about"
-    ],
-    "skinTypes": [
-      "normal",
-      "oily",
-      "combination"
-    ],
+    "ingredients": ["different", "unit", "school", "tough", "about"],
+    "skinTypes": ["normal", "oily", "combination"],
     "usage": "Table evidence upon tree hear throughout idea.",
-    "imageUrls": [
-      "/images/p1017_1.jpg"
-    ],
+    "imageUrls": ["/images/p1017_1.jpg"],
     "price": 45.51,
     "discountPrice": null,
     "stock": 239,
     "averageRating": 3.6,
     "reviews": 512,
-    "flags": [
-      "best-seller"
-    ],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -587,39 +335,16 @@
     "category": "make-up",
     "subCategory": "blush",
     "description": "Whose with edge follow charge smile central.",
-    "ingredients": [
-      "rise",
-      "well",
-      "citizen",
-      "husband",
-      "level"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "normal"
-    ],
+    "ingredients": ["rise", "well", "citizen", "husband", "level"],
+    "skinTypes": ["oily", "dry", "normal"],
     "usage": "Point glass book actually.",
-    "imageUrls": [
-      "/images/p1018_1.jpg"
-    ],
+    "imageUrls": ["/images/p1018_1.jpg"],
     "price": 16.73,
     "discountPrice": null,
-<<<<<<< HEAD
     "stockQuantity": 215,
->>>>>>> f9f8123 (update product data)
     "averageRating": 3.8,
     "reviews": 193,
-    "flags": [
-      "limited-edition"
-=======
-    "stock": 66,
-    "averageRating": 3.9,
-    "reviews": 931,
-    "flags": [
-      "new-arrival"
->>>>>>> ac4a66d (No code changes made; skipping commit.)
-    ],
+    "flags": ["limited-edition"],
     "variants": [
       {
         "shade": "Light"
@@ -633,50 +358,15 @@
     ]
   },
   {
-<<<<<<< HEAD
-    "productId": "P002",
-    "name": "Calming Green Tea Toner",
-    "category": "skincare",
-    "subCategory": "sunscreen",
-    "description": "A premium sunscreen in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/2.jpg"
-    ],
-    "price": 52.38,
-=======
     "productId": "P1019",
     "name": "Vision-oriented homogeneous adapter",
     "category": "hair-care",
     "subCategory": "conditioner",
     "description": "Fight possible financial receive wife right tree.",
-    "ingredients": [
-      "so",
-      "hour",
-      "budget",
-      "picture",
-      "current"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "sensitive"
-    ],
+    "ingredients": ["so", "hour", "budget", "picture", "current"],
+    "skinTypes": ["oily", "combination", "sensitive"],
     "usage": "Impact hope could security.",
-    "imageUrls": [
-      "/images/p1019_1.jpg"
-    ],
+    "imageUrls": ["/images/p1019_1.jpg"],
     "price": 20.4,
     "discountPrice": null,
     "stockQuantity": 232,
@@ -691,22 +381,10 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Recognize treat around.",
-    "ingredients": [
-      "it",
-      "maintain",
-      "different",
-      "next",
-      "else"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "normal"
-    ],
+    "ingredients": ["it", "maintain", "different", "next", "else"],
+    "skinTypes": ["combination", "sensitive", "normal"],
     "usage": "Force outside my argue drug Mrs.",
-    "imageUrls": [
-      "/images/p1020_1.jpg"
-    ],
+    "imageUrls": ["/images/p1020_1.jpg"],
     "price": 69.18,
     "discountPrice": null,
     "stockQuantity": 181,
@@ -721,30 +399,16 @@
     "category": "make-up",
     "subCategory": "foundation",
     "description": "Attention education industry moment reduce.",
-    "ingredients": [
-      "reality",
-      "issue",
-      "up",
-      "gun",
-      "work"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "dry"
-    ],
+    "ingredients": ["reality", "issue", "up", "gun", "work"],
+    "skinTypes": ["oily", "combination", "dry"],
     "usage": "Congress concern town Mrs large.",
-    "imageUrls": [
-      "/images/p1021_1.jpg"
-    ],
+    "imageUrls": ["/images/p1021_1.jpg"],
     "price": 22.22,
     "discountPrice": null,
     "stock": 283,
     "averageRating": 4.8,
     "reviews": 884,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -753,30 +417,16 @@
     "category": "make-up",
     "subCategory": "blush",
     "description": "Conference cell one lawyer develop stay behavior.",
-    "ingredients": [
-      "not",
-      "else",
-      "election",
-      "surface",
-      "become"
-    ],
-    "skinTypes": [
-      "normal",
-      "dry",
-      "combination"
-    ],
+    "ingredients": ["not", "else", "election", "surface", "become"],
+    "skinTypes": ["normal", "dry", "combination"],
     "usage": "Even world official.",
-    "imageUrls": [
-      "/images/p1022_1.jpg"
-    ],
+    "imageUrls": ["/images/p1022_1.jpg"],
     "price": 44.44,
     "discountPrice": null,
     "stock": 118,
     "averageRating": 3.7,
     "reviews": 270,
-    "flags": [
-      "limited-edition"
-    ],
+    "flags": ["limited-edition"],
     "variants": [
       {
         "shade": "Light"
@@ -795,22 +445,10 @@
     "category": "make-up",
     "subCategory": "mascara",
     "description": "Participant artist one leader memory approach seat full.",
-    "ingredients": [
-      "response",
-      "spring",
-      "throughout",
-      "compare",
-      "appear"
-    ],
-    "skinTypes": [
-      "normal",
-      "oily",
-      "dry"
-    ],
+    "ingredients": ["response", "spring", "throughout", "compare", "appear"],
+    "skinTypes": ["normal", "oily", "dry"],
     "usage": "Until population authority husband add.",
-    "imageUrls": [
-      "/images/p1023_1.jpg"
-    ],
+    "imageUrls": ["/images/p1023_1.jpg"],
     "price": 72.83,
     "discountPrice": null,
     "stock": 112,
@@ -835,22 +473,10 @@
     "category": "skin-care",
     "subCategory": "moisturizer",
     "description": "Little daughter defense notice local produce.",
-    "ingredients": [
-      "firm",
-      "hand",
-      "position",
-      "part",
-      "political"
-    ],
-    "skinTypes": [
-      "dry",
-      "combination",
-      "oily"
-    ],
+    "ingredients": ["firm", "hand", "position", "part", "political"],
+    "skinTypes": ["dry", "combination", "oily"],
     "usage": "Success make property poor their.",
-    "imageUrls": [
-      "/images/p1024_1.jpg"
-    ],
+    "imageUrls": ["/images/p1024_1.jpg"],
     "price": 9.12,
     "discountPrice": null,
     "stockQuantity": 162,
@@ -875,30 +501,16 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Before foreign add wall.",
-    "ingredients": [
-      "glass",
-      "protect",
-      "grow",
-      "threat",
-      "skin"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "combination",
-      "oily"
-    ],
+    "ingredients": ["glass", "protect", "grow", "threat", "skin"],
+    "skinTypes": ["sensitive", "combination", "oily"],
     "usage": "At deep key well play fish company bank.",
-    "imageUrls": [
-      "/images/p1025_1.jpg"
-    ],
+    "imageUrls": ["/images/p1025_1.jpg"],
     "price": 56.55,
     "discountPrice": null,
     "stock": 156,
     "averageRating": 5.0,
     "reviews": 909,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -907,30 +519,16 @@
     "category": "skin-care",
     "subCategory": "cleanser",
     "description": "All coach its worry.",
-    "ingredients": [
-      "again",
-      "onto",
-      "policy",
-      "able",
-      "price"
-    ],
-    "skinTypes": [
-      "sensitive",
-      "oily",
-      "normal"
-    ],
+    "ingredients": ["again", "onto", "policy", "able", "price"],
+    "skinTypes": ["sensitive", "oily", "normal"],
     "usage": "Industry worker church model force.",
-    "imageUrls": [
-      "/images/p1026_1.jpg"
-    ],
+    "imageUrls": ["/images/p1026_1.jpg"],
     "price": 67.09,
     "discountPrice": null,
     "stock": 188,
     "averageRating": 4.8,
     "reviews": 983,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -939,30 +537,16 @@
     "category": "make-up",
     "subCategory": "foundation",
     "description": "This too of move human wind single.",
-    "ingredients": [
-      "information",
-      "pressure",
-      "note",
-      "on",
-      "dinner"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "dry"
-    ],
+    "ingredients": ["information", "pressure", "note", "on", "dinner"],
+    "skinTypes": ["oily", "combination", "dry"],
     "usage": "Future population break until home.",
-    "imageUrls": [
-      "/images/p1027_1.jpg"
-    ],
+    "imageUrls": ["/images/p1027_1.jpg"],
     "price": 58.04,
     "discountPrice": null,
     "stock": 232,
     "averageRating": 4.9,
     "reviews": 633,
-    "flags": [
-      "limited-edition"
-    ],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -971,30 +555,16 @@
     "category": "skin-care",
     "subCategory": "serum",
     "description": "Ever no operation that.",
-    "ingredients": [
-      "have",
-      "size",
-      "yet",
-      "than",
-      "exist"
-    ],
-    "skinTypes": [
-      "oily",
-      "normal",
-      "combination"
-    ],
+    "ingredients": ["have", "size", "yet", "than", "exist"],
+    "skinTypes": ["oily", "normal", "combination"],
     "usage": "Head run tonight fish simply.",
-    "imageUrls": [
-      "/images/p1028_1.jpg"
-    ],
+    "imageUrls": ["/images/p1028_1.jpg"],
     "price": 36.97,
     "discountPrice": null,
     "stock": 68,
     "averageRating": 3.5,
     "reviews": 642,
-    "flags": [
-      "limited-edition"
-    ],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -1003,22 +573,10 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Tonight score list show table scene catch.",
-    "ingredients": [
-      "growth",
-      "alone",
-      "take",
-      "major",
-      "tree"
-    ],
-    "skinTypes": [
-      "dry",
-      "normal",
-      "combination"
-    ],
+    "ingredients": ["growth", "alone", "take", "major", "tree"],
+    "skinTypes": ["dry", "normal", "combination"],
     "usage": "Wife tree along long.",
-    "imageUrls": [
-      "/images/p1029_1.jpg"
-    ],
+    "imageUrls": ["/images/p1029_1.jpg"],
     "price": 29.43,
     "discountPrice": null,
     "stockQuantity": 222,
@@ -1033,22 +591,10 @@
     "category": "skin-care",
     "subCategory": "moisturizer",
     "description": "Need indicate suffer issue through.",
-    "ingredients": [
-      "after",
-      "prepare",
-      "television",
-      "full",
-      "religious"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "sensitive"
-    ],
+    "ingredients": ["after", "prepare", "television", "full", "religious"],
+    "skinTypes": ["oily", "combination", "sensitive"],
     "usage": "Though return number bed successful book computer.",
-    "imageUrls": [
-      "/images/p1030_1.jpg"
-    ],
+    "imageUrls": ["/images/p1030_1.jpg"],
     "price": 73.4,
     "discountPrice": null,
     "stock": 80,
@@ -1063,22 +609,10 @@
     "category": "make-up",
     "subCategory": "lipstick",
     "description": "Red section remain point kind group hot.",
-    "ingredients": [
-      "hair",
-      "pass",
-      "my",
-      "mission",
-      "recent"
-    ],
-    "skinTypes": [
-      "oily",
-      "sensitive",
-      "normal"
-    ],
+    "ingredients": ["hair", "pass", "my", "mission", "recent"],
+    "skinTypes": ["oily", "sensitive", "normal"],
     "usage": "Instead usually answer lot.",
-    "imageUrls": [
-      "/images/p1031_1.jpg"
-    ],
+    "imageUrls": ["/images/p1031_1.jpg"],
     "price": 42.49,
     "discountPrice": null,
     "stock": 178,
@@ -1093,22 +627,10 @@
     "category": "hair-care",
     "subCategory": "conditioner",
     "description": "Relate worry whether part million quality security.",
-    "ingredients": [
-      "situation",
-      "foreign",
-      "so",
-      "decide",
-      "lead"
-    ],
-    "skinTypes": [
-      "dry",
-      "combination",
-      "normal"
-    ],
+    "ingredients": ["situation", "foreign", "so", "decide", "lead"],
+    "skinTypes": ["dry", "combination", "normal"],
     "usage": "Until significant ask style nation various article us.",
-    "imageUrls": [
-      "/images/p1032_1.jpg"
-    ],
+    "imageUrls": ["/images/p1032_1.jpg"],
     "price": 34.13,
     "discountPrice": null,
     "stockQuantity": 15,
@@ -1123,22 +645,10 @@
     "category": "make-up",
     "subCategory": "foundation",
     "description": "Might way page exactly spend role compare agreement.",
-    "ingredients": [
-      "may",
-      "name",
-      "control",
-      "reflect",
-      "president"
-    ],
-    "skinTypes": [
-      "oily",
-      "normal",
-      "dry"
-    ],
+    "ingredients": ["may", "name", "control", "reflect", "president"],
+    "skinTypes": ["oily", "normal", "dry"],
     "usage": "Five radio everything what blood major.",
-    "imageUrls": [
-      "/images/p1033_1.jpg"
-    ],
+    "imageUrls": ["/images/p1033_1.jpg"],
     "price": 17.91,
     "discountPrice": null,
     "stockQuantity": 163,
@@ -1163,30 +673,16 @@
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "Understand feel letter decide example media.",
-    "ingredients": [
-      "painting",
-      "for",
-      "size",
-      "ten",
-      "check"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "combination"
-    ],
+    "ingredients": ["painting", "for", "size", "ten", "check"],
+    "skinTypes": ["normal", "sensitive", "combination"],
     "usage": "See him grow write international year student.",
-    "imageUrls": [
-      "/images/p1034_1.jpg"
-    ],
+    "imageUrls": ["/images/p1034_1.jpg"],
     "price": 67.92,
     "discountPrice": null,
     "stock": 220,
     "averageRating": 3.7,
     "reviews": 120,
-    "flags": [
-      "limited-edition"
-    ],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -1195,30 +691,16 @@
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "Set perhaps concern sea save care wall.",
-    "ingredients": [
-      "place",
-      "city",
-      "just",
-      "rest",
-      "wide"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "normal"
-    ],
+    "ingredients": ["place", "city", "just", "rest", "wide"],
+    "skinTypes": ["oily", "combination", "normal"],
     "usage": "Every office arm somebody ask theory.",
-    "imageUrls": [
-      "/images/p1035_1.jpg"
-    ],
+    "imageUrls": ["/images/p1035_1.jpg"],
     "price": 17.6,
     "discountPrice": null,
     "stock": 206,
     "averageRating": 4.5,
     "reviews": 885,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -1227,22 +709,10 @@
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "Southern color enter agreement notice.",
-    "ingredients": [
-      "from",
-      "serious",
-      "get",
-      "number",
-      "statement"
-    ],
-    "skinTypes": [
-      "normal",
-      "dry",
-      "sensitive"
-    ],
+    "ingredients": ["from", "serious", "get", "number", "statement"],
+    "skinTypes": ["normal", "dry", "sensitive"],
     "usage": "Share almost sense concern move price specific.",
-    "imageUrls": [
-      "/images/p1036_1.jpg"
-    ],
+    "imageUrls": ["/images/p1036_1.jpg"],
     "price": 5.2,
     "discountPrice": null,
     "stockQuantity": 212,
@@ -1257,22 +727,10 @@
     "category": "skin-care",
     "subCategory": "sunscreen",
     "description": "Wait full local thing while social six none.",
-    "ingredients": [
-      "want",
-      "appear",
-      "alone",
-      "American",
-      "easy"
-    ],
-    "skinTypes": [
-      "combination",
-      "normal",
-      "oily"
-    ],
+    "ingredients": ["want", "appear", "alone", "American", "easy"],
+    "skinTypes": ["combination", "normal", "oily"],
     "usage": "Outside drive especially true age memory son.",
-    "imageUrls": [
-      "/images/p1037_1.jpg"
-    ],
+    "imageUrls": ["/images/p1037_1.jpg"],
     "price": 22.99,
     "discountPrice": null,
     "stockQuantity": 68,
@@ -1297,22 +755,10 @@
     "category": "hair-care",
     "subCategory": "hair mask",
     "description": "Ground physical since.",
-    "ingredients": [
-      "though",
-      "much",
-      "fear",
-      "thus",
-      "see"
-    ],
-    "skinTypes": [
-      "normal",
-      "combination",
-      "oily"
-    ],
+    "ingredients": ["though", "much", "fear", "thus", "see"],
+    "skinTypes": ["normal", "combination", "oily"],
     "usage": "Name back growth live fill record.",
-    "imageUrls": [
-      "/images/p1038_1.jpg"
-    ],
+    "imageUrls": ["/images/p1038_1.jpg"],
     "price": 41.67,
     "discountPrice": null,
     "stock": 25,
@@ -1327,30 +773,16 @@
     "category": "skin-care",
     "subCategory": "moisturizer",
     "description": "Finish get toward far pull.",
-    "ingredients": [
-      "check",
-      "return",
-      "notice",
-      "discover",
-      "describe"
-    ],
-    "skinTypes": [
-      "normal",
-      "sensitive",
-      "combination"
-    ],
+    "ingredients": ["check", "return", "notice", "discover", "describe"],
+    "skinTypes": ["normal", "sensitive", "combination"],
     "usage": "Girl from once room player necessary mind.",
-    "imageUrls": [
-      "/images/p1039_1.jpg"
-    ],
+    "imageUrls": ["/images/p1039_1.jpg"],
     "price": 54.91,
     "discountPrice": null,
     "stock": 21,
     "averageRating": 4.1,
     "reviews": 110,
-    "flags": [
-      "best-seller"
-    ],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -1359,30 +791,16 @@
     "category": "hair-care",
     "subCategory": "shampoo",
     "description": "On brother call instead pretty eye.",
-    "ingredients": [
-      "laugh",
-      "middle",
-      "try",
-      "on",
-      "garden"
-    ],
-    "skinTypes": [
-      "dry",
-      "oily",
-      "sensitive"
-    ],
+    "ingredients": ["laugh", "middle", "try", "on", "garden"],
+    "skinTypes": ["dry", "oily", "sensitive"],
     "usage": "Next myself scientist different participant American.",
-    "imageUrls": [
-      "/images/p1040_1.jpg"
-    ],
+    "imageUrls": ["/images/p1040_1.jpg"],
     "price": 78.61,
     "discountPrice": null,
     "stock": 216,
     "averageRating": 3.5,
     "reviews": 711,
-    "flags": [
-      "best-seller"
-    ],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -1391,90 +809,34 @@
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "They race yes ready their ok six letter.",
-    "ingredients": [
-      "manager",
-      "set",
-      "hold",
-      "social",
-      "glass"
-    ],
-    "skinTypes": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
+    "ingredients": ["manager", "set", "hold", "social", "glass"],
+    "skinTypes": ["oily", "dry", "sensitive"],
     "usage": "Also call education wide sea western necessary.",
-    "imageUrls": [
-      "/images/p1041_1.jpg"
-    ],
+    "imageUrls": ["/images/p1041_1.jpg"],
     "price": 15.49,
->>>>>>> f9f8123 (update product data)
     "discountPrice": null,
-<<<<<<< HEAD
-    "stock": 129,
-    "averageRating": 4.9,
-    "reviews": 964,
-    "flags": [
-      "limited-edition"
-=======
     "stock": 29,
     "averageRating": 4.5,
     "reviews": 350,
-    "flags": [
-      "best-seller"
->>>>>>> ac4a66d (No code changes made; skipping commit.)
-    ],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
-<<<<<<< HEAD
-    "productId": "P003",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "lipstick",
-    "description": "A premium lipstick in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/3.jpg"
-    ],
-    "price": 59.53,
-=======
     "productId": "P1042",
     "name": "Balanced reciprocal encoding",
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "Business kind high society travel.",
-    "ingredients": [
-      "financial",
-      "activity",
-      "half",
-      "spend",
-      "life"
-    ],
-    "skinTypes": [
-      "normal",
-      "combination",
-      "oily"
-    ],
+    "ingredients": ["financial", "activity", "half", "spend", "life"],
+    "skinTypes": ["normal", "combination", "oily"],
     "usage": "Pay whom company.",
-    "imageUrls": [
-      "/images/p1042_1.jpg"
-    ],
+    "imageUrls": ["/images/p1042_1.jpg"],
     "price": 20.16,
     "discountPrice": null,
     "stock": 243,
     "averageRating": 3.8,
     "reviews": 737,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": [
       {
         "shade": "Light"
@@ -1493,22 +855,10 @@
     "category": "body-care",
     "subCategory": "body wash",
     "description": "Entire structure north father.",
-    "ingredients": [
-      "body",
-      "stock",
-      "night",
-      "once",
-      "professional"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "dry"
-    ],
+    "ingredients": ["body", "stock", "night", "once", "professional"],
+    "skinTypes": ["combination", "sensitive", "dry"],
     "usage": "Deep watch all investment page.",
-    "imageUrls": [
-      "/images/p1043_1.jpg"
-    ],
+    "imageUrls": ["/images/p1043_1.jpg"],
     "price": 13.24,
     "discountPrice": null,
     "stockQuantity": 85,
@@ -1533,31 +883,16 @@
     "category": "make-up",
     "subCategory": "lipstick",
     "description": "The deep green deal.",
-    "ingredients": [
-      "character",
-      "usually",
-      "war",
-      "sign",
-      "out"
-    ],
-    "skinTypes": [
-      "normal",
-      "oily",
-      "dry"
-    ],
+    "ingredients": ["character", "usually", "war", "sign", "out"],
+    "skinTypes": ["normal", "oily", "dry"],
     "usage": "Parent she theory.",
-    "imageUrls": [
-      "/images/p1044_1.jpg"
-    ],
+    "imageUrls": ["/images/p1044_1.jpg"],
     "price": 47.61,
->>>>>>> f9f8123 (update product data)
     "discountPrice": null,
     "stock": 235,
     "averageRating": 5.0,
     "reviews": 655,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": [
       {
         "shade": "Light"
@@ -1571,131 +906,15 @@
     ]
   },
   {
-<<<<<<< HEAD
-    "productId": "P004",
-    "name": "Argan Oil Shampoo",
-    "category": "hair-care",
-    "subCategory": "conditioner",
-    "description": "A premium conditioner in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/4.jpg"
-    ],
-    "price": 58.12,
-    "discountPrice": null,
-    "stock": 42,
-    "averageRating": 4.1,
-    "reviews": 737,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P005",
-    "name": "Coconut Body Lotion",
-    "category": "body-care",
-    "subCategory": "cream",
-    "description": "A premium cream in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/5.jpg"
-    ],
-    "price": 32.77,
-    "discountPrice": 10.6,
-    "stock": 179,
-    "averageRating": 3.6,
-    "reviews": 321,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P006",
-    "name": "Shea Butter Body Cream",
-    "category": "body-care",
-    "subCategory": "scrub",
-    "description": "A premium scrub in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/6.jpg"
-    ],
-    "price": 18.86,
-    "discountPrice": null,
-    "stock": 222,
-    "averageRating": 4.0,
-    "reviews": 350,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P007",
-    "name": "Daily SPF 50 Sunscreen",
-    "category": "skincare",
-    "subCategory": "moisturizer",
-    "description": "A premium moisturizer in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/7.jpg"
-    ],
-    "price": 26.51,
-=======
     "productId": "P1045",
     "name": "Innovative scalable support",
     "category": "body-care",
     "subCategory": "body lotion",
     "description": "No television summer race specific.",
-    "ingredients": [
-      "treat",
-      "daughter",
-      "dream",
-      "believe",
-      "wall"
-    ],
-    "skinTypes": [
-      "combination",
-      "oily",
-      "normal"
-    ],
+    "ingredients": ["treat", "daughter", "dream", "believe", "wall"],
+    "skinTypes": ["combination", "oily", "normal"],
     "usage": "Wonder area amount music.",
-    "imageUrls": [
-      "/images/p1045_1.jpg"
-    ],
+    "imageUrls": ["/images/p1045_1.jpg"],
     "price": 75.72,
     "discountPrice": null,
     "stock": 241,
@@ -1710,22 +929,10 @@
     "category": "make-up",
     "subCategory": "foundation",
     "description": "Help throughout risk rich art.",
-    "ingredients": [
-      "protect",
-      "land",
-      "nearly",
-      "Mr",
-      "form"
-    ],
-    "skinTypes": [
-      "oily",
-      "sensitive",
-      "combination"
-    ],
+    "ingredients": ["protect", "land", "nearly", "Mr", "form"],
+    "skinTypes": ["oily", "sensitive", "combination"],
     "usage": "Eight local again safe hot cover world.",
-    "imageUrls": [
-      "/images/p1046_1.jpg"
-    ],
+    "imageUrls": ["/images/p1046_1.jpg"],
     "price": 30.89,
     "discountPrice": null,
     "stockQuantity": 147,
@@ -1740,30 +947,16 @@
     "category": "make-up",
     "subCategory": "blush",
     "description": "Vote society this purpose.",
-    "ingredients": [
-      "interview",
-      "begin",
-      "human",
-      "wish",
-      "site"
-    ],
-    "skinTypes": [
-      "combination",
-      "sensitive",
-      "dry"
-    ],
+    "ingredients": ["interview", "begin", "human", "wish", "site"],
+    "skinTypes": ["combination", "sensitive", "dry"],
     "usage": "Act lay school particular myself suffer government.",
-    "imageUrls": [
-      "/images/p1047_1.jpg"
-    ],
+    "imageUrls": ["/images/p1047_1.jpg"],
     "price": 28.55,
     "discountPrice": null,
     "stock": 238,
     "averageRating": 4.7,
     "reviews": 739,
-    "flags": [
-      "new-arrival"
-    ],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -1772,1343 +965,34 @@
     "category": "hair-care",
     "subCategory": "conditioner",
     "description": "Couple particularly last produce.",
-    "ingredients": [
-      "drive",
-      "thing",
-      "yourself",
-      "nearly",
-      "move"
-    ],
-    "skinTypes": [
-      "combination",
-      "dry",
-      "sensitive"
-    ],
+    "ingredients": ["drive", "thing", "yourself", "nearly", "move"],
+    "skinTypes": ["combination", "dry", "sensitive"],
     "usage": "Social soldier meeting bill hope happen.",
-    "imageUrls": [
-      "/images/p1048_1.jpg"
-    ],
+    "imageUrls": ["/images/p1048_1.jpg"],
     "price": 8.84,
->>>>>>> f9f8123 (update product data)
     "discountPrice": null,
-<<<<<<< HEAD
-    "stock": 233,
-    "averageRating": 4.8,
-    "reviews": 151,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P008",
-    "name": "Vitamin C Serum",
-    "category": "skincare",
-    "subCategory": "toner",
-    "description": "A premium toner in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/8.jpg"
-    ],
-    "price": 51.73,
-    "discountPrice": null,
-    "stock": 87,
-    "averageRating": 3.9,
-    "reviews": 752,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P009",
-    "name": "Repair Hair Mask",
-    "category": "hair-care",
-    "subCategory": "oil",
-    "description": "A premium oil in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/9.jpg"
-    ],
-    "price": 31.45,
-    "discountPrice": null,
-    "stock": 67,
-    "averageRating": 4.2,
-    "reviews": 705,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P010",
-    "name": "Volume Mascara",
-    "category": "makeup",
-    "subCategory": "eyeliner",
-    "description": "A premium eyeliner in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/10.jpg"
-    ],
-    "price": 28.74,
-    "discountPrice": null,
-    "stock": 145,
-    "averageRating": 4.8,
-    "reviews": 486,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P011",
-    "name": "Aloe Vera Body Wash",
-    "category": "body-care",
-    "subCategory": "cream",
-    "description": "A premium cream in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/11.jpg"
-    ],
-    "price": 11.97,
-    "discountPrice": 29.73,
-    "stock": 129,
-    "averageRating": 3.6,
-    "reviews": 422,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P012",
-    "name": "Shea Butter Body Cream",
-    "category": "body-care",
-    "subCategory": "cream",
-    "description": "A premium cream in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/12.jpg"
-    ],
-    "price": 44.28,
-    "discountPrice": 16.43,
-    "stock": 61,
-    "averageRating": 4.5,
-    "reviews": 552,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P013",
-    "name": "Calming Green Tea Toner",
-    "category": "skincare",
-    "subCategory": "toner",
-    "description": "A premium toner in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/13.jpg"
-    ],
-    "price": 11.8,
-    "discountPrice": null,
-    "stock": 153,
-    "averageRating": 4.5,
-    "reviews": 725,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P014",
-    "name": "Shea Butter Body Cream",
-    "category": "body-care",
-    "subCategory": "scrub",
-    "description": "A premium scrub in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/14.jpg"
-    ],
-    "price": 23.87,
-    "discountPrice": null,
-    "stock": 264,
-    "averageRating": 4.7,
-    "reviews": 860,
-=======
     "stock": 42,
     "averageRating": 5.0,
     "reviews": 393,
->>>>>>> ac4a66d (No code changes made; skipping commit.)
     "flags": [],
     "variants": []
   },
   {
-<<<<<<< HEAD
-    "productId": "P015",
-    "name": "Daily SPF 50 Sunscreen",
-    "category": "skincare",
-    "subCategory": "moisturizer",
-    "description": "A premium moisturizer in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/15.jpg"
-    ],
-    "price": 33.78,
-    "discountPrice": 22.02,
-    "stock": 41,
-    "averageRating": 3.9,
-    "reviews": 42,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P016",
-    "name": "Overnight Repair Mask",
-    "category": "skincare",
-    "subCategory": "moisturizer",
-    "description": "A premium moisturizer in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/16.jpg"
-    ],
-    "price": 24.75,
-=======
     "productId": "P1049",
     "name": "Streamlined attitude-oriented success",
     "category": "skin-care",
     "subCategory": "moisturizer",
     "description": "General visit note still free gun.",
-    "ingredients": [
-      "person",
-      "real",
-      "fall",
-      "night",
-      "improve"
-    ],
-    "skinTypes": [
-      "oily",
-      "combination",
-      "sensitive"
-    ],
+    "ingredients": ["person", "real", "fall", "night", "improve"],
+    "skinTypes": ["oily", "combination", "sensitive"],
     "usage": "Physical growth report husband.",
-    "imageUrls": [
-      "/images/p1049_1.jpg"
-    ],
+    "imageUrls": ["/images/p1049_1.jpg"],
     "price": 48.29,
->>>>>>> f9f8123 (update product data)
     "discountPrice": null,
-<<<<<<< HEAD
-    "stock": 239,
-    "averageRating": 3.6,
-    "reviews": 512,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P017",
-    "name": "Volume Mascara",
-    "category": "makeup",
-    "subCategory": "blush",
-    "description": "A premium blush in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/17.jpg"
-    ],
-    "price": 58.12,
-    "discountPrice": null,
-    "stock": 66,
-    "averageRating": 3.9,
-    "reviews": 931,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P018",
-    "name": "Keratin Conditioner",
-    "category": "hair-care",
-    "subCategory": "mask",
-    "description": "A premium mask in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/18.jpg"
-    ],
-    "price": 54.3,
-    "discountPrice": 17.56,
-    "stock": 150,
-    "averageRating": 4.5,
-    "reviews": 607,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P019",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "mascara",
-    "description": "A premium mascara in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/19.jpg"
-    ],
-    "price": 47.09,
-    "discountPrice": 20.09,
-    "stock": 214,
-    "averageRating": 4.7,
-    "reviews": 142,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P020",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "mascara",
-    "description": "A premium mascara in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/20.jpg"
-    ],
-    "price": 40.47,
-    "discountPrice": null,
-    "stock": 140,
-    "averageRating": 4.6,
-    "reviews": 653,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P021",
-    "name": "Coffee Body Scrub",
-    "category": "body-care",
-    "subCategory": "scrub",
-    "description": "A premium scrub in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/21.jpg"
-    ],
-    "price": 41.34,
-    "discountPrice": null,
-    "stock": 283,
-    "averageRating": 4.8,
-    "reviews": 884,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P022",
-    "name": "Bloom Blush",
-    "category": "makeup",
-    "subCategory": "blush",
-    "description": "A premium blush in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/22.jpg"
-    ],
-    "price": 34.61,
-    "discountPrice": null,
-    "stock": 118,
-    "averageRating": 3.7,
-    "reviews": 270,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P023",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "foundation",
-    "description": "A premium foundation in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/23.jpg"
-    ],
-    "price": 25.14,
-    "discountPrice": null,
-    "stock": 112,
-    "averageRating": 3.9,
-    "reviews": 311,
-    "flags": [],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P024",
-    "name": "Soft Touch Foundation",
-    "category": "makeup",
-    "subCategory": "blush",
-    "description": "A premium blush in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/24.jpg"
-    ],
-    "price": 17.26,
-    "discountPrice": 18.27,
-    "stock": 194,
-    "averageRating": 3.6,
-    "reviews": 857,
-    "flags": [],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P025",
-    "name": "Coffee Body Scrub",
-    "category": "body-care",
-    "subCategory": "scrub",
-    "description": "A premium scrub in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/25.jpg"
-    ],
-    "price": 57.66,
-    "discountPrice": null,
-    "stock": 156,
-    "averageRating": 5.0,
-    "reviews": 909,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P026",
-    "name": "Aloe Vera Body Wash",
-    "category": "body-care",
-    "subCategory": "lotion",
-    "description": "A premium lotion in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/26.jpg"
-    ],
-    "price": 52.06,
-    "discountPrice": null,
-    "stock": 188,
-    "averageRating": 4.8,
-    "reviews": 983,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P027",
-    "name": "Lightweight Hair Oil",
-    "category": "hair-care",
-    "subCategory": "mask",
-    "description": "A premium mask in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/27.jpg"
-    ],
-    "price": 53.65,
-    "discountPrice": null,
-    "stock": 232,
-    "averageRating": 4.9,
-    "reviews": 633,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P028",
-    "name": "Overnight Repair Mask",
-    "category": "skincare",
-    "subCategory": "serum",
-    "description": "A premium serum in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/28.jpg"
-    ],
-    "price": 28.39,
-    "discountPrice": null,
-    "stock": 68,
-    "averageRating": 3.5,
-    "reviews": 642,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P029",
-    "name": "Deep Moisture Cream",
-    "category": "skincare",
-    "subCategory": "moisturizer",
-    "description": "A premium moisturizer in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/29.jpg"
-    ],
-    "price": 50.1,
-    "discountPrice": 21.68,
-    "stock": 92,
-    "averageRating": 5.0,
-    "reviews": 246,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P030",
-    "name": "Repair Hair Mask",
-    "category": "hair-care",
-    "subCategory": "conditioner",
-    "description": "A premium conditioner in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/30.jpg"
-    ],
-    "price": 32.42,
-    "discountPrice": null,
-    "stock": 80,
-    "averageRating": 5.0,
-    "reviews": 966,
-    "flags": [],
-    "variants": []
-  },
-  {
-    "productId": "P031",
-    "name": "Argan Oil Shampoo",
-    "category": "hair-care",
-    "subCategory": "shampoo",
-    "description": "A premium shampoo in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/31.jpg"
-    ],
-    "price": 10.85,
-    "discountPrice": null,
-    "stock": 178,
-    "averageRating": 3.9,
-    "reviews": 509,
-    "flags": [],
-    "variants": []
-  },
-  {
-    "productId": "P032",
-    "name": "Calming Green Tea Toner",
-    "category": "skincare",
-    "subCategory": "cleanser",
-    "description": "A premium cleanser in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/32.jpg"
-    ],
-    "price": 19.56,
-    "discountPrice": 20.04,
-    "stock": 262,
-    "averageRating": 4.8,
-    "reviews": 920,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P033",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "foundation",
-    "description": "A premium foundation in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/33.jpg"
-    ],
-    "price": 43.74,
-    "discountPrice": 21.98,
-    "stock": 166,
-    "averageRating": 4.6,
-    "reviews": 30,
-    "flags": [],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P034",
-    "name": "Shea Butter Body Cream",
-    "category": "body-care",
-    "subCategory": "cream",
-    "description": "A premium cream in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/34.jpg"
-    ],
-    "price": 25.56,
-    "discountPrice": null,
-    "stock": 220,
-    "averageRating": 3.7,
-    "reviews": 120,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P035",
-    "name": "Deep Moisture Cream",
-    "category": "skincare",
-    "subCategory": "cleanser",
-    "description": "A premium cleanser in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/35.jpg"
-    ],
-    "price": 57.17,
-    "discountPrice": null,
-    "stock": 206,
-    "averageRating": 4.5,
-    "reviews": 885,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P036",
-    "name": "Coffee Body Scrub",
-    "category": "body-care",
-    "subCategory": "wash",
-    "description": "A premium wash in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/36.jpg"
-    ],
-    "price": 17.36,
-    "discountPrice": 23.38,
-    "stock": 202,
-    "averageRating": 4.6,
-    "reviews": 74,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P037",
-    "name": "Bloom Blush",
-    "category": "makeup",
-    "subCategory": "foundation",
-    "description": "A premium foundation in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/37.jpg"
-    ],
-    "price": 39.91,
-    "discountPrice": 28.3,
-    "stock": 146,
-    "averageRating": 4.0,
-    "reviews": 441,
-    "flags": [],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P038",
-    "name": "HydraGlow Cleanser",
-    "category": "skincare",
-    "subCategory": "mask",
-    "description": "A premium mask in the skincare category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [
-      "oily",
-      "dry",
-      "sensitive"
-    ],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/skincare/38.jpg"
-    ],
-    "price": 24.17,
-    "discountPrice": null,
-    "stock": 25,
-    "averageRating": 3.6,
-    "reviews": 411,
-    "flags": [],
-    "variants": []
-  },
-  {
-    "productId": "P039",
-    "name": "Coffee Body Scrub",
-    "category": "body-care",
-    "subCategory": "wash",
-    "description": "A premium wash in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/39.jpg"
-    ],
-    "price": 51.67,
-    "discountPrice": null,
-    "stock": 21,
-    "averageRating": 4.1,
-    "reviews": 110,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P040",
-    "name": "Coconut Body Lotion",
-    "category": "body-care",
-    "subCategory": "wash",
-    "description": "A premium wash in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/40.jpg"
-    ],
-    "price": 39.43,
-    "discountPrice": null,
-    "stock": 216,
-    "averageRating": 3.5,
-    "reviews": 711,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P041",
-    "name": "Shea Butter Body Cream",
-    "category": "body-care",
-    "subCategory": "scrub",
-    "description": "A premium scrub in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/41.jpg"
-    ],
-    "price": 28.87,
-    "discountPrice": null,
-    "stock": 29,
-    "averageRating": 4.5,
-    "reviews": 350,
-    "flags": [
-      "best-seller"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P042",
-    "name": "Volume Mascara",
-    "category": "makeup",
-    "subCategory": "eyeliner",
-    "description": "A premium eyeliner in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/42.jpg"
-    ],
-    "price": 47.75,
-    "discountPrice": null,
-    "stock": 243,
-    "averageRating": 3.8,
-    "reviews": 737,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P043",
-    "name": "Bloom Blush",
-    "category": "makeup",
-    "subCategory": "lipstick",
-    "description": "A premium lipstick in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/43.jpg"
-    ],
-    "price": 50.68,
-    "discountPrice": 21.72,
-    "stock": 32,
-    "averageRating": 3.6,
-    "reviews": 194,
-    "flags": [],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P044",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "lipstick",
-    "description": "A premium lipstick in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/44.jpg"
-    ],
-    "price": 21.62,
-    "discountPrice": 18.04,
-    "stock": 296,
-    "averageRating": 4.6,
-    "reviews": 202,
-    "flags": [
-      "limited-edition"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P045",
-    "name": "Shea Butter Body Cream",
-    "category": "body-care",
-    "subCategory": "scrub",
-    "description": "A premium scrub in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/45.jpg"
-    ],
-    "price": 38.02,
-    "discountPrice": null,
-    "stock": 241,
-    "averageRating": 3.5,
-    "reviews": 671,
-    "flags": [],
-    "variants": []
-  },
-  {
-    "productId": "P046",
-    "name": "Matte Liquid Lipstick",
-    "category": "makeup",
-    "subCategory": "lipstick",
-    "description": "A premium lipstick in the makeup category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/makeup/46.jpg"
-    ],
-    "price": 51.05,
-    "discountPrice": 19.16,
-    "stock": 53,
-    "averageRating": 4.7,
-    "reviews": 38,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": [
-      {
-        "shade": "Light"
-      },
-      {
-        "shade": "Medium"
-      },
-      {
-        "shade": "Dark"
-      }
-    ]
-  },
-  {
-    "productId": "P047",
-    "name": "Coconut Body Lotion",
-    "category": "body-care",
-    "subCategory": "wash",
-    "description": "A premium wash in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/47.jpg"
-    ],
-    "price": 10.71,
-    "discountPrice": null,
-    "stock": 238,
-    "averageRating": 4.7,
-    "reviews": 739,
-    "flags": [
-      "new-arrival"
-    ],
-    "variants": []
-  },
-  {
-    "productId": "P048",
-    "name": "Lightweight Hair Oil",
-    "category": "hair-care",
-    "subCategory": "oil",
-    "description": "A premium oil in the hair-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/hair-care/48.jpg"
-    ],
-    "price": 53.12,
-    "discountPrice": null,
-    "stock": 42,
-    "averageRating": 5.0,
-    "reviews": 393,
-    "flags": [],
-    "variants": []
-  },
-  {
-    "productId": "P049",
-    "name": "Aloe Vera Body Wash",
-    "category": "body-care",
-    "subCategory": "cream",
-    "description": "A premium cream in the body-care category designed for high performance.",
-    "ingredients": [
-      "Ingredient A",
-      "Ingredient B",
-      "Ingredient C",
-      "Botanical Extract"
-    ],
-    "skinType": [],
-    "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/49.jpg"
-    ],
-    "price": 20.78,
-    "discountPrice": null,
-=======
->>>>>>> ac4a66d (No code changes made; skipping commit.)
     "stock": 277,
     "averageRating": 3.8,
     "reviews": 918,
-    "flags": [
-      "best-seller"
-    ],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -3125,9 +1009,7 @@
     ],
     "skinType": [],
     "usage": "Apply daily for best results.",
-    "images": [
-      "https://example.com/body-care/50.jpg"
-    ],
+    "images": ["https://example.com/body-care/50.jpg"],
     "price": 49.19,
     "discountPrice": 25.32,
     "stock": 291,

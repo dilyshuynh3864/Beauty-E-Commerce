@@ -4,22 +4,20 @@ const fs = require("fs");
 const path = require("path");
 
 // Load products data
-const productsData = JSON.parse(fs.readFileSync(path.join(__dirname, "public/data/products.json"), "utf8"));
+const productsData = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "public/data/products.json"), "utf8")
+);
 
 // In-memory cart storage (in production, use sessions/database)
 let cart = [
   { productId: "P1000", quantity: 1 },
-  { productId: "P1001", quantity: 2 }
+  { productId: "P1001", quantity: 2 },
 ];
 
 // 2. Configuration - Create an instance of the express application
 const app = express();
 
-const fs = require("fs");
-const path = require("path");
 app.use(express.static("public"));
-<<<<<<< HEAD
-<<<<<<< HEAD
 // API endpoint for paginated products
 app.get("/api/products", (req, res) => {
   const offset = parseInt(req.query.offset) || 0;
@@ -56,11 +54,7 @@ app.get("/api/products", (req, res) => {
     });
   });
 });
-=======
 app.use(express.json()); // For parsing JSON bodies
->>>>>>> c7d725b (Add mock data for cart)
-=======
->>>>>>> 414ab71 (Implement paginated product fetching and "Show More" button functionality; enhance product display logic and styles.)
 
 app.set("view engine", "ejs");
 
@@ -83,22 +77,26 @@ app.get("/discussion-page", (req, res) => {
 
 app.get("/cart", (req, res) => {
   // Get cart items with product details
-  const cartItems = cart.map(cartItem => {
-    const product = productsData.find(p => p.productId === cartItem.productId);
-    return {
-      ...product,
-      quantity: cartItem.quantity
-    };
-  }).filter(item => item.productId); // Filter out items where product wasn't found
-  
+  const cartItems = cart
+    .map((cartItem) => {
+      const product = productsData.find(
+        (p) => p.productId === cartItem.productId
+      );
+      return {
+        ...product,
+        quantity: cartItem.quantity,
+      };
+    })
+    .filter((item) => item.productId); // Filter out items where product wasn't found
+
   res.render("cart-page", { cartItems }); // renders views/cart-page.ejs
 });
 
 // API routes for cart operations
 app.post("/api/cart/update", (req, res) => {
   const { productId, quantity } = req.body;
-  const cartItemIndex = cart.findIndex(item => item.productId === productId);
-  
+  const cartItemIndex = cart.findIndex((item) => item.productId === productId);
+
   if (cartItemIndex !== -1) {
     if (quantity > 0) {
       cart[cartItemIndex].quantity = quantity;
@@ -106,19 +104,19 @@ app.post("/api/cart/update", (req, res) => {
       cart.splice(cartItemIndex, 1);
     }
   }
-  
+
   res.json({ success: true });
 });
 
 app.delete("/api/cart/item/:productId", (req, res) => {
   const { productId } = req.params;
-  cart = cart.filter(item => item.productId !== productId);
+  cart = cart.filter((item) => item.productId !== productId);
   res.json({ success: true });
 });
 
 app.delete("/api/cart/selected", (req, res) => {
   const { productIds } = req.body;
-  cart = cart.filter(item => !productIds.includes(item.productId));
+  cart = cart.filter((item) => !productIds.includes(item.productId));
   res.json({ success: true });
 });
 
