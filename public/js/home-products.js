@@ -149,7 +149,7 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function showProductsByCategory(category, subCategory = null) {
+  function showProductsByCategory(category) {
     currentCategory = category;
     offset = 0;
     let filtered = filterProductsByCategory(allProducts, category);
