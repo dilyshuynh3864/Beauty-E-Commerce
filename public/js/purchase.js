@@ -1,4 +1,3 @@
-
 // Purchase page functionality
 document.addEventListener('DOMContentLoaded', function() {
     const popupOverlay = document.getElementById('popupOverlay');
@@ -6,70 +5,115 @@ document.addEventListener('DOMContentLoaded', function() {
     const popupTitle = document.getElementById('popupTitle');
     const popupContent = document.getElementById('popupContent');
     const savePopupBtn = document.querySelector('.save-popup');
-    const addNewAddressBtn = document.querySelector(".add-new-address-btn");
+    const addNewAddressBtn = document.querySelector('.add-new-address-btn');
 
-    // Global state tracking for consistent calculations
-    let baseTotalAmount = null;
-    let currentShippingCost = 5.99; // Default shipping
-    let currentVoucherDiscount = 0;
-
-    // Initialize base total on page load
-    const initializeBaseTotal = () => {
-        const totalDisplay = document.getElementById('total-amount-display');
-        if (totalDisplay && baseTotalAmount === null) {
-            const currentTotal = parseFloat(totalDisplay.textContent.replace('$', '')) || 0;
-            // Base total = current total - default shipping cost
-            baseTotalAmount = currentTotal - currentShippingCost;
-        }
-    };
-
-    // Function to recalculate and update total
-    function updateTotal() {
-        const totalDisplay = document.getElementById('total-amount-display');
-        if (totalDisplay && baseTotalAmount !== null) {
-            const newTotal = baseTotalAmount + currentShippingCost - currentVoucherDiscount;
-            totalDisplay.textContent = '$' + Math.max(0, newTotal).toFixed(2);
-        }
-    }
-
-    initializeBaseTotal();
-
-    function openPopup(title, contentHTML, showAddNewButton) {
-        popupTitle.textContent = title;
-        popupContent.innerHTML = contentHTML;
-
-        // Toggle nút "Add New Address" / "Add New Card"
-        if (showAddNewButton) {
-            addNewAddressBtn.style.display = "inline-block";
-        } else {
-            addNewAddressBtn.style.display = "none";
-        }
-
-        popupOverlay.style.display = 'block';
+    function openPopup(title, html, showAddNew) {
+        if (!popupBox) return;
+        popupTitle.textContent = title || 'Payment';
+        popupContent.innerHTML = html || '';
         popupBox.style.display = 'block';
+        popupOverlay.style.display = 'block';
+        if (addNewAddressBtn) {
+            addNewAddressBtn.style.display = showAddNew ? 'inline-block' : 'none';
+        }
     }
 
-    function savePopup() {
-        popupOverlay.style.display = 'none';
+    function closePopup() {
+        if (!popupBox) return;
         popupBox.style.display = 'none';
+        popupOverlay.style.display = 'none';
     }
 
-    if (savePopupBtn) {
-        savePopupBtn.addEventListener('click', savePopup);
+    if (savePopupBtn) savePopupBtn.addEventListener('click', closePopup);
+    if (popupOverlay) popupOverlay.addEventListener('click', closePopup);
+
+    function buildSavedCardsHTML(cards) {
+        let cardHTML = '<div class="saved-cards">';
+        cards.forEach((card, index) => {
+            const isDefault = index === 0;
+            const imgType = (card.type || '').toLowerCase().replace(/\s+/g, '');
+            cardHTML += `
+                <label class="card-option">
+                    <input type="radio" name="selectedCard" value="${card.cardNumber}" ${isDefault ? 'checked' : ''}>
+                    <img src="/images/${imgType}.png" alt="${card.type}" class="mc-icon" onerror="this.style.display='none'">
+                    <span class="card-details">
+                        <strong>****${String(card.cardNumber).slice(-4)}</strong>
+                        <span class="card-expiry">(Exp: ${card.expiry || 'MM/YY'})</span>
+                        ${isDefault ? '<span class="default-badge">(Default)</span>' : ''}
+                        <br>
+                        <small>${card.cardHolder || ''}</small>
+                    </span>
+                </label><br>
+            `;
+        });
+        cardHTML += '</div>';
+        return cardHTML;
     }
-    
-    if (popupOverlay) {
-        popupOverlay.addEventListener('click', savePopup);
+
+    function newCardFormHTML() {
+        return `
+            <div class="new-card-form">
+                <div class="form-group">
+                    <label for="popup-card-holder">Card Holder Name</label>
+                    <input type="text" id="popup-card-holder" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="popup-card-number">Card Number</label>
+                    <input type="text" id="popup-card-number" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="form-group">
+                    <label for="popup-expiry">Expiration Date</label>
+                    <input type="text" id="popup-expiry" placeholder="MM/YY" required>
+                </div>
+                <div class="form-group">
+                    <label for="popup-cvv">CVV</label>
+                    <input type="text" id="popup-cvv" placeholder="123" required>
+                </div>
+            </div>
+        `;
     }
 
     document.querySelectorAll('.payment-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            openPopup("My card", `
-                <label><input type="checkbox"> <img src="/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default)</label> <br>
-                <label><input type="checkbox"> <img src="/images/images.png" alt="Visa Logo" class="mc-icon"> *********456</label> <br>
-            `, true);
-            if (addNewAddressBtn) {
-                addNewAddressBtn.textContent = "+ Add New Card";
+            const img = btn.querySelector('img');
+            const altText = (img && img.alt ? img.alt : '').toLowerCase();
+
+            const isAuthenticated = !!window.isAuthenticated;
+            const userCards = Array.isArray(window.userCards) ? window.userCards : [];
+
+            if (!isAuthenticated) {
+                openPopup('Enter Card Information', newCardFormHTML(), false);
+                return;
+            }
+
+            const byType = (t) => userCards.filter(c => (c.type || '').toLowerCase().includes(t));
+            let matchingCards = [];
+
+            if (altText.includes('visa')) {
+                matchingCards = byType('visa');
+            } else if (altText.includes('mastercard') || altText.includes('master')) {
+                matchingCards = byType('mastercard');
+            } else if (altText.includes('amex') || altText.includes('american')) {
+                matchingCards = userCards.filter(c => {
+                    const ct = (c.type || '').toLowerCase();
+                    return ct.includes('amex') || ct.includes('american express');
+                });
+            } else if (altText.includes('discover')) {
+                matchingCards = byType('discover');
+            }
+
+            const titleName = altText ? altText.replace(/logo|alt/gi, '').trim().replace(/\s+/g, ' ') : 'Card';
+
+            if (matchingCards.length > 0) {
+                openPopup(`My ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Cards`, buildSavedCardsHTML(matchingCards), true);
+                if (addNewAddressBtn) {
+                    addNewAddressBtn.textContent = '+ Add New Card';
+                    addNewAddressBtn.onclick = () => {
+                        openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
+                    };
+                }
+            } else {
+                openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
             }
         });
     });

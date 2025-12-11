@@ -14,28 +14,28 @@
         <h2> Purchase Method</h2>
         <div class="payment-methods">
             <button class="payment-btn">
-                <img src="/images/images.png" alt="Visa Logo" class="payment-logo">
+                <img src="/images/visa.png" alt="visa" class="payment-logo">
             </button>
             <button class="payment-btn">
-                <img src="/images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
+                <img src="/images/mastercard.svg" alt="mastercard" class="payment-logo">
             </button>
             <button class="payment-btn">
-                <img src="/images/apple.png" alt="Apple Logo" class="payment-logo">
+                <img src="/images/amex.png" alt="amex" class="payment-logo">
             </button>
             <button class="payment-btn">
-                <img src="/images/google.png" alt="Google Logo" class="payment-logo">
+                <img src="/images/discover.png" alt="discover" class="payment-logo">
             </button>
         </div>
 
         <!--Card Details-->
         <div class="card-details">
             <div class="form-group">
-                <label for="card-number">Card Holder Name</label>
-                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                <label for="card-name">Card Holder Name</label>
+                <input type="text" id="card-name" placeholder="John Doe" required>
             </div>
             <div class="form-group">
-                <label for="card-name">Card Number</label>
-                <input type="text" id="card-name" placeholder="John Doe" required>
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
             </div>
             <div class="form-group">
                 <label for="expiry-date">Expiration Date</label>
@@ -161,22 +161,19 @@
     </section>   
 </main>
 
-<!--Popup Overlay-->
+<!-- Popup elements (required by JS) -->
 <div id="popupOverlay" class="popup-overlay"></div>
-
-<!--Popup Window-->
-<div id="popupBox" class="popup-box">
-    <div class="popup-header">
-        <h3 id="popupTitle">Title Here </h3>
-        <button class="add-new-address-btn">+ Add New Address</button>
-    </div>
-    <div id="popupContent"></div>
-    <button class="save-popup">Save</button>
+<div id="popupBox" class="popup-box" style="display:none;">
+  <div class="popup-header"><h3 id="popupTitle">Payment</h3><button type="button" class="save-popup">Save</button></div>
+  <div id="popupContent" class="popup-content"></div>
+  <div class="popup-footer"><button type="button" class="add-new-address-btn">+ Add New</button></div>
 </div>
 
-<!-- Header functions -->
-<script src="/js/header.js"></script>
-<!-- Purchase page functionality -->
+<!-- Inject for client JS -->
+<script>
+  window.isAuthenticated = <%- JSON.stringify(Boolean(isAuthenticated)) %>;
+  window.userCards = <%- JSON.stringify((users && Array.isArray(users.paymentMethods)) ? users.paymentMethods : []) %>;
+</script>
 <script src="/js/purchase.js"></script>
 
 <%- include('partials/footer') %>
