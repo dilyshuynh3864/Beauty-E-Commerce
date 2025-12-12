@@ -133,7 +133,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("div");
       card.className = "product-card";
       card.innerHTML = `
-        <img src="${
+        <img src="$
           product.images && product.images[0]
             ? product.images[0]
             : "/images/placeholder.png"
@@ -145,6 +145,17 @@ window.addEventListener("DOMContentLoaded", () => {
         <span class="product-price">$${product.price}</span>
         <button class="add-to-cart-btn">Add to Cart</button>
       `;
+      // Make the whole card clickable to go to /review
+      card.style.cursor = "pointer";
+      card.addEventListener("click", function (e) {
+        // Prevent add-to-cart button from triggering navigation
+        if (e.target.classList.contains("add-to-cart-btn")) return;
+        if (product.id) {
+          window.location.href = `/review?id=${encodeURIComponent(product.id)}`;
+        } else {
+          window.location.href = "/review";
+        }
+      });
       productsGrid.appendChild(card);
     });
   }

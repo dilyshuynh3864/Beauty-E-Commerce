@@ -210,6 +210,12 @@
   transition: box-shadow 0.3s, background 0.3s;
 }
 
+/* Highlight selected main category background */
+.category-card.active {
+  background: #d4a5a5 !important;
+  color: inherit;
+}
+
 .category-card:hover {
   background: var(--contentbg-color);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);

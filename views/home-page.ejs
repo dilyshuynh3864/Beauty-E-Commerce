@@ -34,6 +34,21 @@
         <p>Healthy, vibrant hair for all.</p>
       </a>
     </div>
+    <script>
+      // Highlight only the clicked main category card
+      document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.category-card');
+        cards.forEach(card => {
+          card.addEventListener('mousedown', function(e) {
+            // Remove active from all
+            cards.forEach(c => c.classList.remove('active'));
+            // Add active to clicked
+            this.classList.add('active');
+          });
+        });
+      });
+    </script>
+    </div>
     <div
       id="sub-category-container"
       class="sub-category-container"
