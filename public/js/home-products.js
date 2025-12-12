@@ -14,14 +14,17 @@ window.addEventListener("DOMContentLoaded", () => {
     if (clearFilterBtn) {
       clearFilterBtn.addEventListener("click", (e) => {
         e.preventDefault();
-        showProductsByCategory(currentCategory);
+        showProductsByCategory(
+          currentCategory,
+          Array.isArray(currentSubCategory) ? currentSubCategory : []
+        );
       });
     }
   }
   // Sub-category definitions
   const subCategories = {
-    makeup: ["eyeliner", "lipstick", "foundation", "blush", "mascara"],
-    skincare: [
+    "make-up": ["eyeliner", "lipstick", "foundation", "blush", "mascara"],
+    "skin-care": [
       "sunscreen",
       "toner",
       "moisturizer",
@@ -29,8 +32,8 @@ window.addEventListener("DOMContentLoaded", () => {
       "cleanser",
       "mask",
     ],
-    "body-care": ["cream", "scrub", "wash", "lotion"],
-    "hair-care": ["shampoo", "conditioner", "mask", "oil"],
+    "body-care": ["body wash", "cream", "scrub", "body lotion"],
+    "hair-care": ["shampoo", "conditioner", "hair mask", "oil"],
   };
   const subCategoryContainer = document.getElementById(
     "sub-category-container"
@@ -146,30 +149,36 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function showProductsByCategory(category) {
+  function showProductsByCategory(category, subCategory = null) {
     currentCategory = category;
     offset = 0;
-    const filters = collectFilterData();
-    // Only show initial batch until filter is applied
     let filtered = filterProductsByCategory(allProducts, category);
-    // If sub-category is selected, filter further
-    if (arguments.length > 1 && arguments[1]) {
-      currentSubCategory = arguments[1];
+    if (Array.isArray(subCategory) && subCategory.length > 0) {
+      currentSubCategory = subCategory;
       filtered = filtered.filter(
         (p) =>
-          p.subCategory && p.subCategory.toLowerCase() === currentSubCategory
+          p.subCategory &&
+          subCategory.some(
+            (sc) =>
+              p.subCategory.toLowerCase().replace(/\s+/g, "") ===
+              sc.toLowerCase().replace(/\s+/g, "")
+          )
       );
     } else {
       currentSubCategory = null;
     }
-    if (category === "all") {
-      filtered = filtered.slice(0, initialBatch);
+    // Only show initial batch if not filtering by subcategory
+    let toShow = filtered;
+    if (
+      (!Array.isArray(subCategory) || subCategory.length === 0) &&
+      category === "all"
+    ) {
+      toShow = filtered.slice(0, initialBatch);
     }
-    renderProducts(filtered);
+    renderProducts(toShow);
+    // Show More button only if there are more products to display
     showMoreBtn.style.display =
-      filterProductsByCategory(allProducts, category).length > initialBatch
-        ? "block"
-        : "none";
+      toShow.length < filtered.length ? "block" : "none";
   }
 
   // Category buttons
@@ -179,24 +188,44 @@ window.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const text = btn.textContent.toLowerCase();
       let category = "all";
-      if (text.includes("make-up")) category = "makeup";
-      else if (text.includes("skin-care")) category = "skincare";
+      if (text.includes("make-up")) category = "make-up";
+      else if (text.includes("skin-care")) category = "skin-care";
       else if (text.includes("body care")) category = "body-care";
       else if (text.includes("hair care")) category = "hair-care";
-      showProductsByCategory(category);
-      // Show sub-category buttons if available
+      // Show sub-category checkboxes if available
       if (subCategories[category]) {
         subCategoryContainer.innerHTML = "";
-        subCategoryContainer.style.display = "flex";
+        subCategoryContainer.style.display = "block";
+        const label = document.createElement("div");
+        label.textContent = "Filter by Subcategory:";
+        label.className = "sub-category-label";
+        subCategoryContainer.appendChild(label);
         subCategories[category].forEach((subCat) => {
-          const btn = document.createElement("button");
-          btn.className = "sub-category-btn";
-          btn.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
-          btn.addEventListener("click", () => {
-            currentSubCategory = subCat;
-            showProductsByCategory(category, subCat);
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = subCat;
+          checkbox.className = "sub-category-checkbox";
+          checkbox.id = `subcat-${subCat.replace(/\s+/g, "-")}`;
+          const checkboxLabel = document.createElement("label");
+          checkboxLabel.htmlFor = checkbox.id;
+          checkboxLabel.textContent = subCat
+            .split(" ")
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ");
+          checkbox.addEventListener("change", () => {
+            const checked = Array.from(
+              subCategoryContainer.querySelectorAll(
+                "input.sub-category-checkbox:checked"
+              )
+            ).map((cb) => cb.value);
+            showProductsByCategory(category, checked);
           });
-          subCategoryContainer.appendChild(btn);
+          const wrapper = document.createElement("div");
+          wrapper.style.display = "inline-block";
+          wrapper.style.marginRight = "12px";
+          wrapper.appendChild(checkbox);
+          wrapper.appendChild(checkboxLabel);
+          subCategoryContainer.appendChild(wrapper);
         });
       } else {
         subCategoryContainer.innerHTML = "";
@@ -210,14 +239,24 @@ window.addEventListener("DOMContentLoaded", () => {
   // Initial load
   fetchAllProducts().then((products) => {
     allProducts = products;
-    showProductsByCategory("all");
+    showProductsByCategory("all", []);
   });
 
   // Show More button logic
   if (showMoreBtn) {
     showMoreBtn.addEventListener("click", () => {
       let filtered = filterProductsByCategory(allProducts, currentCategory);
-      // If on initial load, offset is initialBatch, else offset is current displayed count
+      if (Array.isArray(currentSubCategory) && currentSubCategory.length > 0) {
+        filtered = filtered.filter(
+          (p) =>
+            p.subCategory &&
+            currentSubCategory.some(
+              (sc) =>
+                p.subCategory.toLowerCase().replace(/\s+/g, "") ===
+                sc.toLowerCase().replace(/\s+/g, "")
+            )
+        );
+      }
       let currentCount = document.querySelectorAll(".product-card").length;
       let nextCount = currentCount + showMoreBatch;
       let toShow = filtered.slice(0, nextCount);
