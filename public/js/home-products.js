@@ -150,8 +150,10 @@ window.addEventListener("DOMContentLoaded", () => {
       card.addEventListener("click", function (e) {
         // Prevent add-to-cart button from triggering navigation
         if (e.target.classList.contains("add-to-cart-btn")) return;
-        if (product.id) {
-          window.location.href = `/review?id=${encodeURIComponent(product.id)}`;
+        if (product.productId) {
+          window.location.href = `/review?id=${encodeURIComponent(
+            product.productId
+          )}`;
         } else {
           window.location.href = "/review";
         }
