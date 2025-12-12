@@ -1,0 +1,99 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/blog-page.css" />
+
+        <!-- Breadcrumb (aligned to header container) -->
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog-profiles">Blog</a></li>
+          <li><a href="/blog-page/<%= post.authorId %>"><%= post.authorName %>'s posts</a></li>
+          <li aria-current="page"><%= post.title %></li>
+        </ol>
+      </nav>
+    </div>
+    <!-- Main Content -->
+    <div class="container">
+      <div class="page-container">
+        <!-- Post Detail -->
+        <main class="post-detail">
+
+        <!-- Post Content -->
+        <article class="post-content-card">
+          <img
+            src="<%= post.featuredImage %>"
+            alt="<%= post.title %>"
+            class="post-featured-image"
+          />
+          <div class="post-text">
+            <h2 class="post-title"><%= post.title %></h2>
+            <p class="post-byline">By <%= post.authorName %> • <%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+            <button class="like-btn" aria-label="Like this post">❤️</button>
+          </div>
+
+          <div class="post-article-body">
+            <%-  post.body.split('\n').map(p => `<p>${p}</p>`).join('') %>
+          </div>
+        </article>
+
+            <h3>Quick routine (under 10 minutes)</h3>
+            <ul>
+              <li>Shampoo and condition (2–3 times/wk)</li>
+              <li>Apply leave-in conditioner to damp hair</li>
+              <li>Air dry or blow-dry on low, finish with cool air</li>
+              <li>Rub a pea-sized amount of serum through the ends</li>
+            </ul>
+
+            <p>
+              Minimal routines are sustainable and kinder to your hair — they
+              reduce heat and chemical stress, and they make it easier to
+              identify which single product is working for you. Try this simple
+              plan for four weeks and you'll likely notice improved texture and
+              shine.
+            </p>
+          </div>
+        </article>
+
+        <!-- filter before comments -->
+
+        <button class="sidebar-btn filter-btn">
+            <span class="btn-icon"><i class="fa-solid fa-filter" style="color: black"></i></span>
+          Filtered By:
+        </button>
+
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <h3 class="comments-title">Comments (<%= post.comments.length %>)</h3>
+                
+                <% if (post.comments && post.comments.length > 0) { %>
+                  <% post.comments.forEach(comment => { %>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-user"><%= comment.userName %></span>
+                            <span class="comment-date"><%= new Date(comment.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                        </div>
+                        <div class="comment-body">
+                            <p class="comment-text"><%= comment.text %></p>
+                        </div>
+                    </div>
+                  <% }); %>
+                <% } else { %>
+                  <p>No comments yet. Be the first to comment!</p>
+                <% } %>
+
+          <!-- Add Comment Form -->
+          <form class="comment-form" action="/blog-content/<%= post.postId %>/comment" method="POST">
+            <textarea name="commentText" placeholder="Add your comment..." required></textarea>
+            <button type="submit">Post Comment</button>
+          </form>
+        </section>
+      </main>
+      </div>
+    </div>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+<%- include('partials/footer') %>
+
+
+

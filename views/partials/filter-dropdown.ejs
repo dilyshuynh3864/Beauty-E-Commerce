@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="/css/filter.css" />
+
+<aside class="left-sidebar">
+  <div class="filter-section">
+
+    <div class="filter-dropdown static-filter active" id="filterDropdown">
+      <% if (filterConfig && filterConfig.categories) { %>
+      <% filterConfig.categories.forEach((category) => { %>
+      <div class="filter-category">
+        <h4><%= category.title %></h4>
+        <div class="filter-options">
+          <% category.options.forEach((option, index) => { %>
+          <label class="filter-option">
+            <div class="input-container">
+              <% if (category.type === 'radio') { %>
+              <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %>>
+              <span class="checkmark"></span>
+              <% } else if (category.type === 'checkbox') { %>
+              <input type="checkbox" name="<%= category.name %>" value="<%= option.value %>" <%= option.checked ? 'checked' : '' %>>
+              <span class="checkmark"></span>
+              <% } else if (category.type === 'range') { %>
+              <input type="range" name="<%= category.name %>" min="<%= option.min %>" max="<%= option.max %>" value="<%= option.value %>" step="<%= option.step || 1 %>">
+              <span class="range-value">$<%= option.value %></span>
+              <% } else if (category.type === 'select') { %>
+              <select name="<%= category.name %>">
+                <% option.choices.forEach((choice) => { %>
+                <option value="<%= choice.value %>" <%= choice.selected ? 'selected' : '' %>>
+                  <%= choice.text %>
+                </option>
+                <% }); %>
+              </select>
+              <% } %>
+            </div>
+            <% if (category.type !== 'range' && category.type !== 'select') { %>
+            <span class="option-text"><%= option.text %></span>
+            <% } %>
+          </label>
+          <% }); %>
+        </div>
+      </div>
+      <% }); %>
+      <% } %>
+
+      <!-- Filter Actions -->
+      <div class="filter-actions">
+        <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
+        <button class="clear-filter-btn" id="clearFilter">Clear All</button>
+      </div>
+    </div>
+  </div>
+</aside>

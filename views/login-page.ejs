@@ -1,0 +1,63 @@
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/login-page.css" />
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Login', url: null }
+  ]
+}) %>
+
+<div class="login-mobile-flex">
+  <div class="login-slogan-block">
+    <div class="login-slogan">HI FRIENDS, WELCOME TO BEAUTÉ D'AMIES!</div>
+    <p class="login-message">
+      Login to receive the latest updates and promotions from us
+    </p>
+  </div>
+  <div class="login-mobile-container">
+    <h2 class="login-title">Login</h2>
+
+    <!-- Display error messages -->
+    <% if (locals.error) { %>
+    <div class="error-message">
+      <p>⚠️ <%= error %></p>
+    </div>
+    <% } %>
+
+    <!-- Display success messages -->
+    <% if (locals.success) { %>
+    <div class="success-message">
+      <p>✅ <%= success %></p>
+    </div>
+    <% } %>
+
+    <form class="login-mobile-form" action="/login" method="post">
+      <label for="login-email" class="login-label">Email or username:</label>
+      <input id="login-email" name="email" type="text" class="login-input" placeholder="Enter your email or username" value="<%= locals.email || '' %>" required />
+
+      <label for="login-password" class="login-label">Password:</label>
+      <input id="login-password" name="password" type="password" class="login-input" placeholder="Enter your password" required />
+
+      <!-- Remember Me Checkbox -->
+      <div class="login-options">
+        <div class="remember-me">
+          <input type="checkbox" id="remember-me" name="rememberMe" class="remember-checkbox">
+          <label for="remember-me" class="remember-label">Remember me</label>
+        </div>
+        <a href="/forgot-password" class="forgot-password-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Sign in</button>
+    </form>
+    <div class="login-extra">
+      <span>
+        No account?
+        <a href="/create-account">Create one here</a>
+      </span>
+    </div>
+  </div>
+</div>
+
+<%- include ('partials/footer') %>

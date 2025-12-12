@@ -103,45 +103,6 @@
   color: #666;
 }
 
-/* Left Sidebar */
-.left-sidebar {
-  width: 200px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  /* Styles to match the pink block in the image */
-  background: var(--sidebar-color);
-  padding: 15px 10px;
-  border-radius: 8px;
-  height: fit-content; /* Only takes up required height */
-}
-.side-btn {
-  background: white;
-  border: 1px solid var(--hd-color);
-  border-radius: 5px;
-  padding: 10px;
-  text-align: left;
-  font-size: 16px;
-  font-weight: bold;
-  color: var(--text-color);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-
-.side-btn span {
-  margin-right: 8px;
-  font-size: 18px;
-}
-
-.side-btn:hover {
-  background: var(--hd-color);
-  color: white;
-}
-
 /* Featured Products Section */
 .products-grid {
   display: grid;

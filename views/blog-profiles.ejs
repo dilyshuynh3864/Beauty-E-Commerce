@@ -1,0 +1,122 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/blog-page.css" />
+
+    <!-- Breadcrumb (aligned to header container) -->
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Blog</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="page-container">
+        <!-- Category Sidebar -->
+        <aside class="category-sidebar">
+          <button class="category-btn makeup-btn">
+          <span class="category-icon">💄</span>
+          Make-up
+        </button>
+        <button class="category-btn skincare-btn">
+          <span class="category-icon">✨</span>
+          Skin-care
+        </button>
+        <button class="category-btn bodycare-btn">
+          <span class="category-icon">🧴</span>
+          Body care
+        </button>
+        <button class="category-btn haircare-btn">
+          <span class="category-icon">💇</span>
+          Hair care
+        </button>
+      </aside>
+
+        <!-- Grid Content -->
+        <main class="grid-content">
+            <!-- Row 1 -->
+            <div class="grid-row">
+              <% authors.slice(0, 2).forEach(author => { %>
+                <!-- Profile Card -->
+                <div class="profile-link category-card <%= author.category %>-card" data-href="/blog-page/<%= author.id %>" role="link" tabindex="0">
+                    <span class="card-category-label">
+                        <span class="category-icon"><%= author.icon %></span>
+                        <%= author.category.charAt(0).toUpperCase() + author.category.slice(1) %>
+                    </span>
+                    <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
+                    <div class="card-info">
+                        <h4 class="card-title"><%= author.name.split(' ')[2] %></h4>
+                        <p class="card-description"><%= author.description %></p>
+                    </div>
+                    <!-- mobile-only view button (appears under the card) -->
+                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ')[2] %>'s Posts</a>
+                </div>
+              <% }); %>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid-row">
+              <% authors.slice(2, 4).forEach(author => { %>
+                <!-- Profile Card -->
+                <div class="profile-link category-card <%= author.category %>-card" data-href="/blog-page/<%= author.id %>" role="link" tabindex="0">
+                    <span class="card-category-label">
+                        <span class="category-icon"><%= author.icon %></span>
+                        <%= author.category.charAt(0).toUpperCase() + author.category.slice(1) %>
+                    </span>
+                    <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
+                    <div class="card-info">
+                        <h4 class="card-title"><%= author.name.split(' ')[2] %></h4>
+                        <p class="card-description"><%= author.description %></p>
+                    </div>
+                    <!-- mobile-only view button (appears under the card) -->
+                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ')[2] %>'s Posts</a>
+                </div>
+              <% }); %>
+            </div>
+        </main>
+      </div>
+    </div>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+<%- include('partials/footer') %>
+
+<script src="/js/blog-profiles.js"></script>
+
+    <!-- Enhanced JavaScript -->
+    <!-- <script>
+      // Make profile cards clickable on desktop only (viewport > 480px)
+      (function () {
+        function activateProfileLinks() {
+          document.querySelectorAll('.profile-link[data-href]').forEach((el) => {
+            // remove previous handlers if any
+            el.onclick = null;
+            el.onkeydown = null;
+            if (window.innerWidth > 480) {
+              el.addEventListener('click', function () {
+                window.location.href = el.dataset.href;
+              });
+              el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  window.location.href = el.dataset.href;
+                }
+              });
+            }
+          });
+        }
+
+        // activate on load
+        activateProfileLinks();
+        // re-activate on resize (debounced)
+        let t;
+        window.addEventListener('resize', function () {
+          clearTimeout(t);
+          t = setTimeout(activateProfileLinks, 150);
+        });
+      })();
+    </script> -->
+   
+  </body>
+

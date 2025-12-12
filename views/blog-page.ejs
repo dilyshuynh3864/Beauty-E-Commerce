@@ -1,0 +1,61 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/blog-page.css" />
+
+    <!-- Breadcrumb (aligned to header container) -->
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog-profiles">Blog</a></li>
+          <li aria-current="page"><%= author.name %>'s posts</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="page-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <button class="sidebar-btn search-btn">
+          <span class="btn-icon">🔍</span>
+          Search
+        </button>
+        <button class="sidebar-btn filter-btn">
+          <span class="btn-icon"><i class="fa-solid fa-filter" style="color: black"></i></span>
+          Filtered By:
+        </button>
+      </aside>
+
+      <!-- Blog Posts -->
+      <main class="blog-content">
+        <% if (posts && posts.length > 0) { %>
+          <% posts.forEach(post => { %>
+            <!-- Blog Post Card -->
+            <a href="/blog-content/<%= post.postId %>">
+              <article class="blog-card">
+                <img src="<%= post.featuredImage %>" alt="<%= post.title %>" class="blog-image" />
+                <div class="blog-info">
+                  <h3 class="blog-title"><%= post.title %></h3>
+                  <div class="blog-meta">
+                    <span class="blog-icon">📅</span>
+                    <span class="blog-date"><%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                  </div>
+                  <p class="blog-summary">By <%= post.authorName %></p>
+                </div>
+              </article>
+            </a>
+          <% }); %>
+        <% } else { %>
+          <p>No blog posts available for this author.</p>
+        <% } %>
+      </main>
+      </div>
+    </div>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+<%- include('partials/footer') %>
+  
+  </body>
+
