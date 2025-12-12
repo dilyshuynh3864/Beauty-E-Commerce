@@ -1,6 +1,6 @@
 
 // Purchase page functionality
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const popupOverlay = document.getElementById('popupOverlay');
     const popupBox = document.getElementById('popupBox');
     const popupTitle = document.getElementById('popupTitle');
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (savePopupBtn) {
         savePopupBtn.addEventListener('click', savePopup);
     }
-    
+
     if (popupOverlay) {
         popupOverlay.addEventListener('click', savePopup);
     }
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </label>
                 </div>
             `, false);
-            
+
             // Add event listener for voucher selection
             setTimeout(() => {
                 const saveBtn = document.querySelector('.save-popup');
@@ -140,14 +140,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const voucherCode = voucherInput.value;
         const voucherType = voucherInput.dataset.type;
         const discountValue = parseFloat(voucherInput.dataset.discount);
-        
+
         // Get base total (without any discounts) for calculation
         const baseTotal = baseTotalAmount + currentShippingCost;
         const voucherDisplay = document.querySelector('.confirmation-row:nth-last-child(2) .value'); // Vouchers row
-        
+
         let discountAmount = 0;
         let voucherText = 'No vouchers applied';
-        
+
         if (voucherType === 'shipping') {
             // Free shipping voucher - discount the shipping cost
             discountAmount = currentShippingCost;
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else if (voucherType === 'percent') {
             // Percentage discount
             const minOrder = voucherCode === 'SAVE10' ? 50 : 100;
-            
+
             if (baseTotal >= minOrder) {
                 discountAmount = (baseTotal * discountValue) / 100;
                 voucherText = `${voucherCode} applied - ${discountValue}% off (-$${discountAmount.toFixed(2)})`;
@@ -173,18 +173,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
         }
-        
+
         // Update global voucher discount state
         currentVoucherDiscount = discountAmount;
-        
+
         // Update voucher display
         if (voucherDisplay) {
             voucherDisplay.textContent = voucherText;
         }
-        
+
         // Recalculate total using the central function
         updateTotal();
-        
+
         console.log('Voucher applied:', voucherCode, 'Discount:', discountAmount, 'New total:', (baseTotalAmount + currentShippingCost - currentVoucherDiscount));
     }
 
@@ -200,27 +200,27 @@ document.addEventListener('DOMContentLoaded', function() {
     // Update confirmation section when shipping method changes
     const shippingSelect = document.querySelector('#shipping-method-select');
     if (shippingSelect) {
-        shippingSelect.addEventListener('change', function() {
+        shippingSelect.addEventListener('change', function () {
             const selectedOption = this.options[this.selectedIndex];
             const shippingText = selectedOption.textContent.trim();
             const shippingPrice = parseFloat(selectedOption.getAttribute('data-price')) || 0;
-            
+
             // Update global shipping cost
             currentShippingCost = shippingPrice;
-            
+
             // Update confirmation section display
             const shippingDisplay = document.getElementById('shipping-method-display');
             if (shippingDisplay) {
                 shippingDisplay.textContent = shippingText;
             }
-            
+
             // Recalculate total using the central function
             updateTotal();
-            
+
             console.log('Shipping method updated:', shippingText, 'Price:', shippingPrice, 'Base total:', baseTotalAmount);
         });
     }
-    
+
     // Helper function to get current shipping cost from display
     function getCurrentShippingCost() {
         const shippingDisplay = document.getElementById('shipping-method-display');
