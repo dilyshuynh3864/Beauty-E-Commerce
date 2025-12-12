@@ -4,7 +4,8 @@ const {
     getHome, getCart, getPurhase, getForum, postID, postVote, exclusiveVote,
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword, 
-    processForgotPassword, resetPassword, processResetPassword
+    processForgotPassword, resetPassword, processResetPassword,
+    getBlogProfiles, getBlogPage, getBlogContent
 } = require("../controllers/index");
 
 // Main routes
@@ -12,6 +13,11 @@ router.get('/', getHome)
 router.get('/cart', getCart)
 router.get('/forum', getForum)
 router.get('/discussion-page/:postId', postID)
+
+// Blog routes
+router.get('/blog-profiles', getBlogProfiles)
+router.get('/blog-page/:authorId', getBlogPage)
+router.get('/blog-content/:postId', getBlogContent)
 
 // API routes
 router.post('/api/vote', postVote)
