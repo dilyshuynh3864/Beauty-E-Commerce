@@ -20,7 +20,7 @@
     "stockQuantity": 151,
     "averageRating": 4.1,
     "numberOfReviews": 108,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -44,7 +44,7 @@
     "stockQuantity": 211,
     "averageRating": 4.3,
     "numberOfReviews": 179,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -68,7 +68,7 @@
     "stockQuantity": 170,
     "averageRating": 3.3,
     "numberOfReviews": 29,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -92,7 +92,7 @@
     "stockQuantity": 129,
     "averageRating": 3.0,
     "numberOfReviews": 86,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -116,7 +116,7 @@
     "stockQuantity": 289,
     "averageRating": 4.2,
     "numberOfReviews": 155,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -140,7 +140,7 @@
     "stockQuantity": 56,
     "averageRating": 4.7,
     "numberOfReviews": 138,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -166,7 +166,7 @@
     "stockQuantity": 26,
     "averageRating": 3.5,
     "numberOfReviews": 158,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -192,7 +192,7 @@
     "stockQuantity": 40,
     "averageRating": 3.0,
     "numberOfReviews": 53,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -218,7 +218,7 @@
     "stockQuantity": 206,
     "averageRating": 3.7,
     "numberOfReviews": 59,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -244,7 +244,7 @@
     "stockQuantity": 84,
     "averageRating": 3.1,
     "numberOfReviews": 150,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -270,7 +270,7 @@
     "stockQuantity": 277,
     "averageRating": 4.8,
     "numberOfReviews": 21,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -296,7 +296,7 @@
     "stockQuantity": 118,
     "averageRating": 3.0,
     "numberOfReviews": 44,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -322,7 +322,7 @@
     "stockQuantity": 98,
     "averageRating": 4.0,
     "numberOfReviews": 90,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -348,7 +348,7 @@
     "stockQuantity": 46,
     "averageRating": 4.5,
     "numberOfReviews": 0,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -374,7 +374,7 @@
     "stockQuantity": 204,
     "averageRating": 4.7,
     "numberOfReviews": 31,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
