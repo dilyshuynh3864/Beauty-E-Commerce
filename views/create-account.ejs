@@ -1,0 +1,134 @@
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/create-account.css" />
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Create Account', url: null }
+  ]
+}) %>
+
+<div class="profile-container">
+  <h2>Create Account</h2>
+
+  <!-- Display error messages -->
+  <% if (locals.error) { %>
+  <div class="error-message">
+    <p>⚠️ <%= error %></p>
+  </div>
+  <% } %>
+
+  <!-- Display success messages -->
+  <% if (locals.success) { %>
+  <div class="success-message">
+    <p>✅ <%= success %></p>
+  </div>
+  <% } %>
+
+  <form action="/create-account" method="post" id="registrationForm" novalidate>
+    <div class="form-row">
+      <label for="username">Username *</label>
+      <input type="text" id="username" name="username" placeholder="Enter username" required minlength="3" maxlength="20" pattern="^[a-zA-Z0-9_]+$" value="<%= locals.formData ? formData.username || '' : '' %>" />
+      <span class="error-text" id="username-error"></span>
+    </div>
+
+    <div class="form-row">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required minlength="2" maxlength="50" pattern="^[a-zA-Z\s]+$" value="<%= locals.formData ? formData.fullname || '' : '' %>" />
+      <span class="error-text" id="fullname-error"></span>
+    </div>
+
+    <div class="form-row">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required value="<%= locals.formData ? formData.email || '' : '' %>" />
+      <span class="error-text" id="email-error"></span>
+    </div>
+
+    <div class="form-row">
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required pattern="^[0-9]{10,15}$" value="<%= locals.formData ? formData.phone || '' : '' %>" />
+      <span class="error-text" id="phone-error"></span>
+    </div>
+
+    <div class="form-row password-row">
+      <div class="input-wrapper">
+        <label for="password">Password *</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required minlength="8" />
+      </div>
+      <span class="error-text" id="password-error"></span>
+      <div class="password-requirements">
+        <small>Password must contain at least 8 characters, including uppercase, lowercase, number, and special character</small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="confirmPassword">Confirm Password *</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required />
+      <span class="error-text" id="confirmPassword-error"></span>
+    </div>
+
+
+    <div class="form-row">
+      <label>Gender *</label>
+      <div class="gender-group">
+        <label>
+          <input type="radio" name="gender" value="male" required <%= locals.formData && formData.gender === 'male' ? 'checked' : '' %> /> Male
+        </label>
+        <label>
+          <input type="radio" name="gender" value="female" required <%= locals.formData && formData.gender === 'female' ? 'checked' : '' %> /> Female
+        </label>
+      </div>
+      <span class="error-text" id="gender-error"></span>
+    </div>
+
+    <div class="form-row">
+      <label>Date of Birth *</label>
+      <div class="dob-group">
+        <select name="day" id="day" required>
+          <option value="">Day</option>
+          <% for(let i = 1; i <= 31; i++) { %>
+          <option value="<%= i %>" <%= locals.formData && formData.day == i ? 'selected' : '' %>><%= i %></option>
+          <% } %>
+        </select>
+        <select name="month" id="month" required>
+          <option value="">Month</option>
+          <option value="1" <%= locals.formData && formData.month == '1' ? 'selected' : '' %>>January</option>
+          <option value="2" <%= locals.formData && formData.month == '2' ? 'selected' : '' %>>February</option>
+          <option value="3" <%= locals.formData && formData.month == '3' ? 'selected' : '' %>>March</option>
+          <option value="4" <%= locals.formData && formData.month == '4' ? 'selected' : '' %>>April</option>
+          <option value="5" <%= locals.formData && formData.month == '5' ? 'selected' : '' %>>May</option>
+          <option value="6" <%= locals.formData && formData.month == '6' ? 'selected' : '' %>>June</option>
+          <option value="7" <%= locals.formData && formData.month == '7' ? 'selected' : '' %>>July</option>
+          <option value="8" <%= locals.formData && formData.month == '8' ? 'selected' : '' %>>August</option>
+          <option value="9" <%= locals.formData && formData.month == '9' ? 'selected' : '' %>>September</option>
+          <option value="10" <%= locals.formData && formData.month == '10' ? 'selected' : '' %>>October</option>
+          <option value="11" <%= locals.formData && formData.month == '11' ? 'selected' : '' %>>November</option>
+          <option value="12" <%= locals.formData && formData.month == '12' ? 'selected' : '' %>>December</option>
+        </select>
+        <select name="year" id="year" required>
+          <option value="">Year</option>
+          <% for(let y = 2010; y >= 1950; y--) { %>
+          <option value="<%= y %>" <%= locals.formData && formData.year == y ? 'selected' : '' %>><%= y %></option>
+          <% } %>
+        </select>
+      </div>
+      <span class="error-text" id="dob-error"></span>
+    </div>
+
+    <div class="button-row">
+      <button class="back-btn" type="button" onclick="window.location.href='/login'">
+        Back
+      </button>
+      <button class="create-btn" type="submit">Create Account</button>
+    </div>
+  </form>
+</div>
+
+<!-- Header -->
+<script src="/js/header.js"></script>
+
+<!-- Main create account -->
+<script src="/js/create-account.js"></script>
+
+<%- include ('partials/footer') %>
