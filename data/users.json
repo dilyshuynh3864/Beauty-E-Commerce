@@ -1,702 +1,1022 @@
 [
   {
-    "userId": "U2000",
-    "username": "dereksullivan",
-    "email": "melissamorris@hotmail.com",
-    "passwordHash": "34879cb24aaf027b94fbc0283f1d0736b8192c3051d298dec1872417f2ea6873",
-    "phone": "114-372-2833",
+    "id": 1,
+    "username": "alex1",
+    "password": "$2b$10$0a041b9462caa4a31bac3567e0b6e6",
+    "phone": "0925178386",
+    "address": "283 Example Street",
     "gender": "male",
-    "dob": "2025-05-27",
-    "wishlist": [],
-    "addresses": [
-      "USCGC Petty\nFPO AA 07847"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1970-05-01",
+    "email": "alex1@icloud.com"
   },
   {
-    "userId": "U2001",
-    "username": "carolyngates",
-    "email": "john30@yahoo.com",
-    "passwordHash": "761b57d788c2c3ccef7116c7fd573c0262562d2da512316c6e798c0c9b4b829b",
-    "phone": "726-127-3951",
-    "gender": "female",
-    "dob": "1967-11-01",
-    "wishlist": [],
-    "addresses": [
-      "033 Flores Lights\nNew Jeffrey, HI 94472"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2002",
-    "username": "anna05",
-    "email": "jamessusan@colon.org",
-    "passwordHash": "8f617b486c7d3f309b55264b878fff953b493996618acba827f1c2b0259ef0d4",
-    "phone": "+1-797-279-8887x268",
-    "gender": "female",
-    "dob": "1965-07-05",
-    "wishlist": [],
-    "addresses": [
-      "52975 Katelyn Harbor\nSouth Craigshire, AK 00582"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2003",
-    "username": "hevans",
-    "email": "wendykhan@gmail.com",
-    "passwordHash": "6cc4725f7d9061f890013f94416c413b8f04929d9ce0a772ee239fb7eee8e4c3",
-    "phone": "933.309.4579x44278",
+    "id": 2,
+    "username": "ella2",
+    "password": "$2b$10$6025d18fe48abd45168528f18a82e2",
+    "phone": "0999034713",
+    "address": "839 Example Street",
     "gender": "male",
-    "dob": "1958-04-16",
-    "wishlist": [],
-    "addresses": [
-      "04554 Kristina Pine Apt. 825\nSmithhaven, UT 36680"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "1995-03-31",
+    "email": "ella2@gmail.com"
   },
   {
-    "userId": "U2004",
-    "username": "anthony87",
-    "email": "eward@stevens-rivera.org",
-    "passwordHash": "ef8408dd95b9cf1d327e8b09150bcef3610cc24edb339cb092aa1be231b04775",
-    "phone": "(289)508-8154x146",
-    "gender": "female",
-    "dob": "1947-03-04",
-    "wishlist": [],
-    "addresses": [
-      "360 Melanie Cliff\nLake Daniel, NE 47642"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2005",
-    "username": "mariaarellano",
-    "email": "jessica62@thompson.org",
-    "passwordHash": "5a9ed398c9de02ba116d8391f8e6329b600c706c1f5677f1f0d026e55aa6fec0",
-    "phone": "104-948-8885x191",
-    "gender": "other",
-    "dob": "1971-03-01",
-    "wishlist": [],
-    "addresses": [
-      "02878 John Lock Suite 107\nMarquezview, NH 73465"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2006",
-    "username": "zjohnson",
-    "email": "michelle98@yahoo.com",
-    "passwordHash": "587c30e1e6a808f527958630497fbdfd67bde8f07086f6bbdbe690fd6339e320",
-    "phone": "(891)217-7283x4805",
+    "id": 3,
+    "username": "alex3",
+    "password": "$2b$10$5860faf02b6bc6222ba5aca523560f",
+    "phone": "0928530852",
+    "address": "961 Example Street",
     "gender": "male",
-    "dob": "1932-06-24",
-    "wishlist": [],
-    "addresses": [
-      "85438 Anne Mall\nSimmonsmouth, MN 69684"
-    ],
-    "preferredPayment": "credit-card"
+    "dob": "1991-06-24",
+    "email": "alex3@gmail.com"
   },
   {
-    "userId": "U2007",
-    "username": "pbeltran",
-    "email": "kellyruiz@gmail.com",
-    "passwordHash": "7e587b9d240fdc8a74dc46f52ee60f2f9080f4128d4e65cad4e5f04cdc0d479d",
-    "phone": "7028298393",
+    "id": 4,
+    "username": "zoe4",
+    "password": "$2b$10$5269ef980de47819ba3d14340f4665",
+    "phone": "0910122789",
+    "address": "776 Example Street",
+    "gender": "female",
+    "dob": "1983-09-09",
+    "email": "zoe4@outlook.com"
+  },
+  {
+    "id": 5,
+    "username": "will5",
+    "password": "$2b$10$5a39bead318f306939acb1d016647b",
+    "phone": "0923213023",
+    "address": "586 Example Street",
     "gender": "male",
-    "dob": "1927-05-26",
-    "wishlist": [],
-    "addresses": [
-      "0340 Hernandez Cliff\nMonicahaven, WV 12706"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "1997-03-28",
+    "email": "will5@icloud.com"
   },
   {
-    "userId": "U2008",
-    "username": "tiffany08",
-    "email": "pramirez@diaz.net",
-    "passwordHash": "2a884f4e78fd73374ba5384a0f80be392c8120e1e9e437bcb5ec3246360c9d9c",
-    "phone": "001-072-332-9829x945",
-    "gender": "female",
-    "dob": "2010-11-15",
-    "wishlist": [],
-    "addresses": [
-      "847 Castaneda Drive\nJamiemouth, WA 25876"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2009",
-    "username": "tammy25",
-    "email": "urivera@yahoo.com",
-    "passwordHash": "ea45de38f645e95ac6cfa6f5075aa0674d3b5657b6a6ffd58f0a7e572d2d0a1f",
-    "phone": "(458)932-2595x649",
+    "id": 6,
+    "username": "ella6",
+    "password": "$2b$10$ecb48a1cc94f951252ec462fe9ecc5",
+    "phone": "0924195120",
+    "address": "776 Example Street",
     "gender": "male",
-    "dob": "1992-04-15",
-    "wishlist": [],
-    "addresses": [
-      "128 Jacob Parks\nLake Michael, IL 70429"
-    ],
-    "preferredPayment": "credit-card"
+    "dob": "1987-04-16",
+    "email": "ella6@outlook.com"
   },
   {
-    "userId": "U2010",
-    "username": "ntucker",
-    "email": "pswanson@patton.com",
-    "passwordHash": "58f22c519de34656f4a6f8ed280ddfb24260be0a83e042d7da4c9cc3ed8b42ac",
-    "phone": "638-537-0983",
-    "gender": "female",
-    "dob": "1995-02-05",
-    "wishlist": [],
-    "addresses": [
-      "4270 Zavala Track Suite 645\nSouth Cynthia, MD 08512"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2011",
-    "username": "medinajames",
-    "email": "htravis@hotmail.com",
-    "passwordHash": "6451f415ffa8f5c55f6ff08d54dc59dfce767c74bc03188b6bef5e77f89c6bde",
-    "phone": "001-422-574-1140x2455",
+    "id": 7,
+    "username": "ava7",
+    "password": "$2b$10$3268151e52d97b4cacf97f5b46a5c7",
+    "phone": "0958157308",
+    "address": "200 Example Street",
     "gender": "male",
-    "dob": "1971-04-21",
-    "wishlist": [],
-    "addresses": [
-      "2246 Claire Stream\nNew Samuelville, CA 56499"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1983-12-31",
+    "email": "ava7@outlook.com"
   },
   {
-    "userId": "U2012",
-    "username": "mhorton",
-    "email": "vincentharrington@lopez.com",
-    "passwordHash": "e5b8e89ffdb3bd4ae3e915106e6687aecbabfd3c43b7e67e53a9f8a5a8b668b2",
-    "phone": "522.952.7312x597",
+    "id": 8,
+    "username": "amelia8",
+    "password": "$2b$10$f60afa4989a7db13314a2ab9881372",
+    "phone": "0955158637",
+    "address": "736 Example Street",
     "gender": "female",
-    "dob": "1927-10-18",
-    "wishlist": [],
-    "addresses": [
-      "56470 Andrew Knolls Apt. 612\nEast David, ME 31309"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "2000-02-04",
+    "email": "amelia8@gmail.com"
   },
   {
-    "userId": "U2013",
-    "username": "davisjames",
-    "email": "kathy65@jimenez.com",
-    "passwordHash": "489e7f6cfa2819fbf9a30587b4795dabba462e1625bb458ed513eaa3417ae0e6",
-    "phone": "+1-045-579-1164x261",
-    "gender": "female",
-    "dob": "1912-01-19",
-    "wishlist": [],
-    "addresses": [
-      "765 Brian Tunnel\nVasqueztown, KS 37396"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2014",
-    "username": "uhall",
-    "email": "johnsonsean@gmail.com",
-    "passwordHash": "e12888473feab4240dd231c918ab7c1a21237654f83fd267324e59c76cd68e96",
-    "phone": "(807)327-9140",
-    "gender": "other",
-    "dob": "1947-10-27",
-    "wishlist": [],
-    "addresses": [
-      "222 Ryan Point Apt. 386\nMccoymouth, WV 40878"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2015",
-    "username": "campbellkathryn",
-    "email": "fgamble@french.com",
-    "passwordHash": "28a726cbd958b99f0b658dfb860aa9e87211c474321b6b2b7345842871e3a21f",
-    "phone": "167.232.3616x574",
-    "gender": "female",
-    "dob": "1937-10-23",
-    "wishlist": [],
-    "addresses": [
-      "909 Jamie Green\nEast Ashleymouth, LA 21464"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2016",
-    "username": "dharris",
-    "email": "morganritter@hotmail.com",
-    "passwordHash": "600087aa8a16063862151a91ca70ea0b4db84699748b7db9058aa0e1232214de",
-    "phone": "001-877-859-5001",
-    "gender": "other",
-    "dob": "1935-07-22",
-    "wishlist": [],
-    "addresses": [
-      "146 David Mountain\nEast Victorshire, AK 89570"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2017",
-    "username": "josephtucker",
-    "email": "richard36@gmail.com",
-    "passwordHash": "2c105ed1a8808bc6754ddd202fbeae89f2d0127e796537fbe12844d10bad2acd",
-    "phone": "+1-821-646-6925x309",
+    "id": 9,
+    "username": "liam9",
+    "password": "$2b$10$0fb8d3c5dfaf81a387bf0ba439ab40",
+    "phone": "0952760545",
+    "address": "449 Example Street",
     "gender": "male",
-    "dob": "2013-07-13",
-    "wishlist": [],
-    "addresses": [
-      "9616 Bennett Freeway Apt. 166\nPort Robin, SD 59169"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1992-02-01",
+    "email": "liam9@outlook.com"
   },
   {
-    "userId": "U2018",
-    "username": "thomas35",
-    "email": "boothnicholas@gmail.com",
-    "passwordHash": "035565a997987730a567a57d8ac99cc229b8bf881cc7a7c8e3f69c6d7dda81d1",
-    "phone": "5335391031",
-    "gender": "female",
-    "dob": "2000-06-09",
-    "wishlist": [],
-    "addresses": [
-      "83512 Taylor Avenue\nLake Jason, MN 23170"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2019",
-    "username": "matthew16",
-    "email": "derekbrown@fields-adams.org",
-    "passwordHash": "48078b91f74c5e500e682bde3864abc0fb5c3969a4673cf755717eeb26546117",
-    "phone": "(569)893-4804x3841",
+    "id": 10,
+    "username": "mia10",
+    "password": "$2b$10$5bbf1a9e0de062225a1bb7df8d8b37",
+    "phone": "0964968374",
+    "address": "507 Example Street",
     "gender": "male",
-    "dob": "1965-07-02",
-    "wishlist": [],
-    "addresses": [
-      "600 Dorothy Dale\nOliverburgh, MT 88864"
-    ],
-    "preferredPayment": "credit-card"
+    "dob": "1988-12-22",
+    "email": "mia10@gmail.com"
   },
   {
-    "userId": "U2020",
-    "username": "michellesingleton",
-    "email": "nfernandez@valenzuela.com",
-    "passwordHash": "25f7ba164676a5e1a93781cca44be381f0304e7906924df703209bf5c274c138",
-    "phone": "(022)987-8079x121",
-    "gender": "other",
-    "dob": "1923-10-29",
-    "wishlist": [],
-    "addresses": [
-      "144 Shannon Via Suite 540\nPort Kelly, ME 77539"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2021",
-    "username": "qhess",
-    "email": "dennisrodney@chen-smith.com",
-    "passwordHash": "4471f00c61eaed8461248b512ae12e376058cc3207f1406f5621a0d3a99294eb",
-    "phone": "771-214-4632x072",
-    "gender": "male",
-    "dob": "1936-04-25",
-    "wishlist": [],
-    "addresses": [
-      "07377 Carlos Motorway\nHenryfurt, WY 61179"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2022",
-    "username": "emily44",
-    "email": "garyhouston@gmail.com",
-    "passwordHash": "258c7ba26112e93b1a8c62c1ee018c5ee5e46fcee9afb1879ae83be8ee91b226",
-    "phone": "3467011293",
+    "id": 11,
+    "username": "emma11",
+    "password": "$2b$10$81115e31e22a5801b197750ec12d7a",
+    "phone": "0951201500",
+    "address": "767 Example Street",
     "gender": "female",
-    "dob": "1916-09-13",
-    "wishlist": [],
-    "addresses": [
-      "15836 Ellis Burg\nAndersonland, NC 46334"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "1986-05-28",
+    "email": "emma11@gmail.com"
   },
   {
-    "userId": "U2023",
-    "username": "allen97",
-    "email": "jmorales@yahoo.com",
-    "passwordHash": "a4e58a2133170b290532120aaf5385bf07aedb3e2d30a872106140a9d33a70be",
-    "phone": "+1-874-913-7765x44806",
+    "id": 12,
+    "username": "daniel12",
+    "password": "$2b$10$bd35283fe8fcfd77d7c05a8bf2adb8",
+    "phone": "0967439407",
+    "address": "957 Example Street",
     "gender": "female",
-    "dob": "2021-02-25",
-    "wishlist": [],
-    "addresses": [
-      "9089 Thompson Grove\nLake Rachel, ME 81794"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "1973-07-30",
+    "email": "daniel12@gmail.com"
   },
   {
-    "userId": "U2024",
-    "username": "brittany03",
-    "email": "zsullivan@anderson-riley.biz",
-    "passwordHash": "d3b0eb6a9e3b872c070ef1cbb9f054434a40baaffe9f4385fe6bd28ddafb1a6f",
-    "phone": "(206)890-2117x150",
+    "id": 13,
+    "username": "john13",
+    "password": "$2b$10$1834e148b518a43a37e04a4e4fbcee",
+    "phone": "0967290271",
+    "address": "450 Example Street",
+    "gender": "male",
+    "dob": "1980-03-22",
+    "email": "john13@outlook.com"
+  },
+  {
+    "id": 14,
+    "username": "mia14",
+    "password": "$2b$10$daf7996f88742675acb3d0f85a8069",
+    "phone": "0974786653",
+    "address": "866 Example Street",
     "gender": "female",
-    "dob": "1964-10-26",
-    "wishlist": [],
-    "addresses": [
-      "49538 Freeman Lake\nPort Lisaview, NH 04304"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "1974-08-26",
+    "email": "mia14@outlook.com"
   },
   {
-    "userId": "U2025",
-    "username": "fmontgomery",
-    "email": "uodom@hotmail.com",
-    "passwordHash": "d2322d1d7abdef769649504888b324a31f2fd90ef9a433d345874bb3116e678c",
-    "phone": "619.651.0553",
-    "gender": "other",
-    "dob": "1949-05-20",
-    "wishlist": [],
-    "addresses": [
-      "234 Beth Way\nSouth Henrymouth, CA 19728"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2026",
-    "username": "jeremyallen",
-    "email": "mcdanielstephanie@turner.biz",
-    "passwordHash": "4cec9d7a928f2b3a87b8eaea7fbec907b8cd72c4fccb53085531cd5b65da9bd6",
-    "phone": "025.291.3490x31974",
-    "gender": "other",
-    "dob": "1920-09-17",
-    "wishlist": [],
-    "addresses": [
-      "PSC 9088, Box 2469\nAPO AA 48484"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2027",
-    "username": "xcallahan",
-    "email": "thorntonjoshua@hotmail.com",
-    "passwordHash": "e1e92231fbbce31b6240373c9535d043280ec2f7f3e314549bc6cde8c9472606",
-    "phone": "(324)367-4507",
-    "gender": "male",
-    "dob": "2024-12-20",
-    "wishlist": [],
-    "addresses": [
-      "USCGC Turner\nFPO AE 97471"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2028",
-    "username": "rjones",
-    "email": "kaitlyn23@hotmail.com",
-    "passwordHash": "070dac58ffa9880244e1c8d198ff5ea26e5cdf63f5febe165a5393751b4caf92",
-    "phone": "+1-955-971-4067x1029",
+    "id": 15,
+    "username": "mia15",
+    "password": "$2b$10$2b8b66f64b605318593982b059a08d",
+    "phone": "0931999926",
+    "address": "632 Example Street",
     "gender": "female",
-    "dob": "2025-10-20",
-    "wishlist": [],
-    "addresses": [
-      "8379 Chaney Crossing Suite 909\nNorth Jasonborough, NC 57550"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "2002-12-19",
+    "email": "mia15@gmail.com"
   },
   {
-    "userId": "U2029",
-    "username": "alexanderjohn",
-    "email": "kennedystacy@fowler-weber.info",
-    "passwordHash": "c265fdbd21eb65d71324cbac67e5748e4cb5c3fa8c656a0826e19b2a930a31dd",
-    "phone": "+1-540-531-8928x423",
+    "id": 16,
+    "username": "noah16",
+    "password": "$2b$10$4de4153595c0977d2389d0880547bd",
+    "phone": "0928901612",
+    "address": "809 Example Street",
     "gender": "male",
-    "dob": "2000-02-21",
-    "wishlist": [],
-    "addresses": [
-      "0215 Pamela Lane\nEast Amberchester, MD 10186"
-    ],
-    "preferredPayment": "credit-card"
+    "dob": "2000-12-25",
+    "email": "noah16@outlook.com"
   },
   {
-    "userId": "U2030",
-    "username": "patrick18",
-    "email": "wvaughn@martin-wilson.org",
-    "passwordHash": "240596801d42f3d28365a39e2c923934596f2c13c4e62c86c4f118ff0af904da",
-    "phone": "610.899.6419",
-    "gender": "male",
-    "dob": "1931-08-27",
-    "wishlist": [],
-    "addresses": [
-      "94781 Andrew Views Suite 258\nWest Alan, ND 95728"
-    ],
-    "preferredPayment": "paypal"
-  },
-  {
-    "userId": "U2031",
-    "username": "mark02",
-    "email": "martin62@walker.com",
-    "passwordHash": "f706261bedbc2631867049dda7ea41dfee0424200908a446d07ed7750e530cf4",
-    "phone": "344.435.1424",
-    "gender": "male",
-    "dob": "2017-08-31",
-    "wishlist": [],
-    "addresses": [
-      "3501 Smith Ridges\nLeeview, OR 57514"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2032",
-    "username": "stanleytammy",
-    "email": "christine96@bruce.com",
-    "passwordHash": "b595bc3ee0abc39597df57569d421f224293428d6fadee88fac40dc6e09eb0e7",
-    "phone": "+1-329-566-0925x64975",
+    "id": 17,
+    "username": "ella17",
+    "password": "$2b$10$2a60ff641c890283b1d070f827cf9c",
+    "phone": "0971780365",
+    "address": "635 Example Street",
     "gender": "female",
-    "dob": "1996-07-21",
-    "wishlist": [],
-    "addresses": [
-      "09137 Timothy Radial\nNew Ryanborough, KS 91291"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1980-07-14",
+    "email": "ella17@gmail.com"
   },
   {
-    "userId": "U2033",
-    "username": "robert42",
-    "email": "gregory25@murphy-lopez.com",
-    "passwordHash": "b9512eb179cb7e6ac0cde149bd483aa117fb2e80441b9f156c496363dddaa192",
-    "phone": "378-878-7122",
+    "id": 18,
+    "username": "alex18",
+    "password": "$2b$10$ebc835d1b43e63d1ba35af810da3a2",
+    "phone": "0920572493",
+    "address": "654 Example Street",
     "gender": "female",
-    "dob": "2023-12-09",
-    "wishlist": [],
-    "addresses": [
-      "996 Flynn Centers Apt. 738\nEast Richard, VT 88725"
-    ],
-    "preferredPayment": "paypal"
+    "dob": "1978-04-16",
+    "email": "alex18@icloud.com"
   },
   {
-    "userId": "U2034",
-    "username": "julia14",
-    "email": "carlos26@yahoo.com",
-    "passwordHash": "4a42f87d25ea94ff8a9017b65dad6bca5c7f2578146092f1bf3a4bd287336ab4",
-    "phone": "001-761-330-5836x506",
-    "gender": "male",
-    "dob": "1935-12-25",
-    "wishlist": [],
-    "addresses": [
-      "1504 Michelle Course Apt. 170\nKruegerberg, SC 96521"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2035",
-    "username": "sarahortiz",
-    "email": "bbaxter@walsh.org",
-    "passwordHash": "7dc986c51b2fde4181a2eaa4d5082d11791b308a6b4b68946f864bc4d2ce07ed",
-    "phone": "(129)756-5260",
-    "gender": "other",
-    "dob": "2013-07-31",
-    "wishlist": [],
-    "addresses": [
-      "857 Rachel Key\nNew Wayne, NC 48462"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2036",
-    "username": "xgoodwin",
-    "email": "hshaw@morris.biz",
-    "passwordHash": "0b3da1527f180605a5754e761a03e17021caf3ddda77230683fd14d7e2ccdfba",
-    "phone": "001-491-606-2524x24448",
-    "gender": "other",
-    "dob": "1969-07-17",
-    "wishlist": [],
-    "addresses": [
-      "518 Rose Mission Apt. 729\nStoutton, PA 68468"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2037",
-    "username": "nunezrandall",
-    "email": "kevin88@wood.com",
-    "passwordHash": "04c4f8e257b21862165dbc11bcfa4ba7063686a4d4012445f144aa685cb26903",
-    "phone": "001-315-004-7357x8844",
-    "gender": "other",
-    "dob": "1959-12-17",
-    "wishlist": [],
-    "addresses": [
-      "99418 Byrd Glen\nMarkborough, OK 10025"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2038",
-    "username": "xrichardson",
-    "email": "djones@gmail.com",
-    "passwordHash": "c9c1b3b1785737cc9df5694d6a5e3b56df4cb19907a738ef7b816eaef4065f0b",
-    "phone": "(895)844-4368x644",
+    "id": 19,
+    "username": "olivia19",
+    "password": "$2b$10$0b6ecb3aa9b23589fb9e314b46c832",
+    "phone": "0919425039",
+    "address": "770 Example Street",
     "gender": "female",
-    "dob": "2020-11-14",
-    "wishlist": [],
-    "addresses": [
-      "564 Jack Plains Apt. 326\nEvanstown, SC 08703"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1999-04-03",
+    "email": "olivia19@outlook.com"
   },
   {
-    "userId": "U2039",
-    "username": "jamescrane",
-    "email": "wsmith@atkinson.biz",
-    "passwordHash": "2500d55ce06328229a3f43e9934116dccf3c9c791dfac888eed58945b3b78cad",
-    "phone": "8910297126",
-    "gender": "male",
-    "dob": "1919-04-11",
-    "wishlist": [],
-    "addresses": [
-      "84855 Doyle Lakes Suite 285\nLake Frankstad, HI 92040"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2040",
-    "username": "williamkelly",
-    "email": "martinedward@kane.com",
-    "passwordHash": "baea90ef466030af3af6fa7dbc611f8567ce0123c1163195ec5c51faf36155b6",
-    "phone": "+1-092-646-7683x505",
-    "gender": "other",
-    "dob": "1976-04-22",
-    "wishlist": [],
-    "addresses": [
-      "60297 Joshua Fords Apt. 458\nStephaniemouth, AR 44515"
-    ],
-    "preferredPayment": "cod"
-  },
-  {
-    "userId": "U2041",
-    "username": "pholmes",
-    "email": "lucerovalerie@martin.com",
-    "passwordHash": "d19c195a8649e93c8f39d12c5d8250dd195ba1f7492bf7961f7aa0ebd412f244",
-    "phone": "630-417-0050x121",
+    "id": 20,
+    "username": "sophia20",
+    "password": "$2b$10$7febe54e79096749ac43dc6c2e3e5d",
+    "phone": "0989815311",
+    "address": "662 Example Street",
     "gender": "female",
-    "dob": "1992-07-10",
-    "wishlist": [],
-    "addresses": [
-      "3494 Johns Green Suite 180\nNorth Michealbury, IN 09843"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1979-10-10",
+    "email": "sophia20@outlook.com"
   },
   {
-    "userId": "U2042",
-    "username": "john29",
-    "email": "veronicaharrison@baker.com",
-    "passwordHash": "0c90f02225700d1caccce4bbbecc51ec931f03ed2adf117302d204881091cc45",
-    "phone": "466-458-1050x4484",
+    "id": 21,
+    "username": "lucas21",
+    "password": "$2b$10$8fab3a60577befd765cde83f2737cd",
+    "phone": "0969132188",
+    "address": "826 Example Street",
     "gender": "female",
-    "dob": "1938-05-14",
-    "wishlist": [],
-    "addresses": [
-      "5692 John Parkways\nNorth Patricia, NY 47703"
-    ],
-    "preferredPayment": "credit-card"
+    "dob": "1976-04-27",
+    "email": "lucas21@outlook.com"
   },
   {
-    "userId": "U2043",
-    "username": "huffpamela",
-    "email": "qjones@johnson.com",
-    "passwordHash": "383229a9fb48f06ff1454245f5c8c9378c151f7b52225ec45b66ade186b3fc3d",
-    "phone": "+1-651-428-9101x7479",
+    "id": 22,
+    "username": "sophia22",
+    "password": "$2b$10$b999205cdacd2c4516598d99b420d2",
+    "phone": "0964053631",
+    "address": "99 Example Street",
     "gender": "male",
-    "dob": "1996-09-16",
-    "wishlist": [],
-    "addresses": [
-      "60803 Shelly Burg Apt. 335\nSouth Gary, AR 13459"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1970-12-13",
+    "email": "sophia22@outlook.com"
   },
   {
-    "userId": "U2044",
-    "username": "davismatthew",
-    "email": "robertdavis@gmail.com",
-    "passwordHash": "b8f93ec86f73c3dd996af138b1c332ca5811ef33e84e46ec7a496c0d50bf6fa6",
-    "phone": "858-947-8241x282",
-    "gender": "other",
-    "dob": "2023-04-11",
-    "wishlist": [],
-    "addresses": [
-      "USCGC Hebert\nFPO AP 86035"
-    ],
-    "preferredPayment": "credit-card"
-  },
-  {
-    "userId": "U2045",
-    "username": "patrickbowman",
-    "email": "pamela29@hotmail.com",
-    "passwordHash": "4e5886188e68b18a063c8ff6daa7f90f155fb05b737c853ae9fe8b55988f7e0a",
-    "phone": "001-246-805-5758",
+    "id": 23,
+    "username": "ella23",
+    "password": "$2b$10$2a0fff6e36fbc6a21f7b065f24a3ff",
+    "phone": "0924576989",
+    "address": "584 Example Street",
     "gender": "male",
-    "dob": "1998-06-11",
-    "wishlist": [],
-    "addresses": [
-      "48152 April Lakes\nNorth Geraldview, WA 52233"
-    ],
-    "preferredPayment": "credit-card"
+    "dob": "1994-12-04",
+    "email": "ella23@outlook.com"
   },
   {
-    "userId": "U2046",
-    "username": "robert26",
-    "email": "jennifernavarro@yahoo.com",
-    "passwordHash": "9a7685e98a774833e40728e69a030b60782998ac6c90fb0fd55a0824f8520fc9",
-    "phone": "010-219-6783",
+    "id": 24,
+    "username": "sophia24",
+    "password": "$2b$10$65303a0ec5984ab62d102031a5c9be",
+    "phone": "0920425768",
+    "address": "273 Example Street",
     "gender": "male",
-    "dob": "1966-06-04",
-    "wishlist": [],
-    "addresses": [
-      "35268 Skinner Isle\nNorth Randallview, LA 87606"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1986-07-29",
+    "email": "sophia24@outlook.com"
   },
   {
-    "userId": "U2047",
-    "username": "ncastro",
-    "email": "christopher81@oliver.biz",
-    "passwordHash": "dcb46b8d12873c420458612c6eda6ce5bb5d74d2ba1c50dd9a90e79b03d25eec",
-    "phone": "(056)744-3032x0796",
-    "gender": "other",
-    "dob": "1949-01-18",
-    "wishlist": [],
-    "addresses": [
-      "6558 Dawn Corners Apt. 605\nPort Josephport, IN 53030"
-    ],
-    "preferredPayment": "credit-card"
+    "id": 25,
+    "username": "lucas25",
+    "password": "$2b$10$dab53605c85e2eff2f2192e08b772c",
+    "phone": "0956166248",
+    "address": "125 Example Street",
+    "gender": "male",
+    "dob": "2000-03-30",
+    "email": "lucas25@gmail.com"
   },
   {
-    "userId": "U2048",
-    "username": "rhonda71",
-    "email": "thomas74@gmail.com",
-    "passwordHash": "deffac27bfa54a087e04382095ad0a7fb9f3fdb113a00c861e7f66325b5189e3",
-    "phone": "(343)636-2224x1622",
+    "id": 26,
+    "username": "noah26",
+    "password": "$2b$10$6356b9f65e6e775b3feb7996bd3e1b",
+    "phone": "0967429740",
+    "address": "212 Example Street",
+    "gender": "male",
+    "dob": "1983-04-18",
+    "email": "noah26@gmail.com"
+  },
+  {
+    "id": 27,
+    "username": "charlotte27",
+    "password": "$2b$10$590b1a8287729e75223a77d4f64fb1",
+    "phone": "0965759515",
+    "address": "207 Example Street",
+    "gender": "male",
+    "dob": "2005-08-24",
+    "email": "charlotte27@gmail.com"
+  },
+  {
+    "id": 28,
+    "username": "james28",
+    "password": "$2b$10$fdc86230e908634cb03015f1a016ff",
+    "phone": "0919410774",
+    "address": "957 Example Street",
+    "gender": "male",
+    "dob": "1974-09-02",
+    "email": "james28@icloud.com"
+  },
+  {
+    "id": 29,
+    "username": "alex29",
+    "password": "$2b$10$df3c4035da126a48f484133358bedf",
+    "phone": "0975416103",
+    "address": "611 Example Street",
     "gender": "female",
-    "dob": "2000-06-06",
-    "wishlist": [],
-    "addresses": [
-      "90090 Ryan Station\nJohnsonchester, DE 04914"
-    ],
-    "preferredPayment": "cod"
+    "dob": "1973-01-15",
+    "email": "alex29@outlook.com"
   },
   {
-    "userId": "U2049",
-    "username": "robertsmichael",
-    "email": "ramseyblake@wagner.com",
-    "passwordHash": "a085b7ef37d50f94573ab1f8a8ebbd0e2870a4a4154763677ef98d9823fb69eb",
-    "phone": "+1-295-685-6375",
-    "gender": "other",
-    "dob": "1921-01-28",
-    "wishlist": [],
-    "addresses": [
-      "2938 Duncan Well Apt. 173\nCaitlinbury, ME 17919"
-    ],
-    "preferredPayment": "paypal"
+    "id": 30,
+    "username": "amelia30",
+    "password": "$2b$10$601fbd496628a2a8ad6186af757273",
+    "phone": "0987447375",
+    "address": "979 Example Street",
+    "gender": "female",
+    "dob": "1985-12-27",
+    "email": "amelia30@outlook.com"
+  },
+  {
+    "id": 31,
+    "username": "amelia31",
+    "password": "$2b$10$4ccb2f3b57e6de1caea8475b13fb5c",
+    "phone": "0997883951",
+    "address": "303 Example Street",
+    "gender": "female",
+    "dob": "1996-06-15",
+    "email": "amelia31@outlook.com"
+  },
+  {
+    "id": 32,
+    "username": "olivia32",
+    "password": "$2b$10$54a2979a455bec056285887a8137d1",
+    "phone": "0910097837",
+    "address": "679 Example Street",
+    "gender": "male",
+    "dob": "1980-04-16",
+    "email": "olivia32@outlook.com"
+  },
+  {
+    "id": 33,
+    "username": "grace33",
+    "password": "$2b$10$f81e0105e6dcdf3f2e2041d119d1c8",
+    "phone": "0946679747",
+    "address": "109 Example Street",
+    "gender": "female",
+    "dob": "1985-10-25",
+    "email": "grace33@outlook.com"
+  },
+  {
+    "id": 34,
+    "username": "amelia34",
+    "password": "$2b$10$4d4ec9499ab2bce1c5c8a565004ac2",
+    "phone": "0978231809",
+    "address": "210 Example Street",
+    "gender": "female",
+    "dob": "1993-02-19",
+    "email": "amelia34@outlook.com"
+  },
+  {
+    "id": 35,
+    "username": "mia35",
+    "password": "$2b$10$3dd5329b7396fda1de5878a24ab7ca",
+    "phone": "0939010573",
+    "address": "813 Example Street",
+    "gender": "male",
+    "dob": "1979-08-19",
+    "email": "mia35@icloud.com"
+  },
+  {
+    "id": 36,
+    "username": "john36",
+    "password": "$2b$10$06f01542cd526fcfd7624cf9fca3e0",
+    "phone": "0993913735",
+    "address": "66 Example Street",
+    "gender": "female",
+    "dob": "1975-06-04",
+    "email": "john36@outlook.com"
+  },
+  {
+    "id": 37,
+    "username": "john37",
+    "password": "$2b$10$9c10f9996d42387555f8008224c0b8",
+    "phone": "0993766584",
+    "address": "436 Example Street",
+    "gender": "male",
+    "dob": "1989-02-02",
+    "email": "john37@outlook.com"
+  },
+  {
+    "id": 38,
+    "username": "charlotte38",
+    "password": "$2b$10$85a20bcfad4e8153d5fd624c87ed0a",
+    "phone": "0947872884",
+    "address": "133 Example Street",
+    "gender": "female",
+    "dob": "1989-03-27",
+    "email": "charlotte38@outlook.com"
+  },
+  {
+    "id": 39,
+    "username": "daniel39",
+    "password": "$2b$10$dd69a400ddf28026fe94595eafadd0",
+    "phone": "0921516606",
+    "address": "712 Example Street",
+    "gender": "female",
+    "dob": "1994-10-10",
+    "email": "daniel39@icloud.com"
+  },
+  {
+    "id": 40,
+    "username": "charlotte40",
+    "password": "$2b$10$39a6bd68eee930e937ba05904fd437",
+    "phone": "0925344670",
+    "address": "928 Example Street",
+    "gender": "male",
+    "dob": "1990-03-20",
+    "email": "charlotte40@icloud.com"
+  },
+  {
+    "id": 41,
+    "username": "amelia41",
+    "password": "$2b$10$ce063ef25241f49ef0adef10d7c2ba",
+    "phone": "0937626635",
+    "address": "517 Example Street",
+    "gender": "female",
+    "dob": "1979-07-05",
+    "email": "amelia41@outlook.com"
+  },
+  {
+    "id": 42,
+    "username": "amelia42",
+    "password": "$2b$10$fb44d98b9d56bbe49028eacc8574f5",
+    "phone": "0912447052",
+    "address": "967 Example Street",
+    "gender": "male",
+    "dob": "1998-03-17",
+    "email": "amelia42@gmail.com"
+  },
+  {
+    "id": 43,
+    "username": "henry43",
+    "password": "$2b$10$f02916fe22baf673a04bc322efd5ef",
+    "phone": "0911270516",
+    "address": "910 Example Street",
+    "gender": "female",
+    "dob": "2004-09-29",
+    "email": "henry43@outlook.com"
+  },
+  {
+    "id": 44,
+    "username": "henry44",
+    "password": "$2b$10$0d28f6929860381621e417f808a811",
+    "phone": "0954599779",
+    "address": "307 Example Street",
+    "gender": "male",
+    "dob": "1993-06-24",
+    "email": "henry44@outlook.com"
+  },
+  {
+    "id": 45,
+    "username": "henry45",
+    "password": "$2b$10$435fa81d2e3e34b76e40154d878de9",
+    "phone": "0994316143",
+    "address": "715 Example Street",
+    "gender": "male",
+    "dob": "1972-07-19",
+    "email": "henry45@outlook.com"
+  },
+  {
+    "id": 46,
+    "username": "olivia46",
+    "password": "$2b$10$47a268f40a503fc100a1b3ab3413d2",
+    "phone": "0990151449",
+    "address": "154 Example Street",
+    "gender": "male",
+    "dob": "1996-01-22",
+    "email": "olivia46@icloud.com"
+  },
+  {
+    "id": 47,
+    "username": "noah47",
+    "password": "$2b$10$8a43bbd15dc9d40eb8556bc68608a3",
+    "phone": "0998042382",
+    "address": "391 Example Street",
+    "gender": "male",
+    "dob": "1970-03-29",
+    "email": "noah47@icloud.com"
+  },
+  {
+    "id": 48,
+    "username": "ava48",
+    "password": "$2b$10$70df126f7888b99fd00f45feae219a",
+    "phone": "0947859901",
+    "address": "885 Example Street",
+    "gender": "male",
+    "dob": "1973-09-30",
+    "email": "ava48@icloud.com"
+  },
+  {
+    "id": 49,
+    "username": "daniel49",
+    "password": "$2b$10$62752906d749b398b283bb8faa750c",
+    "phone": "0964509649",
+    "address": "999 Example Street",
+    "gender": "female",
+    "dob": "1971-02-03",
+    "email": "daniel49@icloud.com"
+  },
+  {
+    "id": 50,
+    "username": "will50",
+    "password": "$2b$10$59ea123c0d70b150939706c1ed9822",
+    "phone": "0976710035",
+    "address": "918 Example Street",
+    "gender": "male",
+    "dob": "1992-12-30",
+    "email": "will50@gmail.com"
+  },
+  {
+    "id": 51,
+    "username": "ella51",
+    "password": "$2b$10$120ab541bb461227b08dbca747bf86",
+    "phone": "0935483604",
+    "address": "131 Example Street",
+    "gender": "female",
+    "dob": "1979-12-04",
+    "email": "ella51@icloud.com"
+  },
+  {
+    "id": 52,
+    "username": "grace52",
+    "password": "$2b$10$24a1b3b47863af96bc133341991d6b",
+    "phone": "0964509105",
+    "address": "802 Example Street",
+    "gender": "female",
+    "dob": "1996-12-09",
+    "email": "grace52@outlook.com"
+  },
+  {
+    "id": 53,
+    "username": "noah53",
+    "password": "$2b$10$98e98b7a251f18aac9d33b2b5281b5",
+    "phone": "0975254295",
+    "address": "56 Example Street",
+    "gender": "male",
+    "dob": "1998-07-16",
+    "email": "noah53@outlook.com"
+  },
+  {
+    "id": 54,
+    "username": "noah54",
+    "password": "$2b$10$f1240fdecd4f7290aaf18e01de8b58",
+    "phone": "0915737925",
+    "address": "921 Example Street",
+    "gender": "female",
+    "dob": "1972-11-05",
+    "email": "noah54@icloud.com"
+  },
+  {
+    "id": 55,
+    "username": "john55",
+    "password": "$2b$10$8d74ee260a93cb1f5a340b66b8fca9",
+    "phone": "0984218954",
+    "address": "698 Example Street",
+    "gender": "male",
+    "dob": "2001-04-28",
+    "email": "john55@icloud.com"
+  },
+  {
+    "id": 56,
+    "username": "noah56",
+    "password": "$2b$10$3d0273794c791b208eb8f2a1172f80",
+    "phone": "0958406438",
+    "address": "569 Example Street",
+    "gender": "female",
+    "dob": "1986-12-14",
+    "email": "noah56@icloud.com"
+  },
+  {
+    "id": 57,
+    "username": "alex57",
+    "password": "$2b$10$a36931dd2a776f1ad77068a410260c",
+    "phone": "0988733104",
+    "address": "190 Example Street",
+    "gender": "male",
+    "dob": "1988-06-24",
+    "email": "alex57@outlook.com"
+  },
+  {
+    "id": 58,
+    "username": "amelia58",
+    "password": "$2b$10$ce364c858b36c7b91dd83d8664055e",
+    "phone": "0972549865",
+    "address": "44 Example Street",
+    "gender": "female",
+    "dob": "1982-10-09",
+    "email": "amelia58@outlook.com"
+  },
+  {
+    "id": 59,
+    "username": "john59",
+    "password": "$2b$10$02dbbc8a7483ed7ef37e34cb6bf3c4",
+    "phone": "0982040953",
+    "address": "512 Example Street",
+    "gender": "male",
+    "dob": "1976-10-25",
+    "email": "john59@gmail.com"
+  },
+  {
+    "id": 60,
+    "username": "olivia60",
+    "password": "$2b$10$f4b7e0d1f9fa0594a13aedbaee5599",
+    "phone": "0916002886",
+    "address": "541 Example Street",
+    "gender": "female",
+    "dob": "1982-07-11",
+    "email": "olivia60@icloud.com"
+  },
+  {
+    "id": 61,
+    "username": "john61",
+    "password": "$2b$10$714556c2e812784d374c4a64fe487d",
+    "phone": "0968731642",
+    "address": "488 Example Street",
+    "gender": "male",
+    "dob": "1978-12-06",
+    "email": "john61@outlook.com"
+  },
+  {
+    "id": 62,
+    "username": "emma62",
+    "password": "$2b$10$56dfcd67f783fe26b80e6a58a3f5af",
+    "phone": "0948451442",
+    "address": "773 Example Street",
+    "gender": "female",
+    "dob": "1980-03-08",
+    "email": "emma62@outlook.com"
+  },
+  {
+    "id": 63,
+    "username": "noah63",
+    "password": "$2b$10$d4e146fb59c16dccc05a72f977b98f",
+    "phone": "0921311746",
+    "address": "976 Example Street",
+    "gender": "male",
+    "dob": "1982-06-11",
+    "email": "noah63@outlook.com"
+  },
+  {
+    "id": 64,
+    "username": "mia64",
+    "password": "$2b$10$dd6d3ece19671acfc0d4b1e9541a33",
+    "phone": "0924771289",
+    "address": "623 Example Street",
+    "gender": "male",
+    "dob": "1990-04-01",
+    "email": "mia64@icloud.com"
+  },
+  {
+    "id": 65,
+    "username": "olivia65",
+    "password": "$2b$10$55014d30edc4478f9ea6b5c56baf0a",
+    "phone": "0929857916",
+    "address": "754 Example Street",
+    "gender": "female",
+    "dob": "1997-02-26",
+    "email": "olivia65@outlook.com"
+  },
+  {
+    "id": 66,
+    "username": "olivia66",
+    "password": "$2b$10$611f51d44fd7c795ea1ff0bee188e0",
+    "phone": "0954287027",
+    "address": "238 Example Street",
+    "gender": "male",
+    "dob": "1976-07-20",
+    "email": "olivia66@gmail.com"
+  },
+  {
+    "id": 67,
+    "username": "ava67",
+    "password": "$2b$10$97cdd97cc8798a1a7377141eda51c2",
+    "phone": "0929444063",
+    "address": "817 Example Street",
+    "gender": "female",
+    "dob": "1996-07-15",
+    "email": "ava67@gmail.com"
+  },
+  {
+    "id": 68,
+    "username": "daniel68",
+    "password": "$2b$10$6e5acacca08fe171c57529438f3f14",
+    "phone": "0975921719",
+    "address": "947 Example Street",
+    "gender": "female",
+    "dob": "1991-07-25",
+    "email": "daniel68@outlook.com"
+  },
+  {
+    "id": 69,
+    "username": "daniel69",
+    "password": "$2b$10$a36b4f42b54219a5dbb5c98680f23a",
+    "phone": "0971925564",
+    "address": "290 Example Street",
+    "gender": "male",
+    "dob": "2004-02-27",
+    "email": "daniel69@icloud.com"
+  },
+  {
+    "id": 70,
+    "username": "sophia70",
+    "password": "$2b$10$da08eac8478e4c85f16285f8e6acae",
+    "phone": "0957304667",
+    "address": "43 Example Street",
+    "gender": "male",
+    "dob": "1987-12-27",
+    "email": "sophia70@gmail.com"
+  },
+  {
+    "id": 71,
+    "username": "lucas71",
+    "password": "$2b$10$407d3c1df7b982a9feef9b5c907371",
+    "phone": "0991284722",
+    "address": "995 Example Street",
+    "gender": "female",
+    "dob": "1981-11-14",
+    "email": "lucas71@gmail.com"
+  },
+  {
+    "id": 72,
+    "username": "lucas72",
+    "password": "$2b$10$2bc6ebdf1967fa1d0dd6f19e6812d0",
+    "phone": "0966685074",
+    "address": "93 Example Street",
+    "gender": "female",
+    "dob": "2004-10-04",
+    "email": "lucas72@gmail.com"
+  },
+  {
+    "id": 73,
+    "username": "sophia73",
+    "password": "$2b$10$746465eb17f97008c05b4e0fdfb962",
+    "phone": "0972672976",
+    "address": "768 Example Street",
+    "gender": "male",
+    "dob": "1998-12-09",
+    "email": "sophia73@icloud.com"
+  },
+  {
+    "id": 74,
+    "username": "lucas74",
+    "password": "$2b$10$9de6a56e7c76c073625f401cc25dad",
+    "phone": "0939474642",
+    "address": "546 Example Street",
+    "gender": "female",
+    "dob": "1990-01-24",
+    "email": "lucas74@icloud.com"
+  },
+  {
+    "id": 75,
+    "username": "zoe75",
+    "password": "$2b$10$cd8cbd30586fb98f2901e0b702b6e7",
+    "phone": "0958017886",
+    "address": "628 Example Street",
+    "gender": "female",
+    "dob": "1998-02-16",
+    "email": "zoe75@icloud.com"
+  },
+  {
+    "id": 76,
+    "username": "james76",
+    "password": "$2b$10$023736a413a16146837bb207159639",
+    "phone": "0960629910",
+    "address": "138 Example Street",
+    "gender": "female",
+    "dob": "1989-05-30",
+    "email": "james76@outlook.com"
+  },
+  {
+    "id": 77,
+    "username": "sophia77",
+    "password": "$2b$10$361c39697ce48d431423460a3854b2",
+    "phone": "0964811823",
+    "address": "963 Example Street",
+    "gender": "male",
+    "dob": "1995-09-01",
+    "email": "sophia77@outlook.com"
+  },
+  {
+    "id": 78,
+    "username": "john78",
+    "password": "$2b$10$706be5e3c19ac35208c6ca79238f19",
+    "phone": "0952373712",
+    "address": "672 Example Street",
+    "gender": "male",
+    "dob": "1989-06-26",
+    "email": "john78@outlook.com"
+  },
+  {
+    "id": 79,
+    "username": "charlotte79",
+    "password": "$2b$10$bbee94b7e5bc646a4030556612871e",
+    "phone": "0931654868",
+    "address": "630 Example Street",
+    "gender": "female",
+    "dob": "2001-11-04",
+    "email": "charlotte79@outlook.com"
+  },
+  {
+    "id": 80,
+    "username": "charlotte80",
+    "password": "$2b$10$eb9c5e78498aa74b123eddf29c801a",
+    "phone": "0947525779",
+    "address": "405 Example Street",
+    "gender": "male",
+    "dob": "1991-09-20",
+    "email": "charlotte80@icloud.com"
+  },
+  {
+    "id": 81,
+    "username": "james81",
+    "password": "$2b$10$fe1f9f0fea79c9b9be38ad49a816ee",
+    "phone": "0954529573",
+    "address": "124 Example Street",
+    "gender": "male",
+    "dob": "1981-09-27",
+    "email": "james81@outlook.com"
+  },
+  {
+    "id": 82,
+    "username": "daniel82",
+    "password": "$2b$10$b917c707b6256b05104a644fccdc17",
+    "phone": "0959327112",
+    "address": "15 Example Street",
+    "gender": "female",
+    "dob": "1999-06-28",
+    "email": "daniel82@icloud.com"
+  },
+  {
+    "id": 83,
+    "username": "liam83",
+    "password": "$2b$10$b6caf3d2c4c6effb2f212bd9bced66",
+    "phone": "0994542936",
+    "address": "300 Example Street",
+    "gender": "female",
+    "dob": "2003-12-26",
+    "email": "liam83@gmail.com"
+  },
+  {
+    "id": 84,
+    "username": "lucas84",
+    "password": "$2b$10$51e6812d1af3eb86f5aa54e438bd43",
+    "phone": "0962346031",
+    "address": "759 Example Street",
+    "gender": "male",
+    "dob": "2005-09-29",
+    "email": "lucas84@gmail.com"
+  },
+  {
+    "id": 85,
+    "username": "grace85",
+    "password": "$2b$10$45f1afd89a6df4b4d0f278fc3ebfa2",
+    "phone": "0950445906",
+    "address": "681 Example Street",
+    "gender": "male",
+    "dob": "1984-06-21",
+    "email": "grace85@icloud.com"
+  },
+  {
+    "id": 86,
+    "username": "emma86",
+    "password": "$2b$10$38da5d6788368cbcb455456e6a7e13",
+    "phone": "0938480099",
+    "address": "304 Example Street",
+    "gender": "female",
+    "dob": "1990-01-06",
+    "email": "emma86@gmail.com"
+  },
+  {
+    "id": 87,
+    "username": "mia87",
+    "password": "$2b$10$54b02674cfd72d08edca4dbceae14b",
+    "phone": "0978214345",
+    "address": "211 Example Street",
+    "gender": "male",
+    "dob": "2000-09-06",
+    "email": "mia87@outlook.com"
+  },
+  {
+    "id": 88,
+    "username": "james88",
+    "password": "$2b$10$05396f39ac82dcb8f8c140afe4adf8",
+    "phone": "0927776232",
+    "address": "183 Example Street",
+    "gender": "female",
+    "dob": "2001-02-24",
+    "email": "james88@icloud.com"
+  },
+  {
+    "id": 89,
+    "username": "emma89",
+    "password": "$2b$10$f8beac41df4e7c8baebdae4b6452d0",
+    "phone": "0987473284",
+    "address": "923 Example Street",
+    "gender": "male",
+    "dob": "1973-01-12",
+    "email": "emma89@outlook.com"
+  },
+  {
+    "id": 90,
+    "username": "emma90",
+    "password": "$2b$10$659d60553e1530f1f7f9a9c001803b",
+    "phone": "0955614545",
+    "address": "48 Example Street",
+    "gender": "male",
+    "dob": "1993-10-18",
+    "email": "emma90@gmail.com"
+  },
+  {
+    "id": 91,
+    "username": "noah91",
+    "password": "$2b$10$bb26a02bfb7e5452d3c8eea29d2a38",
+    "phone": "0981202817",
+    "address": "145 Example Street",
+    "gender": "male",
+    "dob": "1994-04-23",
+    "email": "noah91@outlook.com"
+  },
+  {
+    "id": 92,
+    "username": "mason92",
+    "password": "$2b$10$f5be92cbe9057b3eb8dd5a163cdac5",
+    "phone": "0927223295",
+    "address": "232 Example Street",
+    "gender": "female",
+    "dob": "1980-09-14",
+    "email": "mason92@icloud.com"
+  },
+  {
+    "id": 93,
+    "username": "grace93",
+    "password": "$2b$10$b2d754b9b5e781b49e57f75eb94992",
+    "phone": "0980253198",
+    "address": "368 Example Street",
+    "gender": "male",
+    "dob": "1978-12-02",
+    "email": "grace93@outlook.com"
+  },
+  {
+    "id": 94,
+    "username": "lucas94",
+    "password": "$2b$10$d4af0a3eba5da5803800ef5b887bb4",
+    "phone": "0982877099",
+    "address": "556 Example Street",
+    "gender": "female",
+    "dob": "2002-03-22",
+    "email": "lucas94@gmail.com"
+  },
+  {
+    "id": 95,
+    "username": "mason95",
+    "password": "$2b$10$1a3512a71ae868e93146b9f76ab186",
+    "phone": "0976419153",
+    "address": "646 Example Street",
+    "gender": "female",
+    "dob": "1979-04-25",
+    "email": "mason95@gmail.com"
+  },
+  {
+    "id": 96,
+    "username": "alex96",
+    "password": "$2b$10$ad3f4699b0552b32938eadba4d4543",
+    "phone": "0978039943",
+    "address": "915 Example Street",
+    "gender": "male",
+    "dob": "1982-11-26",
+    "email": "alex96@outlook.com"
+  },
+  {
+    "id": 97,
+    "username": "olivia97",
+    "password": "$2b$10$3ad965538512308a1579d95d011936",
+    "phone": "0962202049",
+    "address": "715 Example Street",
+    "gender": "male",
+    "dob": "1994-12-01",
+    "email": "olivia97@icloud.com"
+  },
+  {
+    "id": 98,
+    "username": "grace98",
+    "password": "$2b$10$47d59d7a57f92a874795101ae8a08d",
+    "phone": "0963126668",
+    "address": "288 Example Street",
+    "gender": "male",
+    "dob": "1987-07-19",
+    "email": "grace98@icloud.com"
+  },
+  {
+    "id": 99,
+    "username": "lucas99",
+    "password": "$2b$10$f7e28125e72d33562e52fad869ba07",
+    "phone": "0931244616",
+    "address": "362 Example Street",
+    "gender": "male",
+    "dob": "2002-04-26",
+    "email": "lucas99@outlook.com"
+  },
+  {
+    "id": 100,
+    "username": "mia100",
+    "password": "$2b$10$4a8f0735dd8829f0390651339cb936",
+    "phone": "0936614791",
+    "address": "750 Example Street",
+    "gender": "female",
+    "dob": "1976-09-27",
+    "email": "mia100@gmail.com"
+  },
+  {
+    "id": "1765418960823",
+    "username": "alex1",
+    "fullname": "dfdffdf",
+    "email": "e28551260@gmail.com",
+    "phone": "0793330099",
+    "password": "$2b$12$9wdcNLHYNAm1WAyK84uWKuZetu0hOeaVI.zPYZG00/fbSHv0uqtay",
+    "gender": "female",
+    "dateOfBirth": {
+      "day": 13,
+      "month": 7,
+      "year": 1998
+    },
+    "avatar": "/images/user-icon.png",
+    "createdAt": "2025-12-11T02:09:20.823Z",
+    "lastLogin": null,
+    "isActive": true,
+    "loginAttempts": 0,
+    "accountVerified": true
   }
 ]

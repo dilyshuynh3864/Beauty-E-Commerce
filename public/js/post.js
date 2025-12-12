@@ -12,6 +12,16 @@ function viewPost(postId) {
     window.location.href = `/discussion-page/${postId}`;
 }
 
+function handlePostMouseDown(e) {
+    if (!e.target.matches('.action-btn, .vote-btn, .comment-btn, button, a, input')) {
+        const post = e.currentTarget;
+        post.style.transform = 'translateY(0) scale(0.98)';
+    }
+    
+    // Navigate to the specific post
+    window.location.href = `/discussion-page/${postId}`;
+}
+
 // Make entire post clickable
 document.addEventListener('DOMContentLoaded', function() {
     const posts = document.querySelectorAll('.discussion-post');
