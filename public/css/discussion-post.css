@@ -1,13 +1,12 @@
-/* === DISCUSSION POST PAGE SPECIFIC LAYOUT === */
+/* === DISCUSSION POST PAGE SPECIFIC LAYOUT === *
 
-/* Single column container styling - UPDATED for full nav width */
+/* Single column container styling - UPDATED for wider layout */
 .discussion-container.single-column {
     display: block;
-    max-width: none;
-    width: 88%;
+    max-width: none; /* Remove max-width constraint */
+    width: 90%; /* Use 90% of screen width */
     margin: 0 auto;
-    padding: 20px 0;
-    text-align: center;
+    padding: 20px 5%; /* 5% padding on each side */
 }
 
 /* Post article styling for single page - UPDATED */
@@ -16,10 +15,9 @@
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 40px;
-    margin: 0 auto 30px auto;
+    /* Increased padding */
+    margin-bottom: 30px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    text-align: left;
-    max-width: 1200px;
 }
 
 /* Comments section styling for single page - UPDATED */
@@ -28,10 +26,8 @@
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 40px;
-    margin: 0 auto;
+    /* Increased padding */
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    text-align: left;
-    max-width: 1200px;
 }
 
 /* Full Post Content - Post page only */
