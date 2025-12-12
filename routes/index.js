@@ -5,13 +5,15 @@ const {
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword, 
     processForgotPassword, resetPassword, processResetPassword,
-    getBlogProfiles, getBlogPage, getBlogContent
+    getBlogProfiles, getBlogPage, getBlogContent,
+    cartUpdate, deleteCartItem, deleteSelectedCartItems
 } = require("../controllers/index");
 
 // Main routes
 router.get('/', getHome)
 router.get('/cart', getCart)
 router.get('/forum', getForum)
+router.get('/purchase', getPurhase)
 router.get('/discussion-page/:postId', postID)
 
 // Blog routes
@@ -22,7 +24,10 @@ router.get('/blog-content/:postId', getBlogContent)
 // API routes
 router.post('/api/vote', postVote)
 router.get('/api/post/:postId/votes', exclusiveVote)
-router.get('/api/check-username', checkUsernameAvailability); 
+router.get('/api/check-username', checkUsernameAvailability);
+router.post('/api/cart/update', cartUpdate)
+router.delete('/api/cart/item/:productId', deleteCartItem)
+router.delete('/api/cart/selected', deleteSelectedCartItems) 
 
 // Authentication routes
 router.get('/login', login);
