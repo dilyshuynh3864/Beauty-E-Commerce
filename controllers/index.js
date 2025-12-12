@@ -1138,10 +1138,10 @@ exports.getBlogProfiles = (req, res) => {
 // Blog controller: Get blog posts by author
 exports.getBlogPage = (req, res) => {
     const { authorId } = req.params;
-    
+
     // Get posts for this author
     const authorPosts = blogPostsData.filter(post => post.authorId === authorId);
-    
+
     // Find author details
     const authorMap = {
         "DUNG": { name: "Thanh Dung Huynh", category: "Make-up" },
@@ -1149,11 +1149,11 @@ exports.getBlogPage = (req, res) => {
         "HANH": { name: "Thi Minh Hanh Ho", category: "Body-care" },
         "ELLY": { name: "Elly Pham", category: "Hair-care" }
     };
-    
+
     const author = authorMap[authorId] || { name: "Unknown Author", category: "Blog" };
-    
-    res.render("blog-page", { 
-        posts: authorPosts, 
+
+    res.render("blog-page", {
+        posts: authorPosts,
         author,
         authorId
     });
@@ -1162,13 +1162,74 @@ exports.getBlogPage = (req, res) => {
 // Blog controller: Get single blog post
 exports.getBlogContent = (req, res) => {
     const { postId } = req.params;
-    
+
     // Find the post
     const post = blogPostsData.find(p => p.postId === postId);
-    
+
     if (!post) {
         return res.status(404).render("error", { message: "Blog post not found" });
     }
-    
+
     res.render("blog-content", { post });
+};
+
+/////////////////////////
+// DUNG's controllers //
+///////////////////////
+// Load products data
+const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
+
+// In-memory cart storage (in production, use sessions/database)
+let cart = [
+    { productId: "P1000", quantity: 1 },
+    { productId: "P1001", quantity: 2 }
+];
+
+// Controller function to handle the '/cart' route
+exports.getCart = (req, res) => {
+    // Get cart items with product details
+    const cartItems = cart.map(cartItem => {
+        const product = productsData.find(p => p.productId === cartItem.productId);
+        return {
+            ...product,
+            quantity: cartItem.quantity
+        };
+    }).filter(item => item.productId); // Filter out items where product wasn't found
+
+    res.render("cart-page", { cartItems }); // renders views/cart-page.ejs
+};
+
+// API routes for cart operations /api/cart/update
+exports.cartUpdate = (req, res) => {
+    const { productId, quantity } = req.body;
+    const cartItemIndex = cart.findIndex(item => item.productId === productId);
+
+    if (cartItemIndex !== -1) {
+        if (quantity > 0) {
+            cart[cartItemIndex].quantity = quantity;
+        } else {
+            cart.splice(cartItemIndex, 1);
+        }
+    }
+
+    res.json({ success: true });
+};
+
+// API route to remove a single item from cart /api/cart/item/:productId
+exports.deleteCartItem = (req, res) => {
+    const { productId } = req.params;
+    cart = cart.filter(item => item.productId !== productId);
+    res.json({ success: true });
+};
+
+// API route to remove selected items from cart /api/cart/selected
+exports.deleteSelectedCartItems = (req, res) => {
+    const { productIds } = req.body;
+    cart = cart.filter(item => !productIds.includes(item.productId));
+    res.json({ success: true });
+};
+
+// Controller function to handle the '/purchase' route 
+exports.getPurhase = (req, res) => {
+    res.render("purchase-page");
 };
