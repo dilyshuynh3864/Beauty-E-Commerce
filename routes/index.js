@@ -8,7 +8,7 @@ const {
 } = require("../controllers/index");
 
 // Main routes
-router.get('/', getHome)
+// router.get('/', getHome)
 router.get('/cart', getCart)
 router.get('/forum', getForum)
 router.get('/discussion-page/:postId', postID)
@@ -19,7 +19,7 @@ router.get('/api/post/:postId/votes', exclusiveVote)
 router.get('/api/check-username', checkUsernameAvailability); 
 
 // Authentication routes
-router.get('/login', login);
+// router.get('/login', login);
 router.post('/login', authenticateLogin);
 router.get('/create-account', createAccount);
 router.post('/create-account', processRegistration);
@@ -36,5 +36,15 @@ router.post('/forgot-password', processForgotPassword);
 router.get('/reset-password', resetPassword);
 router.post('/reset-password', processResetPassword);
 
+
+// Register page
+router.get('/register', (req, res) => {
+    res.render('register');
+});
+
+// Home page
+router.get('/', (req, res) => {
+    res.render('index');
+});
 
 module.exports = router;

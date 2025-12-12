@@ -1,0 +1,48 @@
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/sitemap.css" />
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Sitemap', url: null }
+  ]
+}) %>
+
+<main class="sitemap-container">
+  <h1 class="sitemap-title">Sitemap</h1>
+
+  <div class="sitemap-content">
+    <div class="sitemap-row">
+      <div class="sitemap-section">
+        <h2 class="section-title">Our Information</h2>
+        <ul class="section-links">
+          <li><a href="blog-profiles.html">Blog Profile</a></li>
+          <li><a href="blog-content.html">Blog Content</a></li>
+        </ul>
+      </div>
+
+      <!-- General Section -->
+      <div class="sitemap-section">
+        <h2 class="section-title">General</h2>
+        <ul class="section-links">
+          <li><a href="home-page.html">Home</a></li>
+          <li><a href="discussion-forum-page.html">Discussion Forum</a></li>
+          <li><a href="#about-section">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sitemap-row">
+      <!-- Purchase Information Section -->
+      <div class="sitemap-section">
+        <h2 class="section-title">Purchase Information</h2>
+        <ul class="section-links">
+          <li><a href="cart-page.html">Cart Page</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include ('partials/footer') %>

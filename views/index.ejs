@@ -1,0 +1,138 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/home-page.css" />
+
+<main class="home-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h2>Nature's Touch, Your Beauty</h2>
+      <p>
+        Discover our exquisite collection of natural skincare, bodycare, and
+        hair and great make-up products crafted with love.
+      </p>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <h2 class="section-title">Explore Our Collections</h2>
+    <div class="category-grid">
+      <a href="/product?category=makeup" class="category-card">
+        <h3>💄 Make-Up</h3>
+        <p>Indulge in luxurious self-care.</p>
+      </a>
+      <a href="/product?category=skincare" class="category-card">
+        <h3>🧴 Skin-care</h3>
+        <p>Enhance your natural glow.</p>
+      </a>
+      <a href="/product?category=bodycare" class="category-card">
+        <h3>🛁 Body care</h3>
+        <p>Nourish and revitalize your skin.</p>
+      </a>
+      <a href="/product?category=haircare" class="category-card">
+        <h3>💇‍♀️ Hair care</h3>
+        <p>Healthy, vibrant hair for all.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Filter -->
+  <%- include('partials/filter-dropdown', {
+      filterConfig: {
+        categories: [
+          {
+            title: 'Collections',
+            name: 'collection',
+            type: 'radio',
+            options: [
+              { text: 'Best Sellers', value: 'bestsellers' },
+              { text: 'New Arrivals', value: 'new' },
+              { text: 'Limited Edition', value: 'limited' }
+            ]
+          },
+          {
+            title: 'Sort by Price',
+            name: 'priceSort',
+            type: 'radio',
+            options: [
+              { text: 'Low to High', value: 'price_asc' },
+              { text: 'High to Low', value: 'price_desc' }
+            ]
+          }
+        ]
+      }
+    }) %>
+
+  <section class="featured-products-section">
+    <h2 class="section-title">Beauté d'Amies's Recommendation</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="/images/bee soap.png" alt="Bee Wax Soap" class="product-image" />
+        <h3>Bee Wax Soap</h3>
+        <div class="product-rating">★★★★★</div>
+        <span class="product-price">$40</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="/images/perfume.jpg" alt="Perfume" class="product-image" />
+        <h3>Perfume</h3>
+        <div class="product-rating">★★★★☆</div>
+        <span class="product-price">$40</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="./images/moisturizer.jpg" alt="Deep Hydration Cream" class="product-image" />
+        <h3>Hydration Cream</h3>
+        <div class="product-rating">★★★★★</div>
+        <span class="product-price">$55</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="/images/body butter.jpg" alt="Clay Detox Mask" class="product-image" />
+        <h3>Detox Mask</h3>
+        <div class="product-rating">★★★★☆</div>
+        <span class="product-price">$35</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="/images/set.jpg" alt="Bee Wax Soap" class="product-image" />
+        <h3>Bee Wax Soap</h3>
+        <div class="product-rating">★★★★★</div>
+        <span class="product-price">$40</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="/images/set.png" alt="Perfume" class="product-image" />
+        <h3>Perfume</h3>
+        <div class="product-rating">★★★★☆</div>
+        <span class="product-price">$40</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="/images/face wash.jpg" alt="Face Wash" class="product-image" />
+        <h3>Face Wash</h3>
+        <div class="product-rating">★★★★★</div>
+        <span class="product-price">$55</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="/images/body butter.jpg" alt="Clay Detox Mask" class="product-image" />
+        <h3>Detox Mask</h3>
+        <div class="product-rating">★★★★☆</div>
+        <span class="product-price">$35</span>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+
+<!-- Filter -->
+<script src="/js/filter.js"></script>
+
+<script src="/js/local-storage.js"></script>
+
+
+<%- include('partials/footer') %>
