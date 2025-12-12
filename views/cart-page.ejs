@@ -1,102 +1,96 @@
-
-<%- include ('partials/head') %> 
+<%- include ('partials/head') %>
 <%- include ('partials/nav') %>
 
 <link rel="stylesheet" href="/css/cart-page.css" />
 
 <div class="container">
-        <div class="cart-items">
-            <div class="filter-section">
-                <div class="filter-buttons">
-                    <button class="select-all-btn" id="selectAllBtn">Select All</button>
-                    <button class="delete-all-btn" id="deleteAllBtn">Delete All</button>
-                </div>
-                
-            <div class="filter-options" id="filterOptions"></div>
-            </div>
+  <div class="cart-items">
+    <div class="filter-section">
+      <div class="filter-buttons">
+        <button class="select-all-btn" id="selectAllBtn">Select All</button>
+        <button class="delete-all-btn" id="deleteAllBtn">Delete All</button>
+      </div>
 
-            <!-- Cart Container -->
-            <div class="cart-container">
-                <!-- Cart Item 1 -->
-                <div class="cart-item">
-                    <div class="cart-item-top">
-                        <input type="checkbox" class="checkbox" checked>
-                        <img src="/images/bee soap.png" alt="Bee Wax Soap" class="item-image">
-                    </div>
-                    <div class="item-details">
-                        <div class="item-info">
-                            <label>Product's Name</label>
-                            <div class="item-name">Bee Wax Soap</div>
-                        </div>
-                        <div class="item-controls">
-                            <div class="item-quantity">
-                                <label>Quantity</label>
-                                <input type="number" class="quantity-input" value="1" min="1">
-                            </div>
-                            <div class="item-price">
-                                <label>Price</label>
-                                <div class="item-price-value">$40</div>
-                            </div>
-                            <span class="delete-label"></span>
-                            <button class="delete-btn">🗑</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cart Item 2 -->
-                <div class="cart-item">
-                    <div class="cart-item-top">
-                        <input type="checkbox" class="checkbox" checked>
-                        <img src="/images/set.png" alt="Holiday's gift set" class="item-image">
-                    </div>
-                    <div class="item-details">
-                        <div class="item-info">
-                            <label>Product's Name</label>
-                            <div class="item-name">Holiday's Gift Set</div>
-                        </div>
-                        <div class="item-controls">
-                            <div class="item-quantity">
-                                <label>Quantity</label>
-                                <input type="number" class="quantity-input" value="10" min="1">
-                            </div>
-                            <div class="item-price">
-                                <label>Price</label>
-                                <div class="item-price-value">$2000</div>
-                            </div>
-                        </div>
-                    </div>
-                <% }); %>
-            <% } else { %>
-                <div class="empty-cart">
-                    <p>Your cart is empty</p>
-                </div>
-            <% } %>
-        </div>
+      <div class="filter-options" id="filterOptions"></div>
     </div>
 
-    <!-- Receipt -->
-    <div class="receipt">
-        <div class="receipt-header">Receipt</div>
-        <button class="close-btn">✕</button>
+    <!-- Cart Container -->
+    <div class="cart-container" id="cartContainer">
+      <% if (cartItems && cartItems.length > 0) { %>
+      <% cartItems.forEach((item, index) => { %>
+      <div class="cart-item" data-product-id="<%= item.productId %>">
+        <div class="cart-item-top">
+          <input type="checkbox" class="checkbox" checked>
+          <img src="<%= item.imageUrls && item.imageUrls[0] ? item.imageUrls[0] : '/images/placeholder.png' %>" alt="<%= item.name %>" class="receipt-item-image">
+        </div>
+        <div class="item-details">
+          <div class="item-info">
+            <label>Product's Name</label>
+            <div class="item-name"><%= item.name %></div>
+          </div>
+          <div class="item-controls">
+            <div class="item-quantity">
+              <label>Quantity</label>
+              <input type="number" class="quantity-input" value="<%= item.quantity %>" min="1" data-product-id="<%= item.productId %>">
+            </div>
+            <div class="item-price">
+              <label>Price</label>
+              <div class="item-price-value">$<%= item.price.toFixed(2) %></div>
+            </div>
+            <span class="delete-label"></span>
+            <button class="delete-btn" data-product-id="<%= item.productId %>">🗑</button>
+          </div>
+        </div>
+      </div>
+      <% }); %>
+      <% } else { %>
+      <div class="empty-cart">
+        <p>Your cart is empty</p>
+      </div>
+      <% } %>
+    </div>
+  </div>
 
-            <table class="receipt-table">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <img src="/images/bee soap.png"
-                                alt="Soap" class="receipt-item-image">
-                            <p class="receipt-product-name">Bee Wax Soap</p>
-                        </td>
-                        <td>1</td>
-                        <td>$40</td>
-                    </tr>
+  <!-- Receipt -->
+  <div class="receipt">
+    <div class="receipt-header">Receipt</div>
+    <button class="close-btn">✕</button>
+
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody id="receiptTableBody">
+        <% if (cartItems && cartItems.length > 0) { %>
+        <% cartItems.forEach((item, index) => { %>
+        <tr data-product-id="<%= item.productId %>">
+          <td>
+            <img src="<%= item.imageUrls && item.imageUrls[0] ? item.imageUrls[0] : '/images/placeholder.png' %>" alt="<%= item.name %>" class="receipt-item-image">
+            <p class="receipt-product-name"><%= item.name %></p>
+          </td>
+          <td class="receipt-quantity"><%= item.quantity %></td>
+          <td class="receipt-price">$<%= (item.price * item.quantity).toFixed(2) %></td>
+        </tr>
+        <% }); %>
+        <% } %>
+        <tr class="receipt-total-row">
+          <td>Total</td>
+          <td id="totalQuantity">
+            <%= cartItems && cartItems.length > 0 ? cartItems.reduce((sum, item) => sum + item.quantity, 0) : 0 %>
+          </td>
+          <td id="totalPrice">
+            $<%= cartItems && cartItems.length > 0 ? cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2) : '0.00' %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="confirm-btn">Confirm</button>
+  </div>
+</div>
 
                     <tr>
                         <td>
@@ -124,18 +118,14 @@
 <!-- Cart functionality -->
 <script src="/js/cart.js"></script>
 
-=======
 <!-- Header functions -->
 <script src="/js/header.js"></script>
 
->>>>>>> 150a1d3 (Add cart page layout and functionality)
 =======
 <!-- Header functions -->
 <script src="/js/header.js"></script>
 
 >>>>>>> 150a1d3 (Add cart page layout and functionality)
 <%- include('partials/footer') %>
-
-
 
           
