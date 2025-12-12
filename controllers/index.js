@@ -1,4 +1,4 @@
-const path = require('path');
+const path = require("path");
 const fs = require("fs");
 const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
@@ -8,1079 +8,1177 @@ let postsData = [];
 let usersData = [];
 
 try {
-    // Load posts data
-    const postsPath = './data/posts.json';
-    postsData = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
-    console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
+  // Load posts data
+  const postsPath = "./data/posts.json";
+  postsData = JSON.parse(fs.readFileSync(postsPath, "utf8"));
+  console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
 } catch (error) {
-    console.error('❌ Error loading posts.json:', error);
-    postsData = [];
+  console.error("❌ Error loading posts.json:", error);
+  postsData = [];
 }
 
 // Load users data
 try {
-    const usersPath = './data/users.json';
-    if (fs.existsSync(usersPath)) {
-        usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
-        console.log(`✅ Loaded ${usersData.length} users from users.json`);
-    } else {
-        console.log('📝 No users.json found, creating empty users array');
-        usersData = [];
-    }
-} catch (error) {
-    console.error('❌ Error loading users.json:', error);
+  const usersPath = "./data/users.json";
+  if (fs.existsSync(usersPath)) {
+    usersData = JSON.parse(fs.readFileSync(usersPath, "utf8"));
+    console.log(`✅ Loaded ${usersData.length} users from users.json`);
+  } else {
+    console.log("📝 No users.json found, creating empty users array");
     usersData = [];
+  }
+} catch (error) {
+  console.error("❌ Error loading users.json:", error);
+  usersData = [];
 }
 
 // Helper function to save users data
 function saveUsersData() {
-    try {
-        const usersPath = './data/users.json';
-        fs.writeFileSync(usersPath, JSON.stringify(usersData, null, 2));
-        console.log('✅ Users data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving users data:', error);
-    }
+  try {
+    const usersPath = "./data/users.json";
+    fs.writeFileSync(usersPath, JSON.stringify(usersData, null, 2));
+    console.log("✅ Users data saved successfully");
+  } catch (error) {
+    console.error("❌ Error saving users data:", error);
+  }
 }
 
 // Validation middleware for login
 const loginValidation = [
-    body('email')
-        .trim()
-        .notEmpty()
-        .withMessage('Email or username is required')
-        .isLength({ min: 3 })
-        .withMessage('Must be at least 3 characters long'),
-    body('password')
-        .notEmpty()
-        .withMessage('Password is required')
-        .isLength({ min: 6 })
-        .withMessage('Password must be at least 6 characters long')
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email or username is required")
+    .isLength({ min: 3 })
+    .withMessage("Must be at least 3 characters long"),
+  body("password")
+    .notEmpty()
+    .withMessage("Password is required")
+    .isLength({ min: 6 })
+    .withMessage("Password must be at least 6 characters long"),
 ];
 
 // Validation middleware for registration
 const registrationValidation = [
-    body('username')
-        .trim()
-        .isLength({ min: 3, max: 20 })
-        .withMessage('Username must be between 3-20 characters')
-        .matches(/^[a-zA-Z0-9_]+$/)
-        .withMessage('Username can only contain letters, numbers, and underscores')
-        .custom(async (username) => {
-            // Check against the loaded users data
-            const existingUser = usersData.find(u =>
-                u.username && u.username.toLowerCase() === username.toLowerCase()
-            );
-            if (existingUser) {
-                throw new Error(`Username "${username}" is already taken. Please choose a different username.`);
-            }
-            return true;
-        }),
-    body('email')
-        .isEmail()
-        .normalizeEmail()
-        .withMessage('Please provide a valid email address')
-        .custom(async (email) => {
-            // Check against the loaded users data
-            const existingUser = usersData.find(u =>
-                u.email && u.email.toLowerCase() === email.toLowerCase()
-            );
-            if (existingUser) {
-                throw new Error(`Email "${email}" is already registered. Please use a different email or try logging in.`);
-            }
-            return true;
-        }),
-    body('phone')
-        .matches(/^[0-9]{10,15}$/)
-        .withMessage('Phone number must be 10-15 digits'),
-    body('password')
-        .isLength({ min: 8 })
-        .withMessage('Password must be at least 8 characters long')
-        .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
-        .withMessage('Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'),
-    body('confirmPassword')
-        .custom((value, { req }) => {
-            if (value !== req.body.password) {
-                throw new Error('Passwords do not match');
-            }
-            return true;
-        }),
-    body('gender')
-        .isIn(['male', 'female'])
-        .withMessage('Please select a valid gender'),
-    body('day')
-        .isInt({ min: 1, max: 31 })
-        .withMessage('Please select a valid day'),
-    body('month')
-        .isInt({ min: 1, max: 12 })
-        .withMessage('Please select a valid month'),
-    body('year')
-        .isInt({ min: 1950, max: 2010 })
-        .withMessage('Please select a valid birth year')
+  body("username")
+    .trim()
+    .isLength({ min: 3, max: 20 })
+    .withMessage("Username must be between 3-20 characters")
+    .matches(/^[a-zA-Z0-9_]+$/)
+    .withMessage("Username can only contain letters, numbers, and underscores")
+    .custom(async (username) => {
+      // Check against the loaded users data
+      const existingUser = usersData.find(
+        (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
+      );
+      if (existingUser) {
+        throw new Error(
+          `Username "${username}" is already taken. Please choose a different username.`
+        );
+      }
+      return true;
+    }),
+  body("email")
+    .isEmail()
+    .normalizeEmail()
+    .withMessage("Please provide a valid email address")
+    .custom(async (email) => {
+      // Check against the loaded users data
+      const existingUser = usersData.find(
+        (u) => u.email && u.email.toLowerCase() === email.toLowerCase()
+      );
+      if (existingUser) {
+        throw new Error(
+          `Email "${email}" is already registered. Please use a different email or try logging in.`
+        );
+      }
+      return true;
+    }),
+  body("phone")
+    .matches(/^[0-9]{10,15}$/)
+    .withMessage("Phone number must be 10-15 digits"),
+  body("password")
+    .isLength({ min: 8 })
+    .withMessage("Password must be at least 8 characters long")
+    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+    .withMessage(
+      "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
+    ),
+  body("confirmPassword").custom((value, { req }) => {
+    if (value !== req.body.password) {
+      throw new Error("Passwords do not match");
+    }
+    return true;
+  }),
+  body("gender")
+    .isIn(["male", "female"])
+    .withMessage("Please select a valid gender"),
+  body("day")
+    .isInt({ min: 1, max: 31 })
+    .withMessage("Please select a valid day"),
+  body("month")
+    .isInt({ min: 1, max: 12 })
+    .withMessage("Please select a valid month"),
+  body("year")
+    .isInt({ min: 1950, max: 2010 })
+    .withMessage("Please select a valid birth year"),
 ];
 
 // Add this new function for real-time username checking
 exports.checkUsernameAvailability = (req, res) => {
-    try {
-        const { username } = req.query;
+  try {
+    const { username } = req.query;
 
-        if (!username) {
-            return res.json({ available: false, message: 'Username is required' });
-        }
-
-        if (username.length < 3 || username.length > 20) {
-            return res.json({
-                available: false,
-                message: 'Username must be between 3-20 characters'
-            });
-        }
-
-        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
-            return res.json({
-                available: false,
-                message: 'Username can only contain letters, numbers, and underscores'
-            });
-        }
-
-        // Check if username exists in the users data
-        const existingUser = usersData.find(u =>
-            u.username && u.username.toLowerCase() === username.toLowerCase()
-        );
-
-        if (existingUser) {
-            return res.json({
-                available: false,
-                message: `Username "${username}" is already taken. Please choose a different username.`
-            });
-        }
-
-        res.json({
-            available: true,
-            message: `Username "${username}" is available!`
-        });
-
-    } catch (error) {
-        console.error('Username check error:', error);
-        res.status(500).json({ error: 'Server error checking username availability' });
+    if (!username) {
+      return res.json({ available: false, message: "Username is required" });
     }
+
+    if (username.length < 3 || username.length > 20) {
+      return res.json({
+        available: false,
+        message: "Username must be between 3-20 characters",
+      });
+    }
+
+    if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+      return res.json({
+        available: false,
+        message: "Username can only contain letters, numbers, and underscores",
+      });
+    }
+
+    // Check if username exists in the users data
+    const existingUser = usersData.find(
+      (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
+    );
+
+    if (existingUser) {
+      return res.json({
+        available: false,
+        message: `Username "${username}" is already taken. Please choose a different username.`,
+      });
+    }
+
+    res.json({
+      available: true,
+      message: `Username "${username}" is available!`,
+    });
+  } catch (error) {
+    console.error("Username check error:", error);
+    res
+      .status(500)
+      .json({ error: "Server error checking username availability" });
+  }
 };
 
 // Controller function to handle POST '/login' route with authentication
 exports.authenticateLogin = async (req, res) => {
-    try {
-        // Validate form inputs
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            const errorMessages = errors.array().map(err => err.msg);
-            return res.render('login-page', {
-                error: errorMessages.join(', '),
-                success: null,
-                email: req.body.email || ''
-            });
-        }
-
-        const { email, password, rememberMe } = req.body;
-
-        // Find user by email or username
-        const user = usersData.find(u =>
-            u.email.toLowerCase() === email.toLowerCase() ||
-            u.username.toLowerCase() === email.toLowerCase()
-        );
-
-        if (!user) {
-            return res.render('login-page', {
-                error: 'Invalid email/username or password',
-                success: null,
-                email: email
-            });
-        }
-
-        // Check if user account is active
-        if (!user.isActive) {
-            return res.render('login-page', {
-                error: 'Your account has been deactivated. Please contact support.',
-                success: null,
-                email: email
-            });
-        }
-
-        // Verify password
-        const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) {
-            console.log(`❌ Failed login attempt for: ${email}`);
-            return res.render('login-page', {
-                error: 'Invalid email/username or password',
-                success: null,
-                email: email
-            });
-        }
-
-        // Update last login time
-        user.lastLogin = new Date().toISOString();
-        saveUsersData();
-
-        // Create session with extended expiry if "Remember Me" is checked
-        const sessionData = {
-            id: user.id,
-            username: user.username,
-            email: user.email,
-            fullname: user.fullname,
-            avatar: user.avatar || '/images/user-icon.png',
-            loginTime: new Date().toISOString(),
-            rememberMe: rememberMe === 'on' // Checkbox sends 'on' when checked
-        };
-
-        req.session.user = sessionData;
-
-        // Extend session expiry if "Remember Me" is checked
-        if (rememberMe === 'on') {
-            req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 30; // 30 days
-            console.log(`✅ Remember Me enabled for ${user.username} - Session extended to 30 days`);
-        } else {
-            req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days (default)
-        }
-
-        console.log(`✅ Successful login: ${user.username} (${user.email})`);
-
-        // Redirect to intended page or account page
-        const redirectTo = req.session.redirectTo || '/account';
-        delete req.session.redirectTo;
-
-        res.redirect(redirectTo);
-
-    } catch (error) {
-        console.error('❌ Login authentication error:', error);
-        res.render('login-page', {
-            error: 'An error occurred during login. Please try again.',
-            success: null,
-            email: req.body.email || ''
-        });
+  try {
+    // Validate form inputs
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const errorMessages = errors.array().map((err) => err.msg);
+      return res.render("login-page", {
+        error: errorMessages.join(", "),
+        success: null,
+        email: req.body.email || "",
+      });
     }
+
+    const { email, password, rememberMe } = req.body;
+
+    // Find user by email or username
+    const user = usersData.find(
+      (u) =>
+        u.email.toLowerCase() === email.toLowerCase() ||
+        u.username.toLowerCase() === email.toLowerCase()
+    );
+
+    if (!user) {
+      return res.render("login-page", {
+        error: "Invalid email/username or password",
+        success: null,
+        email: email,
+      });
+    }
+
+    // Check if user account is active
+    if (!user.isActive) {
+      return res.render("login-page", {
+        error: "Your account has been deactivated. Please contact support.",
+        success: null,
+        email: email,
+      });
+    }
+
+    // Verify password
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      console.log(`❌ Failed login attempt for: ${email}`);
+      return res.render("login-page", {
+        error: "Invalid email/username or password",
+        success: null,
+        email: email,
+      });
+    }
+
+    // Update last login time
+    user.lastLogin = new Date().toISOString();
+    saveUsersData();
+
+    // Create session with extended expiry if "Remember Me" is checked
+    const sessionData = {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      fullname: user.fullname,
+      avatar: user.avatar || "/images/user-icon.png",
+      loginTime: new Date().toISOString(),
+      rememberMe: rememberMe === "on", // Checkbox sends 'on' when checked
+    };
+
+    req.session.user = sessionData;
+
+    // Extend session expiry if "Remember Me" is checked
+    if (rememberMe === "on") {
+      req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 30; // 30 days
+      console.log(
+        `✅ Remember Me enabled for ${user.username} - Session extended to 30 days`
+      );
+    } else {
+      req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days (default)
+    }
+
+    console.log(`✅ Successful login: ${user.username} (${user.email})`);
+
+    // Redirect to intended page or account page
+    const redirectTo = req.session.redirectTo || "/account";
+    delete req.session.redirectTo;
+
+    res.redirect(redirectTo);
+  } catch (error) {
+    console.error("❌ Login authentication error:", error);
+    res.render("login-page", {
+      error: "An error occurred during login. Please try again.",
+      success: null,
+      email: req.body.email || "",
+    });
+  }
 };
 
-// Controller function to handle GET '/login' route 
+// Controller function to handle GET '/login' route
 exports.login = (req, res) => {
-    // If user is already logged in, redirect to account page
-    if (req.session && req.session.user) {
-        return res.redirect('/account');
-    }
+  // If user is already logged in, redirect to account page
+  if (req.session && req.session.user) {
+    return res.redirect("/account");
+  }
 
-    res.render("login-page", {
-        error: null,
-        success: null
-    });
+  res.render("login-page", {
+    error: null,
+    success: null,
+  });
 };
 
 // Add the missing requireAuth middleware export
 exports.requireAuth = (req, res, next) => {
-    if (req.session && req.session.user) {
-        // Refresh session
-        req.session.touch();
-        next();
-    } else {
-        req.session.redirectTo = req.originalUrl;
-        res.redirect('/login');
-    }
+  if (req.session && req.session.user) {
+    // Refresh session
+    req.session.touch();
+    next();
+  } else {
+    req.session.redirectTo = req.originalUrl;
+    res.redirect("/login");
+  }
 };
 
 // Controller function to handle logout
 exports.logout = (req, res) => {
-    const username = req.session.user ? req.session.user.username : 'Unknown';
+  const username = req.session.user ? req.session.user.username : "Unknown";
 
-    req.session.destroy((err) => {
-        if (err) {
-            console.error('❌ Logout error:', err);
-            return res.redirect('/account');
-        }
+  req.session.destroy((err) => {
+    if (err) {
+      console.error("❌ Logout error:", err);
+      return res.redirect("/account");
+    }
 
-        console.log(`👋 User logged out: ${username}`);
-        res.redirect('/login');
-    });
+    console.log(`👋 User logged out: ${username}`);
+    res.redirect("/login");
+  });
 };
 
 // Controller function to handle GET '/forgot-password' route
 exports.forgotPassword = (req, res) => {
-    res.render("forgot-password", {
-        error: null,
-        success: null
-    });
+  res.render("forgot-password", {
+    error: null,
+    success: null,
+  });
 };
 
 // Controller function to handle POST '/forgot-password' route
 exports.processForgotPassword = async (req, res) => {
-    try {
-        const { email } = req.body;
+  try {
+    const { email } = req.body;
 
-        if (!email) {
-            return res.render('forgot-password', {
-                error: 'Email address is required',
-                success: null,
-                email: email
-            });
-        }
-
-        // Find user by email
-        const user = usersData.find(u =>
-            u.email.toLowerCase() === email.toLowerCase()
-        );
-
-        if (!user) {
-            // For security, don't reveal if email exists or not
-            return res.render('forgot-password', {
-                success: 'If an account with that email exists, we\'ve sent you a password reset link.',
-                error: null,
-                email: ''
-            });
-        }
-
-        // Generate reset token (in a real app, you'd use crypto.randomBytes and store in database)
-        const resetToken = Date.now().toString() + Math.random().toString(36).substring(2);
-        const resetExpiry = Date.now() + (1000 * 60 * 60); // 1 hour from now
-
-        // Store reset token (in a real app, this would be in database)
-        user.resetToken = resetToken;
-        user.resetExpiry = resetExpiry;
-        saveUsersData();
-
-        // In a real application, you would send an email here
-        // For this demo, we'll log the reset link
-        const resetLink = `http://localhost:3001/reset-password?token=${resetToken}`;
-        console.log(`🔗 Password reset link for ${user.email}: ${resetLink}`);
-
-        // Simulate email sending delay
-        setTimeout(() => {
-            console.log(`📧 Password reset email sent to: ${user.email}`);
-        }, 1000);
-
-        res.render('forgot-password', {
-            success: 'If an account with that email exists, we\'ve sent you a password reset link. Please check your email.',
-            error: null,
-            email: ''
-        });
-
-    } catch (error) {
-        console.error('❌ Forgot password error:', error);
-        res.render('forgot-password', {
-            error: 'An error occurred. Please try again.',
-            success: null,
-            email: req.body.email || ''
-        });
+    if (!email) {
+      return res.render("forgot-password", {
+        error: "Email address is required",
+        success: null,
+        email: email,
+      });
     }
+
+    // Find user by email
+    const user = usersData.find(
+      (u) => u.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (!user) {
+      // For security, don't reveal if email exists or not
+      return res.render("forgot-password", {
+        success:
+          "If an account with that email exists, we've sent you a password reset link.",
+        error: null,
+        email: "",
+      });
+    }
+
+    // Generate reset token (in a real app, you'd use crypto.randomBytes and store in database)
+    const resetToken =
+      Date.now().toString() + Math.random().toString(36).substring(2);
+    const resetExpiry = Date.now() + 1000 * 60 * 60; // 1 hour from now
+
+    // Store reset token (in a real app, this would be in database)
+    user.resetToken = resetToken;
+    user.resetExpiry = resetExpiry;
+    saveUsersData();
+
+    // In a real application, you would send an email here
+    // For this demo, we'll log the reset link
+    const resetLink = `http://localhost:3001/reset-password?token=${resetToken}`;
+    console.log(`🔗 Password reset link for ${user.email}: ${resetLink}`);
+
+    // Simulate email sending delay
+    setTimeout(() => {
+      console.log(`📧 Password reset email sent to: ${user.email}`);
+    }, 1000);
+
+    res.render("forgot-password", {
+      success:
+        "If an account with that email exists, we've sent you a password reset link. Please check your email.",
+      error: null,
+      email: "",
+    });
+  } catch (error) {
+    console.error("❌ Forgot password error:", error);
+    res.render("forgot-password", {
+      error: "An error occurred. Please try again.",
+      success: null,
+      email: req.body.email || "",
+    });
+  }
 };
 
 // Controller function to handle GET '/reset-password' route
 exports.resetPassword = (req, res) => {
-    const { token } = req.query;
+  const { token } = req.query;
 
-    if (!token) {
-        return res.render('reset-password', {
-            error: 'Invalid or missing reset token',
-            success: null,
-            token: null
-        });
-    }
-
-    // Find user with this reset token
-    const user = usersData.find(u =>
-        u.resetToken === token && u.resetExpiry > Date.now()
-    );
-
-    if (!user) {
-        return res.render('reset-password', {
-            error: 'Invalid or expired reset token. Please request a new password reset.',
-            success: null,
-            token: null
-        });
-    }
-
-    res.render('reset-password', {
-        error: null,
-        success: null,
-        token: token,
-        email: user.email
+  if (!token) {
+    return res.render("reset-password", {
+      error: "Invalid or missing reset token",
+      success: null,
+      token: null,
     });
+  }
+
+  // Find user with this reset token
+  const user = usersData.find(
+    (u) => u.resetToken === token && u.resetExpiry > Date.now()
+  );
+
+  if (!user) {
+    return res.render("reset-password", {
+      error:
+        "Invalid or expired reset token. Please request a new password reset.",
+      success: null,
+      token: null,
+    });
+  }
+
+  res.render("reset-password", {
+    error: null,
+    success: null,
+    token: token,
+    email: user.email,
+  });
 };
 
 // Controller function to handle POST '/reset-password' route
 exports.processResetPassword = async (req, res) => {
-    try {
-        const { token, password, confirmPassword } = req.body;
+  try {
+    const { token, password, confirmPassword } = req.body;
 
-        if (!token) {
-            return res.render('reset-password', {
-                error: 'Invalid reset token',
-                success: null,
-                token: null
-            });
-        }
-
-        if (!password || !confirmPassword) {
-            return res.render('reset-password', {
-                error: 'Both password fields are required',
-                success: null,
-                token: token
-            });
-        }
-
-        if (password !== confirmPassword) {
-            return res.render('reset-password', {
-                error: 'Passwords do not match',
-                success: null,
-                token: token
-            });
-        }
-
-        if (password.length < 8) {
-            return res.render('reset-password', {
-                error: 'Password must be at least 8 characters long',
-                success: null,
-                token: token
-            });
-        }
-
-        // Find user with this reset token
-        const user = usersData.find(u =>
-            u.resetToken === token && u.resetExpiry > Date.now()
-        );
-
-        if (!user) {
-            return res.render('reset-password', {
-                error: 'Invalid or expired reset token. Please request a new password reset.',
-                success: null,
-                token: null
-            });
-        }
-
-        // Hash new password
-        const saltRounds = 12;
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-
-        // Update user password and remove reset token
-        user.password = hashedPassword;
-        user.resetToken = null;
-        user.resetExpiry = null;
-        user.lastPasswordChange = new Date().toISOString();
-        saveUsersData();
-
-        console.log(`✅ Password reset successful for: ${user.email}`);
-
-        // Redirect to login with success message
-        res.render('login-page', {
-            success: 'Your password has been successfully reset! Please log in with your new password.',
-            error: null,
-            email: user.email
-        });
-
-    } catch (error) {
-        console.error('❌ Reset password error:', error);
-        res.render('reset-password', {
-            error: 'An error occurred while resetting your password. Please try again.',
-            success: null,
-            token: req.body.token || null
-        });
+    if (!token) {
+      return res.render("reset-password", {
+        error: "Invalid reset token",
+        success: null,
+        token: null,
+      });
     }
+
+    if (!password || !confirmPassword) {
+      return res.render("reset-password", {
+        error: "Both password fields are required",
+        success: null,
+        token: token,
+      });
+    }
+
+    if (password !== confirmPassword) {
+      return res.render("reset-password", {
+        error: "Passwords do not match",
+        success: null,
+        token: token,
+      });
+    }
+
+    if (password.length < 8) {
+      return res.render("reset-password", {
+        error: "Password must be at least 8 characters long",
+        success: null,
+        token: token,
+      });
+    }
+
+    // Find user with this reset token
+    const user = usersData.find(
+      (u) => u.resetToken === token && u.resetExpiry > Date.now()
+    );
+
+    if (!user) {
+      return res.render("reset-password", {
+        error:
+          "Invalid or expired reset token. Please request a new password reset.",
+        success: null,
+        token: null,
+      });
+    }
+
+    // Hash new password
+    const saltRounds = 12;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+    // Update user password and remove reset token
+    user.password = hashedPassword;
+    user.resetToken = null;
+    user.resetExpiry = null;
+    user.lastPasswordChange = new Date().toISOString();
+    saveUsersData();
+
+    console.log(`✅ Password reset successful for: ${user.email}`);
+
+    // Redirect to login with success message
+    res.render("login-page", {
+      success:
+        "Your password has been successfully reset! Please log in with your new password.",
+      error: null,
+      email: user.email,
+    });
+  } catch (error) {
+    console.error("❌ Reset password error:", error);
+    res.render("reset-password", {
+      error:
+        "An error occurred while resetting your password. Please try again.",
+      success: null,
+      token: req.body.token || null,
+    });
+  }
 };
 
-// Controller function to handle GET '/create-account' route 
+// Controller function to handle GET '/create-account' route
 exports.createAccount = (req, res) => {
-    // If user is already logged in, redirect to account page
-    if (req.session && req.session.user) {
-        return res.redirect('/account');
-    }
+  // If user is already logged in, redirect to account page
+  if (req.session && req.session.user) {
+    return res.redirect("/account");
+  }
 
-    res.render("create-account", {
-        error: null,
-        success: null
-    });
+  res.render("create-account", {
+    error: null,
+    success: null,
+  });
 };
 
 // Controller function to handle POST '/create-account' route with registration
 exports.processRegistration = async (req, res) => {
-    try {
-        // Validate form inputs
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            const errorMessages = errors.array().map(err => err.msg);
-            return res.render('create-account', {
-                error: errorMessages.join(', '),
-                success: null,
-                formData: req.body // Keep form data to repopulate
-            });
-        }
-
-        const { username, fullname, email, phone, password, gender, day, month, year } = req.body;
-
-        // Hash password
-        const saltRounds = 12;
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-
-        // Create user object
-        const newUser = {
-            id: Date.now().toString(),
-            username: username.trim(),
-            fullname: fullname.trim(),
-            email: email.toLowerCase().trim(),
-            phone: phone.trim(),
-            password: hashedPassword,
-            gender,
-            dateOfBirth: {
-                day: parseInt(day),
-                month: parseInt(month),
-                year: parseInt(year)
-            },
-            avatar: '/images/user-icon.png',
-            createdAt: new Date().toISOString(),
-            lastLogin: null,
-            isActive: true,
-            loginAttempts: 0,
-            accountVerified: true // Set to false if you implement email verification
-        };
-
-        // Add to users array and save
-        usersData.push(newUser);
-        saveUsersData();
-
-        console.log(`✅ New user registered: ${newUser.username} (${newUser.email})`);
-
-        // Render login page with success message
-        res.render('login-page', {
-            success: 'Account created successfully! Please log in with your credentials.',
-            error: null,
-            email: newUser.email
-        });
-
-    } catch (error) {
-        console.error('❌ Registration error:', error);
-        res.render('create-account', {
-            error: 'An error occurred during registration. Please try again.',
-            success: null,
-            formData: req.body
-        });
+  try {
+    // Validate form inputs
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const errorMessages = errors.array().map((err) => err.msg);
+      return res.render("create-account", {
+        error: errorMessages.join(", "),
+        success: null,
+        formData: req.body, // Keep form data to repopulate
+      });
     }
+
+    const {
+      username,
+      fullname,
+      email,
+      phone,
+      password,
+      gender,
+      day,
+      month,
+      year,
+    } = req.body;
+
+    // Hash password
+    const saltRounds = 12;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+    // Create user object
+    const newUser = {
+      id: Date.now().toString(),
+      username: username.trim(),
+      fullname: fullname.trim(),
+      email: email.toLowerCase().trim(),
+      phone: phone.trim(),
+      password: hashedPassword,
+      gender,
+      dateOfBirth: {
+        day: parseInt(day),
+        month: parseInt(month),
+        year: parseInt(year),
+      },
+      avatar: "/images/user-icon.png",
+      createdAt: new Date().toISOString(),
+      lastLogin: null,
+      isActive: true,
+      loginAttempts: 0,
+      accountVerified: true, // Set to false if you implement email verification
+    };
+
+    // Add to users array and save
+    usersData.push(newUser);
+    saveUsersData();
+
+    console.log(
+      `✅ New user registered: ${newUser.username} (${newUser.email})`
+    );
+
+    // Render login page with success message
+    res.render("login-page", {
+      success:
+        "Account created successfully! Please log in with your credentials.",
+      error: null,
+      email: newUser.email,
+    });
+  } catch (error) {
+    console.error("❌ Registration error:", error);
+    res.render("create-account", {
+      error: "An error occurred during registration. Please try again.",
+      success: null,
+      formData: req.body,
+    });
+  }
 };
 
-// Controller function to handle the '/account' route 
+// Controller function to handle the '/account' route
 exports.getAccount = (req, res) => {
-    // Check if user is authenticated
-    if (!req.session || !req.session.user) {
-        req.session.redirectTo = '/account';
-        return res.redirect('/login');
-    }
+  // Check if user is authenticated
+  if (!req.session || !req.session.user) {
+    req.session.redirectTo = "/account";
+    return res.redirect("/login");
+  }
 
-    // Find full user data
-    const user = usersData.find(u => u.id === req.session.user.id);
+  // Find full user data
+  const user = usersData.find((u) => u.id === req.session.user.id);
 
-    if (!user) {
-        // User not found in database, destroy session
-        req.session.destroy();
-        return res.redirect('/login');
-    }
+  if (!user) {
+    // User not found in database, destroy session
+    req.session.destroy();
+    return res.redirect("/login");
+  }
 
-    res.render("account-page", {
-        user: user,
-        sessionUser: req.session.user
-    });
+  res.render("account-page", {
+    user: user,
+    sessionUser: req.session.user,
+  });
 };
 
 // Helper function to check authentication (middleware)
 exports.requireAuth = (req, res, next) => {
-    if (req.session && req.session.user) {
-        // Refresh session
-        req.session.touch();
-        next();
-    } else {
-        req.session.redirectTo = req.originalUrl;
-        res.redirect('/login');
-    }
+  if (req.session && req.session.user) {
+    // Refresh session
+    req.session.touch();
+    next();
+  } else {
+    req.session.redirectTo = req.originalUrl;
+    res.redirect("/login");
+  }
 };
 
 // Function to get current user data
 exports.getCurrentUser = (req) => {
-    if (req.session && req.session.user) {
-        return usersData.find(u => u.id === req.session.user.id);
-    }
-    return null;
+  if (req.session && req.session.user) {
+    return usersData.find((u) => u.id === req.session.user.id);
+  }
+  return null;
 };
-
 
 // Category mapping based on beauty topics
 const categoryMapping = {
-    'foundation': { name: 'Makeup', slug: 'makeup', icon: '💄', color: '#dc3545' },
-    'exfoliate': { name: 'Skincare', slug: 'skincare', icon: '🧴', color: '#28a745' },
-    'lotion': { name: 'Body Care', slug: 'bodycare', icon: '🧴', color: '#17a2b8' },
-    'shampoo': { name: 'Hair Care', slug: 'haircare', icon: '💇‍♀️', color: '#007bff' },
-    'mascara': { name: 'Makeup', slug: 'makeup', icon: '💄', color: '#dc3545' },
-    'sunscreen': { name: 'Skincare', slug: 'skincare', icon: '🧴', color: '#28a745' },
-    'hair': { name: 'Hair Care', slug: 'haircare', icon: '💇‍♀️', color: '#007bff' },
-    'primer': { name: 'Makeup', slug: 'makeup', icon: '💄', color: '#dc3545' },
-    'scrub': { name: 'Body Care', slug: 'bodycare', icon: '🧴', color: '#17a2b8' },
-    'spray': { name: 'Makeup', slug: 'makeup', icon: '💄', color: '#dc3545' }
+  foundation: { name: "Makeup", slug: "makeup", icon: "💄", color: "#dc3545" },
+  exfoliate: {
+    name: "Skincare",
+    slug: "skincare",
+    icon: "🧴",
+    color: "#28a745",
+  },
+  lotion: { name: "Body Care", slug: "bodycare", icon: "🧴", color: "#17a2b8" },
+  shampoo: {
+    name: "Hair Care",
+    slug: "haircare",
+    icon: "💇‍♀️",
+    color: "#007bff",
+  },
+  mascara: { name: "Makeup", slug: "makeup", icon: "💄", color: "#dc3545" },
+  sunscreen: {
+    name: "Skincare",
+    slug: "skincare",
+    icon: "🧴",
+    color: "#28a745",
+  },
+  hair: { name: "Hair Care", slug: "haircare", icon: "💇‍♀️", color: "#007bff" },
+  primer: { name: "Makeup", slug: "makeup", icon: "💄", color: "#dc3545" },
+  scrub: { name: "Body Care", slug: "bodycare", icon: "🧴", color: "#17a2b8" },
+  spray: { name: "Makeup", slug: "makeup", icon: "💄", color: "#dc3545" },
 };
 
 // Helper function to determine category from title
 function getCategoryFromTitle(title) {
-    const lowerTitle = title.toLowerCase();
+  const lowerTitle = title.toLowerCase();
 
-    if (lowerTitle.includes('foundation') || lowerTitle.includes('mascara') || lowerTitle.includes('primer') || lowerTitle.includes('spray')) {
-        return categoryMapping['foundation'];
-    } else if (lowerTitle.includes('exfoliate') || lowerTitle.includes('sunscreen')) {
-        return categoryMapping['exfoliate'];
-    } else if (lowerTitle.includes('hair') || lowerTitle.includes('shampoo')) {
-        return categoryMapping['hair'];
-    } else if (lowerTitle.includes('lotion') || lowerTitle.includes('scrub') || lowerTitle.includes('body')) {
-        return categoryMapping['lotion'];
-    } else {
-        return { name: 'General', slug: 'general', icon: '💬', color: '#6c757d' };
-    }
+  if (
+    lowerTitle.includes("foundation") ||
+    lowerTitle.includes("mascara") ||
+    lowerTitle.includes("primer") ||
+    lowerTitle.includes("spray")
+  ) {
+    return categoryMapping["foundation"];
+  } else if (
+    lowerTitle.includes("exfoliate") ||
+    lowerTitle.includes("sunscreen")
+  ) {
+    return categoryMapping["exfoliate"];
+  } else if (lowerTitle.includes("hair") || lowerTitle.includes("shampoo")) {
+    return categoryMapping["hair"];
+  } else if (
+    lowerTitle.includes("lotion") ||
+    lowerTitle.includes("scrub") ||
+    lowerTitle.includes("body")
+  ) {
+    return categoryMapping["lotion"];
+  } else {
+    return { name: "General", slug: "general", icon: "💬", color: "#6c757d" };
+  }
 }
 
 // Helper function to calculate time ago
 function getTimeAgo(dateString) {
-    const now = new Date();
-    const postDate = new Date(dateString);
-    const diffInMilliseconds = now - postDate;
-    const diffInHours = Math.floor(diffInMilliseconds / (1000 * 60 * 60));
-    const diffInDays = Math.floor(diffInHours / 24);
+  const now = new Date();
+  const postDate = new Date(dateString);
+  const diffInMilliseconds = now - postDate;
+  const diffInHours = Math.floor(diffInMilliseconds / (1000 * 60 * 60));
+  const diffInDays = Math.floor(diffInHours / 24);
 
-    if (diffInDays > 0) {
-        return `${diffInDays} day${diffInDays > 1 ? 's' : ''} ago`;
-    } else if (diffInHours > 0) {
-        return `${diffInHours} hr${diffInHours > 1 ? 's' : ''} ago`;
-    } else {
-        return 'Just now';
-    }
+  if (diffInDays > 0) {
+    return `${diffInDays} day${diffInDays > 1 ? "s" : ""} ago`;
+  } else if (diffInHours > 0) {
+    return `${diffInHours} hr${diffInHours > 1 ? "s" : ""} ago`;
+  } else {
+    return "Just now";
+  }
 }
 
 // Helper function to generate display username from user_id
 function generateDisplayUsername(userId) {
-    const usernames = [
-        '@BeauteDAmies', '@ThenDzun', '@hmhminust', '@Ellyxinkgaihihi', '@SkincareLover',
-        '@MakeupQueen', '@HairCareGuru', '@NaturalBeauty', '@GlowingSkin', '@BeautyAddict',
-        '@SkincareJunkie', '@MakeupMaven', '@HairGoals', '@BeautyTips', '@GlowUp'
-    ];
-    // Use modulo to cycle through usernames based on user_id
-    return usernames[(userId - 101) % usernames.length] || '@BeautyLover';
+  const usernames = [
+    "@BeauteDAmies",
+    "@ThenDzun",
+    "@hmhminust",
+    "@Ellyxinkgaihihi",
+    "@SkincareLover",
+    "@MakeupQueen",
+    "@HairCareGuru",
+    "@NaturalBeauty",
+    "@GlowingSkin",
+    "@BeautyAddict",
+    "@SkincareJunkie",
+    "@MakeupMaven",
+    "@HairGoals",
+    "@BeautyTips",
+    "@GlowUp",
+  ];
+  // Use modulo to cycle through usernames based on user_id
+  return usernames[(userId - 101) % usernames.length] || "@BeautyLover";
 }
 
 // Controller function to handle the '/forum' route
 exports.getForum = (req, res) => {
-    try {
-        // Sort posts by creation date (newest first) and take first 20
-        const sortedPosts = [...postsData]
-            .sort((a, b) => new Date(b.created_date) - new Date(a.created_date))
-            .slice(0, 20);
+  try {
+    // Sort posts by creation date (newest first) and take first 20
+    const sortedPosts = [...postsData]
+      .sort((a, b) => new Date(b.created_date) - new Date(a.created_date))
+      .slice(0, 20);
 
-        // Enrich posts with category and user data
-        const enrichedPosts = sortedPosts.map(post => {
-            const category = getCategoryFromTitle(post.title);
-            const username = generateDisplayUsername(post.user_id);
+    // Enrich posts with category and user data
+    const enrichedPosts = sortedPosts.map((post) => {
+      const category = getCategoryFromTitle(post.title);
+      const username = generateDisplayUsername(post.user_id);
 
-            return {
-                postId: post.post_id,
-                userId: post.user_id,
-                title: post.title,
-                body: post.body,
-                images: post.images || [],
-                createdAt: post.created_date,
-                comments: post.comments || [],
-                user: {
-                    username: username,
-                    avatar: '/images/user-icon.png',
-                    userId: post.user_id
-                },
-                category: category,
-                timeAgo: getTimeAgo(post.created_date),
-                commentCount: post.comments ? post.comments.length : 0,
-                formattedDate: new Date(post.created_date).toLocaleDateString(),
-                excerpt: post.body && post.body.length > 150 ? post.body.substring(0, 150) + '...' : post.body
-            };
-        });
+      return {
+        postId: post.post_id,
+        userId: post.user_id,
+        title: post.title,
+        body: post.body,
+        images: post.images || [],
+        createdAt: post.created_date,
+        comments: post.comments || [],
+        user: {
+          username: username,
+          avatar: "/images/user-icon.png",
+          userId: post.user_id,
+        },
+        category: category,
+        timeAgo: getTimeAgo(post.created_date),
+        commentCount: post.comments ? post.comments.length : 0,
+        formattedDate: new Date(post.created_date).toLocaleDateString(),
+        excerpt:
+          post.body && post.body.length > 150
+            ? post.body.substring(0, 150) + "..."
+            : post.body,
+      };
+    });
 
-        // console.log(`🚀 Serving ${enrichedPosts.length} posts to forum`);
+    // console.log(`🚀 Serving ${enrichedPosts.length} posts to forum`);
 
-        res.render('discussion-forum-page', {
-            posts: enrichedPosts,
-            totalPosts: postsData.length,
-            categories: Object.values(categoryMapping).filter((v, i, a) => a.findIndex(t => t.slug === v.slug) === i)
-        });
-
-    } catch (error) {
-        console.error('❌ Error serving forum data:', error);
-        res.render('discussion-forum-page', {
-            posts: [],
-            totalPosts: 0,
-            categories: [],
-            error: 'Unable to load forum posts'
-        });
-    }
+    res.render("discussion-forum-page", {
+      posts: enrichedPosts,
+      totalPosts: postsData.length,
+      categories: Object.values(categoryMapping).filter(
+        (v, i, a) => a.findIndex((t) => t.slug === v.slug) === i
+      ),
+    });
+  } catch (error) {
+    console.error("❌ Error serving forum data:", error);
+    res.render("discussion-forum-page", {
+      posts: [],
+      totalPosts: 0,
+      categories: [],
+      error: "Unable to load forum posts",
+    });
+  }
 };
 
 // Controller function to handle the '/discussion-page/:postId' route for a single post
 exports.postID = (req, res) => {
-    try {
-        const postId = parseInt(req.params.postId);
-        if (isNaN(postId)) {
-            return res.status(400).render('discussion-page', { post: null, error: 'Invalid post ID' });
-        }
-
-        const post = postsData.find(p => p.post_id === postId);
-        if (!post) {
-            return res.status(404).render('discussion-page', { post: null, error: 'Post not found' });
-        }
-
-        const category = getCategoryFromTitle(post.title);
-        const username = generateDisplayUsername(post.user_id);
-
-        // Normalize comments into an array (handles both arrays and objects)
-        const rawCommentsSource = post.comments || [];
-        const rawComments = Array.isArray(rawCommentsSource)
-            ? rawCommentsSource
-            : Object.values(rawCommentsSource);
-
-        console.log('Raw comments for post', postId, ':', rawComments);
-
-        // Enrich comments
-        const enrichedComments = rawComments.map(comment => {
-            const timestamp = comment.timestamp || comment.created_date || new Date().toISOString();
-            const userId = comment.user_id || comment.userId || 1;
-            return {
-                comment_id: comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
-                user_id: userId,
-                text: comment.text || comment.content || comment.body || 'No comment text',
-                timestamp,
-                user: {
-                    username: generateDisplayUsername(userId),
-                    avatar: '/images/user-icon.png'
-                },
-                timeAgo: getTimeAgo(timestamp),
-                formattedDate: new Date(timestamp).toLocaleDateString(),
-                replies: Array.isArray(comment.replies) ? comment.replies : (comment.replies ? Object.values(comment.replies) : [])
-            };
-        });
-
-        // Count top-level comments and optionally include replies
-        const topLevelCount = enrichedComments.length;
-        const totalWithReplies = enrichedComments.reduce((acc, c) => {
-            const repliesCount = Array.isArray(c.replies) ? c.replies.length : 0;
-            return acc + 1 + repliesCount; // 1 for the top-level comment + its replies
-        }, 0);
-
-        console.log('Calculated comment counts:', { topLevelCount, totalWithReplies });
-
-        const enrichedPost = {
-            postId: post.post_id,
-            userId: post.user_id,
-            title: post.title,
-            body: post.body,
-            images: post.images || [],
-            createdAt: post.created_date,
-            // Set comments to enrichedComments so the template sees enriched data
-            comments: enrichedComments,
-            user: {
-                username,
-                avatar: '/images/user-icon.png',
-                userId: post.user_id
-            },
-            category,
-            timeAgo: getTimeAgo(post.created_date),
-            formattedDate: new Date(post.created_date).toLocaleDateString(),
-            enrichedComments,                 // optional duplicate
-            commentCount: topLevelCount,      // top-level comment count
-            totalCommentCount: totalWithReplies // include replies 
-        };
-
-        console.log(`🔍 Serving post ${postId}:`, {
-            title: enrichedPost.title,
-            commentCount: enrichedPost.commentCount,
-            totalComments: enrichedPost.totalCommentCount
-        });
-
-        res.render('discussion-page', { post: enrichedPost, error: null });
-    } catch (error) {
-        console.error('❌ Error serving single post:', error);
-        res.status(500).render('discussion-page', { post: null, error: 'Internal server error' });
+  try {
+    const postId = parseInt(req.params.postId);
+    if (isNaN(postId)) {
+      return res
+        .status(400)
+        .render("discussion-page", { post: null, error: "Invalid post ID" });
     }
+
+    const post = postsData.find((p) => p.post_id === postId);
+    if (!post) {
+      return res
+        .status(404)
+        .render("discussion-page", { post: null, error: "Post not found" });
+    }
+
+    const category = getCategoryFromTitle(post.title);
+    const username = generateDisplayUsername(post.user_id);
+
+    // Normalize comments into an array (handles both arrays and objects)
+    const rawCommentsSource = post.comments || [];
+    const rawComments = Array.isArray(rawCommentsSource)
+      ? rawCommentsSource
+      : Object.values(rawCommentsSource);
+
+    console.log("Raw comments for post", postId, ":", rawComments);
+
+    // Enrich comments
+    const enrichedComments = rawComments.map((comment) => {
+      const timestamp =
+        comment.timestamp || comment.created_date || new Date().toISOString();
+      const userId = comment.user_id || comment.userId || 1;
+      return {
+        comment_id:
+          comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
+        user_id: userId,
+        text:
+          comment.text || comment.content || comment.body || "No comment text",
+        timestamp,
+        user: {
+          username: generateDisplayUsername(userId),
+          avatar: "/images/user-icon.png",
+        },
+        timeAgo: getTimeAgo(timestamp),
+        formattedDate: new Date(timestamp).toLocaleDateString(),
+        replies: Array.isArray(comment.replies)
+          ? comment.replies
+          : comment.replies
+          ? Object.values(comment.replies)
+          : [],
+      };
+    });
+
+    // Count top-level comments and optionally include replies
+    const topLevelCount = enrichedComments.length;
+    const totalWithReplies = enrichedComments.reduce((acc, c) => {
+      const repliesCount = Array.isArray(c.replies) ? c.replies.length : 0;
+      return acc + 1 + repliesCount; // 1 for the top-level comment + its replies
+    }, 0);
+
+    console.log("Calculated comment counts:", {
+      topLevelCount,
+      totalWithReplies,
+    });
+
+    const enrichedPost = {
+      postId: post.post_id,
+      userId: post.user_id,
+      title: post.title,
+      body: post.body,
+      images: post.images || [],
+      createdAt: post.created_date,
+      // Set comments to enrichedComments so the template sees enriched data
+      comments: enrichedComments,
+      user: {
+        username,
+        avatar: "/images/user-icon.png",
+        userId: post.user_id,
+      },
+      category,
+      timeAgo: getTimeAgo(post.created_date),
+      formattedDate: new Date(post.created_date).toLocaleDateString(),
+      enrichedComments, // optional duplicate
+      commentCount: topLevelCount, // top-level comment count
+      totalCommentCount: totalWithReplies, // include replies
+    };
+
+    console.log(`🔍 Serving post ${postId}:`, {
+      title: enrichedPost.title,
+      commentCount: enrichedPost.commentCount,
+      totalComments: enrichedPost.totalCommentCount,
+    });
+
+    res.render("discussion-page", { post: enrichedPost, error: null });
+  } catch (error) {
+    console.error("❌ Error serving single post:", error);
+    res
+      .status(500)
+      .render("discussion-page", {
+        post: null,
+        error: "Internal server error",
+      });
+  }
 };
 
 // Controller function to handle the '/api/vote' route
 exports.postVote = async (req, res) => {
-    try {
-        const { postId, commentId, action } = req.body;
+  try {
+    const { postId, commentId, action } = req.body;
 
-        console.log('Vote request received:', { postId, commentId, action });
+    console.log("Vote request received:", { postId, commentId, action });
 
-        // Validate input
-        if (!postId || !action) {
-            return res.status(400).json({
-                success: false,
-                error: 'Post ID and action are required'
-            });
-        }
-
-        if (!['like', 'unlike'].includes(action)) {
-            return res.status(400).json({
-                success: false,
-                error: 'Action must be "like" or "unlike"'
-            });
-        }
-
-        // Initialize global votes if not exists
-        if (!global.votes) {
-            global.votes = {};
-        }
-
-        // Create vote key
-        const voteKey = commentId ? `comment_${commentId}` : `post_${postId}`;
-
-        // Get user ID (using IP as user identifier)
-        const userId = req.ip || 'anonymous';
-
-        // Initialize vote data if not exists
-        if (!global.votes[voteKey]) {
-            global.votes[voteKey] = {
-                count: 0,
-                voters: new Set()
-            };
-        }
-
-        const voteData = global.votes[voteKey];
-        const hasVoted = voteData.voters.has(userId);
-
-        // Process vote
-        if (action === 'like') {
-            if (!hasVoted) {
-                voteData.voters.add(userId);
-                voteData.count++;
-            }
-        } else if (action === 'unlike') {
-            if (hasVoted) {
-                voteData.voters.delete(userId);
-                voteData.count--;
-            }
-        }
-
-        const responseData = {
-            success: true,
-            type: commentId ? 'comment' : 'post',
-            itemId: commentId || postId,
-            count: voteData.count,
-            hasVoted: voteData.voters.has(userId),
-            action: action
-        };
-
-        console.log('Vote processed:', responseData);
-
-        res.json(responseData);
-
-    } catch (error) {
-        console.error('Vote processing error:', error);
-        res.status(500).json({
-            success: false,
-            error: 'Internal server error',
-            details: error.message
-        });
+    // Validate input
+    if (!postId || !action) {
+      return res.status(400).json({
+        success: false,
+        error: "Post ID and action are required",
+      });
     }
+
+    if (!["like", "unlike"].includes(action)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Action must be "like" or "unlike"',
+      });
+    }
+
+    // Initialize global votes if not exists
+    if (!global.votes) {
+      global.votes = {};
+    }
+
+    // Create vote key
+    const voteKey = commentId ? `comment_${commentId}` : `post_${postId}`;
+
+    // Get user ID (using IP as user identifier)
+    const userId = req.ip || "anonymous";
+
+    // Initialize vote data if not exists
+    if (!global.votes[voteKey]) {
+      global.votes[voteKey] = {
+        count: 0,
+        voters: new Set(),
+      };
+    }
+
+    const voteData = global.votes[voteKey];
+    const hasVoted = voteData.voters.has(userId);
+
+    // Process vote
+    if (action === "like") {
+      if (!hasVoted) {
+        voteData.voters.add(userId);
+        voteData.count++;
+      }
+    } else if (action === "unlike") {
+      if (hasVoted) {
+        voteData.voters.delete(userId);
+        voteData.count--;
+      }
+    }
+
+    const responseData = {
+      success: true,
+      type: commentId ? "comment" : "post",
+      itemId: commentId || postId,
+      count: voteData.count,
+      hasVoted: voteData.voters.has(userId),
+      action: action,
+    };
+
+    console.log("Vote processed:", responseData);
+
+    res.json(responseData);
+  } catch (error) {
+    console.error("Vote processing error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+      details: error.message,
+    });
+  }
 };
 
 // Controller function to handle the '/api/post/:postId/votes' route for specific post votes and its comments
 exports.exclusiveVote = (req, res) => {
-    try {
-        const { postId } = req.params;
+  try {
+    const { postId } = req.params;
 
-        if (!global.votes) {
-            global.votes = {};
-        }
-
-        const userId = req.ip || 'anonymous';
-        const result = {
-            post: { count: 0, hasVoted: false },
-            comments: {}
-        };
-
-        // Get post votes
-        const postVoteKey = `post_${postId}`;
-        if (global.votes[postVoteKey]) {
-            const postVoteData = global.votes[postVoteKey];
-            result.post = {
-                count: postVoteData.count,
-                hasVoted: postVoteData.voters.has(userId)
-            };
-        }
-
-        // Get all comment votes (filter by comment keys)
-        Object.keys(global.votes).forEach(key => {
-            if (key.startsWith('comment_')) {
-                const voteData = global.votes[key];
-                result.comments[key] = {
-                    count: voteData.count,
-                    hasVoted: voteData.voters.has(userId)
-                };
-            }
-        });
-
-        console.log(`Fetched votes for post ${postId}:`, {
-            postVotes: result.post.count,
-            commentVotes: Object.keys(result.comments).length
-        });
-
-        res.json(result);
-
-    } catch (error) {
-        console.error('Get post votes error:', error);
-        res.status(500).json({ error: 'Internal server error' });
+    if (!global.votes) {
+      global.votes = {};
     }
+
+    const userId = req.ip || "anonymous";
+    const result = {
+      post: { count: 0, hasVoted: false },
+      comments: {},
+    };
+
+    // Get post votes
+    const postVoteKey = `post_${postId}`;
+    if (global.votes[postVoteKey]) {
+      const postVoteData = global.votes[postVoteKey];
+      result.post = {
+        count: postVoteData.count,
+        hasVoted: postVoteData.voters.has(userId),
+      };
+    }
+
+    // Get all comment votes (filter by comment keys)
+    Object.keys(global.votes).forEach((key) => {
+      if (key.startsWith("comment_")) {
+        const voteData = global.votes[key];
+        result.comments[key] = {
+          count: voteData.count,
+          hasVoted: voteData.voters.has(userId),
+        };
+      }
+    });
+
+    console.log(`Fetched votes for post ${postId}:`, {
+      postVotes: result.post.count,
+      commentVotes: Object.keys(result.comments).length,
+    });
+
+    res.json(result);
+  } catch (error) {
+    console.error("Get post votes error:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
 };
 
 // Controller function to handle the '/' route for home page
 exports.getHome = (req, res) => {
-    res.render("home-page");
+  res.render("home-page");
 };
 
 // Load blog posts data
 let blogPostsData = [];
 try {
-    const blogPostsPath = './data/blogPosts.json';
-    blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
-    console.log(`✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`);
+  const blogPostsPath = "./data/blogPosts.json";
+  blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, "utf8"));
+  console.log(
+    `✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`
+  );
 } catch (error) {
-    console.error('❌ Error loading blogPosts.json:', error);
-    blogPostsData = [];
+  console.error("❌ Error loading blogPosts.json:", error);
+  blogPostsData = [];
 }
 
 // Blog controller: Get blog profiles page
 exports.getBlogProfiles = (req, res) => {
-    const authors = [
-        {
-            id: "DUNG",
-            name: "Thanh Dung Huynh",
-            category: "makeup",
-            icon: "💄",
-            description: "Won top award in makeup at 2 years old",
-            image: "/images/makeup.png"
-        },
-        {
-            id: "TU",
-            name: "Ngoc Thanh Tu Vo",
-            category: "skincare",
-            icon: "✨",
-            description: "20+ years of mastery in developing skincare products",
-            image: "/images/skincare.png"
-        },
-        {
-            id: "HANH",
-            name: "Thi Minh Hanh Ho",
-            category: "bodycare",
-            icon: "🧴",
-            description: "Bodycare research background. 20 years of experience",
-            image: "/images/bodycare.png"
-        },
-        {
-            id: "ELLY",
-            name: "Elly Pham",
-            category: "haircare",
-            icon: "💇",
-            description: "It can help you transform your hair from dry to silky long hair",
-            image: "/images/haircare.png"
-        }
-    ];
-    res.render("blog-profiles", { authors });
+  const authors = [
+    {
+      id: "DUNG",
+      name: "Thanh Dung Huynh",
+      category: "makeup",
+      icon: "💄",
+      description: "Won top award in makeup at 2 years old",
+      image: "/images/makeup.png",
+    },
+    {
+      id: "TU",
+      name: "Ngoc Thanh Tu Vo",
+      category: "skincare",
+      icon: "✨",
+      description: "20+ years of mastery in developing skincare products",
+      image: "/images/skincare.png",
+    },
+    {
+      id: "HANH",
+      name: "Thi Minh Hanh Ho",
+      category: "bodycare",
+      icon: "🧴",
+      description: "Bodycare research background. 20 years of experience",
+      image: "/images/bodycare.png",
+    },
+    {
+      id: "ELLY",
+      name: "Elly Pham",
+      category: "haircare",
+      icon: "💇",
+      description:
+        "It can help you transform your hair from dry to silky long hair",
+      image: "/images/haircare.png",
+    },
+  ];
+  res.render("blog-profiles", { authors });
 };
 
 // Blog controller: Get blog posts by author
 exports.getBlogPage = (req, res) => {
-    const { authorId } = req.params;
+  const { authorId } = req.params;
 
-    // Get posts for this author
-    const authorPosts = blogPostsData.filter(post => post.authorId === authorId);
+  // Get posts for this author
+  const authorPosts = blogPostsData.filter(
+    (post) => post.authorId === authorId
+  );
 
-    // Find author details
-    const authorMap = {
-        "DUNG": { name: "Thanh Dung Huynh", category: "Make-up" },
-        "TU": { name: "Ngoc Thanh Tu Vo", category: "Skin-care" },
-        "HANH": { name: "Thi Minh Hanh Ho", category: "Body-care" },
-        "ELLY": { name: "Elly Pham", category: "Hair-care" }
-    };
+  // Find author details
+  const authorMap = {
+    DUNG: { name: "Thanh Dung Huynh", category: "Make-up" },
+    TU: { name: "Ngoc Thanh Tu Vo", category: "Skin-care" },
+    HANH: { name: "Thi Minh Hanh Ho", category: "Body-care" },
+    ELLY: { name: "Elly Pham", category: "Hair-care" },
+  };
 
-    const author = authorMap[authorId] || { name: "Unknown Author", category: "Blog" };
+  const author = authorMap[authorId] || {
+    name: "Unknown Author",
+    category: "Blog",
+  };
 
-    res.render("blog-page", {
-        posts: authorPosts,
-        author,
-        authorId
-    });
+  res.render("blog-page", {
+    posts: authorPosts,
+    author,
+    authorId,
+  });
 };
 
 // Blog controller: Get single blog post
 exports.getBlogContent = (req, res) => {
-    const { postId } = req.params;
+  const { postId } = req.params;
 
-    // Find the post
-    const post = blogPostsData.find(p => p.postId === postId);
+  // Find the post
+  const post = blogPostsData.find((p) => p.postId === postId);
 
-    if (!post) {
-        return res.status(404).render("error", { message: "Blog post not found" });
-    }
+  if (!post) {
+    return res.status(404).render("error", { message: "Blog post not found" });
+  }
 
-    res.render("blog-content", { post });
+  res.render("blog-content", { post });
 };
 
 /////////////////////////
 // DUNG's controllers //
 ///////////////////////
 // Load products data
-const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
+const productsData = JSON.parse(
+  fs.readFileSync(path.join("./data/products.json"), "utf8")
+);
 
 // In-memory cart storage (in production, use sessions/database)
 let cart = [
-    { productId: "P1000", quantity: 1 },
-    { productId: "P1001", quantity: 2 }
+  { productId: "P1000", quantity: 1 },
+  { productId: "P1001", quantity: 2 },
 ];
 
 // Controller function to handle the '/cart' route
 exports.getCart = (req, res) => {
-    // Get cart items with product details
-    const cartItems = cart.map(cartItem => {
-        const product = productsData.find(p => p.productId === cartItem.productId);
-        return {
-            ...product,
-            quantity: cartItem.quantity
-        };
-    }).filter(item => item.productId); // Filter out items where product wasn't found
+  // Get cart items with product details
+  const cartItems = cart
+    .map((cartItem) => {
+      const product = productsData.find(
+        (p) => p.productId === cartItem.productId
+      );
+      return {
+        ...product,
+        quantity: cartItem.quantity,
+      };
+    })
+    .filter((item) => item.productId); // Filter out items where product wasn't found
 
-    res.render("cart-page", { cartItems }); // renders views/cart-page.ejs
+  res.render("cart-page", { cartItems }); // renders views/cart-page.ejs
 };
 
 // API routes for cart operations /api/cart/update
 exports.cartUpdate = (req, res) => {
-    const { productId, quantity } = req.body;
-    const cartItemIndex = cart.findIndex(item => item.productId === productId);
+  const { productId, quantity } = req.body;
+  const cartItemIndex = cart.findIndex((item) => item.productId === productId);
 
-    if (cartItemIndex !== -1) {
-        if (quantity > 0) {
-            cart[cartItemIndex].quantity = quantity;
-        } else {
-            cart.splice(cartItemIndex, 1);
-        }
+  if (cartItemIndex !== -1) {
+    if (quantity > 0) {
+      cart[cartItemIndex].quantity = quantity;
+    } else {
+      cart.splice(cartItemIndex, 1);
     }
+  }
 
-    res.json({ success: true });
+  res.json({ success: true });
 };
 
 // API route to remove a single item from cart /api/cart/item/:productId
 exports.deleteCartItem = (req, res) => {
-    const { productId } = req.params;
-    cart = cart.filter(item => item.productId !== productId);
-    res.json({ success: true });
+  const { productId } = req.params;
+  cart = cart.filter((item) => item.productId !== productId);
+  res.json({ success: true });
 };
 
 // API route to remove selected items from cart /api/cart/selected
 exports.deleteSelectedCartItems = (req, res) => {
-    const { productIds } = req.body;
-    cart = cart.filter(item => !productIds.includes(item.productId));
-    res.json({ success: true });
+  const { productIds } = req.body;
+  cart = cart.filter((item) => !productIds.includes(item.productId));
+  res.json({ success: true });
 };
 
-// Controller function to handle the '/purchase' route 
+// Controller function to handle the '/purchase' route
 exports.getPurhase = (req, res) => {
-    res.render("purchase-page");
+  res.render("purchase-page");
 };
