@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cart-page.css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Dancing+Script|Itim|Lobster|Montserrat:500|Noto+Serif|Nunito|Patrick+Hand|Roboto+Mono:100,100i,300,300i,400,400i,500,500i,700,700i|Roboto+Slab|Saira"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src= "./images/logo1.png"
+                        alt="Beauté d'Amies Logo" class="logo-image">
+                </div>
+            </div>
+            <h1 class="brand-title">Beauté d'Amies</h1>
+            <div class="header-controls">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <div class="cart-icon">🛒</div>
+                <div class="menu-icon" id="menuToggle">☰ </div>
+                <div class="menu-dropdown" id="menuDropdown">
+                    <ul class="menu-list">
+                        <li><a href="home-page.html"> Home</a> </li>
+                        <li><a href="product-page.html"> Products</a> </li>
+                        <li><a href="discussion-page.html"> Discussion Forum</a></li>
+                        <li><a href="blog-profiles.html"> Blog</a></li>
+                        <li><a href="cart-page.html"> Cart</a> </li>
+                        <li><a href="login-page.html"> Login / Signup</a></li>
+                        <li><a href="account-page.html"> My Account</a>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="container">
+        <div class="cart-items">
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="select-all-btn" id="selectAllBtn">Select All</button>
+                    <button class="delete-all-btn" id="deleteAllBtn">Delete All</button>
+                </div>
+
+                <div class="filter-options" id="filterOptions"></div>
+            </div>
+
+            <!-- Cart Container -->
+            <div class="cart-container">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <div class="cart-item-top">
+                        <input type="checkbox" class="checkbox" checked>
+                        <img src="./images/bee soap.png" alt="Bee Wax Soap" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-info">
+                            <label>Product's Name</label>
+                            <div class="item-name">Bee Wax Soap</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="item-quantity">
+                                <label>Quantity</label>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                            </div>
+                            <div class="item-price">
+                                <label>Price</label>
+                                <div class="item-price-value">$40</div>
+                            </div>
+                            <span class="delete-label"></span>
+                            <button class="delete-btn">🗑</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <div class="cart-item-top">
+                        <input type="checkbox" class="checkbox" checked>
+                        <img src="./images/set.png" alt="Holiday's gift set" class="item-image">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-info">
+                            <label>Product's Name</label>
+                            <div class="item-name">Holiday's Gift Set</div>
+                        </div>
+                        <div class="item-controls">
+                            <div class="item-quantity">
+                                <label>Quantity</label>
+                                <input type="number" class="quantity-input" value="10" min="1">
+                            </div>
+                            <div class="item-price">
+                                <label>Price</label>
+                                <div class="item-price-value">$2000</div>
+                            </div>
+                            <span class="delete-label"></span>
+                            <button class="delete-btn">🗑</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt -->
+        <div class="receipt">
+            <div class="receipt-header">Receipt</div>
+            <button class="close-btn">✕</button>
+
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <img src="./images/bee soap.png"
+                                alt="Soap" class="receipt-item-image">
+                            <p class="receipt-product-name">Bee Wax Soap</p>
+                        </td>
+                        <td>1</td>
+                        <td>$40</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <img src="./images/set.png"
+                                alt="Gift Set" class="receipt-item-image">
+                            <p class="receipt-product-name">Holiday's Gift Set</p>
+                        </td>
+                        <td>10</td>
+                        <td>$2000</td>
+                    </tr>
+
+                    <tr class="receipt-total-row">
+                        <td>Total</td>
+                        <td>11</td>
+                        <td>$2040</td>
+                    </tr>
+                </tbody>
+            </table>
+                <button class="confirm-btn">Confirm</button>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2>About us</h2>
+        <p>Ngoc Thanh Tu Vo - s4174911</p>
+        <p>Thanh Dung Huynh - s3938224</p>
+        <p>Elly Pham - s4162874</p>
+        <p>Thi Minh Hanh Ho - s4028021</p>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const menuDropdown = document.getElementById('menuDropdown');
+
+        menuToggle.addEventListener('click', () => {
+            menuDropdown.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.menu-icon') && !e.target.closest('.menu-dropdown')) {
+                menuDropdown.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.menu-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuDropdown.classList.remove('active');
+            });
+        });
+
+        // Cart icon click handler
+        const cartIcon = document.querySelector('.cart-icon');
+        cartIcon.addEventListener('click', () => {
+            window.location.href = 'cart-page.html';
+        });
+
+        // Logo click handler
+        const logo = document.querySelector('.logo-image');
+        const brandTitle = document.querySelector('.brand-title');
+        
+        logo.addEventListener('click', () => {
+            window.location.href = 'home-page.html';
+        });
+        
+        brandTitle.addEventListener('click', () => {
+            window.location.href = 'home-page.html';
+        });
+
+        // Select All button functionality
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        selectAllBtn.addEventListener('click', () => {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = !allChecked;
+            });
+            
+            // Update button text based on state
+            if (allChecked) {
+                selectAllBtn.textContent = 'Select All';
+            } else {
+                selectAllBtn.textContent = 'Deselect All';
+            }
+            
+            // Update receipt after changing checkbox states
+            updateReceipt();
+        });
+
+        // Delete All button functionality
+        const deleteAllBtn = document.getElementById('deleteAllBtn');
+        deleteAllBtn.addEventListener('click', () => {
+            const checkedItems = document.querySelectorAll('.cart-item .checkbox:checked');
+            
+            // Show confirmation dialog
+            const confirmed = confirm(`Are you sure you want to delete ${checkedItems.length} selected item(s) from your cart?`);
+            
+            if (confirmed) {
+                // Get the indices of checked items before deletion
+                const checkedIndices = [];
+                checkedItems.forEach(checkbox => {
+                    const cartItem = checkbox.closest('.cart-item');
+                    const index = Array.from(document.querySelectorAll('.cart-item')).indexOf(cartItem);
+                    checkedIndices.push(index);
+                });
+                
+                // Sort indices in descending order to avoid index shifting issues
+                checkedIndices.sort((a, b) => b - a);
+                
+                // Delete items by index
+                checkedIndices.forEach(index => {
+                    deleteItem(index);
+                });
+                
+                // Reset select all button if no items remain
+                const remainingItems = document.querySelectorAll('.cart-item');
+                if (remainingItems.length === 0) {
+                    selectAllBtn.textContent = 'Select All';
+                }
+            }
+        });
+
+        // Update receipt when quantity changes or checkbox state changes
+        const quantityInputs = document.querySelectorAll('.quantity-input');
+        const checkboxes = document.querySelectorAll('.checkbox');
+        const receiptTable = document.querySelector('.receipt-table tbody');
+
+        quantityInputs.forEach((input, index) => {
+            input.addEventListener('change', () => {
+                updateReceipt();
+            });
+        });
+
+        checkboxes.forEach((checkbox, index) => {
+            checkbox.addEventListener('change', () => {
+                updateReceipt();
+            });
+        });
+
+        function updateReceipt() {
+            const cartItems = document.querySelectorAll('.cart-item');
+            const receiptRows = document.querySelectorAll('.receipt-table tbody tr:not(.receipt-total-row)');
+            let totalQuantity = 0;
+            let totalPrice = 0;
+
+            cartItems.forEach((item, index) => {
+                const checkbox = item.querySelector('.checkbox');
+                const quantity = parseInt(item.querySelector('.quantity-input').value) || 0;
+                const priceText = item.querySelector('.item-price-value').textContent;
+                const price = parseInt(priceText.match(/\$(\d+)/)[1]);
+                const itemTotal = quantity * price;
+
+                // Update receipt row based on checkbox state
+                const receiptRow = receiptRows[index];
+                if (receiptRow) {
+                    if (checkbox.checked) {
+                        // Show the row and include in totals
+                        receiptRow.style.display = '';
+                        receiptRow.cells[1].textContent = quantity;
+                        receiptRow.cells[2].textContent = '$' + itemTotal;
+                        
+                        totalQuantity += quantity;
+                        totalPrice += itemTotal;
+                    } else {
+                        // Hide the row and exclude from totals
+                        receiptRow.style.display = 'none';
+                    }
+                }
+            });
+
+            // Update total row
+            const totalRow = receiptTable.rows[receiptTable.rows.length - 1];
+            if (totalRow) {
+                totalRow.cells[1].textContent = totalQuantity;
+                totalRow.cells[2].textContent = '$' + totalPrice;
+            }
+        }
+
+        // Delete item from cart and receipt
+       document.querySelector('.cart-items').addEventListener('click', function(e) {
+            if (e.target.classList.contains('delete-btn')) {
+                const cartItem = e.target.closest('.cart-item');
+                const index = Array.from(document.querySelectorAll('.cart-item')).indexOf(cartItem);
+
+                deleteItem(index);
+            }
+        });
+
+        function deleteItem(index) {
+            const cartItems = document.querySelectorAll('.cart-item');
+            const receiptRows = document.querySelectorAll('.receipt-table tbody tr:not(.receipt-total-row)');
+
+            // Remove cart item
+            if (cartItems[index]) {
+                cartItems[index].remove();
+            }
+
+            // Remove receipt row 
+            if (receiptRows[index]){
+                receiptRows[index].remove();
+            }
+
+            // Update totals after deletion
+            updateReceipt();
+        }
+    // Confirm button functionality
+        const confirmBtn = document.querySelector('.confirm-btn');
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', () => {
+                window.location.href = '/purchase';
+            });
+        }
+
+        // Initialize receipt on page load
+        updateReceipt();
+    </script>
+
+</body>
+</html>
