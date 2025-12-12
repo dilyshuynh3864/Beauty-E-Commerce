@@ -1084,3 +1084,91 @@ exports.deleteSelectedCartItems = (req, res) => {
 exports.getPurhase = (req, res) => {
     res.render("purchase-page");
 };
+
+// Load blog posts data
+let blogPostsData = [];
+try {
+    const blogPostsPath = './data/blogPosts.json';
+    blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
+    console.log(`✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`);
+} catch (error) {
+    console.error('❌ Error loading blogPosts.json:', error);
+    blogPostsData = [];
+}
+
+// Blog controller: Get blog profiles page
+exports.getBlogProfiles = (req, res) => {
+    const authors = [
+        {
+            id: "DUNG",
+            name: "Thanh Dung Huynh",
+            category: "makeup",
+            icon: "💄",
+            description: "Won top award in makeup at 2 years old",
+            image: "/images/makeup.png"
+        },
+        {
+            id: "TU",
+            name: "Ngoc Thanh Tu Vo",
+            category: "skincare",
+            icon: "✨",
+            description: "20+ years of mastery in developing skincare products",
+            image: "/images/skincare.png"
+        },
+        {
+            id: "HANH",
+            name: "Thi Minh Hanh Ho",
+            category: "bodycare",
+            icon: "🧴",
+            description: "Bodycare research background. 20 years of experience",
+            image: "/images/bodycare.png"
+        },
+        {
+            id: "ELLY",
+            name: "Elly Pham",
+            category: "haircare",
+            icon: "💇",
+            description: "It can help you transform your hair from dry to silky long hair",
+            image: "/images/haircare.png"
+        }
+    ];
+    res.render("blog-profiles", { authors });
+};
+
+// Blog controller: Get blog posts by author
+exports.getBlogPage = (req, res) => {
+    const { authorId } = req.params;
+    
+    // Get posts for this author
+    const authorPosts = blogPostsData.filter(post => post.authorId === authorId);
+    
+    // Find author details
+    const authorMap = {
+        "DUNG": { name: "Thanh Dung Huynh", category: "Make-up" },
+        "TU": { name: "Ngoc Thanh Tu Vo", category: "Skin-care" },
+        "HANH": { name: "Thi Minh Hanh Ho", category: "Body-care" },
+        "ELLY": { name: "Elly Pham", category: "Hair-care" }
+    };
+    
+    const author = authorMap[authorId] || { name: "Unknown Author", category: "Blog" };
+    
+    res.render("blog-page", { 
+        posts: authorPosts, 
+        author,
+        authorId
+    });
+};
+
+// Blog controller: Get single blog post
+exports.getBlogContent = (req, res) => {
+    const { postId } = req.params;
+    
+    // Find the post
+    const post = blogPostsData.find(p => p.postId === postId);
+    
+    if (!post) {
+        return res.status(404).render("error", { message: "Blog post not found" });
+    }
+    
+    res.render("blog-content", { post });
+};
