@@ -1,3 +1,22 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  --bg-color: #f5f5f5;
+  /* Light gray background (used for post/comment background) */
+  --hd-color: #d4a5a5;
+  /* Header/Accent pink (used for borders/lines) */
+  --contentbg-color: #e8d4d4;
+  /* Main content background pink (used for sidebar) */
+  --text-color: #333;
+  /* Dark text color */
+  --dark-pink: #d9756b;
+  /* Darker pink for buttons/borders */
+  --sidebar-color: #f0c8c8;
+  /* Lighter sidebar pink to match image */
+}
+
 .dob-row {
   display: flex;
   flex-direction: row;
