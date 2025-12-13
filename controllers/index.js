@@ -419,8 +419,8 @@ exports.getAccount = (req, res) => {
         return res.redirect('/login');
     }
 
-    // Find full user data
-    const user = usersData.find(u => u.id === req.session.user.id);
+    // Find full user data by userId (not id)
+    const user = usersData.find(u => u.userId === req.session.user.userId);
 
     if (!user) {
         // User not found in database, destroy session
@@ -428,9 +428,31 @@ exports.getAccount = (req, res) => {
         return res.redirect('/login');
     }
 
+    // Format date of birth for display
+    const dobFormatted = user.dob ? new Date(user.dob).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    }) : 'Not provided';
+
+    // Parse dob for form fields
+    let dobDay = '', dobMonth = '', dobYear = '';
+    if (user.dob) {
+        const dobDate = new Date(user.dob);
+        dobDay = dobDate.getDate();
+        dobMonth = dobDate.toLocaleDateString('en-US', { month: 'long' });
+        dobYear = dobDate.getFullYear();
+    }
+
+    console.log(`📄 Rendering account page for user: ${user.username}`);
+
     res.render("account-page", {
         user: user,
-        sessionUser: req.session.user
+        sessionUser: req.session.user,
+        dobFormatted: dobFormatted,
+        dobDay: dobDay,
+        dobMonth: dobMonth,
+        dobYear: dobYear
     });
 };
 
