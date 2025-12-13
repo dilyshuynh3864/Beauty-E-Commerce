@@ -205,7 +205,7 @@ exports.authenticateLogin = async (req, res) => {
         }
 
         // Verify password
-        const isPasswordValid = await bcrypt.compare(password, user.password);
+        const isPasswordValid = await bcrypt.compare(password, user.passwordHash || user.password);
         if (!isPasswordValid) {
             console.log(`❌ Failed login attempt for: ${email}`);
             return res.render('login-page', {
@@ -1030,57 +1030,181 @@ exports.getBlogContent = (req, res) => {
 // Load products data
 const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
 
-// In-memory cart storage (in production, use sessions/database)
-let cart = [
-    { productId: "P1000", quantity: 1 },
-    { productId: "P1001", quantity: 2 }
-];
-
 // Controller function to handle the '/cart' route
-exports.getCart = (req, res) => {
-    // Get cart items with product details
-    const cartItems = cart.map(cartItem => {
-        const product = productsData.find(p => p.productId === cartItem.productId);
-        return {
-            ...product,
-            quantity: cartItem.quantity
-        };
-    }).filter(item => item.productId); // Filter out items where product wasn't found
+const findOrCreateUserCart = (userId) => {
+    let userCart = cartsData.find(c => c.userId === userId);
+    
+    if (!userCart) {
+        // Tạo giỏ hàng mới nếu user chưa từng có giỏ hàng
+        userCart = { userId, items: [] };
+        cartsData.push(userCart);
+    }
+    return userCart;
+};
 
-    res.render("cart-page", { cartItems }); // renders views/cart-page.ejs
+exports.getCart = (req, res) => {
+    // 1. Kiểm tra xác thực
+    const user = req.session.user; 
+    if (!user) {
+        // Tùy chọn: Chuyển hướng đến đăng nhập hoặc hiển thị giỏ hàng trống
+        return res.render("cart-page", { cartItems: [], isAuthenticated: false });
+    }
+
+    const userCart = cartsData.find(c => c.userId === user.id) || { items: [] };
+
+    let subtotal = 0;
+    const shippingCost = 5.99;
+    
+    const cartItems = (userCart.items || []).map(cartItem => {
+        const product = productsData.find(p => p.productId === cartItem.productId);
+        
+        if (product) {
+            const price = product.price || 0;
+            const itemSubtotal = price * cartItem.quantity;
+            subtotal += itemSubtotal;
+            
+            return {
+                ...product,
+                quantity: cartItem.quantity,
+                unitPrice: price.toFixed(2),
+                totalPrice: itemSubtotal.toFixed(2),
+            };
+        }
+        return null; 
+    }).filter(item => item);
+    
+    const totalAmount = subtotal + shippingCost;
+    
+    res.render("cart-page", { 
+        cartItems: cartItems,
+        isAuthenticated: true,
+        users: user,
+        subtotal: subtotal.toFixed(2),
+        shippingCost: shippingCost.toFixed(2),
+        totalAmount: totalAmount.toFixed(2)
+    }); 
 };
 
 // API routes for cart operations /api/cart/update
 exports.cartUpdate = (req, res) => {
+    const user = req.session.user;
+    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+
     const { productId, quantity } = req.body;
-    const cartItemIndex = cart.findIndex(item => item.productId === productId);
+    
+    // Tìm giỏ hàng của user
+    let userCart = cartsData.find(c => c.userId === user.id);
+    
+    // Nếu chưa có giỏ hàng, tạo mới cho user này
+    if (!userCart) {
+        userCart = { userId: user.id, items: [] };
+        cartsData.push(userCart);
+    }
+
+    const cartItems = userCart.items;
+    const cartItemIndex = cartItems.findIndex(item => item.productId === productId);
 
     if (cartItemIndex !== -1) {
         if (quantity > 0) {
-            cart[cartItemIndex].quantity = quantity;
+            cartItems[cartItemIndex].quantity = quantity;
         } else {
-            cart.splice(cartItemIndex, 1);
+            cartItems.splice(cartItemIndex, 1); // Xóa nếu quantity = 0
         }
+    } else if (quantity > 0) {
+        // Thêm mới
+        cartItems.push({ productId, quantity });
     }
-
-    res.json({ success: true });
+    
+    // Lưu lại toàn bộ dữ liệu giỏ hàng
+    saveCartsData(); // Giả định bạn có hàm này để ghi cartsData vào file carts.json
+    
+    res.json({ success: true, totalItems: cartItems.length });
 };
 
 // API route to remove a single item from cart /api/cart/item/:productId
 exports.deleteCartItem = (req, res) => {
+    const user = req.session.user;
+    // 1. Xác thực và Lấy UserID
+    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+
     const { productId } = req.params;
-    cart = cart.filter(item => item.productId !== productId);
-    res.json({ success: true });
+    
+    // 2. Tìm giỏ hàng cá nhân
+    const userCart = findOrCreateUserCart(user.id);
+    
+    // 3. Thực hiện xóa item
+    const initialLength = userCart.items.length;
+    userCart.items = userCart.items.filter(item => item.productId !== productId);
+
+    // 4. Lưu dữ liệu nếu có sự thay đổi
+    if (userCart.items.length < initialLength) {
+        saveCartsData();
+        return res.json({ success: true, message: "Item removed" });
+    }
+    
+    res.status(404).json({ success: false, error: "Item not found in cart." });
 };
 
 // API route to remove selected items from cart /api/cart/selected
 exports.deleteSelectedCartItems = (req, res) => {
-    const { productIds } = req.body;
-    cart = cart.filter(item => !productIds.includes(item.productId));
-    res.json({ success: true });
+    const user = req.session.user;
+    // 1. Xác thực và Lấy UserID
+    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+
+    const { productIds } = req.body; // Mảng các productId cần xóa
+    
+    if (!Array.isArray(productIds)) {
+        return res.status(400).json({ success: false, error: "productIds must be an array." });
+    }
+
+    // 2. Tìm giỏ hàng cá nhân
+    const userCart = findOrCreateUserCart(user.id);
+    const initialLength = userCart.items.length;
+    
+    // 3. Thực hiện xóa các item đã chọn
+    userCart.items = userCart.items.filter(item => !productIds.includes(item.productId));
+    
+    // 4. Lưu dữ liệu nếu có sự thay đổi
+    if (userCart.items.length < initialLength) {
+        saveCartsData();
+        return res.json({ success: true, message: "Selected items removed." });
+    }
+    
+    res.status(404).json({ success: false, error: "No items were removed." });
 };
 
 // Controller function to handle the '/purchase' route 
-exports.getPurhase = (req, res) => {
-    res.render("purchase-page");
-};
+exports.getPurchase = (req, res) => {
+    // 1. Kiểm tra trạng thái xác thực
+    const isAuthenticated = req.session && req.session.user;
+    
+    // Sử dụng đối tượng user đầy đủ từ session
+    const currentUser = isAuthenticated ? req.session.user : null; 
+    
+    let totalAmount = 0;
+    let subtotal = 0;
+    let shippingCost = 5.99;
+    
+    // 2. TÍNH TOÁN tổng tiền chỉ khi đã đăng nhập
+    if (isAuthenticated) {
+        // Giả định: hàm findOrCreateUserCart(userId) và productsData đã có
+        const userCart = findOrCreateUserCart(currentUser.id);
+        
+        subtotal = userCart.items.reduce((sum, item) => {
+            const product = productsData.find(p => p.productId === item.productId);
+            return sum + (item.quantity * (product ? product.price : 0));
+        }, 0);
+        
+        // Tính tổng tiền (giữ dạng số)
+        totalAmount = subtotal + shippingCost;
+    }
+    
+    // 3. Gửi phản hồi duy nhất là render trang
+    res.render("purchase-page", {
+        isAuthenticated: isAuthenticated,
+        users: currentUser,
+        totalAmount: totalAmount || 0,
+        subtotal: subtotal,
+        shippingCost: shippingCost
+    });
+}; 

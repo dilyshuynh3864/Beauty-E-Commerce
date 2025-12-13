@@ -12,27 +12,16 @@ function viewPost(postId) {
     window.location.href = `/discussion-page/${postId}`;
 }
 
-// Make entire post clickable
-document.addEventListener('DOMContentLoaded', function() {
-    const posts = document.querySelectorAll('.discussion-post');
-    posts.forEach(post => {
-        // Make post clickable, but exclude action buttons
-        post.addEventListener('click', function(e) {
-            // Don't navigate if clicking on action buttons
-            if (e.target.closest('.action-btn') || 
-                e.target.closest('.vote-btn') || 
-                e.target.closest('.comment-btn') || 
-                e.target.closest('.share-btn')) {
-                return;
-            }
-            
-            const postId = this.getAttribute('data-post-id');
-            if (postId) {
-                viewPost(postId);
-            }
-        });
-        
-        // Add hover effect for better UX
-        post.style.cursor = 'pointer';
-    });
-});
+function handlePostMouseDown(e) {
+    if (!e.target.matches('.action-btn, .vote-btn, .comment-btn, button, a, input')) {
+        const post = e.currentTarget;
+        post.style.transform = 'translateY(0) scale(0.98)';
+    }
+}
+
+function handlePostMouseUp(e) {
+    if (!e.target.matches('.action-btn, .vote-btn, .comment-btn, button, a, input')) {
+        const post = e.currentTarget;
+        post.style.transform = 'translateY(-2px) scale(1)';
+    }
+}

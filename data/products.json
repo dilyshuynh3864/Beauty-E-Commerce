@@ -345,6 +345,27 @@
     "variants": []
   },
   {
+    "productId": "P002",
+    "name": "Calming Green Tea Toner",
+    "category": "skincare",
+    "subCategory": "sunscreen",
+    "description": "Lightweight sunscreen that protects skin from UVA and UVB rays.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/2.jpg"
+    ],
+    "price": 52.38,
     "productId": "P1019",
     "name": "Softening Conditioner",
     "category": "hair-care",
@@ -759,6 +780,23 @@
     "variants": []
   },
   {
+    "productId": "P003",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "lipstick",
+    "description": "A premium lipstick in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/makeup/3.jpg"
+    ],
+    "price": 59.53,
     "productId": "P1042",
     "name": "Lightweight Body Lotion",
     "category": "body-care",
@@ -813,6 +851,28 @@
     "variants": []
   },
   {
+    "productId": "P004",
+    "name": "Argan Oil Shampoo",
+    "category": "hair-care",
+    "subCategory": "conditioner",
+    "description": "A premium conditioner in the hair-care category designed for high performance.",
+    "ingredients": [
+      "water",
+      "glycerin",
+      "shea butter",
+      "cetearyl alcohol",
+      "panthenol"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/7.jpg"
+    ],
+    "price": 26.51,
     "productId": "P1045",
     "name": "Daily Hydrating Body Lotion",
     "category": "body-care",
@@ -885,6 +945,50 @@
     "variants": []
   },
   {
+    "productId": "P015",
+    "name": "Daily SPF 50 Sunscreen",
+    "category": "skincare",
+    "subCategory": "moisturizer",
+    "description": "A daily moisturizer that provides long-lasting hydration and smooths the skin’s texture.",
+    "ingredients": [
+      "water",
+      "glycerin",
+      "shea butter",
+      "niacinamide",
+      "cetyl alcohol"
+    ],
+    "price": 33.78,
+    "discountPrice": 22.02,
+    "stock": 41,
+    "averageRating": 3.9,
+    "reviews": 42,
+    "flags": [
+      "new-arrival"
+    ],
+    "variants": []
+  },
+  {
+    "productId": "P016",
+    "name": "Overnight Repair Mask",
+    "category": "skincare",
+    "subCategory": "moisturizer",
+    "description": "A premium moisturizer in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "usage": "Apply daily for best results.",
+    "images": [
+      "https://example.com/skincare/16.jpg"
+    ],
+    "price": 24.75,
     "productId": "P1049",
     "name": "Hydrating Face Moisturizer",
     "category": "skin-care",

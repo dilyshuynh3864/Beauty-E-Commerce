@@ -403,6 +403,686 @@
 
 /* === SHARED MOBILE RESPONSIVENESS === */
 @media (max-width: 768px) {
+  .delete-modal {
+    width: 95%;
+    margin: 20px;
+  }
+
+  .delete-modal .modal-header,
+  .delete-modal .modal-body,
+  .delete-modal .modal-actions {
+    padding: 15px 20px;
+  }
+
+  .delete-modal .modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .notification {
+    right: 10px;
+    left: 10px;
+    max-width: none;
+    transform: translateY(-100%);
+  }
+
+  .notification.show {
+    transform: translateY(0);
+  }
+}
+
+/* Redirect Notification - For Discussion Page */
+.notification.redirect {
+  background: #17a2b8;
+  border-left: 4px solid #117a8b;
+  position: relative;
+  overflow: hidden;
+}
+
+.redirect-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  width: 0%;
+  transition: width 2s linear;
+}
+
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* Enhanced notification positioning for redirect */
+.notification.redirect {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.notification.redirect.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Main Discussion Post Section */
+.discussion-post-section {
+  flex-grow: 1;
+  background: var(--contentbg-color);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced Post Hover Effects */
+.discussion-post {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.discussion-post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(217, 117, 107, 0.1),
+      transparent);
+  transition: left 0.5s ease;
+  z-index: 1;
+}
+
+.discussion-post:hover::before {
+  left: 100%;
+}
+
+.discussion-post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: var(--dark-pink);
+}
+
+.discussion-post:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Ensure content stays above the animation */
+.discussion-post>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Final Post Container Styling (Light Mode) */
+.discussion-post {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border: 1px solid var(--hd-color);
+  border-radius: 8px;
+  padding: 20px 30px;
+  /* CHANGED: Use --bg-color for the post background */
+  background: var(--bg-color);
+  /* CHANGED: Use dark text color */
+  color: var(--text-color);
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Reddit-style Post Header */
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+  padding-bottom: 5px;
+  /* CHANGED: Use a pink border line */
+  border-bottom: 1px solid var(--hd-color);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  gap: 10px;
+}
+
+.username {
+  font-weight: 600;
+  color: var(--dark-pink);
+}
+
+.post-time {
+  color: #666;
+  font-size: 14px;
+}
+
+.post-category {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-title {
+  font-size: 18px;
+  margin: 15px 0;
+  color: #333;
+  line-height: 1.4;
+}
+
+.post-content {
+  margin: 15px 0;
+}
+
+.post-text {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.read-more-btn {
+  background: none;
+  border: none;
+  color: var(--dark-pink);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.read-more-btn:hover {
+  text-decoration: underline;
+}
+
+/* Post Stats */
+.post-stats {
+  display: flex;
+  gap: 20px;
+  margin: 15px 0;
+  font-size: 13px;
+  color: #666;
+  flex-wrap: wrap;
+}
+
+.post-stats span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-id {
+  font-family: monospace;
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+
+
+.post-meta .username {
+  /* CHANGED: Pink username */
+  color: var(--dark-pink);
+  font-weight: bold;
+}
+
+.user-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background-color: #f7f7f7;
+  /* Placeholder for user icon */
+}
+
+.join-btn {
+  background: var(--dark-pink);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #b55a5a;
+  /* Darker pink for 'Join' button */
+}
+
+/* Discussion Title */
+.post-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+/* Discussion Content Grid */
+.post-content-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  /* Image column and content column */
+  gap: 20px;
+}
+
+.post-image-container {
+  grid-row: 1 / span 3;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* Post Details (Written By) */
+.post-details {
+  align-self: end;
+  text-align: right;
+  font-size: 14px;
+  color: #555;
+  padding: 5px 0;
+}
+
+.written-by {
+  font-weight: bold;
+  color: var(--dark-pink);
+}
+
+/* Reddit-style Post Actions (Bottom) */
+.post-actions {
+  display: flex;
+  gap: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--hd-color);
+}
+
+.vote-btn,
+.comment-btn,
+.share-btn {
+  background: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Heart Button Hover Style */
+.vote-btn:hover {
+  background: #ffd1dc;
+  /* Light pink background */
+  color: #e91e63;
+  /* Deep pink color for text/heart */
+}
+
+.comment-btn:hover,
+.share-btn:hover {
+  background: var(--hd-color);
+  color: white;
+}
+
+/* Load More Section */
+.load-more-container {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.btn-load-more {
+  background: var(--dark-pink);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.btn-load-more:hover {
+  background: var(--hd-color);
+  transform: translateY(-2px);
+}
+
+.loading-indicator {
+  padding: 20px;
+}
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  background: var(--dark-pink);
+  border-radius: 50%;
+  animation: bounce 1.4s ease-in-out infinite both;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* End Message */
+.end-message {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-color);
+  font-style: italic;
+}
+
+/* Notification System */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  z-index: 1001;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out;
+  max-width: 300px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification.success {
+  background: #28a745;
+}
+
+.notification.error {
+  background: #dc3545;
+}
+
+.notification.info {
+  background: #17a2b8;
+}
+
+/* --- NEW REDDIT-STYLE COMMENT SECTION (Light Mode) --- */
+
+.discussion-post h3 {
+  /* CHANGED: Use dark text color for the Comments heading */
+  color: var(--text-color);
+  margin-bottom: 20px;
+}
+
+.comments-section-reddit {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.comment-thread {
+  margin-top: 10px;
+  padding: 10px 0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #666;
+}
+
+.comment-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--hd-color);
+  margin-right: 8px;
+}
+
+.comment-username {
+  font-weight: bold;
+  color: var(--dark-pink);
+  margin-right: 8px;
+}
+
+.comment-time {
+  font-size: 12px;
+}
+
+.comment-body p {
+  margin: 5px 0 10px 0;
+  padding-left: 32px;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-left: 32px;
+}
+
+.comment-reply {
+  margin-top: 10px;
+  margin-left: 20px;
+  padding-left: 10px;
+  border-left: 2px solid var(--hd-color);
+}
+
+/* --- FOOTER STYLES (Copied from PurchasePage.css) --- */
+.about-section {
+  background: var(--hd-color);
+  /* Using header color for footer to match image */
+  border-top: 2px solid var(--hd-color);
+  padding: 30px;
+  text-align: center;
+  margin-top: 40px;
+  color: var(--text-color);
+  /* Ensure text is visible */
+  font-weight: bold;
+}
+
+.error-icon,
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.error-state h3,
+.empty-state h3 {
+  margin-bottom: 15px;
+  color: #dc3545;
+  font-size: 24px;
+}
+
+.error-state p,
+.empty-state p {
+  font-size: 16px;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+/* === SHARED BUTTONS === */
+.btn-primary,
+.btn-secondary {
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--dark-pink);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #c66459;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(217, 117, 107, 0.3);
+}
+
+.btn-secondary {
+  background: white;
+  color: #666;
+  border: 2px solid #ddd;
+}
+
+.btn-secondary:hover {
+  background: #f0f0f0;
+  border-color: #ccc;
+}
+
+/* === SHARED NOTIFICATION SYSTEM === */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  z-index: 1001;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out;
+  max-width: 350px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification.success {
+  background: #28a745;
+  border-left: 4px solid #155724;
+}
+
+.notification.error {
+  background: #dc3545;
+  border-left: 4px solid #721c24;
+}
+
+.notification.info {
+  background: #17a2b8;
+  border-left: 4px solid #117a8b;
+}
+
+.notification-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.notification-text {
+  flex: 1;
+}
+
+/* === SHARED MOBILE RESPONSIVENESS === */
+@media (max-width: 768px) {
+
+  /* Header Mobile Styles */
+  header>div.container {
+    padding: 10px 15px;
+    flex-wrap: wrap;
+  }
+
+  .logo-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-title {
+    font-size: 24px;
+    margin: 0;
+    flex: none;
+    order: 1;
+  }
+
+  .header-controls {
+    order: 2;
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  .search-box {
+    display: none;
+    /* Hide search on mobile to save space */
+  }
+
+  .cart-icon,
+  .menu-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .menu-dropdown {
+    top: 60px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    min-width: auto;
+  }
+
+  /* Main Container Mobile */
   .discussion-container {
     flex-direction: column;
     padding: 15px;
