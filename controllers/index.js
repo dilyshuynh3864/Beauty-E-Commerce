@@ -1184,27 +1184,67 @@ exports.getPurchase = (req, res) => {
     let totalAmount = 0;
     let subtotal = 0;
     let shippingCost = 5.99;
+    let userPaymentMethods = [];
+    let fullUserData = null;
     
-    // 2. TÍNH TOÁN tổng tiền chỉ khi đã đăng nhập
-    if (isAuthenticated) {
-        // Giả định: hàm findOrCreateUserCart(userId) và productsData đã có
-        const userCart = findOrCreateUserCart(currentUser.id);
+    // 2. TÍNH TOÁN tổng tiền và lấy payment methods khi đã đăng nhập
+    if (isAuthenticated && currentUser) {
+        console.log('🔍 Current user from session:', JSON.stringify(currentUser));
+        console.log('🔍 Looking for user in database...');
+        console.log('🔍 Total users in database:', usersData.length);
         
-        subtotal = userCart.items.reduce((sum, item) => {
-            const product = productsData.find(p => p.productId === item.productId);
-            return sum + (item.quantity * (product ? product.price : 0));
-        }, 0);
+        // Tìm user đầy đủ từ usersData để lấy paymentMethods
+        // Session có thể lưu id hoặc userId, cần check cả hai
+        fullUserData = usersData.find(u => 
+            u.userId === currentUser.id || 
+            u.id === currentUser.id ||
+            u.username === currentUser.username ||
+            u.email === currentUser.email
+        );
         
-        // Tính tổng tiền (giữ dạng số)
-        totalAmount = subtotal + shippingCost;
+        console.log('🔍 Found full user data:', fullUserData ? fullUserData.username : 'not found');
+        
+        if (fullUserData) {
+            console.log('🔍 Full user object:', JSON.stringify({
+                userId: fullUserData.userId,
+                username: fullUserData.username,
+                hasPaymentMethods: !!fullUserData.paymentMethods,
+                paymentMethodsCount: fullUserData.paymentMethods ? fullUserData.paymentMethods.length : 0
+            }));
+            
+            // Lấy payment methods từ user data đầy đủ
+            if (fullUserData.paymentMethods && Array.isArray(fullUserData.paymentMethods)) {
+                userPaymentMethods = fullUserData.paymentMethods;
+                console.log('✅ Loaded payment methods:', userPaymentMethods.length);
+            } else {
+                console.log('⚠️ No paymentMethods array found on user object');
+            }
+            
+            // Tính toán giỏ hàng - sử dụng userId từ fullUserData
+            const userId = fullUserData.userId || fullUserData.id;
+            const userCart = findOrCreateUserCart(userId);
+            
+            subtotal = userCart.items.reduce((sum, item) => {
+                const product = productsData.find(p => p.productId === item.productId);
+                return sum + (item.quantity * (product ? product.price : 0));
+            }, 0);
+            
+            // Tính tổng tiền (giữ dạng số)
+            totalAmount = subtotal + shippingCost;
+        }
     }
+    
+    console.log('User payment methods:', userPaymentMethods.length);
     
     // 3. Gửi phản hồi duy nhất là render trang
     res.render("purchase-page", {
         isAuthenticated: isAuthenticated,
-        users: currentUser,
+        users: fullUserData || currentUser,
         totalAmount: totalAmount || 0,
         subtotal: subtotal,
-        shippingCost: shippingCost
+        shippingCost: shippingCost,
+        userPaymentData: userPaymentMethods,
+        safeBaseTotal: subtotal,
+        defaultShippingPrice: shippingCost
     });
 }; 
