@@ -4,7 +4,8 @@ const {
     getHome, getCart, getPurhase, getForum, postID, postVote, exclusiveVote,
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword,
-    processForgotPassword, resetPassword, processResetPassword
+    processForgotPassword, resetPassword, processResetPassword,
+    changePassword, verifyCurrentPassword
 } = require("../controllers/index");
 
 // Main routes
@@ -17,6 +18,8 @@ router.get('/discussion-page/:postId', postID)
 router.post('/api/vote', postVote)
 router.get('/api/post/:postId/votes', exclusiveVote)
 router.get('/api/check-username', checkUsernameAvailability);
+router.post('/api/verify-password', verifyCurrentPassword);
+router.post('/api/change-password', changePassword);
 
 // Authentication routes
 router.get('/login', login);

@@ -152,21 +152,43 @@
       <!-- PASSWORD PANEL -->
       <div id="password-panel" style="display: none">
         <h2>Change Password</h2>
-        <div class="form-row">
-          <label>Your password:</label>
-          <input type="password" readonly value="••••••••" />
-        </div>
-        <div class="form-row">
-          <label>New password:</label>
-          <input type="password" placeholder="Enter new password" />
-        </div>
-        <div class="form-row">
-          <label>Confirm password:</label>
-          <input type="password" placeholder="Confirm new password" />
-        </div>
-        <button class="add-btn">Update password</button>
+
+        <!-- Step 1: Verify Current Password -->
+        <form id="verify-password-form" style="display: block;">
+          <div class="form-row">
+            <label>Current password:</label>
+            <input type="password" id="verify-current-password" name="currentPassword" placeholder="Enter current password to continue" required />
+          </div>
+          <div id="verify-message" style="margin: 12px 0; padding: 10px; border-radius: 5px; display: none;"></div>
+          <button type="submit" class="add-btn">Verify Password</button>
+        </form>
+
+        <!-- Step 2: Enter New Password (hidden initially) -->
+        <form id="change-password-form" style="display: none;">
+          <div class="form-row">
+            <label>Current password:</label>
+            <input type="password" id="current-password-display" readonly style="background: #c58989; cursor: not-allowed;" />
+          </div>
+          <div class="form-row">
+            <label>New password:</label>
+            <input type="password" id="new-password" name="newPassword" placeholder="Enter new password" required />
+            <small style="color: #666; font-size: 12px; margin-top: 4px;">
+              Must be at least 8 characters with uppercase, lowercase, number, and special character
+            </small>
+          </div>
+          <div class="form-row">
+            <label>Confirm password:</label>
+            <input type="password" id="confirm-password" name="confirmPassword" placeholder="Confirm new password" required />
+          </div>
+          <div id="password-message" style="margin: 12px 0; padding: 10px; border-radius: 5px; display: none;"></div>
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="add-btn">Update Password</button>
+            <button type="button" class="edit-btn" id="cancel-password-btn">Cancel</button>
+          </div>
+        </form>
+
         <% if (user.lastPasswordChange) { %>
-        <p style="margin-top: 12px; color: #666; font-size: 14px;">
+        <p style="margin-top: 12px; color: #666; font-size: 14px;" id="last-password-change">
           Last changed: <%= new Date(user.lastPasswordChange).toLocaleString() %>
         </p>
         <% } %>

@@ -302,7 +302,8 @@ exports.login = (req, res) => {
 
     res.render("login-page", {
         error: null,
-        success: null
+        success: null,
+        user: null
     });
 };
 
@@ -342,7 +343,8 @@ exports.createAccount = (req, res) => {
 
     res.render("create-account", {
         error: null,
-        success: null
+        success: null,
+        user: null
     });
 };
 
@@ -575,7 +577,8 @@ exports.getForum = (req, res) => {
         res.render('discussion-forum-page', {
             posts: enrichedPosts,
             totalPosts: postsData.length,
-            categories: Object.values(categoryMapping).filter((v, i, a) => a.findIndex(t => t.slug === v.slug) === i)
+            categories: Object.values(categoryMapping).filter((v, i, a) => a.findIndex(t => t.slug === v.slug) === i),
+            user: req.session && req.session.user ? req.session.user : null
         });
 
     } catch (error) {
@@ -584,7 +587,8 @@ exports.getForum = (req, res) => {
             posts: [],
             totalPosts: 0,
             categories: [],
-            error: 'Unable to load forum posts'
+            error: 'Unable to load forum posts',
+            user: req.session && req.session.user ? req.session.user : null
         });
     }
 };
@@ -648,7 +652,6 @@ exports.postID = (req, res) => {
             body: post.body,
             images: post.images || [],
             createdAt: post.created_date,
-            // Set comments to enrichedComments so the template sees enriched data
             comments: enrichedComments,
             user: {
                 username,
@@ -658,9 +661,9 @@ exports.postID = (req, res) => {
             category,
             timeAgo: getTimeAgo(post.created_date),
             formattedDate: new Date(post.created_date).toLocaleDateString(),
-            enrichedComments,                 // optional duplicate
-            commentCount: topLevelCount,      // top-level comment count
-            totalCommentCount: totalWithReplies // include replies 
+            enrichedComments,
+            commentCount: topLevelCount,
+            totalCommentCount: totalWithReplies
         };
 
         console.log(`🔍 Serving post ${postId}:`, {
@@ -1052,6 +1055,186 @@ exports.processResetPassword = async (req, res) => {
     }
 };
 
+// Controller function to handle password change
+exports.changePassword = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'You must be logged in to change your password'
+            });
+        }
+
+        const { currentPassword, newPassword, confirmPassword } = req.body;
+
+        // Validate input
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'All password fields are required'
+            });
+        }
+
+        if (newPassword !== confirmPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'New password and confirmation do not match'
+            });
+        }
+
+        if (newPassword.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: 'New password must be at least 8 characters long'
+            });
+        }
+
+        // Password strength validation
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+        if (!passwordRegex.test(newPassword)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
+            });
+        }
+
+        // Find user in database
+        const user = usersData.find(u => u.userId === req.session.user.userId);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Get the stored password hash (check both password and passwordHash fields)
+        const storedHash = user.password || user.passwordHash;
+
+        if (!storedHash) {
+            console.error(`❌ No password hash found for user: ${user.email}`);
+            return res.status(500).json({
+                success: false,
+                message: 'Password change failed. Please contact support.'
+            });
+        }
+
+        // Verify current password
+        const isCurrentPasswordValid = await bcrypt.compare(currentPassword, storedHash);
+        if (!isCurrentPasswordValid) {
+            console.log(`❌ Failed password change attempt for: ${user.email} - incorrect current password`);
+            return res.status(401).json({
+                success: false,
+                message: 'Current password is incorrect'
+            });
+        }
+
+        // Check if new password is same as current password
+        const isSamePassword = await bcrypt.compare(newPassword, storedHash);
+        if (isSamePassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'New password must be different from current password'
+            });
+        }
+
+        // Hash new password
+        const saltRounds = 12;
+        const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+        // Update user password (store in 'password' field and remove 'passwordHash' if it exists)
+        user.password = hashedPassword;
+        if (user.passwordHash) {
+            delete user.passwordHash;
+        }
+        user.lastPasswordChange = new Date().toISOString();
+        saveUsersData();
+
+        console.log(`✅ Password changed successfully for: ${user.email}`);
+
+        res.json({
+            success: true,
+            message: 'Password changed successfully!',
+            lastPasswordChange: user.lastPasswordChange
+        });
+
+    } catch (error) {
+        console.error('❌ Password change error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'An error occurred while changing your password. Please try again.'
+        });
+    }
+};
+
+// Controller function to verify current password
+exports.verifyCurrentPassword = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'You must be logged in to verify your password'
+            });
+        }
+
+        const { currentPassword } = req.body;
+
+        // Validate input
+        if (!currentPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'Current password is required'
+            });
+        }
+
+        // Find user in database
+        const user = usersData.find(u => u.userId === req.session.user.userId);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Get the stored password hash (check both password and passwordHash fields)
+        const storedHash = user.password || user.passwordHash;
+
+        if (!storedHash) {
+            console.error(`❌ No password hash found for user: ${user.email}`);
+            return res.status(500).json({
+                success: false,
+                message: 'Password verification failed. Please contact support.'
+            });
+        }
+
+        // Verify current password
+        const isCurrentPasswordValid = await bcrypt.compare(currentPassword, storedHash);
+        if (!isCurrentPasswordValid) {
+            console.log(`❌ Password verification failed for: ${user.email}`);
+            return res.status(401).json({
+                success: false,
+                message: 'Current password is incorrect'
+            });
+        }
+
+        console.log(`✅ Password verified for: ${user.email}`);
+
+        res.json({
+            success: true,
+            message: 'Password verified successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Password verification error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'An error occurred while verifying your password. Please try again.'
+        });
+    }
+};
 
 // Controller function to handle the '/' route for home page
 exports.getHome = (req, res) => {

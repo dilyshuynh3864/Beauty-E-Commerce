@@ -41,6 +41,12 @@ app.use((req, res, next) => {
     next();
 });
 
+// Make user session available to all views
+app.use((req, res, next) => {
+    res.locals.user = req.session && req.session.user ? req.session.user : null;
+    next();
+});
+
 // Routes - MUST BE AFTER ALL MIDDLEWARE SETUP
 const indexRouter = require('./routes/index');
 app.use("/", indexRouter);
