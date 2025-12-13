@@ -4,27 +4,19 @@
 <link rel="stylesheet" href="/css/purchase-page.css" />
 
 <%
-  // =========================================================================
-  // 🛑 FIX QUAN TRỌNG: Đảm bảo truy cập biến 'users' được truyền từ Server
-  // =========================================================================
-  // 🛑 SỬA: Dùng các biến được truyền trực tiếp từ Controller (đã được làm rõ tên)
   const currentUser = (typeof users !== 'undefined' && users) ? users : null;
 
-  // Lấy dữ liệu thẻ từ biến userPaymentData (được truyền rõ ràng)
-  // hoặc fallback về users.paymentMethods
   const localPaymentData = (typeof userPaymentData !== 'undefined' && Array.isArray(userPaymentData) && userPaymentData.length > 0) 
     ? userPaymentData 
     : (currentUser && Array.isArray(currentUser.paymentMethods)) 
       ? currentUser.paymentMethods 
       : [];
 
-  // Lấy giá trị baseTotal an toàn (Dùng biến subtotal được truyền)
   const safeBaseTotal = (typeof subtotal !== 'undefined') ? parseFloat(subtotal) : 0.00;
 
-  // Lấy phí ship mặc định (Dùng biến shippingCost được truyền)
   const defaultShippingPrice = (typeof shippingCost !== 'undefined') ? parseFloat(shippingCost) : 5.99;
   
-  // Helper variables for confirmation display (vẫn giữ nguyên)
+  // Helper variables for confirmation display 
   const defaultUserAddress = (currentUser && currentUser.addresses && currentUser.addresses.length > 0) 
       ? currentUser.addresses[0].replace(/\\n/g, ', ') 
       : 'No address provided';
@@ -179,18 +171,10 @@
 </main>
 
 <script>
-  // 🛑 CLIENT-SIDE JAVASCRIPT: (Đã sửa lỗi ReferenceError trước đó)
   window.isAuthenticated = <%- JSON.stringify(Boolean(isAuthenticated)) %>;
 
-  // 🛑 QUAN TRỌNG: GÁN DỮ LIỆU THẺ ĐÃ LỌC
   window.userCards = <%- JSON.stringify(localPaymentData) %>; 
-  
-  console.log('=== PURCHASE PAGE DEBUG ===');
-  console.log('isAuthenticated:', window.isAuthenticated);
-  console.log('userCards:', window.userCards);
-  console.log('Number of cards:', window.userCards ? window.userCards.length : 0);
-  
-  // Gán giá trị vào biến window
+ 
   window.baseTotal = <%= safeBaseTotal.toFixed(2) %>; 
   window.defaultShippingCost = <%= defaultShippingPrice.toFixed(2) %>;
 </script>

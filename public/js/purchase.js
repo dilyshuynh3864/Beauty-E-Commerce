@@ -35,7 +35,6 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         return;
     }
     
-    // Reset và thiết lập lại tiêu đề & nội dung
     popupTitle.textContent = title || 'Payment';
     popupContent.innerHTML = html || '';
     popupBox.style.display = 'block';
@@ -43,17 +42,14 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     
     console.log('✅ Popup displayed:', popupBox.style.display, popupOverlay.style.display);
     
-    // --- Xử lý nút SAVE (Luôn định nghĩa lại) ---
     if (savePopupBtn) {
-        savePopupBtn.removeEventListener('click', closePopup); // Loại bỏ listener cũ
-        savePopupBtn.onclick = saveCallback; // Gán callback mới (mặc định là closePopup)
+        savePopupBtn.removeEventListener('click', closePopup); 
+        savePopupBtn.onclick = saveCallback; 
     }
 
-    // --- Xử lý nút ADD NEW (Luôn định nghĩa lại) ---
     if (addNewAddressBtn) {
         if (showAddNew) {
             addNewAddressBtn.style.display = 'inline-block';
-            // Gán callback nếu có, hoặc không làm gì
             addNewAddressBtn.onclick = addNewCallback || (() => console.log('Add New clicked without specific function.'));
         } else {
             addNewAddressBtn.style.display = 'none';
@@ -67,7 +63,6 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         popupOverlay.style.display = 'none';
     }
 
-    // 🛑 Đã loại bỏ listener cũ cho savePopupBtn ở đây, vì openPopup đã handle nó
     if (popupOverlay) popupOverlay.addEventListener('click', closePopup);
 
     function buildSavedCardsHTML(cards) {
@@ -76,7 +71,6 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
             const isDefault = index === 0;
             const imgType = (card.type || '').toLowerCase().replace(/\s+/g, '');
             
-            // 🛑 Sửa lỗi an toàn dữ liệu: Đảm bảo cardNumber là chuỗi và có giá trị mặc định
             const safeCardNumber = String(card.cardNumber || '0000');
             const lastFour = safeCardNumber.slice(-4);
             
@@ -121,27 +115,21 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         `;
     }
 
-    // Payment button click handlers (LOGIC NÀY ĐÃ ĐÚNG)
     const paymentButtons = document.querySelectorAll('.payment-btn');
     console.log('Found payment buttons:', paymentButtons.length);
     
     paymentButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault(); // Prevent default button behavior
-            console.log('🔵 Payment button clicked');
             
             const img = btn.querySelector('img');
             const altText = (img && img.alt ? img.alt : '').toLowerCase();
-            console.log('🔵 Payment type:', altText);
 
             const isAuthenticated = !!window.isAuthenticated;
             const userCards = Array.isArray(window.userCards) ? window.userCards : [];
             
-            console.log('🔵 Is authenticated:', isAuthenticated);
-            console.log('🔵 User cards:', userCards);
-            console.log('🔵 Number of user cards:', userCards.length);
+            
 
-            // 1. Xử lý Guest User
             if (!isAuthenticated) {
                 console.log('Opening new card form for guest');
                 openPopup('Enter Card Information', newCardFormHTML(), false);
@@ -151,7 +139,6 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
             const byType = (t) => userCards.filter(c => (c.type || '').toLowerCase().includes(t)); 
             let matchingCards = [];
 
-            // Logic lọc thẻ 
             if (altText.includes('visa')) {
                 matchingCards = byType('visa');
             } else if (altText.includes('mastercard') || altText.includes('master')) {
@@ -169,52 +156,41 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
             console.log('🔵 Title name:', titleName);
             console.log('🔵 Matching cards found:', matchingCards.length);
 
-            // Hàm callback để mở form thêm thẻ mới
             const addNewCardAction = () => {
                 console.log('🔵 Add new card action called');
                 openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
             };
             
-            // --- 2. Xử lý logic hiển thị Pop-up ---
             if (matchingCards.length > 0) {
-                console.log('🔵 Opening popup with saved cards');
-                // Có thẻ đã lưu: Hiển thị danh sách và nút "Add New Card"
                 openPopup(
                     `My ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Cards`, 
                     buildSavedCardsHTML(matchingCards), 
-                    true, // Bật nút 'Add New'
-                    addNewCardAction // Truyền hàm callback cho nút Add New
+                    true, 
+                    addNewCardAction 
                 );
                 
-                // Cập nhật text của nút Add New
                 if (addNewAddressBtn) {
                     addNewAddressBtn.textContent = '+ Add New Card';
                 }
             } else {
-                console.log('🔵 Opening popup with new card form (no matching cards)');
-                // Không có thẻ đã lưu: Hiển thị form thêm mới ngay lập tức
                 openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
             }
         });
     });
 
-    // 🛑 SỬA LỖI: Cập nhật logic Add Address để sử dụng addNewCallback
     const addAddressBtn = document.querySelector('.add-address-btn');
     if (addAddressBtn) {
         addAddressBtn.addEventListener('click', () => {
             
-            // Hàm callback khi click nút '+ Add New Address'
             const addNewAddressAction = () => {
-                console.log('Opening full Add New Address Form');
-                // Thay thế bằng form địa chỉ thực tế của bạn
                 openPopup("Add New Address", '<h3>(New Address Form Here)</h3>', false); 
             };
             
             openPopup(
                 "My address", 
                 `<label><input type="checkbox"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</label> <br>`,
-                true, // showAddNew = true
-                addNewAddressAction // Truyền hàm callback cho nút Add New
+                true, 
+                addNewAddressAction 
             );
             
             if (addNewAddressBtn) {
@@ -227,7 +203,6 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     if (applyVoucherBtn) {
         applyVoucherBtn.addEventListener('click', () => {
             
-            // 1. Định nghĩa HTML Voucher đầy đủ
             const voucherHTML = `
                 <div class="voucher-selection">
                     <label class="voucher-option">
@@ -258,7 +233,6 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
                 </div>
             `;
             
-            // 2. Định nghĩa hàm lưu tùy chỉnh cho Pop-up Voucher
             const saveVoucherAction = () => {
                 const selectedVoucher = document.querySelector('input[name="voucher"]:checked');
                 if (selectedVoucher) {
@@ -267,13 +241,12 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
                 closePopup(); 
             };
 
-            // 3. 🛑 CHỈ GỌI openPopup MỘT LẦN (SỬA LỖI GỌI LẠI VÀ THAM SỐ SAI)
             openPopup(
                 "Available Vouchers", 
-                voucherHTML, // Dùng biến HTML đã định nghĩa
+                voucherHTML, 
                 false, 
                 null, 
-                saveVoucherAction // Truyền hàm lưu tùy chỉnh
+                saveVoucherAction 
             );
         });
     }
@@ -378,38 +351,29 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     }
 
     function updateTotal() {
-        const taxRate = 0.10; // Giả định thuế suất 10%
-
-        // 1. Tính Subtotal (Total hàng hóa)
-        // baseTotalAmount đã được load từ EJS/window.baseTotal
+        const taxRate = 0.10; 
         let subTotalWithShip = baseTotalAmount + currentShippingCost;
         
-        // 2. Áp dụng Voucher
+       
         let finalAmountBeforeTax = subTotalWithShip - currentVoucherDiscount;
         if (finalAmountBeforeTax < 0) {
-            finalAmountBeforeTax = 0; // Đảm bảo tổng tiền không âm
+            finalAmountBeforeTax = 0; 
         }
 
-        // 3. Tính thuế (Tính thuế trên tổng tiền sau khi giảm giá)
         const currentTax = finalAmountBeforeTax * taxRate;
         
-        // 4. Tính tổng tiền cuối cùng
         const finalTotal = finalAmountBeforeTax + currentTax;
 
-        // 5. Cập nhật DOM
         if (totalAmountDisplay) {
             totalAmountDisplay.textContent = `$${finalTotal.toFixed(2)}`;
         }
         
-        // Cập nhật hiển thị thuế (Nếu có element #tax-display)
         const taxDisplay = document.getElementById('tax-display'); 
         if (taxDisplay) {
             taxDisplay.textContent = `$${currentTax.toFixed(2)}`;
         }
     }
 
-    // *******************************************************************
-    // ⚠️ LƯU Ý: Chạy hàm updateTotal() khi trang vừa tải xong
-    // *******************************************************************
-    updateTotal(); // Chạy hàm tính toán lần đầu để áp dụng các giá trị mặc định
+    
+    updateTotal(); 
 });
