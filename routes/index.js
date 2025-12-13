@@ -1,7 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const {
-    getHome, getCart, getPurhase, getForum, postID, postVote, exclusiveVote,
+    getHome, getCart, getPurchase, getForum, postID, postVote, exclusiveVote,
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword, 
     processForgotPassword, resetPassword, processResetPassword,
@@ -13,7 +13,7 @@ const {
 router.get('/', getHome)
 router.get('/cart', getCart)
 router.get('/forum', getForum)
-router.get('/purchase', getPurhase)
+router.get('/purchase', getPurchase)
 router.get('/discussion-page/:postId', postID)
 
 // Blog routes
