@@ -1035,7 +1035,6 @@ const findOrCreateUserCart = (userId) => {
     let userCart = cartsData.find(c => c.userId === userId);
     
     if (!userCart) {
-        // Tạo giỏ hàng mới nếu user chưa từng có giỏ hàng
         userCart = { userId, items: [] };
         cartsData.push(userCart);
     }
@@ -1043,10 +1042,8 @@ const findOrCreateUserCart = (userId) => {
 };
 
 exports.getCart = (req, res) => {
-    // 1. Kiểm tra xác thực
     const user = req.session.user; 
     if (!user) {
-        // Tùy chọn: Chuyển hướng đến đăng nhập hoặc hiển thị giỏ hàng trống
         return res.render("cart-page", { cartItems: [], isAuthenticated: false });
     }
 
@@ -1092,10 +1089,8 @@ exports.cartUpdate = (req, res) => {
 
     const { productId, quantity } = req.body;
     
-    // Tìm giỏ hàng của user
     let userCart = cartsData.find(c => c.userId === user.id);
     
-    // Nếu chưa có giỏ hàng, tạo mới cho user này
     if (!userCart) {
         userCart = { userId: user.id, items: [] };
         cartsData.push(userCart);
@@ -1111,12 +1106,10 @@ exports.cartUpdate = (req, res) => {
             cartItems.splice(cartItemIndex, 1); // Xóa nếu quantity = 0
         }
     } else if (quantity > 0) {
-        // Thêm mới
         cartItems.push({ productId, quantity });
     }
     
-    // Lưu lại toàn bộ dữ liệu giỏ hàng
-    saveCartsData(); // Giả định bạn có hàm này để ghi cartsData vào file carts.json
+    saveCartsData(); 
     
     res.json({ success: true, totalItems: cartItems.length });
 };
@@ -1124,19 +1117,15 @@ exports.cartUpdate = (req, res) => {
 // API route to remove a single item from cart /api/cart/item/:productId
 exports.deleteCartItem = (req, res) => {
     const user = req.session.user;
-    // 1. Xác thực và Lấy UserID
     if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
 
     const { productId } = req.params;
     
-    // 2. Tìm giỏ hàng cá nhân
     const userCart = findOrCreateUserCart(user.id);
     
-    // 3. Thực hiện xóa item
     const initialLength = userCart.items.length;
     userCart.items = userCart.items.filter(item => item.productId !== productId);
 
-    // 4. Lưu dữ liệu nếu có sự thay đổi
     if (userCart.items.length < initialLength) {
         saveCartsData();
         return res.json({ success: true, message: "Item removed" });
@@ -1148,23 +1137,19 @@ exports.deleteCartItem = (req, res) => {
 // API route to remove selected items from cart /api/cart/selected
 exports.deleteSelectedCartItems = (req, res) => {
     const user = req.session.user;
-    // 1. Xác thực và Lấy UserID
     if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
 
-    const { productIds } = req.body; // Mảng các productId cần xóa
+    const { productIds } = req.body; 
     
     if (!Array.isArray(productIds)) {
         return res.status(400).json({ success: false, error: "productIds must be an array." });
     }
 
-    // 2. Tìm giỏ hàng cá nhân
     const userCart = findOrCreateUserCart(user.id);
     const initialLength = userCart.items.length;
     
-    // 3. Thực hiện xóa các item đã chọn
     userCart.items = userCart.items.filter(item => !productIds.includes(item.productId));
     
-    // 4. Lưu dữ liệu nếu có sự thay đổi
     if (userCart.items.length < initialLength) {
         saveCartsData();
         return res.json({ success: true, message: "Selected items removed." });
@@ -1175,10 +1160,8 @@ exports.deleteSelectedCartItems = (req, res) => {
 
 // Controller function to handle the '/purchase' route 
 exports.getPurchase = (req, res) => {
-    // 1. Kiểm tra trạng thái xác thực
     const isAuthenticated = req.session && req.session.user;
     
-    // Sử dụng đối tượng user đầy đủ từ session
     const currentUser = isAuthenticated ? req.session.user : null; 
     
     let totalAmount = 0;
@@ -1187,14 +1170,8 @@ exports.getPurchase = (req, res) => {
     let userPaymentMethods = [];
     let fullUserData = null;
     
-    // 2. TÍNH TOÁN tổng tiền và lấy payment methods khi đã đăng nhập
     if (isAuthenticated && currentUser) {
-        console.log('🔍 Current user from session:', JSON.stringify(currentUser));
-        console.log('🔍 Looking for user in database...');
-        console.log('🔍 Total users in database:', usersData.length);
         
-        // Tìm user đầy đủ từ usersData để lấy paymentMethods
-        // Session có thể lưu id hoặc userId, cần check cả hai
         fullUserData = usersData.find(u => 
             u.userId === currentUser.id || 
             u.id === currentUser.id ||
@@ -1212,7 +1189,6 @@ exports.getPurchase = (req, res) => {
                 paymentMethodsCount: fullUserData.paymentMethods ? fullUserData.paymentMethods.length : 0
             }));
             
-            // Lấy payment methods từ user data đầy đủ
             if (fullUserData.paymentMethods && Array.isArray(fullUserData.paymentMethods)) {
                 userPaymentMethods = fullUserData.paymentMethods;
                 console.log('✅ Loaded payment methods:', userPaymentMethods.length);
@@ -1220,7 +1196,6 @@ exports.getPurchase = (req, res) => {
                 console.log('⚠️ No paymentMethods array found on user object');
             }
             
-            // Tính toán giỏ hàng - sử dụng userId từ fullUserData
             const userId = fullUserData.userId || fullUserData.id;
             const userCart = findOrCreateUserCart(userId);
             
@@ -1229,14 +1204,12 @@ exports.getPurchase = (req, res) => {
                 return sum + (item.quantity * (product ? product.price : 0));
             }, 0);
             
-            // Tính tổng tiền (giữ dạng số)
             totalAmount = subtotal + shippingCost;
         }
     }
     
     console.log('User payment methods:', userPaymentMethods.length);
     
-    // 3. Gửi phản hồi duy nhất là render trang
     res.render("purchase-page", {
         isAuthenticated: isAuthenticated,
         users: fullUserData || currentUser,
