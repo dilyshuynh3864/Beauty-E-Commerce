@@ -1,15 +1,12 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/blog-page.css" />
 
-    <!-- Breadcrumb (aligned to header container) -->
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/">Home</a></li>
-          <li aria-current="page">Blog</li>
-        </ol>
-      </nav>
-    </div>
+     <!-- Breadcrumbs -->
+    <%- include('partials/breadcrumbs', {
+      breadcrumbs: [
+        {text: 'Blog', url: null },
+      ]
+    }) %>
 
     <!-- Main Content -->
     <div class="container">

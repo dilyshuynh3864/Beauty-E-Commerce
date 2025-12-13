@@ -6,7 +6,7 @@ const {
     logout, getAccount, checkUsernameAvailability, forgotPassword, 
     processForgotPassword, resetPassword, processResetPassword,
     getBlogProfiles, getBlogPage, getBlogContent, addComment,
-    cartUpdate, deleteCartItem, deleteSelectedCartItems
+    cartUpdate, deleteCartItem, deleteSelectedCartItems, getSiteMap
 } = require("../controllers/index");
 
 // Main routes
@@ -15,6 +15,7 @@ router.get('/cart', getCart)
 router.get('/forum', getForum)
 router.get('/purchase', getPurchase)
 router.get('/discussion-page/:postId', postID)
+router.get('/sitemap', getSiteMap);
 
 // Blog routes
 router.get('/blog-profiles', getBlogProfiles)
@@ -47,6 +48,8 @@ router.post('/forgot-password', processForgotPassword);
 // Reset Password routes
 router.get('/reset-password', resetPassword);
 router.post('/reset-password', processResetPassword);
+
+// 
 
 
 module.exports = router;

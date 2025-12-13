@@ -1147,3 +1147,8 @@ exports.deleteSelectedCartItems = (req, res) => {
 exports.getPurchase = (req, res) => {
     res.render("purchase-page");
 };
+
+// Controller function to handle the '/sitemap' route
+exports.getSiteMap = (req, res) => {
+    res.render("sitemap");
+};
