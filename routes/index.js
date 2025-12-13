@@ -14,6 +14,7 @@ const {
   processRegistration,
   logout,
   getAccount,
+  getReview,
   checkUsernameAvailability,
   forgotPassword,
   processForgotPassword,

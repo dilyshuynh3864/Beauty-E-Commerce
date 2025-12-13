@@ -1,4 +1,3 @@
-
 const path = require("path");
 const fs = require("fs");
 const bcrypt = require("bcrypt");
@@ -7,6 +6,17 @@ const { body, validationResult } = require("express-validator");
 // Load posts data
 let postsData = [];
 let usersData = [];
+
+// Load products data (for home page and other uses)
+let productsData = [];
+try {
+  const productsPath = "./data/products.json";
+  productsData = JSON.parse(fs.readFileSync(productsPath, "utf8"));
+  console.log(`✅ Loaded ${productsData.length} products from products.json`);
+} catch (error) {
+  console.error("❌ Error loading products.json:", error);
+  productsData = [];
+}
 
 try {
   // Load posts data
@@ -1016,7 +1026,7 @@ exports.exclusiveVote = (req, res) => {
 
 // Controller function to handle the '/' route for home page
 exports.getHome = (req, res) => {
-  res.render("home-page");
+  res.render("home-page", { products: productsData });
 };
 
 // Load blog posts data
@@ -1118,10 +1128,6 @@ exports.getBlogContent = (req, res) => {
 /////////////////////////
 // DUNG's controllers //
 ///////////////////////
-// Load products data
-const productsData = JSON.parse(
-  fs.readFileSync(path.join("./data/products.json"), "utf8")
-);
 
 // In-memory cart storage (in production, use sessions/database)
 let cart = [
@@ -1186,6 +1192,7 @@ exports.getPurhase = (req, res) => {
 // ELLY's controllers //
 ///////////////////////
 // Controller function to handle the '/review' route
+
 exports.getReview = (req, res) => {
   res.render("review-page");
 };
@@ -1221,6 +1228,12 @@ exports.getPaginatedProducts = (req, res) => {
     console.log(
       `[API] Returning ${paginated.length} products (offset ${offset}, limit ${limit})`
     );
+    // Extra debug: log first product if available
+    if (paginated.length > 0) {
+      console.log("[API] First product:", paginated[0]);
+    } else {
+      console.log("[API] No products to return.");
+    }
     res.json({
       products: paginated,
       hasMore: offset + limit < products.length,

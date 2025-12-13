@@ -18,7 +18,7 @@ window.addEventListener("DOMContentLoaded", () => {
           currentCategory,
           Array.isArray(currentSubCategory) ? currentSubCategory : []
         );
-      });
+      }); 
     }
   }
   // Sub-category definitions
@@ -133,11 +133,11 @@ window.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("div");
       card.className = "product-card";
       card.innerHTML = `
-        <img src="$
-          product.images && product.images[0]
-            ? product.images[0]
-            : "/images/placeholder.png"
-        }" alt="${product.name}" class="product-image" />
+          <img src="${
+            product.imageUrls && product.imageUrls[0]
+              ? product.imageUrls[0]
+              : "/images/placeholder.png"
+          }" alt="${product.name}" class="product-image" />
         <h3>${product.name}</h3>
         <div class="product-rating">${"★".repeat(
           Math.round(product.averageRating || 0)
@@ -395,20 +395,5 @@ window.addEventListener("DOMContentLoaded", () => {
         toShow.length < filtered.length ? "block" : "none";
     });
   }
-
-  async function loadMoreProducts() {
-    showMoreBtn.disabled = true;
-    const { products, hasMore } = await fetchProducts(offset, productsPerBatch);
-    renderProducts(products);
-    offset += products.length;
-    showMoreBtn.disabled = false;
-    if (!hasMore) {
-      showMoreBtn.style.display = "none";
-    }
-  }
-
-  // Initial load
-  loadMoreProducts();
-
-  showMoreBtn.addEventListener("click", loadMoreProducts);
-});
+}
+// ...existing code...
