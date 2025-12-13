@@ -5,7 +5,7 @@ const {
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword, 
     processForgotPassword, resetPassword, processResetPassword,
-    getBlogProfiles, getBlogPage, getBlogContent,
+    getBlogProfiles, getBlogPage, getBlogContent, addComment,
     cartUpdate, deleteCartItem, deleteSelectedCartItems
 } = require("../controllers/index");
 
@@ -20,6 +20,7 @@ router.get('/discussion-page/:postId', postID)
 router.get('/blog-profiles', getBlogProfiles)
 router.get('/blog-page/:authorId', getBlogPage)
 router.get('/blog-content/:postId', getBlogContent)
+router.post('/blog-content/:postId/comment', addComment)
 
 // API routes
 router.post('/api/vote', postVote)

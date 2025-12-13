@@ -2,6 +2,7 @@ const path = require('path');
 const fs = require("fs");
 const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
+const adminsData = require("../data/admins.json");
 
 // Load posts data
 let postsData = [];
@@ -947,43 +948,49 @@ try {
     blogPostsData = [];
 }
 
+// Helper function to save blog posts data
+function saveBlogPostsData() {
+    try {
+        const blogPostsPath = './data/blogPosts.json';
+        fs.writeFileSync(blogPostsPath, JSON.stringify(blogPostsData, null, 2));
+        console.log('✅ Blog posts data saved successfully');
+    } catch (error) {
+        console.error('❌ Error saving blog posts data:', error);
+    }
+}
+
+// helpers to load admins and users data
+
+function enrichCommentWithUserData(comment) {
+    const user = usersData.find(u => u.id === comment.userId);
+    return {
+        ...comment,
+        userName: user ? user.username : "Anonymous"
+    };
+}
+
+// Helper function to enrich a post with author details
+function enrichPostWithAuthorData(post) {
+    const author = adminsData.find(admin => admin.id === post.authorId);
+
+    // enrich the post with author name
+    const enrichedPost = {
+        ...post,
+        authorName: author ? author.name : "Unknown Author",
+    };
+
+    // Enrich all comments in the post
+    if (enrichedPost.comments && Array.isArray(enrichedPost.comments)) {
+        enrichedPost.comments = enrichedPost.comments.map(enrichCommentWithUserData);
+    }
+    
+    return enrichedPost;
+}
+
+
 // Blog controller: Get blog profiles page
 exports.getBlogProfiles = (req, res) => {
-    const authors = [
-        {
-            id: "DUNG",
-            name: "Thanh Dung Huynh",
-            category: "makeup",
-            icon: "💄",
-            description: "Won top award in makeup at 2 years old",
-            image: "/images/makeup.png"
-        },
-        {
-            id: "TU",
-            name: "Ngoc Thanh Tu Vo",
-            category: "skincare",
-            icon: "✨",
-            description: "20+ years of mastery in developing skincare products",
-            image: "/images/skincare.png"
-        },
-        {
-            id: "HANH",
-            name: "Thi Minh Hanh Ho",
-            category: "bodycare",
-            icon: "🧴",
-            description: "Bodycare research background. 20 years of experience",
-            image: "/images/bodycare.png"
-        },
-        {
-            id: "ELLY",
-            name: "Elly Pham",
-            category: "haircare",
-            icon: "💇",
-            description: "It can help you transform your hair from dry to silky long hair",
-            image: "/images/haircare.png"
-        }
-    ];
-    res.render("blog-profiles", { authors });
+    res.render("blog-profiles", { authors: adminsData });;
 };
 
 // Blog controller: Get blog posts by author
@@ -991,17 +998,13 @@ exports.getBlogPage = (req, res) => {
     const { authorId } = req.params;
 
     // Get posts for this author
-    const authorPosts = blogPostsData.filter(post => post.authorId === authorId);
+    let authorPosts = blogPostsData.filter(post => post.authorId === authorId);
+    
+    // Enrich all posts with author and comment data
+    authorPosts = authorPosts.map(enrichPostWithAuthorData);
 
     // Find author details
-    const authorMap = {
-        "DUNG": { name: "Thanh Dung Huynh", category: "Make-up" },
-        "TU": { name: "Ngoc Thanh Tu Vo", category: "Skin-care" },
-        "HANH": { name: "Thi Minh Hanh Ho", category: "Body-care" },
-        "ELLY": { name: "Elly Pham", category: "Hair-care" }
-    };
-
-    const author = authorMap[authorId] || { name: "Unknown Author", category: "Blog" };
+    const author = adminsData.find(admin => admin.id === authorId);
 
     res.render("blog-page", {
         posts: authorPosts,
@@ -1015,13 +1018,73 @@ exports.getBlogContent = (req, res) => {
     const { postId } = req.params;
 
     // Find the post
-    const post = blogPostsData.find(p => p.postId === postId);
+    let post = blogPostsData.find(p => p.postId === postId);
 
     if (!post) {
         return res.status(404).render("error", { message: "Blog post not found" });
     }
 
+    // Enrich post with author and comment user data
+    post = enrichPostWithAuthorData(post);
+
     res.render("blog-content", { post });
+};
+
+// Blog controller: Add a comment to a blog post
+exports.addComment = (req, res) => {
+    try {
+        // Check if user is logged in
+        if (!req.session || !req.session.user) {
+            return res.status(401).redirect('/login');
+        }
+
+        const { postId } = req.params;
+        const { commentText } = req.body;
+
+        // Validate comment text
+        if (!commentText || commentText.trim().length === 0) {
+            return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
+        }
+
+        // Find the blog post
+        const post = blogPostsData.find(p => p.postId === postId);
+
+        if (!post) {
+            return res.status(404).render("error", { message: "Blog post not found" });
+        }
+
+        // Initialize comments array if it doesn't exist
+        if (!post.comments) {
+            post.comments = [];
+        }
+
+        // Create new comment object
+        const newComment = {
+            commentId: `COM${Date.now()}`, // Generate unique comment ID
+            userId: req.session.user.id,
+            userName: req.session.user.username,
+            text: commentText.trim(),
+            timestamp: new Date().toISOString()
+        };
+
+        // Add comment to the post
+        post.comments.push(newComment);
+
+        // Save the updated blog posts data
+        saveBlogPostsData();
+
+        console.log(`✅ Comment added to post ${postId} by user ${req.session.user.username}`);
+
+        // Redirect back to the blog post
+        res.redirect(`/blog-content/${postId}`);
+
+    } catch (error) {
+        console.error('❌ Error adding comment:', error);
+        res.status(500).render("error", { 
+            message: "An error occurred while posting your comment. Please try again.",
+            error: error.message
+        });
+    }
 };
 
 /////////////////////////
