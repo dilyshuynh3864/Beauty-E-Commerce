@@ -25,6 +25,7 @@ const {
   cartUpdate,
   deleteCartItem,
   deleteSelectedCartItems,
+  getPaginatedProducts,
 } = require("../controllers/index");
 
 // Main routes
@@ -40,6 +41,7 @@ router.get("/blog-page/:authorId", getBlogPage);
 router.get("/blog-content/:postId", getBlogContent);
 
 // API routes
+router.get("/api/products", getPaginatedProducts);
 router.post("/api/vote", postVote);
 router.get("/api/post/:postId/votes", exclusiveVote);
 router.get("/api/check-username", checkUsernameAvailability);
@@ -57,9 +59,7 @@ router.post("/logout", logout);
 // Protected routes
 
 // Review page route
-router.get("/review-page", (req, res) => {
-  res.render("review-page");
-});
+router.get("/review", getReview);
 
 router.get("/account", getAccount);
 
