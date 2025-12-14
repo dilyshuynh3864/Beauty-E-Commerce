@@ -24,13 +24,42 @@
   </div>
 
   <div class="filter-section">
-
     <div class="filter-dropdown static-filter active" id="filterDropdown">
       <% if (filterConfig && filterConfig.categories) { %>
       <% filterConfig.categories.forEach((category) => { %>
       <div class="filter-category">
         <h4><%= category.title %></h4>
         <div class="filter-options">
+          <% if (category.type === 'user-search') { %>
+          <!-- User Filter with Search -->
+          <% category.options.forEach((option, index) => { %>
+          <label class="filter-option">
+            <div class="input-container">
+              <input type="radio" name="<%= category.name %>" value="<%= option.value %>" <%= index === 0 ? 'checked' : '' %> data-username="<%= option.currentUser || '' %>">
+              <span class="checkmark"></span>
+            </div>
+            <span class="option-text"><%= option.text %></span>
+          </label>
+          <% }); %>
+
+          <!-- Username Search Input -->
+          <div class="user-search-container">
+            <input type="text" id="usernameSearchInput" class="user-search-input" placeholder="Search by username..." aria-label="Search posts by username" />
+            <button class="user-search-btn" id="userSearchBtn" title="Search user posts">
+              🔍
+            </button>
+            <button class="user-search-clear" id="userSearchClear" title="Clear user search" style="display: none;">
+              ✕
+            </button>
+          </div>
+          <div class="user-search-results" id="userSearchResults" style="display: none;">
+            <span class="user-search-text">
+              Showing posts by: <strong id="selectedUsername"></strong>
+            </span>
+            <button class="clear-user-filter-btn" id="clearUserFilter">Clear</button>
+          </div>
+          <% } else { %>
+          <!-- Regular filter options -->
           <% category.options.forEach((option, index) => { %>
           <label class="filter-option">
             <div class="input-container">
@@ -58,16 +87,11 @@
             <% } %>
           </label>
           <% }); %>
+          <% } %>
         </div>
       </div>
       <% }); %>
       <% } %>
-
-      <!-- Filter Actions -->
-      <div class="filter-actions">
-        <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
-        <button class="clear-filter-btn" id="clearFilter">Clear All</button>
-      </div>
     </div>
   </div>
 </aside>

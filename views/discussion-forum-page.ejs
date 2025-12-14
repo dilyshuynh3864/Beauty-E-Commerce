@@ -28,7 +28,7 @@
           ]
         },
         {
-          title: 'Category',
+          title: 'Sort by Category',
           name: 'category',
           type: 'checkbox',
           options: [
@@ -37,6 +37,15 @@
             { text: 'Makeup', value: 'makeup', checked: false },
             { text: 'Hair Care', value: 'haircare', checked: false },
             { text: 'Body Care', value: 'bodycare', checked: false }
+          ]
+        },
+        {
+          title: 'Sort by User',
+          name: 'userFilter',
+          type: 'user-search',
+          options: [
+            { text: 'All Users', value: 'all', checked: true },
+            { text: 'My Posts', value: 'me', checked: false, currentUser: user ? user.username : null }
           ]
         }
       ]

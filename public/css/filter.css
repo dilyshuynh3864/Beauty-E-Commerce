@@ -27,7 +27,8 @@
     gap: 10px;
 }
 
-.forum-search-input {
+.forum-search-input,
+.user-search-input {
     width: 100%;
     padding: 12px 45px 12px 15px;
     border: 2px solid var(--hd-color);
@@ -38,13 +39,15 @@
     background: white;
 }
 
-.forum-search-input:focus {
+.forum-search-input:focus,
+.user-search-input:focus {
     outline: none;
     border-color: var(--dark-pink);
     box-shadow: 0 0 10px rgba(217, 117, 107, 0.2);
 }
 
-.forum-search-input::placeholder {
+.forum-search-input::placeholder,
+.user-search-input::placeholder {
     color: #999;
 }
 
@@ -390,47 +393,9 @@
     box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
 }
 
-/* Filter Action Buttons */
+/* Filter Action Buttons - HIDE THEM */
 .filter-actions {
-    display: flex;
-    gap: 12px;
-    padding-top: 18px;
-    border-top: 2px solid #f0f0f0;
-}
-
-.apply-filter-btn,
-.clear-filter-btn {
-    flex: 1;
-    padding: 15px 8px;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.apply-filter-btn {
-    background: var(--dark-pink);
-    color: white;
-}
-
-.apply-filter-btn:hover {
-    background: var(--dark-pink);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
-}
-
-.clear-filter-btn {
-    background: #f0f0f0;
-    color: #666;
-    border: 1px solid #e0e0e0;
-}
-
-.clear-filter-btn:hover {
-    background: #e0e0e0;
-    color: #333;
-    border-color: #ccc;
+    display: none;
 }
 
 /* Add New Post Button Container */
@@ -489,6 +454,135 @@
 .add-new-post-btn:focus {
     outline: 2px solid var(--dark-pink);
     outline-offset: 2px;
+}
+
+/* User Search Filter Styles - Match Forum Search Box Exactly */
+.user-search-container {
+    margin-top: 15px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    display: block;
+    position: relative;
+}
+
+.user-search-input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 2px solid var(--hd-color);
+    border-radius: 25px;
+    font-size: 14px;
+    font-family: 'Avenir', sans-serif;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.user-search-input:focus {
+    outline: none;
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 10px rgba(217, 117, 107, 0.2);
+}
+
+.user-search-input::placeholder {
+    color: #999;
+}
+
+.user-search-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--dark-pink);
+    padding: 8px;
+    transition: transform 0.2s ease;
+}
+
+.user-search-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.user-search-clear {
+    position: absolute;
+    right: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.2s ease;
+    display: none;
+}
+
+.user-search-clear.visible {
+    display: block;
+}
+
+.user-search-clear:hover {
+    color: var(--dark-pink);
+}
+
+/* User Search Results Info - Match Forum Search Results */
+.user-search-results {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border: none;
+}
+
+.user-search-text {
+    font-weight: 600;
+    font-size: 12px;
+    color: #666;
+}
+
+.user-search-text strong {
+    color: var(--dark-pink);
+    font-weight: bold;
+}
+
+.clear-user-filter-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.clear-user-filter-btn:hover {
+    background: var(--hd-color);
+}
+
+/* User Filter Animation - Match Forum Search Animation */
+@keyframes userFilterHighlight {
+    0%, 100% {
+        background: transparent;
+    }
+    50% {
+        background: #e3f2fd;
+    }
+}
+
+.user-search-container.active {
+    animation: userFilterHighlight 0.5s ease-in-out;
 }
 
 /* Mobile Responsive */
@@ -553,6 +647,39 @@
         padding: 12px 18px;
         font-size: 14px;
         gap: 6px;
+    }
+
+    .user-search-container {
+        padding: 0;
+        margin-top: 12px;
+    }
+
+    .user-search-input {
+        padding: 10px 40px 10px 12px;
+        font-size: 13px;
+    }
+
+    .user-search-btn {
+        font-size: 16px;
+        right: 8px;
+    }
+
+    .user-search-clear {
+        right: 40px;
+        font-size: 14px;
+    }
+
+    .user-search-results {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .clear-user-filter-btn {
+        align-self: stretch;
+        padding: 6px 12px;
+        font-size: 11px;
     }
 }
 

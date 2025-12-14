@@ -1,12 +1,11 @@
 document.addEventListener('DOMContentLoaded', function () {
   initializeFilter();
+  initializeUserFilter();
 });
 
 function initializeFilter() {
   const filterToggle = document.getElementById('filterToggle');
   const filterDropdown = document.getElementById('filterDropdown');
-  const applyFilter = document.getElementById('applyFilter');
-  const clearFilter = document.getElementById('clearFilter');
 
   if (!filterDropdown) {
     console.log('Filter elements not found');
@@ -30,30 +29,171 @@ function initializeFilter() {
       applyDiscussionFilters(filters);
     });
   });
-
-  // Apply filters button (optional - for manual apply)
-  if (applyFilter) {
-    applyFilter.addEventListener('click', function (e) {
-      e.preventDefault();
-      const filters = collectFilterData();
-      console.log('Manually applying filters:', filters);
-      applyDiscussionFilters(filters);
-    });
-  }
-
-  // Clear filters
-  if (clearFilter) {
-    clearFilter.addEventListener('click', function (e) {
-      e.preventDefault();
-      clearAllFilters();
-    });
-  }
-
-  // Remove the "click outside to close" functionality since it's now static
-  // No longer needed for static filter
 }
 
-// Rest of your existing functions remain the same...
+// Initialize user filter functionality
+function initializeUserFilter() {
+  const usernameSearchInput = document.getElementById('usernameSearchInput');
+  const userSearchBtn = document.getElementById('userSearchBtn');
+  const userSearchClear = document.getElementById('userSearchClear');
+  const clearUserFilter = document.getElementById('clearUserFilter');
+  const userSearchResults = document.getElementById('userSearchResults');
+  const selectedUsername = document.getElementById('selectedUsername');
+
+  if (!usernameSearchInput) return;
+
+  // Search button click
+  if (userSearchBtn) {
+    userSearchBtn.addEventListener('click', function () {
+      const username = usernameSearchInput.value.trim();
+      if (username) {
+        applyUserFilter(username);
+      }
+    });
+  }
+
+  // Enter key in search input
+  usernameSearchInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const username = this.value.trim();
+      if (username) {
+        applyUserFilter(username);
+      }
+    }
+  });
+
+  // Show/hide clear button based on input - MATCH FORUM SEARCH BEHAVIOR
+  usernameSearchInput.addEventListener('input', function () {
+    if (userSearchClear) {
+      if (this.value) {
+        userSearchClear.classList.add('visible');
+      } else {
+        userSearchClear.classList.remove('visible');
+      }
+    }
+  });
+
+  // Clear search input
+  if (userSearchClear) {
+    userSearchClear.addEventListener('click', function () {
+      usernameSearchInput.value = '';
+      this.classList.remove('visible');
+      usernameSearchInput.focus();
+    });
+  }
+
+  // Clear user filter
+  if (clearUserFilter) {
+    clearUserFilter.addEventListener('click', function () {
+      clearUserFilterSelection();
+    });
+  }
+
+  // "My Posts" radio button
+  const userFilterRadios = document.querySelectorAll('input[name="userFilter"]');
+  userFilterRadios.forEach(radio => {
+    radio.addEventListener('change', function () {
+      if (this.value === 'me') {
+        const currentUser = this.getAttribute('data-username');
+        if (currentUser) {
+          applyUserFilter(currentUser, true);
+        }
+      } else if (this.value === 'all') {
+        clearUserFilterSelection();
+      }
+    });
+  });
+}
+
+// Apply user filter to posts
+function applyUserFilter(username, isCurrentUser = false) {
+  const userSearchResults = document.getElementById('userSearchResults');
+  const selectedUsername = document.getElementById('selectedUsername');
+  const usernameSearchInput = document.getElementById('usernameSearchInput');
+
+  // Update UI
+  if (selectedUsername) {
+    selectedUsername.textContent = isCurrentUser ? `${username} (You)` : `@${username}`;
+  }
+  if (userSearchResults) {
+    userSearchResults.style.display = 'flex';
+  }
+  if (!isCurrentUser && usernameSearchInput) {
+    usernameSearchInput.value = username;
+  }
+
+  // Filter posts
+  const posts = document.querySelectorAll('.discussion-post');
+  let matchCount = 0;
+
+  posts.forEach(post => {
+    const postUsername = post.querySelector('.username')?.textContent.toLowerCase().replace('@', '');
+    const matches = postUsername === username.toLowerCase().replace('@', '');
+
+    if (matches) {
+      post.style.display = 'block';
+      post.style.opacity = '1';
+      post.classList.remove('filtered-out');
+      matchCount++;
+    } else {
+      post.style.opacity = '0.3';
+      post.classList.add('filtered-out');
+    }
+  });
+
+  console.log(`🔍 User filter applied for: ${username}, found ${matchCount} posts`);
+
+  // Update results counter
+  updateResultsCounter();
+
+  // Add active animation to search container
+  const userSearchContainer = document.querySelector('.user-search-container');
+  if (userSearchContainer) {
+    userSearchContainer.classList.add('active');
+    setTimeout(() => userSearchContainer.classList.remove('active'), 500);
+  }
+}
+
+// Clear user filter
+function clearUserFilterSelection() {
+  const userSearchResults = document.getElementById('userSearchResults');
+  const usernameSearchInput = document.getElementById('usernameSearchInput');
+  const userSearchClear = document.getElementById('userSearchClear');
+  const allUsersRadio = document.querySelector('input[name="userFilter"][value="all"]');
+
+  // Reset UI - MATCH FORUM SEARCH CLEARING
+  if (userSearchResults) {
+    userSearchResults.style.display = 'none';
+  }
+  if (usernameSearchInput) {
+    usernameSearchInput.value = '';
+  }
+  if (userSearchClear) {
+    userSearchClear.classList.remove('visible');
+  }
+  if (allUsersRadio) {
+    allUsersRadio.checked = true;
+  }
+
+  // Show all posts
+  const posts = document.querySelectorAll('.discussion-post');
+  posts.forEach(post => {
+    post.style.display = 'block';
+    post.style.opacity = '1';
+    post.classList.remove('filtered-out');
+  });
+
+  console.log('🔍 User filter cleared');
+
+  // Re-apply other filters
+  const filters = collectFilterData();
+  applyDiscussionFilters(filters);
+}
+
+// Make clearUserFilterSelection available globally
+window.clearUserFilterSelection = clearUserFilterSelection;
+
 function collectFilterData() {
   const filters = {};
 
@@ -61,6 +201,11 @@ function collectFilterData() {
   const radioInputs = document.querySelectorAll('input[type="radio"]:checked');
   radioInputs.forEach(input => {
     filters[input.name] = input.value;
+
+    // Special handling for user filter
+    if (input.name === 'userFilter') {
+      filters.username = input.value === 'me' ? input.getAttribute('data-username') : null;
+    }
   });
 
   // Collect checkbox values
@@ -76,6 +221,9 @@ function collectFilterData() {
 // Function to clear all filters - Discussion and Home Page
 function clearAllFilters() {
   console.log('Clearing all filters...');
+
+  // Clear user filter
+  clearUserFilterSelection();
 
   // Find all inputs within the filter dropdown specifically
   const filterDropdown = document.getElementById('filterDropdown');
@@ -122,7 +270,7 @@ function applyDiscussionFilters(filters) {
     sortPostsByDate(filters.dateFilter);
   }
 
-  // Apply category and post type filtering
+  // Apply category, user, and post type filtering
   posts.forEach(post => {
     let shouldShow = true;
 
@@ -130,6 +278,14 @@ function applyDiscussionFilters(filters) {
     if (filters.category && filters.category.length > 0 && !filters.category.includes('all')) {
       const postCategory = post.getAttribute('data-category') || getPostCategory(post);
       if (!filters.category.includes(postCategory)) {
+        shouldShow = false;
+      }
+    }
+
+    // Check user filter (skip if already filtered by user search)
+    if (filters.username && filters.userFilter !== 'all') {
+      const postUsername = post.querySelector('.username')?.textContent.toLowerCase().replace('@', '');
+      if (postUsername !== filters.username.toLowerCase().replace('@', '')) {
         shouldShow = false;
       }
     }
@@ -150,7 +306,6 @@ function applyDiscussionFilters(filters) {
     } else {
       post.style.opacity = '0.3';
       post.classList.add('filtered-out');
-      // Don't hide completely, just fade for better UX
     }
   });
 

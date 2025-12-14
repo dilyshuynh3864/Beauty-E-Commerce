@@ -59,15 +59,6 @@ function openAddPostModal() {
                         </select>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="postType">Post Type</label>
-                        <select id="postType" class="form-select">
-                            <option value="question">Question</option>
-                            <option value="review">Review</option>
-                            <option value="tips">Tips & Tricks</option>
-                            <option value="discussion">Discussion</option>
-                        </select>
-                    </div>
                 </div>
                 
                 <div class="modal-actions">
@@ -303,15 +294,6 @@ function formatCategory(category) {
     return categories[category] || category;
 }
 
-function formatPostType(type) {
-    const types = {
-        'question': 'Question',
-        'review': 'Review',
-        'tips': 'Tips & Tricks',
-        'discussion': 'Discussion'
-    };
-    return types[type] || type;
-}
 
 function showValidationError(message) {
     // Remove existing error
@@ -375,28 +357,6 @@ async function savePostToServer(postData) {
             }
         }, 1000);
     });
-
-    // Example real API call:
-    /*
-    try {
-        const response = await fetch('/api/discussion/posts', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(postData)
-        });
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        return await response.json();
-    } catch (error) {
-        console.error('Server save error:', error);
-        throw error;
-    }
-    */
 }
 
 // Make functions globally available
