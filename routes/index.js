@@ -7,7 +7,7 @@ const {
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword,
     processForgotPassword, resetPassword, processResetPassword,
-    changePassword, verifyCurrentPassword
+    changePassword, verifyCurrentPassword, requireAuth
 } = require("../controllers/index");
 
 // Main routes
@@ -33,6 +33,21 @@ router.get('/api/posts', (req, res) => {
     } catch (error) {
         console.error('❌ Error reading posts.json:', error);
         res.status(500).json({ error: 'Failed to load posts data', details: error.message });
+    }
+});
+
+// Authentication check endpoint
+router.get('/api/check-auth', (req, res) => {
+    if (req.session && req.session.user) {
+        res.json({
+            authenticated: true,
+            user: {
+                username: req.session.user.username,
+                userId: req.session.user.userId
+            }
+        });
+    } else {
+        res.json({ authenticated: false });
     }
 });
 

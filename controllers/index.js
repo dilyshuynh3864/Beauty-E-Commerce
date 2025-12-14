@@ -277,8 +277,9 @@ exports.authenticateLogin = async (req, res) => {
 
         console.log(`✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.length} items, Orders: ${userOrders.length}`);
 
-        // Redirect to intended page or account page
-        const redirectTo = req.session.redirectTo || '/account';
+        // Check if there's a stored redirect path from sessionStorage (handled client-side)
+        // Redirect to intended page or forum page (default for new posts)
+        const redirectTo = req.session.redirectTo || '/forum';
         delete req.session.redirectTo;
 
         res.redirect(redirectTo);

@@ -75,7 +75,6 @@
             <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
             <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
             <%= post.formattedDate || 'Unknown date' %>
-            <!-- <span class="post-time">• <%= post.timeAgo || 'Just now' %></span> -->
           </span>
           <div class="post-category-container">
             <%
@@ -84,7 +83,6 @@
               const categorySlug = category.slug || 'general';
               const categoryName = category.name || 'General';
               const categoryIcon = category.icon || '💬';
-              const categoryColor = category.color || '#f5f5f5';
             %>
             <span class="post-category <%= categorySlug %>">
               <%= categoryIcon %> <%= categoryName %>
@@ -124,7 +122,7 @@
     </div>
     <% }); %>
 
-    <!-- Load More Section - NOW INSIDE THE POSTS CONTAINER AFTER ALL POSTS -->
+    <!-- Load More Section -->
     <% if (posts.length >= 10) { %>
     <div class="load-more-container">
       <button id="loadMoreBtn" class="btn-load-more">
@@ -154,6 +152,9 @@
   </section>
 </main>
 
+<!-- Auth status script - MUST load first -->
+<script src="/js/auth-status.js"></script>
+
 <!-- Header functions -->
 <script src="/js/header.js"></script>
 
@@ -180,5 +181,8 @@
 
 <!-- Forum Search -->
 <script src="/js/forum-search.js"></script>
+
+<!-- Auth redirect handler -->
+<script src="/js/auth-redirect.js"></script>
 
 <%- include ('partials/footer') %>

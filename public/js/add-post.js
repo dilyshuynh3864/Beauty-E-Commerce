@@ -10,9 +10,64 @@ function initializeAddPostFunctionality() {
     addButtons.forEach(button => {
         button.addEventListener('click', function (e) {
             e.preventDefault();
-            openAddPostModal();
+            checkAuthAndOpenModal();
         });
     });
+}
+
+// Check if user is authenticated before opening modal
+async function checkAuthAndOpenModal() {
+    console.log('🔍 Checking authentication...');
+
+    // First check: Use server-provided authentication status (most reliable)
+    if (typeof window.isUserAuthenticated !== 'undefined') {
+        console.log('✅ Using server-provided auth status:', window.isUserAuthenticated);
+
+        if (window.isUserAuthenticated === true) {
+            console.log('✅ User is authenticated, opening modal...');
+            openAddPostModal();
+            return;
+        } else {
+            console.log('❌ User not authenticated (server check)');
+            showLoginPrompt();
+            return;
+        }
+    }
+
+    // Fallback: Check via API if window.isUserAuthenticated is not available
+    console.log('⚠️ Server auth status not available, checking via API...');
+    try {
+        const response = await fetch('/api/check-auth');
+        const data = await response.json();
+
+        console.log('API auth response:', data);
+
+        if (data.authenticated) {
+            // User is logged in, open the modal
+            console.log('✅ User authenticated via API, opening modal...');
+            window.isUserAuthenticated = true;
+            window.currentUser = data.user;
+            openAddPostModal();
+        } else {
+            // User is not logged in
+            console.log('❌ User not authenticated (API check)');
+            window.isUserAuthenticated = false;
+            showLoginPrompt();
+        }
+    } catch (error) {
+        console.error('❌ Authentication check error:', error);
+        // On error, assume not authenticated
+        showLoginPrompt();
+    }
+}
+
+// Show login prompt
+function showLoginPrompt() {
+    if (confirm('You need to be logged in to create a post. Would you like to login now?')) {
+        // Store current URL to redirect back after login
+        sessionStorage.setItem('redirectAfterLogin', window.location.pathname);
+        window.location.href = '/login';
+    }
 }
 
 function openAddPostModal() {
@@ -134,7 +189,6 @@ function createNewPost() {
     const title = document.getElementById('newPostTitle').value.trim();
     const text = document.getElementById('newPostText').value.trim();
     const category = document.getElementById('postCategory').value;
-    const type = document.getElementById('postType').value;
 
     // Validate inputs
     if (!title) {
@@ -171,7 +225,6 @@ function createNewPost() {
         title: title,
         text: text,
         category: category,
-        type: type,
         timestamp: new Date().toISOString()
     };
 
@@ -202,37 +255,49 @@ function addPostToPage(postData) {
 
     // Generate unique post ID
     const postId = 'post_' + Date.now();
-    const currentUser = '@CurrentUser'; // You'll get this from your user session
+
+    // Get current user info from window.currentUser
+    const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
+    const currentAvatar = '/images/user-icon.png';
     const timeAgo = 'Just now';
 
     // Create post HTML
     const postHTML = `
-        <div class="discussion-post new-post" data-post-id="${postId}">
+        <div class="discussion-post new-post" data-post-id="${postId}" data-category="${postData.category}">
             <div class="post-meta">
-                <span class="user-info">
-                    <img src="/images/user-icon.png" alt="User Icon" class="user-icon" />
-                    <span class="username">${currentUser}</span> • ${timeAgo}
-                </span>
+                <div class="post-header">
+                    <span class="user-info">
+                        <img src="${currentAvatar}" alt="User Icon" class="user-icon" />
+                        <span class="username">${currentUsername}</span>
+                        <span class="post-time">• ${timeAgo}</span>
+                    </span>
+                    <div class="post-category-container">
+                        <span class="post-category ${postData.category}">
+                            ${getCategoryIcon(postData.category)} ${formatCategory(postData.category)}
+                        </span>
+                    </div>
+                </div>
                 <div class="discussion-actions">
-                    <button class="action-btn edit-btn">Edit</button>
-                    <button class="action-btn add-btn">Add</button>
-                    <button class="action-btn delete-btn">Delete</button>
+                    <button class="action-btn edit-btn" title="Edit Post">Edit</button>
                 </div>
             </div>
 
             <h2 class="post-title">${escapeHtml(postData.title)}</h2>
-            <div>
+
+            <div class="post-content">
                 <p class="post-text">${escapeHtml(postData.text)}</p>
-            </div>
-            
-            <div class="post-meta-tags">
-                <span class="post-category ${postData.category}">${formatCategory(postData.category)}</span>
-                <span class="post-type ${postData.type}">${formatPostType(postData.type)}</span>
             </div>
 
             <div class="post-actions">
-                <button class="vote-btn">❤️</button>
-                <button class="comment-btn">💬 Reply</button>
+                <button class="vote-btn" data-post-id="${postId}" title="Like this post">
+                    🤍 <span class="vote-count">0</span>
+                </button>
+                <button class="comment-btn" onclick="viewPost('${postId}')">
+                    💬 0
+                </button>
+                <button class="share-btn" onclick="sharePost('${postId}')">
+                    Share
+                </button>
             </div>
         </div>
     `;
@@ -294,6 +359,16 @@ function formatCategory(category) {
     return categories[category] || category;
 }
 
+function getCategoryIcon(category) {
+    const icons = {
+        'general': '💬',
+        'skincare': '🧴',
+        'makeup': '💄',
+        'haircare': '💇‍♀️',
+        'bodycare': '🧼'
+    };
+    return icons[category] || '💬';
+}
 
 function showValidationError(message) {
     // Remove existing error
@@ -365,18 +440,26 @@ window.createNewPost = createNewPost;
 
 // Initialize Add Post functionality
 function initializeAddPost() {
+    console.log('🚀 Initializing Add Post functionality...');
+
     // Listen for the new Add New Post button in sidebar
     const addNewPostBtn = document.getElementById('addNewPostBtn');
 
     if (addNewPostBtn) {
-        addNewPostBtn.addEventListener('click', openAddPostModal);
+        addNewPostBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            checkAuthAndOpenModal();
+        });
         console.log('✅ Add New Post button (sidebar) initialized');
     }
 
     // Keep support for old add buttons in posts (for backwards compatibility)
     document.addEventListener('click', function (event) {
         if (event.target.classList.contains('add-btn')) {
-            openAddPostModal();
+            event.preventDefault();
+            checkAuthAndOpenModal();
         }
     });
+
+    console.log('✅ Add Post initialization complete');
 }
