@@ -80,6 +80,18 @@
   border-radius: 10px;
   padding: 20px;
   margin: 10px 0;
+  cursor: default !important;
+  pointer-events: auto;
+}
+
+.discussion-post.editing * {
+  cursor: default;
+}
+
+.discussion-post.editing .action-btn,
+.discussion-post.editing .edit-title-input,
+.discussion-post.editing .edit-text-input {
+  cursor: pointer !important;
 }
 
 .discussion-post.editing .discussion-actions {
