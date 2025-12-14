@@ -54,7 +54,7 @@
 
 .action-btn {
   /* Custom colors from image */
-  background-color: var(--dark-pink);
+  background-color: var(--contentbg-color);
   color: var(--text-color);
   /* Black text on buttons */
   border: none;
