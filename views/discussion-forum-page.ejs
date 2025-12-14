@@ -67,7 +67,7 @@
     <% } else if (locals.posts && posts.length > 0) { %>
     <!-- Posts Loop -->
     <% posts.forEach((post, index) => { %>
-    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>">
+    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>" data-created-date="<%= post.createdAt %>">
 
       <div class="post-meta">
         <div class="post-header">

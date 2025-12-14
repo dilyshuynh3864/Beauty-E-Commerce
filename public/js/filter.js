@@ -374,9 +374,13 @@ function clearAllFilters() {
 function applyDiscussionFilters(filters) {
   const posts = document.querySelectorAll('.discussion-post');
 
-  // Apply date sorting if specified
+  // Apply date/popularity sorting if specified
   if (filters.dateFilter) {
-    sortPostsByDate(filters.dateFilter);
+    if (filters.dateFilter === 'popular') {
+      sortPostsByPopularity();
+    } else {
+      sortPostsByDate(filters.dateFilter);
+    }
   }
 
   // Apply category filtering
@@ -411,58 +415,216 @@ function applyDiscussionFilters(filters) {
   updateResultsCounter();
 }
 
-// Rest of your existing functions...
-function getPostCategory(post) {
-  // First try to get from data attribute
-  const dataCategory = post.getAttribute('data-category');
-  if (dataCategory) return dataCategory;
-
-  // Fallback to content analysis
-  const content = post.textContent.toLowerCase();
-  if (content.includes('skincare') || content.includes('serum') || content.includes('routine')) return 'skincare';
-  if (content.includes('makeup') || content.includes('smokey') || content.includes('eye')) return 'makeup';
-  if (content.includes('hair')) return 'haircare';
-  if (content.includes('body')) return 'bodycare';
-  return 'general';
-}
-
-function getPostType(post) {
-  const content = post.textContent.toLowerCase();
-  if (content.includes('?') || content.includes('question')) return 'question';
-  if (content.includes('review') || content.includes('recommend')) return 'review';
-  return 'tips';
-}
-
-function sortPostsByDate(order) {
+// Sort posts by date (newest or oldest)
+async function sortPostsByDate(order) {
   const container = document.querySelector('.discussion-post-section');
   if (!container) return;
 
   const posts = Array.from(container.querySelectorAll('.discussion-post'));
   const loadMoreContainer = container.querySelector('.load-more-container');
+  const emptyState = container.querySelector('.empty-state');
+  const errorState = container.querySelector('.error-state');
 
+  try {
+    // Fetch posts data from JSON
+    const response = await fetch('/data/posts.json');
+    const postsData = await response.json();
+
+    // Create a map of post_id to created_date for quick lookup
+    const postDateMap = new Map();
+    postsData.forEach(post => {
+      postDateMap.set(post.post_id.toString(), new Date(post.created_date));
+    });
+
+    // Sort posts using actual created_date from JSON
+    posts.sort((a, b) => {
+      const postIdA = a.getAttribute('data-post-id');
+      const postIdB = b.getAttribute('data-post-id');
+
+      const dateA = postDateMap.get(postIdA) || new Date(0);
+      const dateB = postDateMap.get(postIdB) || new Date(0);
+
+      if (order === 'newest') {
+        return dateB - dateA; // Newest first (descending)
+      } else if (order === 'oldest') {
+        return dateA - dateB; // Oldest first (ascending)
+      }
+      return 0;
+    });
+
+    // Re-append sorted posts
+    posts.forEach(post => {
+      if (loadMoreContainer) {
+        container.insertBefore(post, loadMoreContainer);
+      } else if (emptyState) {
+        container.insertBefore(post, emptyState);
+      } else if (errorState) {
+        container.insertBefore(post, errorState);
+      } else {
+        container.appendChild(post);
+      }
+    });
+
+    console.log(`📅 Posts sorted by date: ${order}`);
+  } catch (error) {
+    console.error('Error sorting posts by date:', error);
+    // Fallback to existing method if fetch fails
+    sortPostsByDateFallback(order, posts, container, loadMoreContainer, emptyState, errorState);
+  }
+}
+
+// Fallback sorting method using DOM data
+function sortPostsByDateFallback(order, posts, container, loadMoreContainer, emptyState, errorState) {
   posts.sort((a, b) => {
     const dateA = getPostDate(a);
     const dateB = getPostDate(b);
 
-    if (order === 'newest' || order === 'recent') {
-      return dateB - dateA; // Newest first
-    } else {
-      return dateA - dateB; // Oldest first
+    if (order === 'newest') {
+      return dateB - dateA;
+    } else if (order === 'oldest') {
+      return dateA - dateB;
     }
+    return 0;
   });
 
-  // Re-append sorted posts (before load more button)
   posts.forEach(post => {
     if (loadMoreContainer) {
       container.insertBefore(post, loadMoreContainer);
+    } else if (emptyState) {
+      container.insertBefore(post, emptyState);
+    } else if (errorState) {
+      container.insertBefore(post, errorState);
     } else {
       container.appendChild(post);
     }
   });
 }
 
+// Sort posts by popularity (number of likes), then by date
+async function sortPostsByPopularity() {
+  const container = document.querySelector('.discussion-post-section');
+  if (!container) return;
+
+  const posts = Array.from(container.querySelectorAll('.discussion-post'));
+  const loadMoreContainer = container.querySelector('.load-more-container');
+  const emptyState = container.querySelector('.empty-state');
+  const errorState = container.querySelector('.error-state');
+
+  try {
+    // Fetch posts data from JSON
+    const response = await fetch('/data/posts.json');
+    const postsData = await response.json();
+
+    // Create a map of post_id to created_date for quick lookup
+    const postDateMap = new Map();
+    postsData.forEach(post => {
+      postDateMap.set(post.post_id.toString(), new Date(post.created_date));
+    });
+
+    posts.sort((a, b) => {
+      // Get like counts from vote buttons
+      const likesA = getPostLikeCount(a);
+      const likesB = getPostLikeCount(b);
+
+      // First, sort by likes (descending - most popular first)
+      if (likesB !== likesA) {
+        return likesB - likesA;
+      }
+
+      // If likes are equal, sort by date using created_date from JSON (newest first)
+      const postIdA = a.getAttribute('data-post-id');
+      const postIdB = b.getAttribute('data-post-id');
+
+      const dateA = postDateMap.get(postIdA) || new Date(0);
+      const dateB = postDateMap.get(postIdB) || new Date(0);
+
+      return dateB - dateA; // Newest first when likes are equal
+    });
+
+    // Re-append sorted posts
+    posts.forEach(post => {
+      if (loadMoreContainer) {
+        container.insertBefore(post, loadMoreContainer);
+      } else if (emptyState) {
+        container.insertBefore(post, emptyState);
+      } else if (errorState) {
+        container.insertBefore(post, errorState);
+      } else {
+        container.appendChild(post);
+      }
+    });
+
+    console.log(`❤️ Posts sorted by popularity (likes + created_date from JSON)`);
+  } catch (error) {
+    console.error('Error sorting posts by popularity:', error);
+    // Fallback to existing method if fetch fails
+    sortPostsByPopularityFallback(posts, container, loadMoreContainer, emptyState, errorState);
+  }
+}
+
+// Fallback sorting method using DOM data
+function sortPostsByPopularityFallback(posts, container, loadMoreContainer, emptyState, errorState) {
+  posts.sort((a, b) => {
+    const likesA = getPostLikeCount(a);
+    const likesB = getPostLikeCount(b);
+
+    if (likesB !== likesA) {
+      return likesB - likesA;
+    }
+
+    const dateA = getPostDate(a);
+    const dateB = getPostDate(b);
+    return dateB - dateA;
+  });
+
+  posts.forEach(post => {
+    if (loadMoreContainer) {
+      container.insertBefore(post, loadMoreContainer);
+    } else if (emptyState) {
+      container.insertBefore(post, emptyState);
+    } else if (errorState) {
+      container.insertBefore(post, errorState);
+    } else {
+      container.appendChild(post);
+    }
+  });
+}
+
+// Get like count from a post
+function getPostLikeCount(post) {
+  const voteCountElement = post.querySelector('.vote-count');
+  if (voteCountElement) {
+    const count = parseInt(voteCountElement.textContent) || 0;
+    return count;
+  }
+  return 0;
+}
+
+// Get post date from various possible sources
 function getPostDate(post) {
-  // Try to get from time element or data attribute first
+  // Try to get from data-created-date attribute first
+  const createdDateAttr = post.getAttribute('data-created-date');
+  if (createdDateAttr) {
+    const date = new Date(createdDateAttr);
+    if (!isNaN(date.getTime())) {
+      return date;
+    }
+  }
+
+  // Try to get from user-info span with date text
+  const userInfo = post.querySelector('.user-info');
+  if (userInfo) {
+    // Look for date text in format "Jan 10, 2025" or similar
+    const dateText = userInfo.textContent.match(/([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})/);
+    if (dateText && dateText[1]) {
+      const date = new Date(dateText[1]);
+      if (!isNaN(date.getTime())) {
+        return date;
+      }
+    }
+  }
+
+  // Try to get from time element or data attribute
   const timeElement = post.querySelector('.post-time');
   if (timeElement) {
     const timeText = timeElement.textContent;
@@ -486,5 +648,40 @@ function getPostDate(post) {
     }
   }
 
-  return new Date(); // Default to now
+  // Last resort: try to parse any date-like text in the post meta
+  const postMeta = post.querySelector('.post-meta');
+  if (postMeta) {
+    const metaText = postMeta.textContent;
+    const dateMatch = metaText.match(/\d{4}-\d{2}-\d{2}/);
+    if (dateMatch) {
+      const date = new Date(dateMatch[0]);
+      if (!isNaN(date.getTime())) {
+        return date;
+      }
+    }
+  }
+
+  return new Date(0); // Default to epoch if no date found
+}
+
+// Rest of your existing functions...
+function getPostCategory(post) {
+  // First try to get from data attribute
+  const dataCategory = post.getAttribute('data-category');
+  if (dataCategory) return dataCategory;
+
+  // Fallback to content analysis
+  const content = post.textContent.toLowerCase();
+  if (content.includes('skincare') || content.includes('serum') || content.includes('routine')) return 'skincare';
+  if (content.includes('makeup') || content.includes('smokey') || content.includes('eye')) return 'makeup';
+  if (content.includes('hair')) return 'haircare';
+  if (content.includes('body')) return 'bodycare';
+  return 'general';
+}
+
+function getPostType(post) {
+  const content = post.textContent.toLowerCase();
+  if (content.includes('?') || content.includes('question')) return 'question';
+  if (content.includes('review') || content.includes('recommend')) return 'review';
+  return 'tips';
 }
