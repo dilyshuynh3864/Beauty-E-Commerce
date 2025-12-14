@@ -20,8 +20,54 @@ function initializeFilter() {
     filterToggle.style.display = 'none';
   }
 
-  // Apply filters on input change (real-time filtering)
-  const filterInputs = filterDropdown.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+  // Handle category checkbox logic
+  const allCategoriesCheckbox = filterDropdown.querySelector('input[type="checkbox"][value="all"]');
+  const categoryCheckboxes = filterDropdown.querySelectorAll('input[type="checkbox"]:not([value="all"])');
+
+  // When "All Categories" is checked, uncheck all other category checkboxes
+  if (allCategoriesCheckbox) {
+    allCategoriesCheckbox.addEventListener('change', function () {
+      if (this.checked) {
+        categoryCheckboxes.forEach(checkbox => {
+          if (checkbox.name === 'category') {
+            checkbox.checked = false;
+          }
+        });
+        // Apply filters after clearing selections
+        const filters = collectFilterData();
+        console.log('All Categories selected, applying filters:', filters);
+        applyDiscussionFilters(filters);
+      }
+    });
+  }
+
+  // When any individual category is checked, uncheck "All Categories"
+  categoryCheckboxes.forEach(checkbox => {
+    if (checkbox.name === 'category') {
+      checkbox.addEventListener('change', function () {
+        // If any individual category is checked, uncheck "All Categories"
+        if (this.checked && allCategoriesCheckbox) {
+          allCategoriesCheckbox.checked = false;
+        }
+
+        // If no individual categories are checked, automatically check "All Categories"
+        const anyCategoryChecked = Array.from(categoryCheckboxes).some(cb =>
+          cb.name === 'category' && cb.checked
+        );
+        if (!anyCategoryChecked && allCategoriesCheckbox) {
+          allCategoriesCheckbox.checked = true;
+        }
+
+        // Apply filters after change
+        const filters = collectFilterData();
+        console.log('Category selection changed, applying filters:', filters);
+        applyDiscussionFilters(filters);
+      });
+    }
+  });
+
+  // Apply filters on radio button change (NOT checkboxes - they have their own handlers)
+  const filterInputs = filterDropdown.querySelectorAll('input[type="radio"]');
   filterInputs.forEach(input => {
     input.addEventListener('change', function () {
       const filters = collectFilterData();
@@ -128,12 +174,13 @@ function showAllUserPosts() {
     userSearchClear.classList.remove('visible');
   }
 
-  // Show all posts
+  // Show all posts and remove user-filter class
   const posts = document.querySelectorAll('.discussion-post');
   posts.forEach(post => {
     post.style.display = 'block';
     post.style.opacity = '1';
     post.classList.remove('filtered-out');
+    post.classList.remove('user-filtered-out'); // Remove user filter class
   });
 
   console.log('🔍 Showing all users\' posts');
@@ -178,6 +225,7 @@ function applyUserFilter(username, isCurrentUser = false) {
       post.style.display = 'none';
       post.style.opacity = '0.3';
       post.classList.add('filtered-out');
+      post.classList.add('user-filtered-out'); // Add special class for user filtering
       return;
     }
 
@@ -188,11 +236,13 @@ function applyUserFilter(username, isCurrentUser = false) {
       post.style.display = 'block';
       post.style.opacity = '1';
       post.classList.remove('filtered-out');
+      post.classList.remove('user-filtered-out');
       matchCount++;
     } else {
       post.style.display = 'none';
       post.style.opacity = '0.3';
       post.classList.add('filtered-out');
+      post.classList.add('user-filtered-out'); // Add special class for user filtering
     }
   });
 
@@ -371,48 +421,208 @@ function clearAllFilters() {
 }
 
 // Apply real-time filtering for discussion posts
-function applyDiscussionFilters(filters) {
+async function applyDiscussionFilters(filters) {
   const posts = document.querySelectorAll('.discussion-post');
+
+  console.log('\n========== DETAILED FILTER DEBUG ==========');
+  console.log('Total posts found:', posts.length);
+  console.log('Raw filters received:', JSON.stringify(filters, null, 2));
+
+  // Show what the normalized categories will be
+  if (filters.category && filters.category.length > 0) {
+    console.log('\n🔍 Normalizing selected categories:');
+    filters.category.forEach(cat => {
+      console.log(`  "${cat}" → "${normalizeCategory(cat)}"`);
+    });
+  }
 
   // Apply date/popularity sorting if specified
   if (filters.dateFilter) {
     if (filters.dateFilter === 'popular') {
-      sortPostsByPopularity();
+      await sortPostsByPopularity();
     } else {
-      sortPostsByDate(filters.dateFilter);
+      await sortPostsByDate(filters.dateFilter);
     }
   }
 
+  // IMPORTANT: Reset filtered-out status for all posts EXCEPT user-filtered ones
+  // This ensures category filter can re-evaluate all posts
+  const userFilterActive = filters.username || (filters.userFilter && filters.userFilter !== 'all');
+  if (!userFilterActive) {
+    posts.forEach(post => {
+      post.classList.remove('filtered-out');
+      post.style.display = 'block';
+      post.style.opacity = '1';
+    });
+  }
+
   // Apply category filtering
+  try {
+    // Fetch posts data from API endpoint
+    const response = await fetch('/api/posts');
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const postsData = await response.json();
+
+    console.log('\n📂 Posts data loaded:', postsData.length, 'posts');
+
+    // Create a map of post_id to category for quick lookup
+    const postCategoryMap = new Map();
+    postsData.forEach(post => {
+      postCategoryMap.set(post.post_id.toString(), post.category);
+    });
+
+    console.log('Category map created:', postCategoryMap.size, 'entries');
+
+    // Show ALL unique categories from posts.json
+    const uniqueCategories = [...new Set(Array.from(postCategoryMap.values()))];
+    console.log('\n📋 ALL categories in posts.json:', uniqueCategories);
+
+    // Show first 3 posts' details
+    console.log('\n📝 First 3 posts details:');
+    Array.from(posts).slice(0, 3).forEach(post => {
+      const postId = post.getAttribute('data-post-id');
+      const domCategory = post.getAttribute('data-category');
+      const jsonCategory = postCategoryMap.get(postId);
+      console.log(`  Post ${postId}:`);
+      console.log(`    - DOM data-category: "${domCategory}"`);
+      console.log(`    - JSON category: "${jsonCategory}"`);
+      console.log(`    - Normalized DOM: "${normalizeCategory(domCategory)}"`);
+      console.log(`    - Normalized JSON: "${normalizeCategory(jsonCategory)}"`);
+    });
+
+    let shownCount = 0;
+    let hiddenCount = 0;
+
+    posts.forEach(post => {
+      let shouldShow = true;
+
+      // Only skip user-filtered posts
+      const isUserFiltered = post.classList.contains('user-filtered-out');
+
+      if (!isUserFiltered) {
+        // Check category filter
+        // If "All Categories" is checked OR no category filter is set, show all posts
+        if (filters.category && filters.category.length > 0 && !filters.category.includes('all')) {
+          const postIdAttr = post.getAttribute('data-post-id');
+
+          if (!postIdAttr) {
+            console.warn('⚠️ Post missing data-post-id attribute:', post);
+            const postCategory = post.getAttribute('data-category') || getPostCategory(post);
+            const categoryMatch = matchCategory(postCategory, filters.category);
+            shouldShow = categoryMatch;
+          } else {
+            const postCategory = postCategoryMap.get(postIdAttr) || post.getAttribute('data-category') || getPostCategory(post);
+            const categoryMatch = matchCategory(postCategory, filters.category);
+            shouldShow = categoryMatch;
+          }
+        }
+        // If "all" is in the category array or category is empty, show all posts
+        else if (!filters.category || filters.category.length === 0 || filters.category.includes('all')) {
+          shouldShow = true;
+        }
+
+        // Show/hide post with animation
+        if (shouldShow) {
+          post.style.display = 'block';
+          post.style.opacity = '1';
+          post.classList.remove('filtered-out');
+          shownCount++;
+        } else {
+          post.style.display = 'none';
+          post.style.opacity = '0.3';
+          post.classList.add('filtered-out');
+          hiddenCount++;
+        }
+      }
+    });
+
+    console.log(`\n✅ Filtering complete: ${shownCount} shown, ${hiddenCount} hidden`);
+    console.log('========================================\n');
+  } catch (error) {
+    console.error('❌ Error fetching posts.json for category filtering:', error);
+    // Fallback to DOM-based category filtering
+    applyDiscussionFiltersFallback(filters, posts);
+  }
+
+  // Update results counter
+  updateResultsCounter();
+}
+
+// Helper function to match category with filters
+function matchCategory(postCategory, selectedCategories) {
+  const normalizedPostCategory = normalizeCategory(postCategory);
+
+  return selectedCategories.some(filterCat => {
+    const normalizedFilter = normalizeCategory(filterCat);
+    const match = normalizedPostCategory === normalizedFilter;
+    console.log(`  Comparing: "${normalizedPostCategory}" === "${normalizedFilter}" = ${match}`);
+    return match;
+  });
+}
+
+// Helper function to normalize category names
+function normalizeCategory(category) {
+  if (!category) return '';
+
+  let normalized = category.toLowerCase().trim();
+
+  console.log(`🔧 Normalizing category: "${category}" -> "${normalized}"`);
+
+  // Remove spaces and special characters
+  normalized = normalized.replace(/\s+/g, '-');
+
+  // Standard mappings for all possible variations
+  const categoryMapping = {
+    'skincare': 'skin-care',
+    'skin-care': 'skin-care',
+    'haircare': 'hair-care',
+    'hair-care': 'hair-care',
+    'bodycare': 'body-care',
+    'body-care': 'body-care',
+    'makeup': 'make-up',
+    'make-up': 'make-up'
+  };
+
+  const result = categoryMapping[normalized] || normalized;
+  console.log(`🔧 Final normalized result: "${result}"`);
+
+  return result;
+}
+
+// Fallback category filtering using DOM data
+function applyDiscussionFiltersFallback(filters, posts) {
+  let shownCount = 0;
+  let hiddenCount = 0;
+
   posts.forEach(post => {
     let shouldShow = true;
 
-    // Skip user filtering here - it's handled separately
-    // Only apply category filter if post is not already filtered by user
     if (!post.classList.contains('filtered-out')) {
-      // Check category filter
       if (filters.category && filters.category.length > 0 && !filters.category.includes('all')) {
         const postCategory = post.getAttribute('data-category') || getPostCategory(post);
-        if (!filters.category.includes(postCategory)) {
-          shouldShow = false;
-        }
+        const categoryMatch = matchCategory(postCategory, filters.category);
+        shouldShow = categoryMatch;
       }
 
-      // Show/hide post with animation
       if (shouldShow) {
         post.style.display = 'block';
         post.style.opacity = '1';
         post.classList.remove('filtered-out');
+        shownCount++;
       } else {
         post.style.display = 'none';
         post.style.opacity = '0.3';
         post.classList.add('filtered-out');
+        hiddenCount++;
       }
     }
   });
 
-  // Update results counter
-  updateResultsCounter();
+  console.log(`✅ Fallback filtering complete: ${shownCount} shown, ${hiddenCount} hidden`);
 }
 
 // Sort posts by date (newest or oldest)
@@ -426,8 +636,13 @@ async function sortPostsByDate(order) {
   const errorState = container.querySelector('.error-state');
 
   try {
-    // Fetch posts data from JSON
-    const response = await fetch('/data/posts.json');
+    // Fetch posts data from API endpoint
+    const response = await fetch('/api/posts');
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
     const postsData = await response.json();
 
     // Create a map of post_id to created_date for quick lookup
@@ -511,8 +726,13 @@ async function sortPostsByPopularity() {
   const errorState = container.querySelector('.error-state');
 
   try {
-    // Fetch posts data from JSON
-    const response = await fetch('/data/posts.json');
+    // Fetch posts data from API endpoint
+    const response = await fetch('/api/posts');
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
     const postsData = await response.json();
 
     // Create a map of post_id to created_date for quick lookup

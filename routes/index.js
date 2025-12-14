@@ -1,5 +1,7 @@
 var express = require('express');
 var router = express.Router();
+const fs = require('fs');
+const path = require('path');
 const {
     getHome, getCart, getPurhase, getForum, postID, postVote, exclusiveVote,
     login, authenticateLogin, createAccount, processRegistration,
@@ -14,7 +16,27 @@ router.get('/cart', getCart)
 router.get('/forum', getForum)
 router.get('/discussion-page/:postId', postID)
 
-// API routes
+// API route to serve posts.json - MUST be before other API routes
+router.get('/api/posts', (req, res) => {
+    try {
+        const postsPath = path.join(__dirname, '..', 'data', 'posts.json');
+        console.log('📂 Reading posts from:', postsPath);
+
+        if (!fs.existsSync(postsPath)) {
+            console.error('❌ posts.json file not found at:', postsPath);
+            return res.status(404).json({ error: 'Posts file not found' });
+        }
+
+        const postsData = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
+        console.log(`✅ Serving ${postsData.length} posts via API`);
+        res.json(postsData);
+    } catch (error) {
+        console.error('❌ Error reading posts.json:', error);
+        res.status(500).json({ error: 'Failed to load posts data', details: error.message });
+    }
+});
+
+// Other API routes
 router.post('/api/vote', postVote)
 router.get('/api/post/:postId/votes', exclusiveVote)
 router.get('/api/check-username', checkUsernameAvailability);
