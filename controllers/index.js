@@ -529,27 +529,43 @@ function getTimeAgo(dateString) {
 
 // Helper function to generate display username from user_id
 function generateDisplayUsername(userId) {
-    const usernames = [
-        '@BeauteDAmies', '@ThenDzun', '@hmhminust', '@Ellyxinkgaihihi', '@SkincareLover',
-        '@MakeupQueen', '@HairCareGuru', '@NaturalBeauty', '@GlowingSkin', '@BeautyAddict',
-        '@SkincareJunkie', '@MakeupMaven', '@HairGoals', '@BeautyTips', '@GlowUp'
-    ];
-    // Use modulo to cycle through usernames based on user_id
-    return usernames[(userId - 101) % usernames.length] || '@BeautyLover';
+    // Find user in usersData by userId
+    const user = usersData.find(u => u.userId === userId);
+
+    if (user && user.username) {
+        return `@${user.username}`;
+    }
+
+    // Fallback if user not found
+    return `@User${userId}`;
 }
 
 // Controller function to handle the '/forum' route
 exports.getForum = (req, res) => {
     try {
-        // Sort posts by creation date (newest first) and take first 20
+        // Sort posts by created_date (newest first) - parse dates properly
         const sortedPosts = [...postsData]
-            .sort((a, b) => new Date(b.created_date) - new Date(a.created_date))
+            .sort((a, b) => {
+                const dateA = new Date(a.created_date);
+                const dateB = new Date(b.created_date);
+                return dateB - dateA; // Descending order (newest first)
+            })
             .slice(0, 20);
+
+        console.log(`📅 Posts sorted by date. First post date: ${sortedPosts[0]?.created_date}, Last post date: ${sortedPosts[sortedPosts.length - 1]?.created_date}`);
 
         // Enrich posts with category and user data
         const enrichedPosts = sortedPosts.map(post => {
-            const category = getCategoryFromTitle(post.title);
-            const username = generateDisplayUsername(post.user_id);
+            const category = post.category ? {
+                name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace('-', ' '),
+                slug: post.category,
+                icon: getCategoryIcon(post.category),
+                color: getCategoryColor(post.category)
+            } : getCategoryFromTitle(post.title);
+
+            const user = usersData.find(u => u.userId === post.user_id);
+            const username = user && user.username ? `@${user.username}` : generateDisplayUsername(post.user_id);
+            const avatar = user && user.avatar ? user.avatar : '/images/user-icon.png';
 
             return {
                 postId: post.post_id,
@@ -561,18 +577,22 @@ exports.getForum = (req, res) => {
                 comments: post.comments || [],
                 user: {
                     username: username,
-                    avatar: '/images/user-icon.png',
+                    avatar: avatar,
                     userId: post.user_id
                 },
                 category: category,
                 timeAgo: getTimeAgo(post.created_date),
                 commentCount: post.comments ? post.comments.length : 0,
-                formattedDate: new Date(post.created_date).toLocaleDateString(),
+                formattedDate: new Date(post.created_date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                }),
                 excerpt: post.body && post.body.length > 150 ? post.body.substring(0, 150) + '...' : post.body
             };
         });
 
-        // console.log(`🚀 Serving ${enrichedPosts.length} posts to forum`);
+        console.log(`🚀 Serving ${enrichedPosts.length} posts to forum (sorted by date, newest first)`);
 
         res.render('discussion-forum-page', {
             posts: enrichedPosts,
@@ -593,6 +613,36 @@ exports.getForum = (req, res) => {
     }
 };
 
+// Helper function to get category icon from slug
+function getCategoryIcon(categorySlug) {
+    const iconMap = {
+        'makeup': '💄',
+        'make-up': '💄',
+        'skincare': '🧴',
+        'skin-care': '🧴',
+        'haircare': '💇‍♀️',
+        'hair-care': '💇‍♀️',
+        'bodycare': '🧼',
+        'body-care': '🧼'
+    };
+    return iconMap[categorySlug] || '💬';
+}
+
+// Helper function to get category color from slug
+function getCategoryColor(categorySlug) {
+    const colorMap = {
+        'makeup': '#dc3545',
+        'make-up': '#dc3545',
+        'skincare': '#28a745',
+        'skin-care': '#28a745',
+        'haircare': '#007bff',
+        'hair-care': '#007bff',
+        'bodycare': '#17a2b8',
+        'body-care': '#17a2b8'
+    };
+    return colorMap[categorySlug] || '#6c757d';
+}
+
 // Controller function to handle the '/discussion-page/:postId' route for a single post
 exports.postID = (req, res) => {
     try {
@@ -606,8 +656,16 @@ exports.postID = (req, res) => {
             return res.status(404).render('discussion-page', { post: null, error: 'Post not found' });
         }
 
-        const category = getCategoryFromTitle(post.title);
-        const username = generateDisplayUsername(post.user_id);
+        const category = post.category ? {
+            name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace('-', ' '),
+            slug: post.category,
+            icon: getCategoryIcon(post.category),
+            color: getCategoryColor(post.category)
+        } : getCategoryFromTitle(post.title);
+
+        const postUser = usersData.find(u => u.userId === post.user_id);
+        const username = postUser && postUser.username ? `@${postUser.username}` : generateDisplayUsername(post.user_id);
+        const avatar = postUser && postUser.avatar ? postUser.avatar : '/images/user-icon.png';
 
         // Normalize comments into an array (handles both arrays and objects)
         const rawCommentsSource = post.comments || [];
@@ -617,18 +675,24 @@ exports.postID = (req, res) => {
 
         console.log('Raw comments for post', postId, ':', rawComments);
 
-        // Enrich comments
+        // Enrich comments with actual user data
         const enrichedComments = rawComments.map(comment => {
             const timestamp = comment.timestamp || comment.created_date || new Date().toISOString();
-            const userId = comment.user_id || comment.userId || 1;
+            const userId = comment.user_id || comment.userId || 'U2000';
+
+            // Find the comment user in usersData
+            const commentUser = usersData.find(u => u.userId === userId);
+            const commentUsername = commentUser && commentUser.username ? `@${commentUser.username}` : generateDisplayUsername(userId);
+            const commentAvatar = commentUser && commentUser.avatar ? commentUser.avatar : '/images/user-icon.png';
+
             return {
                 comment_id: comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
                 user_id: userId,
-                text: comment.text || comment.content || comment.body || 'No comment text',
+                text: comment.comment_text || comment.text || comment.content || comment.body || 'No comment text',
                 timestamp,
                 user: {
-                    username: generateDisplayUsername(userId),
-                    avatar: '/images/user-icon.png'
+                    username: commentUsername,
+                    avatar: commentAvatar
                 },
                 timeAgo: getTimeAgo(timestamp),
                 formattedDate: new Date(timestamp).toLocaleDateString(),
@@ -655,7 +719,7 @@ exports.postID = (req, res) => {
             comments: enrichedComments,
             user: {
                 username,
-                avatar: '/images/user-icon.png',
+                avatar: avatar,
                 userId: post.user_id
             },
             category,
@@ -668,6 +732,7 @@ exports.postID = (req, res) => {
 
         console.log(`🔍 Serving post ${postId}:`, {
             title: enrichedPost.title,
+            username: enrichedPost.user.username,
             commentCount: enrichedPost.commentCount,
             totalComments: enrichedPost.totalCommentCount
         });
