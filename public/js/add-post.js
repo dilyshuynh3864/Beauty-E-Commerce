@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     initializeAddPostFunctionality();
+    initializeAddPost();
 });
 
 function initializeAddPostFunctionality() {
@@ -401,3 +402,21 @@ async function savePostToServer(postData) {
 // Make functions globally available
 window.closeAddPostModal = closeAddPostModal;
 window.createNewPost = createNewPost;
+
+// Initialize Add Post functionality
+function initializeAddPost() {
+    // Listen for the new Add New Post button in sidebar
+    const addNewPostBtn = document.getElementById('addNewPostBtn');
+
+    if (addNewPostBtn) {
+        addNewPostBtn.addEventListener('click', openAddPostModal);
+        console.log('✅ Add New Post button (sidebar) initialized');
+    }
+
+    // Keep support for old add buttons in posts (for backwards compatibility)
+    document.addEventListener('click', function (event) {
+        if (event.target.classList.contains('add-btn')) {
+            openAddPostModal();
+        }
+    });
+}

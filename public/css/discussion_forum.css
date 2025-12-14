@@ -161,15 +161,6 @@
     animation-delay: -0.16s;
 }
 
-
-/* Forum mobile responsiveness */
-@media (max-width: 768px) {
-    .discussion-container.two-column {
-        flex-direction: column;
-        gap: 20px;
-    }
-}
-
 @keyframes bounce {
 
     0%,
@@ -191,8 +182,13 @@
     font-style: italic;
 }
 
-/* Forum Mobile Responsiveness */
+/* Forum mobile responsiveness */
 @media (max-width: 768px) {
+    .discussion-container.two-column {
+        flex-direction: column;
+        gap: 20px;
+    }
+
     .forum-stats {
         padding: 0 10px;
         gap: 10px;
@@ -209,5 +205,17 @@
 
     .discussion-post-section {
         padding: 15px;
+    }
+
+    .no-search-results {
+        padding: 30px 15px;
+    }
+
+    .no-search-results .search-icon {
+        font-size: 36px;
+    }
+
+    .no-search-results h3 {
+        font-size: 18px;
     }
 }

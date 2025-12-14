@@ -12,8 +12,8 @@
   ]
 }) %>
 
-<main class="discussion-container">
-  <!-- Filter Section -->
+<main class="discussion-container two-column">
+  <!-- Filter Section with Integrated Search -->
   <%- include('partials/filter-dropdown.ejs', {
     filterConfig: {
       categories: [
@@ -85,7 +85,6 @@
 
         <div class="discussion-actions">
           <button class="action-btn edit-btn" title="Edit Post">Edit</button>
-          <button class="action-btn add-btn" title="Add New Post">Add</button>
           <button class="action-btn delete-btn" title="Delete Post">Delete</button>
         </div>
       </div>
@@ -168,5 +167,8 @@
 
 <!-- Forum -->
 <script src="/js/forum.js"></script>
+
+<!-- Forum Search -->
+<script src="/js/forum-search.js"></script>
 
 <%- include ('partials/footer') %>

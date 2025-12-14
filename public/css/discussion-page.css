@@ -45,10 +45,10 @@
   transform: scale(1.1);
 }
 
-/* Discussion Actions (Edit, Add, Delete) Block */
+/* Discussion Actions (Edit, Delete) Block */
 .discussion-actions {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
 }
 
@@ -184,7 +184,6 @@
 }
 
 /* Hide other action buttons during edit */
-.discussion-post.editing .add-btn,
 .discussion-post.editing .delete-btn {
   display: none;
 }
