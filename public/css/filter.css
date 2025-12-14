@@ -166,6 +166,46 @@
     margin: 0 0 20px 0;
 }
 
+/* No user results message */
+.no-user-results {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.no-user-results h3 {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.no-user-results p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.filter-results-counter {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
 /* Static Filter Dropdown - Always Visible */
 .filter-dropdown.static-filter {
     position: static;
@@ -573,9 +613,12 @@
 
 /* User Filter Animation - Match Forum Search Animation */
 @keyframes userFilterHighlight {
-    0%, 100% {
+
+    0%,
+    100% {
         background: transparent;
     }
+
     50% {
         background: #e3f2fd;
     }
