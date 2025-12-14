@@ -1,12 +1,24 @@
-[ 
-  { 
-    "post_id": 1, 
-    "user_id": "U2000", 
-    "category": "hair-care", 
-    "title": "Hair mask for damaged bleached hair #1", 
-    "body": "My hair has been heavily bleached and feels dry and brittle. Can anyone recommend nourishing hair masks or routines that actually help repair damage without weighing hair down?", 
-    "images": ["hairmask.jpg"], 
-    "created_date": "2025-01-10", 
+[
+  {
+    "post_id": 21,
+    "user_id": "U2000",
+    "title": "bfshfbhfvf d v",
+    "body": "ljfdndjgdbgdhbgdbf",
+    "category": "skincare",
+    "created_date": "2025-12-14T16:23:48.101Z",
+    "images": [],
+    "comments": []
+  },
+  {
+    "post_id": 1,
+    "user_id": "U2000",
+    "category": "hair-care",
+    "title": "Hair mask for damaged bleached hair #1",
+    "body": "My hair has been heavily bleached and feels dry and brittle. Can anyone recommend nourishing hair masks or routines that actually help repair damage without weighing hair down?",
+    "images": [
+      "hairmask.jpg"
+    ],
+    "created_date": "2025-01-10",
     "comments": [
       {
         "comment_id": 10,
@@ -23,15 +35,17 @@
         "timestamp": "2025-01-10 01:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 2, 
-    "user_id": "U2003", 
-    "category": "body-care", 
-    "title": "Body lotion recommendations for dry winter skin #2", 
-    "body": "During winter my skin gets extremely dry and itchy. What body lotions or ingredients work best to keep skin hydrated throughout the day?", 
-    "images": ["bodycare.png"], 
-    "created_date": "2025-01-11", 
+  },
+  {
+    "post_id": 2,
+    "user_id": "U2003",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #2",
+    "body": "During winter my skin gets extremely dry and itchy. What body lotions or ingredients work best to keep skin hydrated throughout the day?",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-11",
     "comments": [
       {
         "comment_id": 20,
@@ -41,15 +55,17 @@
         "timestamp": "2025-01-11 02:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 3, 
-    "user_id": "U2045", 
-    "category": "skin-care", 
-    "title": "How often should I exfoliate? #3", 
-    "body": "I’m confused about exfoliation frequency. How often should I exfoliate my face without damaging my skin barrier, especially if I have sensitive skin?", 
-    "images": ["exfoliate.png"], 
-    "created_date": "2025-01-11", 
+  },
+  {
+    "post_id": 3,
+    "user_id": "U2045",
+    "category": "skin-care",
+    "title": "How often should I exfoliate? #3",
+    "body": "I’m confused about exfoliation frequency. How often should I exfoliate my face without damaging my skin barrier, especially if I have sensitive skin?",
+    "images": [
+      "exfoliate.png"
+    ],
+    "created_date": "2025-01-11",
     "comments": [
       {
         "comment_id": 30,
@@ -66,15 +82,17 @@
         "timestamp": "2025-01-11 04:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 4, 
-    "user_id": "U2036", 
-    "category": "make-up", 
-    "title": "Best foundation for oily skin #4", 
-    "body": "I have very oily skin and struggle with makeup breaking apart. What foundations last well and stay matte throughout the day?", 
-    "images": ["foundation.jpg"], 
-    "created_date": "2025-01-12", 
+  },
+  {
+    "post_id": 4,
+    "user_id": "U2036",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #4",
+    "body": "I have very oily skin and struggle with makeup breaking apart. What foundations last well and stay matte throughout the day?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-12",
     "comments": [
       {
         "comment_id": 40,
@@ -84,15 +102,17 @@
         "timestamp": "2025-01-12 04:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 5, 
-    "user_id": "U2028", 
-    "category": "make-up", 
-    "title": "Setting spray that works in humid weather #5", 
-    "body": "Living in a humid climate makes my makeup melt quickly. Can anyone recommend a setting spray that actually keeps makeup in place?", 
-    "images": ["settingspray.jpg"], 
-    "created_date": "2025-01-12", 
+  },
+  {
+    "post_id": 5,
+    "user_id": "U2028",
+    "category": "make-up",
+    "title": "Setting spray that works in humid weather #5",
+    "body": "Living in a humid climate makes my makeup melt quickly. Can anyone recommend a setting spray that actually keeps makeup in place?",
+    "images": [
+      "settingspray.jpg"
+    ],
+    "created_date": "2025-01-12",
     "comments": [
       {
         "comment_id": 50,
@@ -116,15 +136,17 @@
         "timestamp": "2025-01-12 09:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 6, 
-    "user_id": "U2028", 
-    "category": "make-up", 
-    "title": "Makeup primer that minimizes pores #6", 
-    "body": "I’m looking for a makeup primer that smooths out large pores and helps foundation apply more evenly. Any tried-and-true favorites?", 
-    "images": ["primer.jpg"], 
-    "created_date": "2025-01-13", 
+  },
+  {
+    "post_id": 6,
+    "user_id": "U2028",
+    "category": "make-up",
+    "title": "Makeup primer that minimizes pores #6",
+    "body": "I’m looking for a makeup primer that smooths out large pores and helps foundation apply more evenly. Any tried-and-true favorites?",
+    "images": [
+      "primer.jpg"
+    ],
+    "created_date": "2025-01-13",
     "comments": [
       {
         "comment_id": 60,
@@ -134,15 +156,17 @@
         "timestamp": "2025-01-13 11:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 7, 
-    "user_id": "U2044", 
-    "category": "hair-care", 
-    "title": "Hair mask for damaged bleached hair #7", 
-    "body": "After multiple bleaching sessions, my hair feels rough. What weekly hair treatments or masks have helped restore softness for you?", 
-    "images": ["hairmask.jpg"], 
-    "created_date": "2025-01-13", 
+  },
+  {
+    "post_id": 7,
+    "user_id": "U2044",
+    "category": "hair-care",
+    "title": "Hair mask for damaged bleached hair #7",
+    "body": "After multiple bleaching sessions, my hair feels rough. What weekly hair treatments or masks have helped restore softness for you?",
+    "images": [
+      "hairmask.jpg"
+    ],
+    "created_date": "2025-01-13",
     "comments": [
       {
         "comment_id": 70,
@@ -159,15 +183,17 @@
         "timestamp": "2025-01-13 11:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 8, 
-    "user_id": "U2029", 
-    "category": "body-care", 
-    "title": "Body lotion recommendations for dry winter skin #8", 
-    "body": "Cold weather dries out my skin badly. I’m searching for rich body lotions or creams that don’t feel greasy. Any suggestions?", 
-    "images": ["bodycare.png"], 
-    "created_date": "2025-01-14", 
+  },
+  {
+    "post_id": 8,
+    "user_id": "U2029",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #8",
+    "body": "Cold weather dries out my skin badly. I’m searching for rich body lotions or creams that don’t feel greasy. Any suggestions?",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-14",
     "comments": [
       {
         "comment_id": 80,
@@ -184,15 +210,17 @@
         "timestamp": "2025-01-14 11:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 9, 
-    "user_id": "U2038", 
-    "category": "make-up", 
-    "title": "How to prevent mascara smudging #9", 
-    "body": "My mascara always smudges under my eyes after a few hours. Are there techniques or products that help prevent this?", 
-    "images": ["mascara.png"], 
-    "created_date": "2025-01-14", 
+  },
+  {
+    "post_id": 9,
+    "user_id": "U2038",
+    "category": "make-up",
+    "title": "How to prevent mascara smudging #9",
+    "body": "My mascara always smudges under my eyes after a few hours. Are there techniques or products that help prevent this?",
+    "images": [
+      "mascara.png"
+    ],
+    "created_date": "2025-01-14",
     "comments": [
       {
         "comment_id": 90,
@@ -209,15 +237,17 @@
         "timestamp": "2025-01-14 03:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 10, 
-    "user_id": "U2044", 
-    "category": "skin-care", 
-    "title": "Sunscreen before or after moisturizer? #10", 
-    "body": "I’m unsure about the correct order in my skincare routine. Should sunscreen be applied before or after moisturizer, and why?", 
-    "images": ["sunscreen.jpg"], 
-    "created_date": "2025-01-15", 
+  },
+  {
+    "post_id": 10,
+    "user_id": "U2044",
+    "category": "skin-care",
+    "title": "Sunscreen before or after moisturizer? #10",
+    "body": "I’m unsure about the correct order in my skincare routine. Should sunscreen be applied before or after moisturizer, and why?",
+    "images": [
+      "sunscreen.jpg"
+    ],
+    "created_date": "2025-01-15",
     "comments": [
       {
         "comment_id": 100,
@@ -234,15 +264,17 @@
         "timestamp": "2025-01-15 04:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 11, 
-    "user_id": "U2050", 
-    "category": "body-care", 
-    "title": "Body lotion recommendations for dry winter skin #11", 
-    "body": "My arms and legs feel tight after showering in winter. What body lotions help lock in moisture best?", 
-    "images": ["bodycare.png"], 
-    "created_date": "2025-01-15", 
+  },
+  {
+    "post_id": 11,
+    "user_id": "U2050",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #11",
+    "body": "My arms and legs feel tight after showering in winter. What body lotions help lock in moisture best?",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-15",
     "comments": [
       {
         "comment_id": 110,
@@ -252,15 +284,17 @@
         "timestamp": "2025-01-15 05:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 12, 
-    "user_id": "U2011", 
-    "category": "body-care", 
-    "title": "Body scrub for sensitive skin #12", 
-    "body": "I want to exfoliate my body but have sensitive skin. Are there gentle body scrubs or alternatives you would recommend?", 
-    "images": ["bodyscrub.jpg"], 
-    "created_date": "2025-01-16", 
+  },
+  {
+    "post_id": 12,
+    "user_id": "U2011",
+    "category": "body-care",
+    "title": "Body scrub for sensitive skin #12",
+    "body": "I want to exfoliate my body but have sensitive skin. Are there gentle body scrubs or alternatives you would recommend?",
+    "images": [
+      "bodyscrub.jpg"
+    ],
+    "created_date": "2025-01-16",
     "comments": [
       {
         "comment_id": 120,
@@ -284,15 +318,17 @@
         "timestamp": "2025-01-16 10:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 13, 
-    "user_id": "U2000", 
-    "category": "make-up", 
-    "title": "Best foundation for oily skin #13", 
-    "body": "Looking for long-wear foundations that control oil and don’t clog pores. What works best for oily skin types?", 
-    "images": ["foundation.jpg"], 
-    "created_date": "2025-01-16", 
+  },
+  {
+    "post_id": 13,
+    "user_id": "U2000",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #13",
+    "body": "Looking for long-wear foundations that control oil and don’t clog pores. What works best for oily skin types?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-16",
     "comments": [
       {
         "comment_id": 130,
@@ -316,15 +352,17 @@
         "timestamp": "2025-01-16 06:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 14, 
-    "user_id": "U2021", 
-    "category": "body-care", 
-    "title": "Body lotion recommendations for dry winter skin #14", 
-    "body": "Winter air makes my skin flaky. I’d love recommendations for deeply moisturizing body lotions or creams.", 
-    "images": ["bodycare.png"], 
-    "created_date": "2025-01-17", 
+  },
+  {
+    "post_id": 14,
+    "user_id": "U2021",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #14",
+    "body": "Winter air makes my skin flaky. I’d love recommendations for deeply moisturizing body lotions or creams.",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-17",
     "comments": [
       {
         "comment_id": 140,
@@ -341,15 +379,17 @@
         "timestamp": "2025-01-17 06:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 15, 
-    "user_id": "U2010", 
-    "category": "make-up", 
-    "title": "How to prevent mascara smudging #15", 
-    "body": "No matter what I do, mascara transfers under my eyes. What formulas or tips help keep lashes smudge-free?", 
-    "images": ["mascara.png"], 
-    "created_date": "2025-01-17", 
+  },
+  {
+    "post_id": 15,
+    "user_id": "U2010",
+    "category": "make-up",
+    "title": "How to prevent mascara smudging #15",
+    "body": "No matter what I do, mascara transfers under my eyes. What formulas or tips help keep lashes smudge-free?",
+    "images": [
+      "mascara.png"
+    ],
+    "created_date": "2025-01-17",
     "comments": [
       {
         "comment_id": 150,
@@ -373,15 +413,17 @@
         "timestamp": "2025-01-17 07:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 16, 
-    "user_id": "U2007", 
-    "category": "make-up", 
-    "title": "Best foundation for oily skin #16", 
-    "body": "I’m searching for an oil-controlling foundation that still looks natural. Any recommendations from fellow oily-skin users?", 
-    "images": ["foundation.jpg"], 
-    "created_date": "2025-01-18", 
+  },
+  {
+    "post_id": 16,
+    "user_id": "U2007",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #16",
+    "body": "I’m searching for an oil-controlling foundation that still looks natural. Any recommendations from fellow oily-skin users?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-18",
     "comments": [
       {
         "comment_id": 160,
@@ -391,15 +433,17 @@
         "timestamp": "2025-01-18 06:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 17, 
-    "user_id": "U2045", 
-    "category": "make-up", 
-    "title": "Setting spray that works in humid weather #17", 
-    "body": "Humidity ruins my makeup fast. Which setting sprays actually help makeup last longer in hot, humid weather?", 
-    "images": ["settingspray.jpg"], 
-    "created_date": "2025-01-18", 
+  },
+  {
+    "post_id": 17,
+    "user_id": "U2045",
+    "category": "make-up",
+    "title": "Setting spray that works in humid weather #17",
+    "body": "Humidity ruins my makeup fast. Which setting sprays actually help makeup last longer in hot, humid weather?",
+    "images": [
+      "settingspray.jpg"
+    ],
+    "created_date": "2025-01-18",
     "comments": [
       {
         "comment_id": 170,
@@ -416,15 +460,17 @@
         "timestamp": "2025-01-18 11:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 18, 
-    "user_id": "U2044", 
-    "category": "make-up", 
-    "title": "Best foundation for oily skin #18", 
-    "body": "Does anyone have a holy-grail foundation for oily skin that doesn’t oxidize or slide off?", 
-    "images": ["foundation.jpg"], 
-    "created_date": "2025-01-19", 
+  },
+  {
+    "post_id": 18,
+    "user_id": "U2044",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #18",
+    "body": "Does anyone have a holy-grail foundation for oily skin that doesn’t oxidize or slide off?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-19",
     "comments": [
       {
         "comment_id": 180,
@@ -434,15 +480,17 @@
         "timestamp": "2025-01-19 02:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 19, 
-    "user_id": "U2030", 
-    "category": "make-up", 
-    "title": "Makeup primer that minimizes pores #19", 
-    "body": "I’m trying to reduce the appearance of pores before foundation. What primers actually blur pores effectively?", 
-    "images": ["primer.jpg"], 
-    "created_date": "2025-01-19", 
+  },
+  {
+    "post_id": 19,
+    "user_id": "U2030",
+    "category": "make-up",
+    "title": "Makeup primer that minimizes pores #19",
+    "body": "I’m trying to reduce the appearance of pores before foundation. What primers actually blur pores effectively?",
+    "images": [
+      "primer.jpg"
+    ],
+    "created_date": "2025-01-19",
     "comments": [
       {
         "comment_id": 190,
@@ -452,15 +500,17 @@
         "timestamp": "2025-01-19 05:00"
       }
     ]
-  }, 
-  { 
-    "post_id": 20, 
-    "user_id": "U2023", 
-    "category": "skin-care", 
-    "title": "Sunscreen before or after moisturizer? #20", 
-    "body": "Can someone explain the correct layering order for moisturizer and sunscreen in a morning skincare routine?", 
-    "images": ["sunscreen.jpg"], 
-    "created_date": "2025-01-20", 
+  },
+  {
+    "post_id": 20,
+    "user_id": "U2023",
+    "category": "skin-care",
+    "title": "Sunscreen before or after moisturizer? #20",
+    "body": "Can someone explain the correct layering order for moisturizer and sunscreen in a morning skincare routine?",
+    "images": [
+      "sunscreen.jpg"
+    ],
+    "created_date": "2025-01-20",
     "comments": [
       {
         "comment_id": 200,
@@ -477,5 +527,5 @@
         "timestamp": "2025-01-20 11:00"
       }
     ]
-  } 
+  }
 ]

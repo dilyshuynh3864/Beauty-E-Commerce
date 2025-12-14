@@ -228,21 +228,22 @@ function createNewPost() {
         timestamp: new Date().toISOString()
     };
 
-    // Add post to page immediately (optimistic update)
-    addPostToPage(postData);
-
-    // Save to server (you'll implement this)
+    // Save to server FIRST, then add to page with real ID
     savePostToServer(postData)
-        .then(() => {
-            console.log('Post created successfully');
+        .then((response) => {
+            console.log('Post created successfully on server:', response);
+            // Add post to page with the real post ID from server
+            addPostToPage({
+                ...postData,
+                postId: response.postId,
+                serverData: response
+            });
             closeAddPostModal();
             showSuccessNotification('Post created successfully!');
         })
         .catch((error) => {
             console.error('Error creating post:', error);
             showErrorNotification('Failed to create post. Please try again.');
-            // Remove the optimistically added post on error
-            removeLastAddedPost();
         })
         .finally(() => {
             createBtn.disabled = false;
@@ -253,8 +254,13 @@ function createNewPost() {
 function addPostToPage(postData) {
     console.log('Adding post to page:', postData);
 
-    // Generate unique post ID
-    const postId = 'post_' + Date.now();
+    // Use the real post ID from server
+    const postId = postData.postId || postData.serverData?.postId;
+
+    if (!postId) {
+        console.error('No valid post ID received from server');
+        return;
+    }
 
     // Get current user info from window.currentUser
     const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
@@ -322,6 +328,19 @@ function addPostToPage(postData) {
     setTimeout(() => {
         newPost.classList.remove('new-post');
     }, 3000);
+
+    // Handle post creation success - initialize vote button with REAL post ID
+    handlePostCreationSuccess({ postId });
+}
+
+function handlePostCreationSuccess(newPost) {
+    // Initialize the vote button for the new post
+    if (window.initializeVoteButton && newPost.postId) {
+        setTimeout(() => {
+            console.log('Initializing vote button with real post ID:', newPost.postId);
+            window.initializeVoteButton(newPost.postId);
+        }, 100);
+    }
 }
 
 function removeLastAddedPost() {
@@ -421,17 +440,38 @@ function createNotification(message, type) {
 async function savePostToServer(postData) {
     console.log('Saving post to server:', postData);
 
-    // Simulate API call (replace with actual endpoint)
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            // Simulate 90% success rate
-            if (Math.random() > 0.1) {
-                resolve({ success: true, postId: 'server_' + Date.now() });
-            } else {
-                reject(new Error('Server error'));
-            }
-        }, 1000);
-    });
+    try {
+        const response = await fetch('/api/posts', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                title: postData.title,
+                body: postData.text,
+                category: postData.category
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+            return {
+                success: true,
+                postId: data.postId || data.post?.postId,
+                post: data.post
+            };
+        } else {
+            throw new Error(data.error || 'Failed to create post');
+        }
+    } catch (error) {
+        console.error('Server error:', error);
+        throw error;
+    }
 }
 
 // Make functions globally available

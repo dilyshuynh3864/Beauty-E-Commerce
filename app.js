@@ -10,12 +10,15 @@ require('dotenv').config()
 
 const app = express();
 
-// Middleware setup - CORRECT ORDER IS IMPORTANT
+// View engine setup - FIRST
 app.set("view engine", "ejs");
+
+// Body parsing middleware - MUST BE BEFORE ROUTES
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json()); // Critical for API routes
+
+// Static files
 app.use(express.static("public"));
-app.use(express.json());
-// app.use(cookieParser());
 
 // Session configuration - MUST BE BEFORE ROUTES
 app.use(session({

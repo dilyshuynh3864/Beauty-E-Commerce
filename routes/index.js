@@ -7,7 +7,7 @@ const {
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword,
     processForgotPassword, resetPassword, processResetPassword,
-    changePassword, verifyCurrentPassword, requireAuth
+    changePassword, verifyCurrentPassword, requireAuth, createPost
 } = require("../controllers/index");
 
 // Main routes
@@ -35,6 +35,10 @@ router.get('/api/posts', (req, res) => {
         res.status(500).json({ error: 'Failed to load posts data', details: error.message });
     }
 });
+
+// POST endpoint for creating new posts
+router.post('/api/posts', requireAuth, createPost);
+
 
 // Authentication check endpoint
 router.get('/api/check-auth', (req, res) => {

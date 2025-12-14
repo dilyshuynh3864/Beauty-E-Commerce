@@ -45,6 +45,19 @@ function saveUsersData() {
     }
 }
 
+// Helper function to save posts data
+function savePostsData() {
+    try {
+        const postsPath = './data/posts.json';
+        fs.writeFileSync(postsPath, JSON.stringify(postsData, null, 2));
+        console.log('✅ Posts data saved successfully');
+        return true;
+    } catch (error) {
+        console.error('❌ Error saving posts data:', error);
+        return false;
+    }
+}
+
 // Validation middleware for login
 const loginValidation = [
     body('email')
@@ -610,6 +623,98 @@ exports.getForum = (req, res) => {
             categories: [],
             error: 'Unable to load forum posts',
             user: req.session && req.session.user ? req.session.user : null
+        });
+    }
+};
+
+// Controller function to create a new post
+exports.createPost = async (req, res) => {
+    try {
+        // Check authentication
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                error: 'You must be logged in to create a post'
+            });
+        }
+
+        const { title, body, category } = req.body;
+
+        // Validate input
+        if (!title || !body) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title and body are required'
+            });
+        }
+
+        if (title.length < 5) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title must be at least 5 characters long'
+            });
+        }
+
+        if (body.length < 10) {
+            return res.status(400).json({
+                success: false,
+                error: 'Post content must be at least 10 characters long'
+            });
+        }
+
+        // Generate new post ID
+        const maxPostId = postsData.length > 0
+            ? Math.max(...postsData.map(p => p.post_id || 0))
+            : 0;
+        const newPostId = maxPostId + 1;
+
+        // Create new post object
+        const newPost = {
+            post_id: newPostId,
+            user_id: req.session.user.userId,
+            title: title.trim(),
+            body: body.trim(),
+            category: category || 'general',
+            created_date: new Date().toISOString(),
+            images: [],
+            comments: []
+        };
+
+        // Add to posts array
+        postsData.unshift(newPost); // Add to beginning (newest first)
+
+        // Save to file
+        const saved = savePostsData();
+
+        if (!saved) {
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to save post'
+            });
+        }
+
+        console.log(`✅ New post created: ID ${newPostId} by user ${req.session.user.username}`);
+
+        res.status(201).json({
+            success: true,
+            postId: newPostId,
+            post: {
+                postId: newPostId,
+                userId: req.session.user.userId,
+                title: newPost.title,
+                body: newPost.body,
+                category: newPost.category,
+                createdAt: newPost.created_date
+            },
+            message: 'Post created successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Create post error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to create post',
+            details: error.message
         });
     }
 };
