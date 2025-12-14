@@ -92,9 +92,11 @@
           </div>
         </div>
 
+        <% if (locals.user && locals.user.userId === post.userId) { %>
         <div class="discussion-actions">
           <button class="action-btn edit-btn" title="Edit Post">Edit</button>
         </div>
+        <% } %>
       </div>
 
       <h2 class="post-title"><%= post.title || 'Untitled Post' %></h2>
