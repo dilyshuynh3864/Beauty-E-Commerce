@@ -1045,8 +1045,6 @@
   border-radius: 4px;
 }
 
-
-
 .post-meta .username {
   /* CHANGED: Pink username */
   color: var(--dark-pink);
@@ -1058,8 +1056,28 @@
   height: 20px;
   border-radius: 50%;
   margin-right: 5px;
-  background-color: #f7f7f7;
-  /* Placeholder for user icon */
+  background-color: var(--hd-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Hide broken image icon and show emoji fallback */
+.user-icon[src="/images/user-icon.png"] {
+  color: transparent;
+}
+
+.user-icon[src="/images/user-icon.png"]::before {
+  content: "👤";
+  color: white;
+  font-size: 14px;
+}
+
+/* Fallback when image fails to load */
+.user-icon[src="/images/user-icon.png"]::after {
+  content: "👤";
 }
 
 .join-btn {
