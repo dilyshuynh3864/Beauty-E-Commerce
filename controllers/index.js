@@ -5,9 +5,10 @@ const { body, validationResult } = require("express-validator");
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 
-// Load posts data
+// Load data
 let postsData = [];
 let usersData = [];
+const cartsData = JSON.parse(fs.readFileSync(path.join("./data/carts.json"), "utf8"));
 
 try {
     // Load posts data
@@ -196,19 +197,26 @@ exports.authenticateLogin = async (req, res) => {
 
         const { email, password, rememberMe } = req.body;
 
+        console.log(`🔐 Login attempt for: ${email}`);
+
         // Find user by email or username
         const user = usersData.find(u =>
             u.email.toLowerCase() === email.toLowerCase() ||
-            u.username.toLowerCase() === email.toLowerCase()
+            (u.username && u.username.toLowerCase() === email.toLowerCase())
         );
 
         if (!user) {
+            console.log(`❌ User not found: ${email}`);
             return res.render('login-page', {
                 error: 'Invalid email/username or password',
                 success: null,
                 email: email
             });
         }
+
+        console.log(`🔍 Found user: ${user.username || user.email}`);
+        console.log(`🔍 User has password field: ${!!user.password}`);
+        console.log(`🔍 User has passwordHash field: ${!!user.passwordHash}`);
 
         // Check if user account status (only if status field exists)
         if (user.status && user.status !== 'active') {
@@ -219,10 +227,25 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
+        // Get the stored password hash (check both fields for backwards compatibility)
+        const storedHash = user.password || user.passwordHash;
+
+        if (!storedHash) {
+            console.error(`❌ No password hash found for user: ${user.email}`);
+            return res.render('login-page', {
+                error: 'Account error. Please contact support.',
+                success: null,
+                email: email
+            });
+        }
+
         // Verify password
-        const isPasswordValid = await bcrypt.compare(password, user.passwordHash || user.password);
+        const isPasswordValid = await bcrypt.compare(password, storedHash);
+
+        console.log(`🔐 Password validation result: ${isPasswordValid}`);
+
         if (!isPasswordValid) {
-            console.log(`❌ Failed login attempt for: ${email}`);
+            console.log(`❌ Failed login attempt for: ${email} - incorrect password`);
             return res.render('login-page', {
                 error: 'Invalid email/username or password',
                 success: null,
@@ -263,8 +286,8 @@ exports.authenticateLogin = async (req, res) => {
 
         // Create session with user data, cart, and orders
         const sessionData = {
-            id: user.id,
-            userId: user.userId,
+            id: user.userId || user.id,
+            userId: user.userId || user.id,
             username: user.username,
             email: user.email,
             fullname: user.fullname,
@@ -290,9 +313,9 @@ exports.authenticateLogin = async (req, res) => {
 
         console.log(`✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.length} items, Orders: ${userOrders.length}`);
 
-        // Check if there's a stored redirect path from sessionStorage (handled client-side)
-        // Redirect to intended page or forum page (default for new posts)
-        const redirectTo = req.session.redirectTo || '/forum';
+        // Redirect to account page after successful login
+        // Or use stored redirect path if it exists
+        const redirectTo = req.session.redirectTo || '/account';
         delete req.session.redirectTo;
 
         res.redirect(redirectTo);
@@ -382,15 +405,26 @@ exports.processRegistration = async (req, res) => {
         const saltRounds = 12;
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
+        // Generate unique user ID
+        const maxUserId = usersData.length > 0
+            ? Math.max(...usersData.map(u => {
+                const id = u.userId || u.id;
+                return typeof id === 'string' ? parseInt(id.replace(/\D/g, '')) : id;
+            }))
+            : 2000;
+        const newUserId = `U${maxUserId + 1}`;
+
         // Create user object
         const newUser = {
-            id: Date.now().toString(),
+            userId: newUserId,
+            id: newUserId,
             username: username.trim(),
             fullname: fullname.trim(),
             email: email.toLowerCase().trim(),
             phone: phone.trim(),
-            password: hashedPassword,
+            password: hashedPassword, // Store as 'password' field
             gender,
+            dob: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
             dateOfBirth: {
                 day: parseInt(day),
                 month: parseInt(month),
@@ -400,8 +434,9 @@ exports.processRegistration = async (req, res) => {
             createdAt: new Date().toISOString(),
             lastLogin: null,
             isActive: true,
+            status: 'active',
             loginAttempts: 0,
-            accountVerified: true // Set to false if you implement email verification
+            accountVerified: true
         };
 
         // Add to users array and save

@@ -63,38 +63,13 @@
       <button class="btn-primary" onclick="location.reload()">
         🔄 Try Again
       </button>
-      
-      <div class="filter-dropdown" id="filterDropdown">
-        <div class="filter-category">
-          <h4>Sort by Date</h4>
-          <div class="filter-options">
-            <label class="filter-option">
-              <input type="radio" name="dateFilter" value="recent" checked>
-              <span class="checkmark"></span>
-              Most Recent Posts
-            </label>
-            <label class="filter-option">
-              <input type="radio" name="dateFilter" value="oldest">
-              <span class="checkmark"></span>
-              Oldest Posts
-            </label>
-          </div>
-        </div>
-        
-        <div class="filter-actions">
-          <button class="apply-filter-btn" id="applyFilter">Apply Filter</button>
-          <button class="clear-filter-btn" id="clearFilter">Clear All</button>
-        </div>
-      </div>
     </div>
     <% } else if (locals.posts && posts.length > 0) { %>
     <!-- Posts Loop -->
     <% posts.forEach((post, index) => { %>
     <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>" data-created-date="<%= post.createdAt %>">
 
-    <section class="discussion-post-section">
-<div class="discussion-post">
-    <div class="post-meta">
+      <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
             <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
@@ -159,34 +134,28 @@
         <div class="loading-dots">
           <span></span><span></span><span></span>
         </div>
-        <div class="discussion-actions">
-            <button class="action-btn edit-btn">Edit</button>
-            <button class="action-btn add-btn">Add</button>
-            <button class="action-btn delete-btn">Delete</button>
-          </div>
-          </div>
-          <h2 class="post-title">
-            Is it okay to use Vitamin C serum in the same routine as my AHA exfoliant?
-          </h2>
-          <div>
-            <p class="post-text">
-                Hey skincare lovers! I've been using an AHA exfoliant in my
-                routine for a while now, and I'm considering adding a Vitamin C
-                serum to boost my skin's radiance. However, I'm a bit unsure if
-                it's safe to use both products in the same routine without
-                causing irritation. Has anyone tried this combination before?
-                I'd love to hear your experiences and any tips you might have!
-            </p>
-          </div>
+      </div>
+    </div>
+    <% } %>
 
-          <div class="post-actions">
-            <button class="vote-btn">❤️</button>
-            <button class="comment-btn" onclick="window.location.href='discussion-page.ejs'">💬 Reply</button>
-          </div>
-        </div>
-        
-</div>
-</section>
+    <% } else { %>
+    <!-- No Posts State -->
+    <div class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3>No Posts Yet</h3>
+      <p>Be the first to start a discussion!</p>
+      <% if (locals.user) { %>
+      <button class="btn-primary" onclick="window.location.href='/forum/new'">
+        ✨ Create First Post
+      </button>
+      <% } else { %>
+      <button class="btn-primary" onclick="window.location.href='/login'">
+        🔐 Login to Post
+      </button>
+      <% } %>
+    </div>
+    <% } %>
+  </section>
 </main>
 
 <!-- Auth status script - MUST load first -->
