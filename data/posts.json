@@ -1,1017 +1,530 @@
 [
   {
-    "postId": "POST001",
-    "categoryId": "C2",
-    "userId": "U2007",
-    "title": "Sample Forum Post Title 1",
-    "body": "This is a sample body text for forum post number 1. It contains discussion about beauty, skincare, haircare, or makeup.",
+    "post_id": 22,
+    "user_id": "U2000",
+    "title": "this is a new post",
+    "body": "new post new post new post new post new post new post new post new post new post new post new post new post new post new post new post new post new post",
+    "category": "haircare",
+    "created_date": "2025-12-15T02:38:54.666Z",
     "images": [],
-    "createdAt": "2025-01-05T15:00:00Z",
     "comments": []
   },
   {
-    "postId": "POST002",
-    "categoryId": "C1",
-    "userId": "U2038",
-    "title": "Sample Forum Post Title 2",
-    "body": "This is a sample body text for forum post number 2. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-05T20:00:00Z",
+    "post_id": 1,
+    "user_id": "U2000",
+    "category": "hair-care",
+    "title": "Hair mask for damaged bleached hair #1",
+    "body": "My hair has been heavily bleached and feels dry and brittle. Can anyone recommend nourishing hair masks or routines that actually help repair damage without weighing hair down?",
+    "images": [
+      "hairmask.jpg"
+    ],
+    "created_date": "2025-01-10",
     "comments": [
       {
-        "commentId": "COM001",
-        "postId": "POST002",
-        "userId": "U2009",
-        "text": "This is a sample comment for post 2.",
-        "timestamp": "2025-01-07T03:00:00Z"
+        "comment_id": 10,
+        "post_id": 1,
+        "user_id": "U2049",
+        "comment_text": "Sample comment 1 for post 1.",
+        "timestamp": "2025-01-10 01:00"
       },
       {
-        "commentId": "COM002",
-        "postId": "POST002",
-        "userId": "U2006",
-        "text": "This is a sample comment for post 2.",
-        "timestamp": "2025-01-07T20:00:00Z"
+        "comment_id": 11,
+        "post_id": 1,
+        "user_id": "U2001",
+        "comment_text": "Sample comment 2 for post 1.",
+        "timestamp": "2025-01-10 01:00"
       }
     ]
   },
   {
-    "postId": "POST003",
-    "categoryId": "C3",
-    "userId": "U2014",
-    "title": "Sample Forum Post Title 3",
-    "body": "This is a sample body text for forum post number 3. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-06T01:00:00Z",
+    "post_id": 2,
+    "user_id": "U2003",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #2",
+    "body": "During winter my skin gets extremely dry and itchy. What body lotions or ingredients work best to keep skin hydrated throughout the day?",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-11",
     "comments": [
       {
-        "commentId": "COM003",
-        "postId": "POST003",
-        "userId": "U2001",
-        "text": "This is a sample comment for post 3.",
-        "timestamp": "2025-01-07T15:00:00Z"
+        "comment_id": 20,
+        "post_id": 2,
+        "user_id": "U2050",
+        "comment_text": "Sample comment 1 for post 2.",
+        "timestamp": "2025-01-11 02:00"
       }
     ]
   },
   {
-    "postId": "POST004",
-    "categoryId": "C3",
-    "userId": "U2007",
-    "title": "Sample Forum Post Title 4",
-    "body": "This is a sample body text for forum post number 4. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-06T06:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST005",
-    "categoryId": "C3",
-    "userId": "U2015",
-    "title": "Sample Forum Post Title 5",
-    "body": "This is a sample body text for forum post number 5. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-06T11:00:00Z",
+    "post_id": 3,
+    "user_id": "U2045",
+    "category": "skin-care",
+    "title": "How often should I exfoliate? #3",
+    "body": "I’m confused about exfoliation frequency. How often should I exfoliate my face without damaging my skin barrier, especially if I have sensitive skin?",
+    "images": [
+      "exfoliate.png"
+    ],
+    "created_date": "2025-01-11",
     "comments": [
       {
-        "commentId": "COM004",
-        "postId": "POST005",
-        "userId": "U2018",
-        "text": "This is a sample comment for post 5.",
-        "timestamp": "2025-01-08T09:00:00Z"
+        "comment_id": 30,
+        "post_id": 3,
+        "user_id": "U2027",
+        "comment_text": "Sample comment 1 for post 3.",
+        "timestamp": "2025-01-11 01:00"
       },
       {
-        "commentId": "COM005",
-        "postId": "POST005",
-        "userId": "U2002",
-        "text": "This is a sample comment for post 5.",
-        "timestamp": "2025-01-07T01:00:00Z"
-      },
-      {
-        "commentId": "COM006",
-        "postId": "POST005",
-        "userId": "U2014",
-        "text": "This is a sample comment for post 5.",
-        "timestamp": "2025-01-08T08:00:00Z"
+        "comment_id": 31,
+        "post_id": 3,
+        "user_id": "U2040",
+        "comment_text": "Sample comment 2 for post 3.",
+        "timestamp": "2025-01-11 04:00"
       }
     ]
   },
   {
-    "postId": "POST006",
-    "categoryId": "C2",
-    "userId": "U2004",
-    "title": "Sample Forum Post Title 6",
-    "body": "This is a sample body text for forum post number 6. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-06T16:00:00Z",
+    "post_id": 4,
+    "user_id": "U2036",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #4",
+    "body": "I have very oily skin and struggle with makeup breaking apart. What foundations last well and stay matte throughout the day?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-12",
     "comments": [
       {
-        "commentId": "COM007",
-        "postId": "POST006",
-        "userId": "U2020",
-        "text": "This is a sample comment for post 6.",
-        "timestamp": "2025-01-07T06:00:00Z"
-      },
-      {
-        "commentId": "COM008",
-        "postId": "POST006",
-        "userId": "U2032",
-        "text": "This is a sample comment for post 6.",
-        "timestamp": "2025-01-06T21:00:00Z"
+        "comment_id": 40,
+        "post_id": 4,
+        "user_id": "U2030",
+        "comment_text": "Sample comment 1 for post 4.",
+        "timestamp": "2025-01-12 04:00"
       }
     ]
   },
   {
-    "postId": "POST007",
-    "categoryId": "C2",
-    "userId": "U2004",
-    "title": "Sample Forum Post Title 7",
-    "body": "This is a sample body text for forum post number 7. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-06T21:00:00Z",
+    "post_id": 5,
+    "user_id": "U2028",
+    "category": "make-up",
+    "title": "Setting spray that works in humid weather #5",
+    "body": "Living in a humid climate makes my makeup melt quickly. Can anyone recommend a setting spray that actually keeps makeup in place?",
+    "images": [
+      "settingspray.jpg"
+    ],
+    "created_date": "2025-01-12",
     "comments": [
       {
-        "commentId": "COM009",
-        "postId": "POST007",
-        "userId": "U2028",
-        "text": "This is a sample comment for post 7.",
-        "timestamp": "2025-01-08T13:00:00Z"
+        "comment_id": 50,
+        "post_id": 5,
+        "user_id": "U2043",
+        "comment_text": "Sample comment 1 for post 5.",
+        "timestamp": "2025-01-12 05:00"
       },
       {
-        "commentId": "COM010",
-        "postId": "POST007",
-        "userId": "U2001",
-        "text": "This is a sample comment for post 7.",
-        "timestamp": "2025-01-08T16:00:00Z"
+        "comment_id": 51,
+        "post_id": 5,
+        "user_id": "U2018",
+        "comment_text": "Sample comment 2 for post 5.",
+        "timestamp": "2025-01-12 10:00"
+      },
+      {
+        "comment_id": 52,
+        "post_id": 5,
+        "user_id": "U2038",
+        "comment_text": "Sample comment 3 for post 5.",
+        "timestamp": "2025-01-12 09:00"
       }
     ]
   },
   {
-    "postId": "POST008",
-    "categoryId": "C2",
-    "userId": "U2022",
-    "title": "Sample Forum Post Title 8",
-    "body": "This is a sample body text for forum post number 8. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-07T02:00:00Z",
+    "post_id": 6,
+    "user_id": "U2028",
+    "category": "make-up",
+    "title": "Makeup primer that minimizes pores #6",
+    "body": "I’m looking for a makeup primer that smooths out large pores and helps foundation apply more evenly. Any tried-and-true favorites?",
+    "images": [
+      "primer.jpg"
+    ],
+    "created_date": "2025-01-13",
     "comments": [
       {
-        "commentId": "COM011",
-        "postId": "POST008",
-        "userId": "U2024",
-        "text": "This is a sample comment for post 8.",
-        "timestamp": "2025-01-07T05:00:00Z"
+        "comment_id": 60,
+        "post_id": 6,
+        "user_id": "U2037",
+        "comment_text": "Sample comment 1 for post 6.",
+        "timestamp": "2025-01-13 11:00"
       }
     ]
   },
   {
-    "postId": "POST009",
-    "categoryId": "C2",
-    "userId": "U2023",
-    "title": "Sample Forum Post Title 9",
-    "body": "This is a sample body text for forum post number 9. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-07T07:00:00Z",
+    "post_id": 7,
+    "user_id": "U2044",
+    "category": "hair-care",
+    "title": "Hair mask for damaged bleached hair #7",
+    "body": "After multiple bleaching sessions, my hair feels rough. What weekly hair treatments or masks have helped restore softness for you?",
+    "images": [
+      "hairmask.jpg"
+    ],
+    "created_date": "2025-01-13",
     "comments": [
       {
-        "commentId": "COM012",
-        "postId": "POST009",
-        "userId": "U2002",
-        "text": "This is a sample comment for post 9.",
-        "timestamp": "2025-01-08T21:00:00Z"
+        "comment_id": 70,
+        "post_id": 7,
+        "user_id": "U2030",
+        "comment_text": "Sample comment 1 for post 7.",
+        "timestamp": "2025-01-13 05:00"
       },
       {
-        "commentId": "COM013",
-        "postId": "POST009",
-        "userId": "U2022",
-        "text": "This is a sample comment for post 9.",
-        "timestamp": "2025-01-07T13:00:00Z"
+        "comment_id": 71,
+        "post_id": 7,
+        "user_id": "U2026",
+        "comment_text": "Sample comment 2 for post 7.",
+        "timestamp": "2025-01-13 11:00"
       }
     ]
   },
   {
-    "postId": "POST010",
-    "categoryId": "C3",
-    "userId": "U2018",
-    "title": "Sample Forum Post Title 10",
-    "body": "This is a sample body text for forum post number 10. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-07T12:00:00Z",
+    "post_id": 8,
+    "user_id": "U2029",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #8",
+    "body": "Cold weather dries out my skin badly. I’m searching for rich body lotions or creams that don’t feel greasy. Any suggestions?",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-14",
     "comments": [
       {
-        "commentId": "COM014",
-        "postId": "POST010",
-        "userId": "U2031",
-        "text": "This is a sample comment for post 10.",
-        "timestamp": "2025-01-09T05:00:00Z"
+        "comment_id": 80,
+        "post_id": 8,
+        "user_id": "U2007",
+        "comment_text": "Sample comment 1 for post 8.",
+        "timestamp": "2025-01-14 01:00"
       },
       {
-        "commentId": "COM015",
-        "postId": "POST010",
-        "userId": "U2030",
-        "text": "This is a sample comment for post 10.",
-        "timestamp": "2025-01-08T03:00:00Z"
+        "comment_id": 81,
+        "post_id": 8,
+        "user_id": "U2000",
+        "comment_text": "Sample comment 2 for post 8.",
+        "timestamp": "2025-01-14 11:00"
       }
     ]
   },
   {
-    "postId": "POST011",
-    "categoryId": "C1",
-    "userId": "U2003",
-    "title": "Sample Forum Post Title 11",
-    "body": "This is a sample body text for forum post number 11. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-07T17:00:00Z",
+    "post_id": 9,
+    "user_id": "U2038",
+    "category": "make-up",
+    "title": "How to prevent mascara smudging #9",
+    "body": "My mascara always smudges under my eyes after a few hours. Are there techniques or products that help prevent this?",
+    "images": [
+      "mascara.png"
+    ],
+    "created_date": "2025-01-14",
     "comments": [
       {
-        "commentId": "COM016",
-        "postId": "POST011",
-        "userId": "U2039",
-        "text": "This is a sample comment for post 11.",
-        "timestamp": "2025-01-08T17:00:00Z"
+        "comment_id": 90,
+        "post_id": 9,
+        "user_id": "U2031",
+        "comment_text": "Sample comment 1 for post 9.",
+        "timestamp": "2025-01-14 04:00"
       },
       {
-        "commentId": "COM017",
-        "postId": "POST011",
-        "userId": "U2001",
-        "text": "This is a sample comment for post 11.",
-        "timestamp": "2025-01-08T11:00:00Z"
-      },
-      {
-        "commentId": "COM018",
-        "postId": "POST011",
-        "userId": "U2005",
-        "text": "This is a sample comment for post 11.",
-        "timestamp": "2025-01-07T23:00:00Z"
+        "comment_id": 91,
+        "post_id": 9,
+        "user_id": "U2040",
+        "comment_text": "Sample comment 2 for post 9.",
+        "timestamp": "2025-01-14 03:00"
       }
     ]
   },
   {
-    "postId": "POST012",
-    "categoryId": "C2",
-    "userId": "U2005",
-    "title": "Sample Forum Post Title 12",
-    "body": "This is a sample body text for forum post number 12. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-07T22:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST013",
-    "categoryId": "C2",
-    "userId": "U2015",
-    "title": "Sample Forum Post Title 13",
-    "body": "This is a sample body text for forum post number 13. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-08T03:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST014",
-    "categoryId": "C3",
-    "userId": "U2013",
-    "title": "Sample Forum Post Title 14",
-    "body": "This is a sample body text for forum post number 14. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-08T08:00:00Z",
+    "post_id": 10,
+    "user_id": "U2044",
+    "category": "skin-care",
+    "title": "Sunscreen before or after moisturizer? #10",
+    "body": "I’m unsure about the correct order in my skincare routine. Should sunscreen be applied before or after moisturizer, and why?",
+    "images": [
+      "sunscreen.jpg"
+    ],
+    "created_date": "2025-01-15",
     "comments": [
       {
-        "commentId": "COM019",
-        "postId": "POST014",
-        "userId": "U2001",
-        "text": "This is a sample comment for post 14.",
-        "timestamp": "2025-01-10T01:00:00Z"
+        "comment_id": 100,
+        "post_id": 10,
+        "user_id": "U2011",
+        "comment_text": "Sample comment 1 for post 10.",
+        "timestamp": "2025-01-15 07:00"
       },
       {
-        "commentId": "COM020",
-        "postId": "POST014",
-        "userId": "U2017",
-        "text": "This is a sample comment for post 14.",
-        "timestamp": "2025-01-09T16:00:00Z"
-      },
-      {
-        "commentId": "COM021",
-        "postId": "POST014",
-        "userId": "U2007",
-        "text": "This is a sample comment for post 14.",
-        "timestamp": "2025-01-09T18:00:00Z"
+        "comment_id": 101,
+        "post_id": 10,
+        "user_id": "U2035",
+        "comment_text": "Sample comment 2 for post 10.",
+        "timestamp": "2025-01-15 04:00"
       }
     ]
   },
   {
-    "postId": "POST015",
-    "categoryId": "C2",
-    "userId": "U2007",
-    "title": "Sample Forum Post Title 15",
-    "body": "This is a sample body text for forum post number 15. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-08T13:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST016",
-    "categoryId": "C3",
-    "userId": "U2039",
-    "title": "Sample Forum Post Title 16",
-    "body": "This is a sample body text for forum post number 16. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-08T18:00:00Z",
+    "post_id": 11,
+    "user_id": "U2050",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #11",
+    "body": "My arms and legs feel tight after showering in winter. What body lotions help lock in moisture best?",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-15",
     "comments": [
       {
-        "commentId": "COM022",
-        "postId": "POST016",
-        "userId": "U2014",
-        "text": "This is a sample comment for post 16.",
-        "timestamp": "2025-01-09T14:00:00Z"
+        "comment_id": 110,
+        "post_id": 11,
+        "user_id": "U2011",
+        "comment_text": "Sample comment 1 for post 11.",
+        "timestamp": "2025-01-15 05:00"
       }
     ]
   },
   {
-    "postId": "POST017",
-    "categoryId": "C1",
-    "userId": "U2006",
-    "title": "Sample Forum Post Title 17",
-    "body": "This is a sample body text for forum post number 17. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-08T23:00:00Z",
+    "post_id": 12,
+    "user_id": "U2011",
+    "category": "body-care",
+    "title": "Body scrub for sensitive skin #12",
+    "body": "I want to exfoliate my body but have sensitive skin. Are there gentle body scrubs or alternatives you would recommend?",
+    "images": [
+      "bodyscrub.jpg"
+    ],
+    "created_date": "2025-01-16",
     "comments": [
       {
-        "commentId": "COM023",
-        "postId": "POST017",
-        "userId": "U2014",
-        "text": "This is a sample comment for post 17.",
-        "timestamp": "2025-01-09T18:00:00Z"
+        "comment_id": 120,
+        "post_id": 12,
+        "user_id": "U2047",
+        "comment_text": "Sample comment 1 for post 12.",
+        "timestamp": "2025-01-16 10:00"
       },
       {
-        "commentId": "COM024",
-        "postId": "POST017",
-        "userId": "U2008",
-        "text": "This is a sample comment for post 17.",
-        "timestamp": "2025-01-09T20:00:00Z"
+        "comment_id": 121,
+        "post_id": 12,
+        "user_id": "U2025",
+        "comment_text": "Sample comment 2 for post 12.",
+        "timestamp": "2025-01-16 10:00"
+      },
+      {
+        "comment_id": 122,
+        "post_id": 12,
+        "user_id": "U2039",
+        "comment_text": "Sample comment 3 for post 12.",
+        "timestamp": "2025-01-16 10:00"
       }
     ]
   },
   {
-    "postId": "POST018",
-    "categoryId": "C1",
-    "userId": "U2006",
-    "title": "Sample Forum Post Title 18",
-    "body": "This is a sample body text for forum post number 18. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-09T04:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST019",
-    "categoryId": "C1",
-    "userId": "U2009",
-    "title": "Sample Forum Post Title 19",
-    "body": "This is a sample body text for forum post number 19. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-09T09:00:00Z",
+    "post_id": 13,
+    "user_id": "U2000",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #13",
+    "body": "Looking for long-wear foundations that control oil and don’t clog pores. What works best for oily skin types?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-16",
     "comments": [
       {
-        "commentId": "COM025",
-        "postId": "POST019",
-        "userId": "U2034",
-        "text": "This is a sample comment for post 19.",
-        "timestamp": "2025-01-10T00:00:00Z"
+        "comment_id": 130,
+        "post_id": 13,
+        "user_id": "U2049",
+        "comment_text": "Sample comment 1 for post 13.",
+        "timestamp": "2025-01-16 11:00"
       },
       {
-        "commentId": "COM026",
-        "postId": "POST019",
-        "userId": "U2030",
-        "text": "This is a sample comment for post 19.",
-        "timestamp": "2025-01-09T10:00:00Z"
+        "comment_id": 131,
+        "post_id": 13,
+        "user_id": "U2026",
+        "comment_text": "Sample comment 2 for post 13.",
+        "timestamp": "2025-01-16 09:00"
       },
       {
-        "commentId": "COM027",
-        "postId": "POST019",
-        "userId": "U2003",
-        "text": "This is a sample comment for post 19.",
-        "timestamp": "2025-01-11T02:00:00Z"
+        "comment_id": 132,
+        "post_id": 13,
+        "user_id": "U2013",
+        "comment_text": "Sample comment 3 for post 13.",
+        "timestamp": "2025-01-16 06:00"
       }
     ]
   },
   {
-    "postId": "POST020",
-    "categoryId": "C1",
-    "userId": "U2025",
-    "title": "Sample Forum Post Title 20",
-    "body": "This is a sample body text for forum post number 20. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-09T14:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST021",
-    "categoryId": "C2",
-    "userId": "U2018",
-    "title": "Sample Forum Post Title 21",
-    "body": "This is a sample body text for forum post number 21. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-09T19:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST022",
-    "categoryId": "C1",
-    "userId": "U2027",
-    "title": "Sample Forum Post Title 22",
-    "body": "This is a sample body text for forum post number 22. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-10T00:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST023",
-    "categoryId": "C3",
-    "userId": "U2031",
-    "title": "Sample Forum Post Title 23",
-    "body": "This is a sample body text for forum post number 23. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-10T05:00:00Z",
+    "post_id": 14,
+    "user_id": "U2021",
+    "category": "body-care",
+    "title": "Body lotion recommendations for dry winter skin #14",
+    "body": "Winter air makes my skin flaky. I’d love recommendations for deeply moisturizing body lotions or creams.",
+    "images": [
+      "bodycare.png"
+    ],
+    "created_date": "2025-01-17",
     "comments": [
       {
-        "commentId": "COM028",
-        "postId": "POST023",
-        "userId": "U2038",
-        "text": "This is a sample comment for post 23.",
-        "timestamp": "2025-01-11T14:00:00Z"
+        "comment_id": 140,
+        "post_id": 14,
+        "user_id": "U2037",
+        "comment_text": "Sample comment 1 for post 14.",
+        "timestamp": "2025-01-17 11:00"
       },
       {
-        "commentId": "COM029",
-        "postId": "POST023",
-        "userId": "U2037",
-        "text": "This is a sample comment for post 23.",
-        "timestamp": "2025-01-11T21:00:00Z"
-      },
-      {
-        "commentId": "COM030",
-        "postId": "POST023",
-        "userId": "U2029",
-        "text": "This is a sample comment for post 23.",
-        "timestamp": "2025-01-10T20:00:00Z"
+        "comment_id": 141,
+        "post_id": 14,
+        "user_id": "U2034",
+        "comment_text": "Sample comment 2 for post 14.",
+        "timestamp": "2025-01-17 06:00"
       }
     ]
   },
   {
-    "postId": "POST024",
-    "categoryId": "C1",
-    "userId": "U2002",
-    "title": "Sample Forum Post Title 24",
-    "body": "This is a sample body text for forum post number 24. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-10T10:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST025",
-    "categoryId": "C1",
-    "userId": "U2005",
-    "title": "Sample Forum Post Title 25",
-    "body": "This is a sample body text for forum post number 25. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-10T15:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST026",
-    "categoryId": "C2",
-    "userId": "U2001",
-    "title": "Sample Forum Post Title 26",
-    "body": "This is a sample body text for forum post number 26. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-10T20:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST027",
-    "categoryId": "C3",
-    "userId": "U2007",
-    "title": "Sample Forum Post Title 27",
-    "body": "This is a sample body text for forum post number 27. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-11T01:00:00Z",
+    "post_id": 15,
+    "user_id": "U2010",
+    "category": "make-up",
+    "title": "How to prevent mascara smudging #15",
+    "body": "No matter what I do, mascara transfers under my eyes. What formulas or tips help keep lashes smudge-free?",
+    "images": [
+      "mascara.png"
+    ],
+    "created_date": "2025-01-17",
     "comments": [
       {
-        "commentId": "COM031",
-        "postId": "POST027",
-        "userId": "U2032",
-        "text": "This is a sample comment for post 27.",
-        "timestamp": "2025-01-12T21:00:00Z"
+        "comment_id": 150,
+        "post_id": 15,
+        "user_id": "U2012",
+        "comment_text": "Sample comment 1 for post 15.",
+        "timestamp": "2025-01-17 02:00"
       },
       {
-        "commentId": "COM032",
-        "postId": "POST027",
-        "userId": "U2026",
-        "text": "This is a sample comment for post 27.",
-        "timestamp": "2025-01-12T18:00:00Z"
+        "comment_id": 151,
+        "post_id": 15,
+        "user_id": "U2015",
+        "comment_text": "Sample comment 2 for post 15.",
+        "timestamp": "2025-01-17 07:00"
+      },
+      {
+        "comment_id": 152,
+        "post_id": 15,
+        "user_id": "U2037",
+        "comment_text": "Sample comment 3 for post 15.",
+        "timestamp": "2025-01-17 07:00"
       }
     ]
   },
   {
-    "postId": "POST028",
-    "categoryId": "C1",
-    "userId": "U2005",
-    "title": "Sample Forum Post Title 28",
-    "body": "This is a sample body text for forum post number 28. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-11T06:00:00Z",
+    "post_id": 16,
+    "user_id": "U2007",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #16",
+    "body": "I’m searching for an oil-controlling foundation that still looks natural. Any recommendations from fellow oily-skin users?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-18",
     "comments": [
       {
-        "commentId": "COM033",
-        "postId": "POST028",
-        "userId": "U2009",
-        "text": "This is a sample comment for post 28.",
-        "timestamp": "2025-01-11T15:00:00Z"
-      },
-      {
-        "commentId": "COM034",
-        "postId": "POST028",
-        "userId": "U2018",
-        "text": "This is a sample comment for post 28.",
-        "timestamp": "2025-01-13T06:00:00Z"
-      },
-      {
-        "commentId": "COM035",
-        "postId": "POST028",
-        "userId": "U2016",
-        "text": "This is a sample comment for post 28.",
-        "timestamp": "2025-01-12T15:00:00Z"
+        "comment_id": 160,
+        "post_id": 16,
+        "user_id": "U2030",
+        "comment_text": "Sample comment 1 for post 16.",
+        "timestamp": "2025-01-18 06:00"
       }
     ]
   },
   {
-    "postId": "POST029",
-    "categoryId": "C1",
-    "userId": "U2036",
-    "title": "Sample Forum Post Title 29",
-    "body": "This is a sample body text for forum post number 29. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-11T11:00:00Z",
+    "post_id": 17,
+    "user_id": "U2045",
+    "category": "make-up",
+    "title": "Setting spray that works in humid weather #17",
+    "body": "Humidity ruins my makeup fast. Which setting sprays actually help makeup last longer in hot, humid weather?",
+    "images": [
+      "settingspray.jpg"
+    ],
+    "created_date": "2025-01-18",
     "comments": [
       {
-        "commentId": "COM036",
-        "postId": "POST029",
-        "userId": "U2019",
-        "text": "This is a sample comment for post 29.",
-        "timestamp": "2025-01-11T17:00:00Z"
+        "comment_id": 170,
+        "post_id": 17,
+        "user_id": "U2008",
+        "comment_text": "Sample comment 1 for post 17.",
+        "timestamp": "2025-01-18 02:00"
       },
       {
-        "commentId": "COM037",
-        "postId": "POST029",
-        "userId": "U2020",
-        "text": "This is a sample comment for post 29.",
-        "timestamp": "2025-01-11T14:00:00Z"
+        "comment_id": 171,
+        "post_id": 17,
+        "user_id": "U2025",
+        "comment_text": "Sample comment 2 for post 17.",
+        "timestamp": "2025-01-18 11:00"
       }
     ]
   },
   {
-    "postId": "POST030",
-    "categoryId": "C1",
-    "userId": "U2018",
-    "title": "Sample Forum Post Title 30",
-    "body": "This is a sample body text for forum post number 30. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-11T16:00:00Z",
+    "post_id": 18,
+    "user_id": "U2044",
+    "category": "make-up",
+    "title": "Best foundation for oily skin #18",
+    "body": "Does anyone have a holy-grail foundation for oily skin that doesn’t oxidize or slide off?",
+    "images": [
+      "foundation.jpg"
+    ],
+    "created_date": "2025-01-19",
     "comments": [
       {
-        "commentId": "COM038",
-        "postId": "POST030",
-        "userId": "U2031",
-        "text": "This is a sample comment for post 30.",
-        "timestamp": "2025-01-12T01:00:00Z"
-      },
-      {
-        "commentId": "COM039",
-        "postId": "POST030",
-        "userId": "U2006",
-        "text": "This is a sample comment for post 30.",
-        "timestamp": "2025-01-13T12:00:00Z"
-      },
-      {
-        "commentId": "COM040",
-        "postId": "POST030",
-        "userId": "U2004",
-        "text": "This is a sample comment for post 30.",
-        "timestamp": "2025-01-13T13:00:00Z"
+        "comment_id": 180,
+        "post_id": 18,
+        "user_id": "U2015",
+        "comment_text": "Sample comment 1 for post 18.",
+        "timestamp": "2025-01-19 02:00"
       }
     ]
   },
   {
-    "postId": "POST031",
-    "categoryId": "C3",
-    "userId": "U2031",
-    "title": "Sample Forum Post Title 31",
-    "body": "This is a sample body text for forum post number 31. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-11T21:00:00Z",
+    "post_id": 19,
+    "user_id": "U2030",
+    "category": "make-up",
+    "title": "Makeup primer that minimizes pores #19",
+    "body": "I’m trying to reduce the appearance of pores before foundation. What primers actually blur pores effectively?",
+    "images": [
+      "primer.jpg"
+    ],
+    "created_date": "2025-01-19",
     "comments": [
       {
-        "commentId": "COM041",
-        "postId": "POST031",
-        "userId": "U2015",
-        "text": "This is a sample comment for post 31.",
-        "timestamp": "2025-01-12T21:00:00Z"
-      },
-      {
-        "commentId": "COM042",
-        "postId": "POST031",
-        "userId": "U2038",
-        "text": "This is a sample comment for post 31.",
-        "timestamp": "2025-01-12T04:00:00Z"
+        "comment_id": 190,
+        "post_id": 19,
+        "user_id": "U2043",
+        "comment_text": "Sample comment 1 for post 19.",
+        "timestamp": "2025-01-19 05:00"
       }
     ]
   },
   {
-    "postId": "POST032",
-    "categoryId": "C1",
-    "userId": "U2020",
-    "title": "Sample Forum Post Title 32",
-    "body": "This is a sample body text for forum post number 32. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-12T02:00:00Z",
+    "post_id": 20,
+    "user_id": "U2023",
+    "category": "skin-care",
+    "title": "Sunscreen before or after moisturizer? #20",
+    "body": "Can someone explain the correct layering order for moisturizer and sunscreen in a morning skincare routine?",
+    "images": [
+      "sunscreen.jpg"
+    ],
+    "created_date": "2025-01-20",
     "comments": [
       {
-        "commentId": "COM043",
-        "postId": "POST032",
-        "userId": "U2038",
-        "text": "This is a sample comment for post 32.",
-        "timestamp": "2025-01-12T04:00:00Z"
+        "comment_id": 200,
+        "post_id": 20,
+        "user_id": "U2005",
+        "comment_text": "Sample comment 1 for post 20.",
+        "timestamp": "2025-01-20 12:00"
       },
       {
-        "commentId": "COM044",
-        "postId": "POST032",
-        "userId": "U2035",
-        "text": "This is a sample comment for post 32.",
-        "timestamp": "2025-01-12T12:00:00Z"
-      },
-      {
-        "commentId": "COM045",
-        "postId": "POST032",
-        "userId": "U2022",
-        "text": "This is a sample comment for post 32.",
-        "timestamp": "2025-01-12T19:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST033",
-    "categoryId": "C3",
-    "userId": "U2029",
-    "title": "Sample Forum Post Title 33",
-    "body": "This is a sample body text for forum post number 33. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-12T07:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM046",
-        "postId": "POST033",
-        "userId": "U2031",
-        "text": "This is a sample comment for post 33.",
-        "timestamp": "2025-01-14T01:00:00Z"
-      },
-      {
-        "commentId": "COM047",
-        "postId": "POST033",
-        "userId": "U2036",
-        "text": "This is a sample comment for post 33.",
-        "timestamp": "2025-01-13T07:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST034",
-    "categoryId": "C1",
-    "userId": "U2031",
-    "title": "Sample Forum Post Title 34",
-    "body": "This is a sample body text for forum post number 34. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-12T12:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM048",
-        "postId": "POST034",
-        "userId": "U2027",
-        "text": "This is a sample comment for post 34.",
-        "timestamp": "2025-01-13T07:00:00Z"
-      },
-      {
-        "commentId": "COM049",
-        "postId": "POST034",
-        "userId": "U2033",
-        "text": "This is a sample comment for post 34.",
-        "timestamp": "2025-01-14T03:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST035",
-    "categoryId": "C1",
-    "userId": "U2017",
-    "title": "Sample Forum Post Title 35",
-    "body": "This is a sample body text for forum post number 35. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-12T17:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST036",
-    "categoryId": "C3",
-    "userId": "U2012",
-    "title": "Sample Forum Post Title 36",
-    "body": "This is a sample body text for forum post number 36. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-12T22:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM050",
-        "postId": "POST036",
-        "userId": "U2016",
-        "text": "This is a sample comment for post 36.",
-        "timestamp": "2025-01-14T03:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST037",
-    "categoryId": "C3",
-    "userId": "U2019",
-    "title": "Sample Forum Post Title 37",
-    "body": "This is a sample body text for forum post number 37. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-13T03:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM051",
-        "postId": "POST037",
-        "userId": "U2018",
-        "text": "This is a sample comment for post 37.",
-        "timestamp": "2025-01-14T07:00:00Z"
-      },
-      {
-        "commentId": "COM052",
-        "postId": "POST037",
-        "userId": "U2029",
-        "text": "This is a sample comment for post 37.",
-        "timestamp": "2025-01-13T07:00:00Z"
-      },
-      {
-        "commentId": "COM053",
-        "postId": "POST037",
-        "userId": "U2025",
-        "text": "This is a sample comment for post 37.",
-        "timestamp": "2025-01-14T11:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST038",
-    "categoryId": "C1",
-    "userId": "U2005",
-    "title": "Sample Forum Post Title 38",
-    "body": "This is a sample body text for forum post number 38. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-13T08:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM054",
-        "postId": "POST038",
-        "userId": "U2016",
-        "text": "This is a sample comment for post 38.",
-        "timestamp": "2025-01-13T23:00:00Z"
-      },
-      {
-        "commentId": "COM055",
-        "postId": "POST038",
-        "userId": "U2031",
-        "text": "This is a sample comment for post 38.",
-        "timestamp": "2025-01-14T07:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST039",
-    "categoryId": "C1",
-    "userId": "U2009",
-    "title": "Sample Forum Post Title 39",
-    "body": "This is a sample body text for forum post number 39. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-13T13:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM056",
-        "postId": "POST039",
-        "userId": "U2016",
-        "text": "This is a sample comment for post 39.",
-        "timestamp": "2025-01-15T11:00:00Z"
-      },
-      {
-        "commentId": "COM057",
-        "postId": "POST039",
-        "userId": "U2032",
-        "text": "This is a sample comment for post 39.",
-        "timestamp": "2025-01-15T12:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST040",
-    "categoryId": "C2",
-    "userId": "U2002",
-    "title": "Sample Forum Post Title 40",
-    "body": "This is a sample body text for forum post number 40. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-13T18:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM058",
-        "postId": "POST040",
-        "userId": "U2017",
-        "text": "This is a sample comment for post 40.",
-        "timestamp": "2025-01-14T18:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST041",
-    "categoryId": "C2",
-    "userId": "U2035",
-    "title": "Sample Forum Post Title 41",
-    "body": "This is a sample body text for forum post number 41. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-13T23:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM059",
-        "postId": "POST041",
-        "userId": "U2032",
-        "text": "This is a sample comment for post 41.",
-        "timestamp": "2025-01-15T00:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST042",
-    "categoryId": "C1",
-    "userId": "U2035",
-    "title": "Sample Forum Post Title 42",
-    "body": "This is a sample body text for forum post number 42. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-14T04:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM060",
-        "postId": "POST042",
-        "userId": "U2036",
-        "text": "This is a sample comment for post 42.",
-        "timestamp": "2025-01-14T12:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST043",
-    "categoryId": "C1",
-    "userId": "U2027",
-    "title": "Sample Forum Post Title 43",
-    "body": "This is a sample body text for forum post number 43. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-14T09:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST044",
-    "categoryId": "C3",
-    "userId": "U2023",
-    "title": "Sample Forum Post Title 44",
-    "body": "This is a sample body text for forum post number 44. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-14T14:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST045",
-    "categoryId": "C3",
-    "userId": "U2028",
-    "title": "Sample Forum Post Title 45",
-    "body": "This is a sample body text for forum post number 45. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-14T19:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM061",
-        "postId": "POST045",
-        "userId": "U2019",
-        "text": "This is a sample comment for post 45.",
-        "timestamp": "2025-01-15T08:00:00Z"
-      },
-      {
-        "commentId": "COM062",
-        "postId": "POST045",
-        "userId": "U2026",
-        "text": "This is a sample comment for post 45.",
-        "timestamp": "2025-01-15T06:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST046",
-    "categoryId": "C1",
-    "userId": "U2011",
-    "title": "Sample Forum Post Title 46",
-    "body": "This is a sample body text for forum post number 46. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-15T00:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST047",
-    "categoryId": "C1",
-    "userId": "U2004",
-    "title": "Sample Forum Post Title 47",
-    "body": "This is a sample body text for forum post number 47. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-15T05:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM063",
-        "postId": "POST047",
-        "userId": "U2038",
-        "text": "This is a sample comment for post 47.",
-        "timestamp": "2025-01-15T08:00:00Z"
-      },
-      {
-        "commentId": "COM064",
-        "postId": "POST047",
-        "userId": "U2023",
-        "text": "This is a sample comment for post 47.",
-        "timestamp": "2025-01-16T06:00:00Z"
-      },
-      {
-        "commentId": "COM065",
-        "postId": "POST047",
-        "userId": "U2031",
-        "text": "This is a sample comment for post 47.",
-        "timestamp": "2025-01-15T10:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST048",
-    "categoryId": "C3",
-    "userId": "U2009",
-    "title": "Sample Forum Post Title 48",
-    "body": "This is a sample body text for forum post number 48. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-15T10:00:00Z",
-    "comments": []
-  },
-  {
-    "postId": "POST049",
-    "categoryId": "C1",
-    "userId": "U2016",
-    "title": "Sample Forum Post Title 49",
-    "body": "This is a sample body text for forum post number 49. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-15T15:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM066",
-        "postId": "POST049",
-        "userId": "U2011",
-        "text": "This is a sample comment for post 49.",
-        "timestamp": "2025-01-16T04:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "POST050",
-    "categoryId": "C1",
-    "userId": "U2035",
-    "title": "Sample Forum Post Title 50",
-    "body": "This is a sample body text for forum post number 50. It contains discussion about beauty, skincare, haircare, or makeup.",
-    "images": [],
-    "createdAt": "2025-01-15T20:00:00Z",
-    "comments": [
-      {
-        "commentId": "COM067",
-        "postId": "POST050",
-        "userId": "U2039",
-        "text": "This is a sample comment for post 50.",
-        "timestamp": "2025-01-17T07:00:00Z"
-      },
-      {
-        "commentId": "COM068",
-        "postId": "POST050",
-        "userId": "U2032",
-        "text": "This is a sample comment for post 50.",
-        "timestamp": "2025-01-16T02:00:00Z"
-      },
-      {
-        "commentId": "COM069",
-        "postId": "POST050",
-        "userId": "U2035",
-        "text": "This is a sample comment for post 50.",
-        "timestamp": "2025-01-17T11:00:00Z"
+        "comment_id": 201,
+        "post_id": 20,
+        "user_id": "U2012",
+        "comment_text": "Sample comment 2 for post 20.",
+        "timestamp": "2025-01-20 11:00"
       }
     ]
   }
