@@ -14,37 +14,23 @@
   <section class="categories-section">
     <h2 class="section-title">Explore Our Collections</h2>
     <div class="category-grid">
-      <a href="/product?category=makeup" class="category-card">
-        <h3>💄 Make-Up</h3>
-        <p>Indulge in luxurious self-care.</p>
-      </a>
-      <a href="/product?category=skincare" class="category-card">
-        <h3>🧴 Skin-care</h3>
-        <p>Enhance your natural glow.</p>
-      </a>
-      <a href="/product?category=bodycare" class="category-card">
-        <h3>🛁 Body care</h3>
-        <p>Nourish and revitalize your skin.</p>
-      </a>
-      <a href="/product?category=haircare" class="category-card">
-        <h3>💇‍♀️ Hair care</h3>
-        <p>Healthy, vibrant hair for all.</p>
-      </a>
-    </div>
-    <script>
-      // Highlight only the clicked main category card
-      document.addEventListener('DOMContentLoaded', function() {
-        const cards = document.querySelectorAll('.category-card');
-        cards.forEach(card => {
-          card.addEventListener('mousedown', function(e) {
-            // Remove active from all
-            cards.forEach(c => c.classList.remove('active'));
-            // Add active to clicked
-            this.classList.add('active');
-          });
-        });
-      });
-    </script>
+        <a href="/product?category=makeup" class="category-card">
+          <h3>💄 Make-Up</h3>
+          <p>Indulge in luxurious self-care.</p>
+        </a>
+        <a href="/product?category=skincare" class="category-card">
+          <h3>🧴 Skin-care</h3>
+          <p>Enhance your natural glow.</p>
+        </a>
+        <a href="/product?category=bodycare" class="category-card">
+          <h3>🛁 Body care</h3>
+          <p>Nourish and revitalize your skin.</p>
+        </a>
+        <a href="/product?category=haircare" class="category-card">
+          <h3>💇‍♀️ Hair care</h3>
+          <p>Healthy, vibrant hair for all.</p>
+        </a>
+      </div>
     </div>
     <div
       id="sub-category-container"
@@ -56,13 +42,333 @@
 
   <div class="main-flex-row">
     <div class="sidebar-col">
-      <%- include('partials/filter-dropdown', { filterConfig: { categories: [ {
-      title: 'Collections', name: 'collection', type: 'radio', options: [ {
-      text: 'Best Sellers', value: 'bestsellers' }, { text: 'New Arrivals',
-      value: 'new' }, { text: 'Limited Edition', value: 'limited' } ] }, {
-      title: 'Sort by Price', name: 'priceSort', type: 'radio', options: [ {
-      text: 'Low to High', value: 'price_asc' }, { text: 'High to Low', value:
-      'price_desc' } ] } ] } }) %>
+      <style>
+        /* --- Inline Filter CSS from filter.css --- */
+        .filter-dropdown.static-filter {
+          position: static;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          margin-top: 0;
+          box-shadow: none;
+          border: none;
+          padding: 0;
+          background: transparent;
+        }
+        .filter-category {
+          background: white;
+          border-radius: 12px;
+          padding: 20px;
+          margin-bottom: 15px;
+          border: 1px solid #f0f0f0;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .filter-category h4 {
+          font-size: 14px;
+          font-weight: 600;
+          color: #333;
+          margin: 0 0 15px 0;
+          padding-bottom: 10px;
+          border-bottom: 2px solid #f0f0f0;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+        .filter-options {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          margin-bottom: 5px;
+        }
+        .filter-option {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          cursor: pointer;
+          padding: 12px 15px;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          position: relative;
+          border: 1px solid transparent;
+          background: #f8f9ff;
+          gap: 15px;
+        }
+        .filter-option:hover {
+          border-color: var(--dark-pink);
+        }
+        .input-container {
+          display: flex;
+          align-items: center;
+          position: relative;
+          flex-shrink: 0;
+        }
+        .filter-option input[type="radio"],
+        .filter-option input[type="checkbox"] {
+          position: absolute;
+          opacity: 0;
+          cursor: pointer;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          z-index: 1;
+        }
+        .checkmark {
+          width: 20px;
+          height: 20px;
+          border: 2px solid #ddd;
+          border-radius: 50%;
+          position: relative;
+          transition: all 0.3s ease;
+          flex-shrink: 0;
+          background: white;
+          display: inline-block;
+          cursor: pointer;
+        }
+        .filter-option input[type="radio"]~.checkmark {
+          border-radius: 50%;
+        }
+        .filter-option input[type="radio"]:checked~.checkmark {
+          border-color: var(--dark-pink);
+          background: var(--dark-pink);
+          box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
+        }
+        .filter-option input[type="radio"]:checked~.checkmark::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 10px;
+          height: 10px;
+          background: white;
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .filter-option input[type="checkbox"]~.checkmark {
+          border-radius: 4px;
+        }
+        .filter-option input[type="checkbox"]:checked~.checkmark {
+          border-color: var(--dark-pink);
+          background: var(--dark-pink);
+          box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
+        }
+        .filter-option input[type="checkbox"]:checked~.checkmark::after {
+          content: "✓";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          color: white;
+          font-size: 14px;
+          font-weight: bold;
+          transform: translate(-50%, -50%);
+          line-height: 1;
+        }
+        .option-text {
+          font-size: 14px;
+          color: #333;
+          font-weight: 500;
+          flex: 1;
+          text-align: left;
+          line-height: 1.4;
+          user-select: none;
+          cursor: pointer;
+          transition: color 0.3s ease;
+        }
+        .filter-option:hover .checkmark {
+          border-color: var(--dark-pink);
+          transform: scale(1.05);
+        }
+        .filter-option:hover .option-text {
+          color: var(--dark-pink);
+        }
+        .filter-option input[type="radio"]:checked~.option-text,
+        .filter-option input[type="checkbox"]:checked~.option-text {
+          color: var(--dark-pink);
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .filter-actions {
+          display: flex;
+          gap: 12px;
+          padding-top: 18px;
+          border-top: 2px solid #f0f0f0;
+        }
+        .apply-filter-btn,
+        .clear-filter-btn {
+          flex: 1;
+          padding: 15px 8px;
+          border: none;
+          border-radius: 10px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .apply-filter-btn {
+          background: var(--dark-pink);
+          color: white;
+        }
+        .apply-filter-btn:hover {
+          background: var(--dark-pink);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+        .clear-filter-btn {
+          background: #f0f0f0;
+          color: #666;
+          border: 1px solid #e0e0e0;
+        }
+        .clear-filter-btn:hover {
+          background: #e0e0e0;
+          color: #333;
+          border-color: #ccc;
+        }
+      </style>
+      <div id="filterDropdown" class="filter-dropdown static-filter active">
+        <div class="filter-category">
+          <h4>Collections</h4>
+          <div class="filter-options">
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="collection-best-seller" name="collection" value="best-seller" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">Best Sellers</span>
+            </div>
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="collection-new-arrival" name="collection" value="new-arrival" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">New Arrivals</span>
+            </div>
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="collection-limited-edition" name="collection" value="limited-edition" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">Limited Edition</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-category">
+          <h4>Sort by Price</h4>
+          <div class="filter-options">
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="price-asc" name="priceSort" value="price_asc" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">Low to High</span>
+            </div>
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="price-desc" name="priceSort" value="price_desc" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">High to Low</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="applyFilter" class="apply-filter-btn">Apply Filter</button>
+          <button id="clearFilter" class="clear-filter-btn">Clear</button>
+        </div>
+      </div>
+      <script>
+        // --- Inline Filter JS for Home Page Product Filtering ---
+        document.addEventListener('DOMContentLoaded', function () {
+          const filterDropdown = document.getElementById('filterDropdown');
+          const applyFilter = document.getElementById('applyFilter');
+          const clearFilter = document.getElementById('clearFilter');
+
+          // Helper to collect filter data from UI
+          function collectFilterData() {
+            const filters = {};
+            // Collect radio button values
+            const radioInputs = filterDropdown.querySelectorAll('input[type="radio"]:checked');
+            radioInputs.forEach(input => {
+              filters[input.name] = input.value;
+            });
+            // Collect checkbox values (not used here, but for extensibility)
+            const checkboxInputs = filterDropdown.querySelectorAll('input[type="checkbox"]:checked');
+            checkboxInputs.forEach(input => {
+              if (!filters[input.name]) filters[input.name] = [];
+              filters[input.name].push(input.value);
+            });
+            return filters;
+          }
+
+          // Filtering and sorting logic for products
+          function applyProductFilters(filters) {
+            let filtered = allProducts;
+            // Only filter by category if a specific category is selected
+            if (currentCategory && currentCategory !== 'all') {
+              filtered = filtered.filter(p => (p.category || '').toLowerCase() === currentCategory);
+              // Sub-category filter (only if category is selected)
+              if (currentSubCategories && currentSubCategories.length > 0) {
+                filtered = filtered.filter(p =>
+                  currentSubCategories.some(
+                    sc => (p.subCategory || '').toLowerCase().replace(/\s+/g, '') === sc.toLowerCase().replace(/\s+/g, '')
+                  )
+                );
+              }
+            }
+            // Collection filter (flags)
+            if (filters.collection) {
+              filtered = filtered.filter(p => Array.isArray(p.flags) && p.flags.includes(filters.collection));
+              if (filters.collection === 'best-seller') {
+                console.log('Best Seller filter:', filtered.length, filtered.map(p => p.name));
+              }
+            }
+            // Price sort
+            if (filters.priceSort) {
+              if (filters.priceSort === 'price_asc') {
+                filtered = filtered.slice().sort((a, b) => a.price - b.price);
+              } else if (filters.priceSort === 'price_desc') {
+                filtered = filtered.slice().sort((a, b) => b.price - a.price);
+              }
+            }
+            filteredProducts = filtered;
+            currentOffset = Math.min(initialBatch, filteredProducts.length);
+            renderProducts(filteredProducts, 0, currentOffset);
+            updateShowMoreBtn();
+          }
+
+          // Clear all filters and show all products
+          function clearAllFilters() {
+            // Reset radio buttons
+            filterDropdown.querySelectorAll('input[type="radio"]').forEach(input => {
+              input.checked = false;
+            });
+            // Uncheck ALL checkboxes
+            filterDropdown.querySelectorAll('input[type="checkbox"]').forEach(input => {
+              input.checked = false;
+            });
+            // Reset filters and show all products
+            currentCategory = 'all';
+            currentSubCategories = [];
+            filterByCategory('all');
+          }
+
+          // Attach event listeners
+          if (applyFilter) {
+            applyFilter.addEventListener('click', function (e) {
+              e.preventDefault();
+              const filters = collectFilterData();
+              applyProductFilters(filters);
+            });
+          }
+          if (clearFilter) {
+            clearFilter.addEventListener('click', function (e) {
+              e.preventDefault();
+              clearAllFilters();
+            });
+          }
+
+          // Expose for debugging
+          window.applyProductFilters = applyProductFilters;
+        });
+      </script>
     </div>
     <div class="products-col">
       <section class="featured-products-section">
@@ -71,7 +377,7 @@
         <button id="show-more-products" class="show-more-btn" style="display:none">Show More</button>
         <script>
           // --- Product Data and Initial State ---
-          const allProducts = <%- JSON.stringify(products || []) %>;
+          const allProducts = JSON.parse('<%- JSON.stringify(products || []) %>');
           const initialBatch = 8;
           let filteredProducts = allProducts;
           let currentOffset = 0;
@@ -214,83 +520,6 @@
               else if (text.includes('body care')) category = 'body-care';
               else if (text.includes('hair care')) category = 'hair-care';
               filterByCategory(category, []);
-            });
-          });
-
-          // --- Initial Render ---
-          filterByCategory('all');
-        </script>
-        <script>
-          // --- Product Data and Initial State ---
-          const allProducts = <%- JSON.stringify(products || []) %>;
-          const initialBatch = 8;
-          let filteredProducts = allProducts;
-          let currentOffset = 0;
-          const productsGrid = document.getElementById('products-grid');
-          const showMoreBtn = document.getElementById('show-more-products');
-
-          // --- Render Products Helper ---
-          function renderProducts(products, from, to, append = false) {
-            if (!append) productsGrid.innerHTML = '';
-            const batch = products.slice(from, to);
-            batch.forEach(function(product) {
-              const card = document.createElement('div');
-              card.className = 'product-card';
-              card.innerHTML = `
-                <img src="${product.imageUrls && product.imageUrls[0] ? product.imageUrls[0] : '/images/placeholder.png'}" alt="${product.name}" class="product-image" />
-                <h3>${product.name}</h3>
-                <div class="product-rating">
-                  ${'★'.repeat(Math.round(product.averageRating || 0))}${'☆'.repeat(5 - Math.round(product.averageRating || 0))}
-                </div>
-                <span class="product-price">$${product.price}</span>
-              `;
-              productsGrid.appendChild(card);
-            });
-          }
-
-          // --- Show More Button Handler ---
-          function updateShowMoreBtn() {
-            if (currentOffset < filteredProducts.length) {
-              showMoreBtn.style.display = 'block';
-            } else {
-              showMoreBtn.style.display = 'none';
-            }
-          }
-          if (showMoreBtn) {
-            showMoreBtn.addEventListener('click', function() {
-              renderProducts(filteredProducts, currentOffset, currentOffset + initialBatch, true);
-              currentOffset += initialBatch;
-              updateShowMoreBtn();
-            });
-          }
-
-          // --- Category Filtering ---
-          function filterByCategory(category) {
-            if (category === 'all') {
-              filteredProducts = allProducts;
-            } else {
-              filteredProducts = allProducts.filter(p => (p.category || '').replace(/[- ]/g, '').toLowerCase() === category);
-            }
-            currentOffset = Math.min(initialBatch, filteredProducts.length);
-            renderProducts(filteredProducts, 0, currentOffset);
-            updateShowMoreBtn();
-          }
-
-          // --- Category Card Event Listeners ---
-          document.querySelectorAll('.category-card').forEach(card => {
-            card.addEventListener('click', function(e) {
-              e.preventDefault();
-              // Remove active from all
-              document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
-              this.classList.add('active');
-              // Determine category
-              let text = this.textContent.toLowerCase();
-              let category = 'all';
-              if (text.includes('make-up')) category = 'make-up';
-              else if (text.includes('skin-care')) category = 'skin-care';
-              else if (text.includes('body care')) category = 'body-care';
-              else if (text.includes('hair care')) category = 'hair-care';
-              filterByCategory(category);
             });
           });
 

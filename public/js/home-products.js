@@ -18,7 +18,7 @@ window.addEventListener("DOMContentLoaded", () => {
           currentCategory,
           Array.isArray(currentSubCategory) ? currentSubCategory : []
         );
-      }); 
+      });
     }
   }
   // Sub-category definitions
@@ -54,21 +54,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function applyProductFilters(filters) {
     let filtered = filterProductsByCategory(allProducts, currentCategory);
-    // Collections filter
+    // Collections filter (updated to match product flag values)
     if (filters.collection) {
-      if (filters.collection === "bestsellers") {
-        filtered = filtered.filter(
-          (p) => Array.isArray(p.flags) && p.flags.includes("best-seller")
-        );
-      } else if (filters.collection === "new") {
-        filtered = filtered.filter(
-          (p) => Array.isArray(p.flags) && p.flags.includes("new-arrival")
-        );
-      } else if (filters.collection === "limited") {
-        filtered = filtered.filter(
-          (p) => Array.isArray(p.flags) && p.flags.includes("limited-edition")
-        );
-      }
+      filtered = filtered.filter(
+        (p) => Array.isArray(p.flags) && p.flags.includes(filters.collection)
+      );
     }
     // Price sort filter
     if (filters.priceSort) {
@@ -195,59 +185,62 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // Category buttons
-  const categoryButtons = document.querySelectorAll(".category-card");
-  categoryButtons.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const text = btn.textContent.toLowerCase();
-      let category = "all";
-      if (text.includes("make-up")) category = "make-up";
-      else if (text.includes("skin-care")) category = "skin-care";
-      else if (text.includes("body care")) category = "body-care";
-      else if (text.includes("hair care")) category = "hair-care";
-      // Show sub-category checkboxes if available
-      if (subCategories[category]) {
-        subCategoryContainer.innerHTML = "";
-        subCategoryContainer.style.display = "block";
-        const label = document.createElement("div");
-        label.textContent = "Filter by Subcategory:";
-        label.className = "sub-category-label";
-        subCategoryContainer.appendChild(label);
-        subCategories[category].forEach((subCat) => {
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.value = subCat;
-          checkbox.className = "sub-category-checkbox";
-          checkbox.id = `subcat-${subCat.replace(/\s+/g, "-")}`;
-          const checkboxLabel = document.createElement("label");
-          checkboxLabel.htmlFor = checkbox.id;
-          checkboxLabel.textContent = subCat
-            .split(" ")
-            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-            .join(" ");
-          checkbox.addEventListener("change", () => {
-            const checked = Array.from(
-              subCategoryContainer.querySelectorAll(
-                "input.sub-category-checkbox:checked"
-              )
-            ).map((cb) => cb.value);
-            showProductsByCategory(category, checked);
+  // Only declare categoryButtons once at the top of the file
+  if (typeof categoryButtons === "undefined") {
+    var categoryButtons = document.querySelectorAll(".category-card");
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const text = btn.textContent.toLowerCase();
+        let category = "all";
+        if (text.includes("make-up")) category = "make-up";
+        else if (text.includes("skin-care")) category = "skin-care";
+        else if (text.includes("body care")) category = "body-care";
+        else if (text.includes("hair care")) category = "hair-care";
+        // Show sub-category checkboxes if available
+        if (subCategories[category]) {
+          subCategoryContainer.innerHTML = "";
+          subCategoryContainer.style.display = "block";
+          const label = document.createElement("div");
+          label.textContent = "Filter by Subcategory:";
+          label.className = "sub-category-label";
+          subCategoryContainer.appendChild(label);
+          subCategories[category].forEach((subCat) => {
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.value = subCat;
+            checkbox.className = "sub-category-checkbox";
+            checkbox.id = `subcat-${subCat.replace(/\s+/g, "-")}`;
+            const checkboxLabel = document.createElement("label");
+            checkboxLabel.htmlFor = checkbox.id;
+            checkboxLabel.textContent = subCat
+              .split(" ")
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(" ");
+            checkbox.addEventListener("change", () => {
+              const checked = Array.from(
+                subCategoryContainer.querySelectorAll(
+                  "input.sub-category-checkbox:checked"
+                )
+              ).map((cb) => cb.value);
+              showProductsByCategory(category, checked);
+            });
+            const wrapper = document.createElement("div");
+            wrapper.style.display = "inline-block";
+            wrapper.style.marginRight = "12px";
+            wrapper.appendChild(checkbox);
+            wrapper.appendChild(checkboxLabel);
+            subCategoryContainer.appendChild(wrapper);
           });
-          const wrapper = document.createElement("div");
-          wrapper.style.display = "inline-block";
-          wrapper.style.marginRight = "12px";
-          wrapper.appendChild(checkbox);
-          wrapper.appendChild(checkboxLabel);
-          subCategoryContainer.appendChild(wrapper);
-        });
-      } else {
-        subCategoryContainer.innerHTML = "";
-        subCategoryContainer.style.display = "none";
-      }
-      currentSubCategory = null;
-      showProductsByCategory(category);
+        } else {
+          subCategoryContainer.innerHTML = "";
+          subCategoryContainer.style.display = "none";
+        }
+        currentSubCategory = null;
+        showProductsByCategory(category);
+      });
     });
-  });
+  }
 
   // Initial load
   fetchAllProducts().then((products) => {
@@ -395,5 +388,4 @@ window.addEventListener("DOMContentLoaded", () => {
         toShow.length < filtered.length ? "block" : "none";
     });
   }
-}
-// ...existing code...
+});
