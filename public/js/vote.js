@@ -19,17 +19,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     async function handleVoteClick(button) {
+        // Store original content at the beginning
+        const originalContent = button.innerHTML;
+
         try {
             // Prevent double clicking
             if (button.disabled) return;
-
-            // Show loading state
-            const originalContent = button.innerHTML;
-            const countSpan = button.querySelector('.vote-count');
-            if (countSpan) {
-                countSpan.textContent = '...';
-            }
-            button.disabled = true;
 
             // Get post ID and comment ID
             const postId = button.getAttribute('data-post-id') ||
@@ -40,8 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!postId) {
                 console.error('No post ID found for button:', button);
-                button.innerHTML = originalContent;
-                button.disabled = false;
+                showNotification('Unable to find post ID', 'error');
                 return;
             }
 
@@ -50,6 +44,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 commentId: commentId,
                 type: commentId ? 'comment' : 'post'
             });
+
+            // Show loading state
+            const countSpan = button.querySelector('.vote-count');
+            if (countSpan) {
+                countSpan.textContent = '...';
+            }
+            button.disabled = true;
 
             // Determine if currently voted
             const isVoted = button.classList.contains("voted");
@@ -69,7 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
             }
 
             const data = await response.json();
@@ -141,18 +143,37 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Updated updateVoteButton function for consistency
-    function updateVoteButton(button, count, hasVoted) {
-        // Find or create vote count span
-        let countSpan = button.querySelector('.vote-count');
-        if (!countSpan) {
-            countSpan = document.createElement('span');
-            countSpan.className = 'vote-count';
-            button.appendChild(countSpan);
+    // Function to initialize vote button for a new post
+    window.initializeVoteButton = function (postId) {
+        console.log('Initializing vote button for new post:', postId);
+
+        const postElement = document.querySelector(`.discussion-post[data-post-id="${postId}"]`);
+        if (!postElement) {
+            console.error('Post element not found:', postId);
+            return;
         }
 
+        const voteBtn = postElement.querySelector('.vote-btn');
+        if (!voteBtn) {
+            console.error('Vote button not found for post:', postId);
+            return;
+        }
+
+        // Ensure the button has the data-post-id attribute
+        if (!voteBtn.getAttribute('data-post-id')) {
+            voteBtn.setAttribute('data-post-id', postId);
+        }
+
+        // Initialize with default state (0 votes, not voted)
+        updateVoteButton(voteBtn, 0, false);
+        console.log('Vote button initialized for post:', postId);
+    };
+
+    // Updated updateVoteButton function for consistency
+    function updateVoteButton(button, count, hasVoted) {
         // Update vote count
-        countSpan.textContent = count || 0;
+        const heartEmoji = hasVoted ? "❤️" : "🤍";
+        button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
 
         // Update button state - consistent styling
         if (hasVoted) {
@@ -162,10 +183,6 @@ document.addEventListener("DOMContentLoaded", function () {
             button.classList.remove("voted");
             button.title = "Click to like";
         }
-
-        // Update heart emoji - create proper structure
-        const heartEmoji = hasVoted ? "❤️" : "🤍";
-        button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
     }
 
     // Simple notification function - NO ANIMATIONS
@@ -185,4 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
             notification.remove();
         }, 2000);
     }
+
+    // Make loadVoteCounts available globally for refreshing after new post
+    window.refreshVoteCounts = loadVoteCounts;
 });

@@ -2,7 +2,8 @@ const path = require('path');
 const fs = require("fs");
 const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
-const adminsData = require("../data/admins.json");
+const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 
 // Load posts data
 let postsData = [];
@@ -41,6 +42,19 @@ function saveUsersData() {
         console.log('✅ Users data saved successfully');
     } catch (error) {
         console.error('❌ Error saving users data:', error);
+    }
+}
+
+// Helper function to save posts data
+function savePostsData() {
+    try {
+        const postsPath = './data/posts.json';
+        fs.writeFileSync(postsPath, JSON.stringify(postsData, null, 2));
+        console.log('✅ Posts data saved successfully');
+        return true;
+    } catch (error) {
+        console.error('❌ Error saving posts data:', error);
+        return false;
     }
 }
 
@@ -196,10 +210,10 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
-        // Check if user account is active
-        if (!user.isActive) {
+        // Check if user account status (only if status field exists)
+        if (user.status && user.status !== 'active') {
             return res.render('login-page', {
-                error: 'Your account has been deactivated. Please contact support.',
+                error: `Your account is ${user.status}. Please contact support.`,
                 success: null,
                 email: email
             });
@@ -216,19 +230,52 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
+        // Load user's cart from carts.json
+        let userCart = [];
+        try {
+            const cartsPath = './data/carts.json';
+            if (fs.existsSync(cartsPath)) {
+                const cartsData = JSON.parse(fs.readFileSync(cartsPath, 'utf-8'));
+                const cartEntry = cartsData.find(cart => cart.userId === user.userId);
+                userCart = cartEntry ? cartEntry.items : [];
+                console.log(`🛒 Loaded ${userCart.length} items in cart for user: ${user.username}`);
+            }
+        } catch (cartError) {
+            console.error('❌ Error loading cart data:', cartError);
+        }
+
+        // Load user's orders from orders.json
+        let userOrders = [];
+        try {
+            const ordersPath = './data/orders.json';
+            if (fs.existsSync(ordersPath)) {
+                const ordersData = JSON.parse(fs.readFileSync(ordersPath, 'utf-8'));
+                userOrders = ordersData.filter(order => order.userId === user.userId);
+                console.log(`📦 Loaded ${userOrders.length} orders for user: ${user.username}`);
+            }
+        } catch (orderError) {
+            console.error('❌ Error loading orders data:', orderError);
+        }
+
         // Update last login time
         user.lastLogin = new Date().toISOString();
         saveUsersData();
 
-        // Create session with extended expiry if "Remember Me" is checked
+        // Create session with user data, cart, and orders
         const sessionData = {
             id: user.id,
+            userId: user.userId,
             username: user.username,
             email: user.email,
             fullname: user.fullname,
+            firstname: user.firstname,
+            lastname: user.lastname,
+            phone: user.phone,
             avatar: user.avatar || '/images/user-icon.png',
             loginTime: new Date().toISOString(),
-            rememberMe: rememberMe === 'on' // Checkbox sends 'on' when checked
+            rememberMe: rememberMe === 'on',
+            cart: userCart,
+            orders: userOrders
         };
 
         req.session.user = sessionData;
@@ -241,10 +288,11 @@ exports.authenticateLogin = async (req, res) => {
             req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days (default)
         }
 
-        console.log(`✅ Successful login: ${user.username} (${user.email})`);
+        console.log(`✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.length} items, Orders: ${userOrders.length}`);
 
-        // Redirect to intended page or account page
-        const redirectTo = req.session.redirectTo || '/account';
+        // Check if there's a stored redirect path from sessionStorage (handled client-side)
+        // Redirect to intended page or forum page (default for new posts)
+        const redirectTo = req.session.redirectTo || '/forum';
         delete req.session.redirectTo;
 
         res.redirect(redirectTo);
@@ -268,7 +316,8 @@ exports.login = (req, res) => {
 
     res.render("login-page", {
         error: null,
-        success: null
+        success: null,
+        user: null
     });
 };
 
@@ -299,189 +348,6 @@ exports.logout = (req, res) => {
     });
 };
 
-// Controller function to handle GET '/forgot-password' route
-exports.forgotPassword = (req, res) => {
-    res.render("forgot-password", {
-        error: null,
-        success: null
-    });
-};
-
-// Controller function to handle POST '/forgot-password' route
-exports.processForgotPassword = async (req, res) => {
-    try {
-        const { email } = req.body;
-
-        if (!email) {
-            return res.render('forgot-password', {
-                error: 'Email address is required',
-                success: null,
-                email: email
-            });
-        }
-
-        // Find user by email
-        const user = usersData.find(u =>
-            u.email.toLowerCase() === email.toLowerCase()
-        );
-
-        if (!user) {
-            // For security, don't reveal if email exists or not
-            return res.render('forgot-password', {
-                success: 'If an account with that email exists, we\'ve sent you a password reset link.',
-                error: null,
-                email: ''
-            });
-        }
-
-        // Generate reset token (in a real app, you'd use crypto.randomBytes and store in database)
-        const resetToken = Date.now().toString() + Math.random().toString(36).substring(2);
-        const resetExpiry = Date.now() + (1000 * 60 * 60); // 1 hour from now
-
-        // Store reset token (in a real app, this would be in database)
-        user.resetToken = resetToken;
-        user.resetExpiry = resetExpiry;
-        saveUsersData();
-
-        // In a real application, you would send an email here
-        // For this demo, we'll log the reset link
-        const resetLink = `http://localhost:3001/reset-password?token=${resetToken}`;
-        console.log(`🔗 Password reset link for ${user.email}: ${resetLink}`);
-
-        // Simulate email sending delay
-        setTimeout(() => {
-            console.log(`📧 Password reset email sent to: ${user.email}`);
-        }, 1000);
-
-        res.render('forgot-password', {
-            success: 'If an account with that email exists, we\'ve sent you a password reset link. Please check your email.',
-            error: null,
-            email: ''
-        });
-
-    } catch (error) {
-        console.error('❌ Forgot password error:', error);
-        res.render('forgot-password', {
-            error: 'An error occurred. Please try again.',
-            success: null,
-            email: req.body.email || ''
-        });
-    }
-};
-
-// Controller function to handle GET '/reset-password' route
-exports.resetPassword = (req, res) => {
-    const { token } = req.query;
-
-    if (!token) {
-        return res.render('reset-password', {
-            error: 'Invalid or missing reset token',
-            success: null,
-            token: null
-        });
-    }
-
-    // Find user with this reset token
-    const user = usersData.find(u =>
-        u.resetToken === token && u.resetExpiry > Date.now()
-    );
-
-    if (!user) {
-        return res.render('reset-password', {
-            error: 'Invalid or expired reset token. Please request a new password reset.',
-            success: null,
-            token: null
-        });
-    }
-
-    res.render('reset-password', {
-        error: null,
-        success: null,
-        token: token,
-        email: user.email
-    });
-};
-
-// Controller function to handle POST '/reset-password' route
-exports.processResetPassword = async (req, res) => {
-    try {
-        const { token, password, confirmPassword } = req.body;
-
-        if (!token) {
-            return res.render('reset-password', {
-                error: 'Invalid reset token',
-                success: null,
-                token: null
-            });
-        }
-
-        if (!password || !confirmPassword) {
-            return res.render('reset-password', {
-                error: 'Both password fields are required',
-                success: null,
-                token: token
-            });
-        }
-
-        if (password !== confirmPassword) {
-            return res.render('reset-password', {
-                error: 'Passwords do not match',
-                success: null,
-                token: token
-            });
-        }
-
-        if (password.length < 8) {
-            return res.render('reset-password', {
-                error: 'Password must be at least 8 characters long',
-                success: null,
-                token: token
-            });
-        }
-
-        // Find user with this reset token
-        const user = usersData.find(u =>
-            u.resetToken === token && u.resetExpiry > Date.now()
-        );
-
-        if (!user) {
-            return res.render('reset-password', {
-                error: 'Invalid or expired reset token. Please request a new password reset.',
-                success: null,
-                token: null
-            });
-        }
-
-        // Hash new password
-        const saltRounds = 12;
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-
-        // Update user password and remove reset token
-        user.password = hashedPassword;
-        user.resetToken = null;
-        user.resetExpiry = null;
-        user.lastPasswordChange = new Date().toISOString();
-        saveUsersData();
-
-        console.log(`✅ Password reset successful for: ${user.email}`);
-
-        // Redirect to login with success message
-        res.render('login-page', {
-            success: 'Your password has been successfully reset! Please log in with your new password.',
-            error: null,
-            email: user.email
-        });
-
-    } catch (error) {
-        console.error('❌ Reset password error:', error);
-        res.render('reset-password', {
-            error: 'An error occurred while resetting your password. Please try again.',
-            success: null,
-            token: req.body.token || null
-        });
-    }
-};
-
 // Controller function to handle GET '/create-account' route 
 exports.createAccount = (req, res) => {
     // If user is already logged in, redirect to account page
@@ -491,7 +357,8 @@ exports.createAccount = (req, res) => {
 
     res.render("create-account", {
         error: null,
-        success: null
+        success: null,
+        user: null
     });
 };
 
@@ -568,8 +435,8 @@ exports.getAccount = (req, res) => {
         return res.redirect('/login');
     }
 
-    // Find full user data
-    const user = usersData.find(u => u.id === req.session.user.id);
+    // Find full user data by userId (not id)
+    const user = usersData.find(u => u.userId === req.session.user.userId);
 
     if (!user) {
         // User not found in database, destroy session
@@ -577,9 +444,31 @@ exports.getAccount = (req, res) => {
         return res.redirect('/login');
     }
 
+    // Format date of birth for display
+    const dobFormatted = user.dob ? new Date(user.dob).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    }) : 'Not provided';
+
+    // Parse dob for form fields
+    let dobDay = '', dobMonth = '', dobYear = '';
+    if (user.dob) {
+        const dobDate = new Date(user.dob);
+        dobDay = dobDate.getDate();
+        dobMonth = dobDate.toLocaleDateString('en-US', { month: 'long' });
+        dobYear = dobDate.getFullYear();
+    }
+
+    console.log(`📄 Rendering account page for user: ${user.username}`);
+
     res.render("account-page", {
         user: user,
-        sessionUser: req.session.user
+        sessionUser: req.session.user,
+        dobFormatted: dobFormatted,
+        dobDay: dobDay,
+        dobMonth: dobMonth,
+        dobYear: dobYear
     });
 };
 
@@ -654,27 +543,43 @@ function getTimeAgo(dateString) {
 
 // Helper function to generate display username from user_id
 function generateDisplayUsername(userId) {
-    const usernames = [
-        '@BeauteDAmies', '@ThenDzun', '@hmhminust', '@Ellyxinkgaihihi', '@SkincareLover',
-        '@MakeupQueen', '@HairCareGuru', '@NaturalBeauty', '@GlowingSkin', '@BeautyAddict',
-        '@SkincareJunkie', '@MakeupMaven', '@HairGoals', '@BeautyTips', '@GlowUp'
-    ];
-    // Use modulo to cycle through usernames based on user_id
-    return usernames[(userId - 101) % usernames.length] || '@BeautyLover';
+    // Find user in usersData by userId
+    const user = usersData.find(u => u.userId === userId);
+
+    if (user && user.username) {
+        return `@${user.username}`;
+    }
+
+    // Fallback if user not found
+    return `@User${userId}`;
 }
 
 // Controller function to handle the '/forum' route
 exports.getForum = (req, res) => {
     try {
-        // Sort posts by creation date (newest first) and take first 20
+        // Sort posts by created_date (newest first) - parse dates properly
         const sortedPosts = [...postsData]
-            .sort((a, b) => new Date(b.created_date) - new Date(a.created_date))
+            .sort((a, b) => {
+                const dateA = new Date(a.created_date);
+                const dateB = new Date(b.created_date);
+                return dateB - dateA; // Descending order (newest first)
+            })
             .slice(0, 20);
+
+        console.log(`📅 Posts sorted by date. First post date: ${sortedPosts[0]?.created_date}, Last post date: ${sortedPosts[sortedPosts.length - 1]?.created_date}`);
 
         // Enrich posts with category and user data
         const enrichedPosts = sortedPosts.map(post => {
-            const category = getCategoryFromTitle(post.title);
-            const username = generateDisplayUsername(post.user_id);
+            const category = post.category ? {
+                name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace('-', ' '),
+                slug: post.category,
+                icon: getCategoryIcon(post.category),
+                color: getCategoryColor(post.category)
+            } : getCategoryFromTitle(post.title);
+
+            const user = usersData.find(u => u.userId === post.user_id);
+            const username = user && user.username ? `@${user.username}` : generateDisplayUsername(post.user_id);
+            const avatar = user && user.avatar ? user.avatar : '/images/user-icon.png';
 
             return {
                 postId: post.post_id,
@@ -686,23 +591,28 @@ exports.getForum = (req, res) => {
                 comments: post.comments || [],
                 user: {
                     username: username,
-                    avatar: '/images/user-icon.png',
+                    avatar: avatar,
                     userId: post.user_id
                 },
                 category: category,
                 timeAgo: getTimeAgo(post.created_date),
                 commentCount: post.comments ? post.comments.length : 0,
-                formattedDate: new Date(post.created_date).toLocaleDateString(),
+                formattedDate: new Date(post.created_date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                }),
                 excerpt: post.body && post.body.length > 150 ? post.body.substring(0, 150) + '...' : post.body
             };
         });
 
-        // console.log(`🚀 Serving ${enrichedPosts.length} posts to forum`);
+        console.log(`🚀 Serving ${enrichedPosts.length} posts to forum (sorted by date, newest first)`);
 
         res.render('discussion-forum-page', {
             posts: enrichedPosts,
             totalPosts: postsData.length,
-            categories: Object.values(categoryMapping).filter((v, i, a) => a.findIndex(t => t.slug === v.slug) === i)
+            categories: Object.values(categoryMapping).filter((v, i, a) => a.findIndex(t => t.slug === v.slug) === i),
+            user: req.session && req.session.user ? req.session.user : null
         });
 
     } catch (error) {
@@ -711,10 +621,311 @@ exports.getForum = (req, res) => {
             posts: [],
             totalPosts: 0,
             categories: [],
-            error: 'Unable to load forum posts'
+            error: 'Unable to load forum posts',
+            user: req.session && req.session.user ? req.session.user : null
         });
     }
 };
+
+// Controller function to create a new post
+exports.createPost = async (req, res) => {
+    try {
+        // Check authentication
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                error: 'You must be logged in to create a post'
+            });
+        }
+
+        const { title, body, category } = req.body;
+
+        // Validate input
+        if (!title || !body) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title and body are required'
+            });
+        }
+
+        if (title.length < 5) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title must be at least 5 characters long'
+            });
+        }
+
+        if (body.length < 10) {
+            return res.status(400).json({
+                success: false,
+                error: 'Post content must be at least 10 characters long'
+            });
+        }
+
+        // Generate new post ID
+        const maxPostId = postsData.length > 0
+            ? Math.max(...postsData.map(p => p.post_id || 0))
+            : 0;
+        const newPostId = maxPostId + 1;
+
+        // Create new post object
+        const newPost = {
+            post_id: newPostId,
+            user_id: req.session.user.userId,
+            title: title.trim(),
+            body: body.trim(),
+            category: category || 'general',
+            created_date: new Date().toISOString(),
+            images: [],
+            comments: []
+        };
+
+        // Add to posts array
+        postsData.unshift(newPost); // Add to beginning (newest first)
+
+        // Save to file
+        const saved = savePostsData();
+
+        if (!saved) {
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to save post'
+            });
+        }
+
+        console.log(`✅ New post created: ID ${newPostId} by user ${req.session.user.username}`);
+
+        res.status(201).json({
+            success: true,
+            postId: newPostId,
+            post: {
+                postId: newPostId,
+                userId: req.session.user.userId,
+                title: newPost.title,
+                body: newPost.body,
+                category: newPost.category,
+                createdAt: newPost.created_date
+            },
+            message: 'Post created successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Create post error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to create post',
+            details: error.message
+        });
+    }
+};
+
+// Controller function to update a post
+exports.updatePost = async (req, res) => {
+    try {
+        // Check authentication
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                error: 'You must be logged in to update a post'
+            });
+        }
+
+        const postId = parseInt(req.params.postId);
+        const { title, body, category } = req.body;
+
+        // Validate input
+        if (!title || !body) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title and body are required'
+            });
+        }
+
+        if (title.length < 5) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title must be at least 5 characters long'
+            });
+        }
+
+        if (body.length < 10) {
+            return res.status(400).json({
+                success: false,
+                error: 'Post content must be at least 10 characters long'
+            });
+        }
+
+        // Find post
+        const postIndex = postsData.findIndex(p => p.post_id === postId);
+        if (postIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Post not found'
+            });
+        }
+
+        const post = postsData[postIndex];
+
+        // Check if user owns the post
+        if (post.user_id !== req.session.user.userId) {
+            return res.status(403).json({
+                success: false,
+                error: 'You can only edit your own posts'
+            });
+        }
+
+        // Update post data
+        post.title = title.trim();
+        post.body = body.trim();
+        if (category) {
+            post.category = category;
+        }
+        post.updated_date = new Date().toISOString();
+
+        // Save to file
+        const saved = savePostsData();
+
+        if (!saved) {
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to save post updates'
+            });
+        }
+
+        console.log(`✅ Post ${postId} updated by user ${req.session.user.username}`);
+
+        res.json({
+            success: true,
+            post: {
+                postId: post.post_id,
+                title: post.title,
+                body: post.body,
+                category: post.category,
+                updatedAt: post.updated_date
+            },
+            message: 'Post updated successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Update post error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to update post',
+            details: error.message
+        });
+    }
+};
+
+// Controller function to delete a post
+exports.deletePost = async (req, res) => {
+    console.log('🔍 DELETE POST CONTROLLER CALLED');
+    console.log('Request params:', req.params);
+    console.log('Request method:', req.method);
+    console.log('Session user:', req.session?.user);
+
+    try {
+        // Check authentication
+        if (!req.session || !req.session.user) {
+            console.log('❌ Not authenticated');
+            return res.status(401).json({
+                success: false,
+                error: 'You must be logged in to delete a post'
+            });
+        }
+
+        const postId = parseInt(req.params.postId);
+        console.log('📝 Attempting to delete post:', postId);
+
+        // Find post
+        const postIndex = postsData.findIndex(p => p.post_id === postId);
+        console.log('Post index found:', postIndex);
+
+        if (postIndex === -1) {
+            console.log('❌ Post not found');
+            return res.status(404).json({
+                success: false,
+                error: 'Post not found'
+            });
+        }
+
+        const post = postsData[postIndex];
+        console.log('Post user_id:', post.user_id);
+        console.log('Session user userId:', req.session.user.userId);
+
+        // Check if user owns the post
+        if (post.user_id !== req.session.user.userId) {
+            console.log('❌ User does not own post');
+            return res.status(403).json({
+                success: false,
+                error: 'You can only delete your own posts'
+            });
+        }
+
+        // Store post title for logging
+        const postTitle = post.title;
+
+        // Remove post from array
+        postsData.splice(postIndex, 1);
+        console.log('✅ Post removed from array');
+
+        // Save to file
+        const saved = savePostsData();
+
+        if (!saved) {
+            console.log('❌ Failed to save');
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to delete post'
+            });
+        }
+
+        console.log(`✅ Post ${postId} ("${postTitle}") deleted by user ${req.session.user.username}`);
+
+        res.json({
+            success: true,
+            postId: postId,
+            message: 'Post deleted successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Delete post error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to delete post',
+            details: error.message
+        });
+    }
+};
+
+// Helper function to get category icon from slug
+function getCategoryIcon(categorySlug) {
+    const iconMap = {
+        'makeup': '💄',
+        'make-up': '💄',
+        'skincare': '🧴',
+        'skin-care': '🧴',
+        'haircare': '💇‍♀️',
+        'hair-care': '💇‍♀️',
+        'bodycare': '🧼',
+        'body-care': '🧼'
+    };
+    return iconMap[categorySlug] || '💬';
+}
+
+// Helper function to get category color from slug
+function getCategoryColor(categorySlug) {
+    const colorMap = {
+        'makeup': '#dc3545',
+        'make-up': '#dc3545',
+        'skincare': '#28a745',
+        'skin-care': '#28a745',
+        'haircare': '#007bff',
+        'hair-care': '#007bff',
+        'bodycare': '#17a2b8',
+        'body-care': '#17a2b8'
+    };
+    return colorMap[categorySlug] || '#6c757d';
+}
 
 // Controller function to handle the '/discussion-page/:postId' route for a single post
 exports.postID = (req, res) => {
@@ -729,8 +940,16 @@ exports.postID = (req, res) => {
             return res.status(404).render('discussion-page', { post: null, error: 'Post not found' });
         }
 
-        const category = getCategoryFromTitle(post.title);
-        const username = generateDisplayUsername(post.user_id);
+        const category = post.category ? {
+            name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace('-', ' '),
+            slug: post.category,
+            icon: getCategoryIcon(post.category),
+            color: getCategoryColor(post.category)
+        } : getCategoryFromTitle(post.title);
+
+        const postUser = usersData.find(u => u.user_id === post.user_id);
+        const username = postUser && postUser.username ? `@${postUser.username}` : generateDisplayUsername(post.user_id);
+        const avatar = postUser && postUser.avatar ? postUser.avatar : '/images/user-icon.png';
 
         // Normalize comments into an array (handles both arrays and objects)
         const rawCommentsSource = post.comments || [];
@@ -740,18 +959,24 @@ exports.postID = (req, res) => {
 
         console.log('Raw comments for post', postId, ':', rawComments);
 
-        // Enrich comments
+        // Enrich comments with actual user data
         const enrichedComments = rawComments.map(comment => {
             const timestamp = comment.timestamp || comment.created_date || new Date().toISOString();
-            const userId = comment.user_id || comment.userId || 1;
+            const userId = comment.user_id || comment.userId || 'U2000';
+
+            // Find the comment user in usersData
+            const commentUser = usersData.find(u => u.userId === userId);
+            const commentUsername = commentUser && commentUser.username ? `@${commentUser.username}` : generateDisplayUsername(userId);
+            const commentAvatar = commentUser && commentUser.avatar ? commentUser.avatar : '/images/user-icon.png';
+
             return {
                 comment_id: comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
                 user_id: userId,
-                text: comment.text || comment.content || comment.body || 'No comment text',
+                text: comment.comment_text || comment.text || comment.content || comment.body || 'No comment text',
                 timestamp,
                 user: {
-                    username: generateDisplayUsername(userId),
-                    avatar: '/images/user-icon.png'
+                    username: commentUsername,
+                    avatar: commentAvatar
                 },
                 timeAgo: getTimeAgo(timestamp),
                 formattedDate: new Date(timestamp).toLocaleDateString(),
@@ -775,23 +1000,23 @@ exports.postID = (req, res) => {
             body: post.body,
             images: post.images || [],
             createdAt: post.created_date,
-            // Set comments to enrichedComments so the template sees enriched data
             comments: enrichedComments,
             user: {
                 username,
-                avatar: '/images/user-icon.png',
+                avatar: avatar,
                 userId: post.user_id
             },
             category,
             timeAgo: getTimeAgo(post.created_date),
             formattedDate: new Date(post.created_date).toLocaleDateString(),
-            enrichedComments,                 // optional duplicate
-            commentCount: topLevelCount,      // top-level comment count
-            totalCommentCount: totalWithReplies // include replies 
+            enrichedComments,
+            commentCount: topLevelCount,
+            totalCommentCount: totalWithReplies
         };
 
         console.log(`🔍 Serving post ${postId}:`, {
             title: enrichedPost.title,
+            username: enrichedPost.user.username,
             commentCount: enrichedPost.commentCount,
             totalComments: enrichedPost.totalCommentCount
         });
@@ -929,6 +1154,434 @@ exports.exclusiveVote = (req, res) => {
     } catch (error) {
         console.error('Get post votes error:', error);
         res.status(500).json({ error: 'Internal server error' });
+    }
+};
+
+// Configure email transporter
+const transporter = nodemailer.createTransport({
+    service: 'gmail', // or your email service
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASSWORD
+    }
+});
+
+// Controller function to handle GET '/forgot-password' route
+exports.forgotPassword = (req, res) => {
+    res.render("reset-password", {
+        token: null,
+        error: null,
+        success: null
+    });
+};
+
+// Controller function to handle POST '/forgot-password' route
+exports.processForgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            return res.render('reset-password', {
+                token: null,
+                error: 'Email address is required',
+                success: null
+            });
+        }
+
+        // Find user by email
+        const user = usersData.find(u =>
+            u.email.toLowerCase() === email.toLowerCase()
+        );
+
+        if (!user) {
+            // For security, don't reveal if email exists or not
+            return res.render('reset-password', {
+                token: null,
+                success: 'If an account with that email exists, we\'ve sent you a password reset link.',
+                error: null
+            });
+        }
+
+        // Generate reset token using crypto
+        const resetToken = crypto.randomBytes(32).toString('hex');
+        const resetTokenExpiry = Date.now() + 3600000; // 1 hour
+
+        // Store reset token in user data
+        user.resetToken = resetToken;
+        user.resetExpiry = resetTokenExpiry;
+        saveUsersData();
+
+        // Create reset URL
+        const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
+
+        // Send email
+        try {
+            await transporter.sendMail({
+                from: process.env.EMAIL_USER,
+                to: email,
+                subject: 'Password Reset Request - Beauty Forum',
+                html: `
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                        <h2 style="color: #333;">Password Reset Request</h2>
+                        <p>Hello ${user.username},</p>
+                        <p>You requested a password reset for your Beauty Forum account.</p>
+                        <p>Click the button below to reset your password:</p>
+                        <div style="text-align: center; margin: 30px 0;">
+                            <a href="${resetUrl}" 
+                               style="background-color: #007bff; color: white; padding: 12px 30px; 
+                                      text-decoration: none; border-radius: 5px; display: inline-block;">
+                                Reset Password
+                            </a>
+                        </div>
+                        <p>Or copy and paste this link into your browser:</p>
+                        <p style="color: #007bff; word-break: break-all;">${resetUrl}</p>
+                        <p style="color: #666; font-size: 14px;">
+                            This link will expire in 1 hour.
+                        </p>
+                        <p style="color: #666; font-size: 14px;">
+                            If you didn't request this password reset, please ignore this email 
+                            and your password will remain unchanged.
+                        </p>
+                        <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+                        <p style="color: #999; font-size: 12px;">
+                            Beauty Forum Support Team
+                        </p>
+                    </div>
+                `
+            });
+
+            console.log(`📧 Password reset email sent to: ${user.email}`);
+            console.log(`🔗 Reset link: ${resetUrl}`); // For development testing
+
+            res.render('reset-password', {
+                token: null,
+                success: 'Password reset link has been sent to your email. Please check your inbox.',
+                error: null
+            });
+
+        } catch (emailError) {
+            console.error('❌ Email sending error:', emailError);
+
+            // Still log the reset link for development
+            console.log(`🔗 Reset link (email failed): ${resetUrl}`);
+
+            res.render('reset-password', {
+                token: null,
+                error: 'Unable to send email. Please try again later.',
+                success: null
+            });
+        }
+
+    } catch (error) {
+        console.error('❌ Forgot password error:', error);
+        res.render('reset-password', {
+            token: null,
+            error: 'An error occurred. Please try again.',
+            success: null
+        });
+    }
+};
+
+// Controller function to handle GET '/reset-password' route
+exports.resetPassword = async (req, res) => {
+    const { token } = req.query;
+
+    if (!token) {
+        return res.render('reset-password', {
+            token: null,
+            error: null,
+            success: null
+        });
+    }
+
+    try {
+        // Find user with valid reset token
+        const user = usersData.find(u =>
+            u.resetToken === token && u.resetExpiry > Date.now()
+        );
+
+        if (!user) {
+            return res.render('reset-password', {
+                token: null,
+                error: 'Invalid or expired reset token. Please request a new password reset.',
+                success: null
+            });
+        }
+
+        res.render('reset-password', {
+            token: token,
+            error: null,
+            success: null
+        });
+
+    } catch (error) {
+        console.error('❌ Reset password page error:', error);
+        res.render('reset-password', {
+            token: null,
+            error: 'An error occurred. Please try again.',
+            success: null
+        });
+    }
+};
+
+// Controller function to handle POST '/reset-password' route
+exports.processResetPassword = async (req, res) => {
+    try {
+        const { token, password, confirmPassword } = req.body;
+
+        if (!token) {
+            return res.render('reset-password', {
+                token: null,
+                error: 'Invalid reset token',
+                success: null
+            });
+        }
+
+        if (!password || !confirmPassword) {
+            return res.render('reset-password', {
+                token: token,
+                error: 'Both password fields are required',
+                success: null
+            });
+        }
+
+        if (password !== confirmPassword) {
+            return res.render('reset-password', {
+                token: token,
+                error: 'Passwords do not match',
+                success: null
+            });
+        }
+
+        if (password.length < 8) {
+            return res.render('reset-password', {
+                token: token,
+                error: 'Password must be at least 8 characters long',
+                success: null
+            });
+        }
+
+        // Find user with valid reset token
+        const user = usersData.find(u =>
+            u.resetToken === token && u.resetExpiry > Date.now()
+        );
+
+        if (!user) {
+            return res.render('reset-password', {
+                token: null,
+                error: 'Invalid or expired reset token. Please request a new password reset.',
+                success: null
+            });
+        }
+
+        // Hash new password
+        const saltRounds = 12;
+        const hashedPassword = await bcrypt.hash(password, saltRounds);
+
+        // Update user password and clear reset token
+        user.password = hashedPassword;
+        user.resetToken = null;
+        user.resetExpiry = null;
+        user.lastPasswordChange = new Date().toISOString();
+        saveUsersData();
+
+        console.log(`✅ Password reset successful for: ${user.email}`);
+
+        // Redirect to login with success message
+        res.render('login-page', {
+            success: 'Password successfully reset! You can now login with your new password.',
+            error: null,
+            email: user.email
+        });
+
+    } catch (error) {
+        console.error('❌ Reset password error:', error);
+        res.render('reset-password', {
+            token: req.body.token || null,
+            error: 'An error occurred while resetting your password. Please try again.',
+            success: null
+        });
+    }
+};
+
+// Controller function to handle password change
+exports.changePassword = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'You must be logged in to change your password'
+            });
+        }
+
+        const { currentPassword, newPassword, confirmPassword } = req.body;
+
+        // Validate input
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'All password fields are required'
+            });
+        }
+
+        if (newPassword !== confirmPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'New password and confirmation do not match'
+            });
+        }
+
+        if (newPassword.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: 'New password must be at least 8 characters long'
+            });
+        }
+
+        // Password strength validation
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+        if (!passwordRegex.test(newPassword)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
+            });
+        }
+
+        // Find user in database
+        const user = usersData.find(u => u.userId === req.session.user.userId);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Get the stored password hash (check both password and passwordHash fields)
+        const storedHash = user.password || user.passwordHash;
+
+        if (!storedHash) {
+            console.error(`❌ No password hash found for user: ${user.email}`);
+            return res.status(500).json({
+                success: false,
+                message: 'Password change failed. Please contact support.'
+            });
+        }
+
+        // Verify current password
+        const isCurrentPasswordValid = await bcrypt.compare(currentPassword, storedHash);
+        if (!isCurrentPasswordValid) {
+            console.log(`❌ Failed password change attempt for: ${user.email} - incorrect current password`);
+            return res.status(401).json({
+                success: false,
+                message: 'Current password is incorrect'
+            });
+        }
+
+        // Check if new password is same as current password
+        const isSamePassword = await bcrypt.compare(newPassword, storedHash);
+        if (isSamePassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'New password must be different from current password'
+            });
+        }
+
+        // Hash new password
+        const saltRounds = 12;
+        const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+        // Update user password (store in 'password' field and remove 'passwordHash' if it exists)
+        user.password = hashedPassword;
+        if (user.passwordHash) {
+            delete user.passwordHash;
+        }
+        user.lastPasswordChange = new Date().toISOString();
+        saveUsersData();
+
+        console.log(`✅ Password changed successfully for: ${user.email}`);
+
+        res.json({
+            success: true,
+            message: 'Password changed successfully!',
+            lastPasswordChange: user.lastPasswordChange
+        });
+
+    } catch (error) {
+        console.error('❌ Password change error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'An error occurred while changing your password. Please try again.'
+        });
+    }
+};
+
+// Controller function to verify current password
+exports.verifyCurrentPassword = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'You must be logged in to verify your password'
+            });
+        }
+
+        const { currentPassword } = req.body;
+
+        // Validate input
+        if (!currentPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'Current password is required'
+            });
+        }
+
+        // Find user in database
+        const user = usersData.find(u => u.userId === req.session.user.userId);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Get the stored password hash (check both password and passwordHash fields)
+        const storedHash = user.password || user.passwordHash;
+
+        if (!storedHash) {
+            console.error(`❌ No password hash found for user: ${user.email}`);
+            return res.status(500).json({
+                success: false,
+                message: 'Password verification failed. Please contact support.'
+            });
+        }
+
+        // Verify current password
+        const isCurrentPasswordValid = await bcrypt.compare(currentPassword, storedHash);
+        if (!isCurrentPasswordValid) {
+            console.log(`❌ Password verification failed for: ${user.email}`);
+            return res.status(401).json({
+                success: false,
+                message: 'Current password is incorrect'
+            });
+        }
+
+        console.log(`✅ Password verified for: ${user.email}`);
+
+        res.json({
+            success: true,
+            message: 'Password verified successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Password verification error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'An error occurred while verifying your password. Please try again.'
+        });
     }
 };
 

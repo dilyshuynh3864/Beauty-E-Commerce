@@ -36,7 +36,35 @@ document.addEventListener('DOMContentLoaded', function () {
                 submitBtn.textContent = 'Creating Account...';
                 submitBtn.disabled = true;
 
-                // Submit the form
+                // Collect form data
+                const formData = {
+                    username: document.getElementById('username').value.trim(),
+                    fullname: document.getElementById('fullname').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    password: document.getElementById('password').value,
+                    gender: document.querySelector('input[name="gender"]:checked')?.value,
+                    day: document.getElementById('day').value,
+                    month: document.getElementById('month').value,
+                    year: document.getElementById('year').value
+                };
+
+                // Also save to local storage
+                try {
+                    const result = authManager.register(
+                        formData.username,
+                        formData.email,
+                        formData.password
+                    );
+
+                    if (result.success) {
+                        console.log('✅ User also saved to local storage');
+                    }
+                } catch (error) {
+                    console.log('⚠️ Local storage save failed (continuing with server):', error);
+                }
+
+                // Submit to server
                 this.submit();
             }
         });

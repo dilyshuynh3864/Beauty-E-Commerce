@@ -7,7 +7,7 @@ function viewPost(postId) {
         postElement.style.opacity = '0.7';
         postElement.style.pointerEvents = 'none';
     }
-    
+
     // Navigate to the specific post
     window.location.href = `/discussion-page/${postId}`;
 }
