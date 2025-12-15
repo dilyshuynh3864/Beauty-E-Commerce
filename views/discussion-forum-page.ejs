@@ -110,7 +110,7 @@
       </div>
 
       <div class="post-actions">
-        <button class="vote-btn" data-post-id="<%= post.postId %>" title="Like this post">
+        <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
           🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="viewPost('<%= post.postId %>')">

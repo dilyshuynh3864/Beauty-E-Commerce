@@ -2,7 +2,10 @@ document.addEventListener("DOMContentLoaded", function () {
     // Load existing vote counts on page load
     loadVoteCounts();
 
-    /// Use event delegation for better performance and dynamic content
+    // Initialize vote buttons based on auth status
+    initializeVoteButtons();
+
+    // Use event delegation for better performance and dynamic content
     document.addEventListener('click', function (e) {
         const button = e.target.closest('.vote-btn, .vote-comment');
 
@@ -19,6 +22,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     async function handleVoteClick(button) {
+        // Check authentication first
+        if (!isUserAuthenticated()) {
+            showLoginPromptForVote();
+            return;
+        }
+
         // Store original content at the beginning
         const originalContent = button.innerHTML;
 
@@ -164,6 +173,11 @@ document.addEventListener("DOMContentLoaded", function () {
             voteBtn.setAttribute('data-post-id', postId);
         }
 
+        // Check auth status and update button state
+        if (!isUserAuthenticated()) {
+            voteBtn.title = "Login to like this post";
+        }
+
         // Initialize with default state (0 votes, not voted)
         updateVoteButton(voteBtn, 0, false);
         console.log('Vote button initialized for post:', postId);
@@ -201,6 +215,36 @@ document.addEventListener("DOMContentLoaded", function () {
         setTimeout(() => {
             notification.remove();
         }, 2000);
+    }
+
+    // Function to initialize vote buttons based on auth status
+    function initializeVoteButtons() {
+        const allVoteButtons = document.querySelectorAll('.vote-btn, .vote-comment');
+
+        allVoteButtons.forEach(button => {
+            if (!isUserAuthenticated()) {
+                button.title = "Login to like this post";
+                button.style.cursor = "pointer";
+            }
+        });
+    }
+
+    // Check if user is authenticated
+    function isUserAuthenticated() {
+        // Use server-provided authentication status
+        if (typeof window.isUserAuthenticated !== 'undefined') {
+            return window.isUserAuthenticated === true;
+        }
+        return false;
+    }
+
+    // Show login prompt for voting
+    function showLoginPromptForVote() {
+        if (confirm('You need to be logged in to vote. Would you like to login now?')) {
+            // Store current URL to redirect back after login
+            sessionStorage.setItem('redirectAfterLogin', window.location.pathname);
+            window.location.href = '/login';
+        }
     }
 
     // Make loadVoteCounts available globally for refreshing after new post

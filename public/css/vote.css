@@ -14,6 +14,7 @@
     gap: 5px;
     font-family: inherit;
     transition: all 0.2s ease;
+    position: relative;
 }
 
 /* Vote comment buttons - smaller size for comments */
@@ -30,6 +31,7 @@
     gap: 4px;
     font-family: inherit;
     transition: all 0.2s ease;
+    position: relative;
 }
 
 /* Comment actions container styling */
@@ -67,6 +69,33 @@
     border-color: #d49a9a;
     background: #ffebee;
     color: #d49a9a;
+}
+
+/* Unauthenticated user hover hint */
+.vote-btn:not(.voted):hover::after,
+.vote-comment:not(.voted):hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    margin-bottom: 5px;
+    z-index: 1000;
+    opacity: 0;
+    animation: tooltipFade 0.2s ease-in forwards;
+}
+
+@keyframes tooltipFade {
+    to {
+        opacity: 1;
+    }
 }
 
 /* Voted states - consistent */
