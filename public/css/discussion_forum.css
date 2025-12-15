@@ -85,6 +85,39 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
+/* Post Meta - now uses space-between for left/right alignment */
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Right side container for category and edit button */
+.post-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Remove old post-category-container styling */
+.post-category-container {
+    display: none;
+}
+
+/* Category tag styling */
+.post-category {
+    background-color: var(--hd-color);
+    color: white;
+    padding: 4px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    height: fit-content;
+    display: inline-flex;
+    align-items: center;
+}
+
 /* Forum-specific hover effects */
 .discussion-post::before {
     content: "";

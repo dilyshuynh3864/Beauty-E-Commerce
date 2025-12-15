@@ -76,25 +76,26 @@
             <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
             <%= post.formattedDate || 'Unknown date' %>
           </span>
-          <div class="post-category-container">
-            <%
-              // Safely handle category with fallback
-              const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
-              const categorySlug = category.slug || 'general';
-              const categoryName = category.name || 'General';
-              const categoryIcon = category.icon || '💬';
-            %>
-            <span class="post-category <%= categorySlug %>">
-              <%= categoryIcon %> <%= categoryName %>
-            </span>
-          </div>
         </div>
 
-        <% if (locals.user && locals.user.userId === post.userId) { %>
-        <div class="discussion-actions">
-          <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+        <div class="post-meta-right">
+          <%
+            // Safely handle category with fallback
+            const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
+            const categorySlug = category.slug || 'general';
+            const categoryName = category.name || 'General';
+            const categoryIcon = category.icon || '💬';
+          %>
+          <span class="post-category <%= categorySlug %>">
+            <%= categoryIcon %> <%= categoryName %>
+          </span>
+
+          <% if (locals.user && locals.user.userId === post.userId) { %>
+          <div class="discussion-actions">
+            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+          </div>
+          <% } %>
         </div>
-        <% } %>
       </div>
 
       <h2 class="post-title"><%= post.title || 'Untitled Post' %></h2>
