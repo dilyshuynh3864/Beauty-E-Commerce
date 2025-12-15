@@ -134,25 +134,20 @@
         <div class="loading-dots">
           <span></span><span></span><span></span>
         </div>
+        <p>Loading more posts...</p>
       </div>
     </div>
     <% } %>
 
     <% } else { %>
-    <!-- No Posts State -->
+    <!-- Empty State -->
     <div class="empty-state">
-      <div class="empty-icon">📝</div>
-      <h3>No Posts Yet</h3>
-      <p>Be the first to start a discussion!</p>
-      <% if (locals.user) { %>
-      <button class="btn-primary" onclick="window.location.href='/forum/new'">
-        ✨ Create First Post
+      <div class="empty-icon">💭</div>
+      <h3>No Posts Found</h3>
+      <p>No discussions available at the moment.</p>
+      <button class="btn-primary" onclick="location.reload()">
+        🔄 Refresh
       </button>
-      <% } else { %>
-      <button class="btn-primary" onclick="window.location.href='/login'">
-        🔐 Login to Post
-      </button>
-      <% } %>
     </div>
     <% } %>
   </section>

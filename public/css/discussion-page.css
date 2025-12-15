@@ -972,6 +972,24 @@
   line-height: 1.4;
 }
 
+/* Post Content Styling */
+.post-content {
+  margin: 15px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.post-content .post-text,
+.post-content .post-text-full {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
 .post-content {
   margin: 15px 0;
 }
@@ -982,6 +1000,7 @@
   margin-bottom: 10px;
 }
 
+/* Read More Button */
 .read-more-btn {
   background: none;
   border: none;
@@ -989,6 +1008,14 @@
   font-weight: 600;
   cursor: pointer;
   padding: 5px 0;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.read-more-btn:hover {
+  text-decoration: underline;
+  color: var(--hd-color);
 }
 
 .read-more-btn:hover {
@@ -1090,8 +1117,9 @@
 /* Reddit-style Post Actions (Bottom) */
 .post-actions {
   display: flex;
-  gap: 15px;
-  padding-top: 15px;
+  gap: 20px;
+  padding-top: 10px;
+  /* CHANGED: Use a pink border line */
   border-top: 1px solid var(--hd-color);
 }
 
@@ -1247,13 +1275,17 @@
 .comment-thread {
   margin-top: 10px;
   padding: 10px 0;
+  /* --- MODIFIED: REMOVED vertical line and associated padding-left for top-level comments --- */
+  padding-left: 0;
 }
 
+/* Comment Header (Avatar, Username, Time) */
 .comment-header {
   display: flex;
   align-items: center;
   margin-bottom: 5px;
   font-size: 14px;
+  /* CHANGED: Dark gray text */
   color: #666;
 }
 
@@ -1261,12 +1293,14 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
+  /* CHANGED: Use pink placeholder for avatar */
   background-color: var(--hd-color);
   margin-right: 8px;
 }
 
 .comment-username {
   font-weight: bold;
+  /* CHANGED: Pink username */
   color: var(--dark-pink);
   margin-right: 8px;
 }
@@ -1275,25 +1309,63 @@
   font-size: 12px;
 }
 
+/* Comment Body */
 .comment-body p {
   margin: 5px 0 10px 0;
   padding-left: 32px;
   font-size: 16px;
+  /* CHANGED: Use dark text */
   color: var(--text-color);
 }
 
-.comment-actions {
+/* Comment Actions */
+.comment-actions-reddit {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 5px;
   padding-left: 32px;
 }
 
+/* Voting Button Style */
+/* .vote-btn-reddit {
+    background: none;
+    border: none;
+    /* CHANGED: Dark text */
+/* color: #666;
+    font-size: 14px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.vote-btn-reddit:hover {
+    /* CHANGED: Pink hover color */
+/* color: var(--dark-pink); 
+} */
+
+/* Reply Buttons */
+.action-reddit {
+  background: none;
+  border: none;
+  /* CHANGED: Dark text */
+  color: #666;
+  font-size: 12px;
+  padding: 5px 8px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.action-reddit:hover {
+  /* CHANGED: Pink hover color */
+  color: var(--dark-pink);
+}
+
+/* Nested Reply Styling - KEPT the line */
 .comment-reply {
   margin-top: 10px;
   margin-left: 20px;
   padding-left: 10px;
+  /* CHANGED: Pink indentation line */
   border-left: 2px solid var(--hd-color);
 }
 
@@ -1310,110 +1382,21 @@
   font-weight: bold;
 }
 
-.error-icon,
-.empty-icon {
-  font-size: 64px;
-  margin-bottom: 20px;
-}
-
-.error-state h3,
-.empty-state h3 {
+.about-section h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-color);
   margin-bottom: 15px;
-  color: #dc3545;
-  font-size: 24px;
 }
 
-.error-state p,
-.empty-state p {
-  font-size: 16px;
-  margin-bottom: 30px;
-  color: #666;
+.about-section p {
+  color: var(--text-color);
+  margin: 8px 0;
 }
 
-/* === SHARED BUTTONS === */
-.btn-primary,
-.btn-secondary {
-  padding: 12px 25px;
-  border-radius: 25px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-}
+/* Mobile Design Styles - Add at the end of your CSS file */
 
-.btn-primary {
-  background: var(--dark-pink);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #c66459;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(217, 117, 107, 0.3);
-}
-
-.btn-secondary {
-  background: white;
-  color: #666;
-  border: 2px solid #ddd;
-}
-
-.btn-secondary:hover {
-  background: #f0f0f0;
-  border-color: #ccc;
-}
-
-/* === SHARED NOTIFICATION SYSTEM === */
-.notification {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  padding: 15px 20px;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
-  z-index: 1001;
-  transform: translateX(100%);
-  transition: transform 0.3s ease-out;
-  max-width: 350px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.notification.show {
-  transform: translateX(0);
-}
-
-.notification.success {
-  background: #28a745;
-  border-left: 4px solid #155724;
-}
-
-.notification.error {
-  background: #dc3545;
-  border-left: 4px solid #721c24;
-}
-
-.notification.info {
-  background: #17a2b8;
-  border-left: 4px solid #117a8b;
-}
-
-.notification-icon {
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.notification-text {
-  flex: 1;
-}
-
-/* === SHARED MOBILE RESPONSIVENESS === */
+/* Mobile First - Base styles for mobile devices */
 @media (max-width: 768px) {
 
   /* Header Mobile Styles */
