@@ -223,6 +223,5 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Initialize receipt on page load
     updateReceipt();
 });

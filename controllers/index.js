@@ -1281,9 +1281,67 @@ exports.getPurchase = (req, res) => {
     });
 }; 
 exports.getPurchase = (req, res) => {
-    res.render("purchase-page");
+    const isAuthenticated = req.session && req.session.user;
+    
+    const currentUser = isAuthenticated ? req.session.user : null; 
+    
+    let totalAmount = 0;
+    let subtotal = 0;
+    let shippingCost = 5.99;
+    let userPaymentMethods = [];
+    let fullUserData = null;
+    
+    if (isAuthenticated && currentUser) {
+        
+        fullUserData = usersData.find(u => 
+            u.userId === currentUser.id || 
+            u.id === currentUser.id ||
+            u.username === currentUser.username ||
+            u.email === currentUser.email
+        );
+        
+        console.log('🔍 Found full user data:', fullUserData ? fullUserData.username : 'not found');
+        
+        if (fullUserData) {
+            console.log('🔍 Full user object:', JSON.stringify({
+                userId: fullUserData.userId,
+                username: fullUserData.username,
+                hasPaymentMethods: !!fullUserData.paymentMethods,
+                paymentMethodsCount: fullUserData.paymentMethods ? fullUserData.paymentMethods.length : 0
+            }));
+            
+            if (fullUserData.paymentMethods && Array.isArray(fullUserData.paymentMethods)) {
+                userPaymentMethods = fullUserData.paymentMethods;
+                console.log('✅ Loaded payment methods:', userPaymentMethods.length);
+            } else {
+                console.log('⚠️ No paymentMethods array found on user object');
+            }
+            
+            const userId = fullUserData.userId || fullUserData.id;
+            const userCart = findOrCreateUserCart(userId);
+            
+            subtotal = userCart.items.reduce((sum, item) => {
+                const product = productsData.find(p => p.productId === item.productId);
+                return sum + (item.quantity * (product ? product.price : 0));
+            }, 0);
+            
+            totalAmount = subtotal + shippingCost;
+        }
+    }
+    
+    console.log('User payment methods:', userPaymentMethods.length);
+    
+    res.render("purchase-page", {
+        isAuthenticated: isAuthenticated,
+        users: fullUserData || currentUser,
+        totalAmount: totalAmount || 0,
+        subtotal: subtotal,
+        shippingCost: shippingCost,
+        userPaymentData: userPaymentMethods,
+        safeBaseTotal: subtotal,
+        defaultShippingPrice: shippingCost
+    });
 };
-
 // Controller function to handle the '/sitemap' route
 exports.getSiteMap = (req, res) => {
     res.render("sitemap");
