@@ -972,6 +972,24 @@
   line-height: 1.4;
 }
 
+/* Post Content Styling */
+.post-content {
+  margin: 15px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.post-content .post-text,
+.post-content .post-text-full {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
 .post-content {
   margin: 15px 0;
 }
@@ -982,6 +1000,7 @@
   margin-bottom: 10px;
 }
 
+/* Read More Button */
 .read-more-btn {
   background: none;
   border: none;
@@ -989,6 +1008,14 @@
   font-weight: 600;
   cursor: pointer;
   padding: 5px 0;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.read-more-btn:hover {
+  text-decoration: underline;
+  color: var(--hd-color);
 }
 
 .read-more-btn:hover {

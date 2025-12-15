@@ -264,25 +264,46 @@ function addPostToPage(postData) {
 
     // Get current user info from window.currentUser
     const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
-    const currentAvatar = '/images/user-icon.png';
+    const currentAvatar = window.currentUser?.avatar || '/images/user-icon.png';
     const timeAgo = 'Just now';
 
-    // Create post HTML
+    // Handle long content with excerpt (matching server-side logic)
+    const fullText = postData.text;
+    const isLongContent = fullText.length > 150;
+    const excerpt = isLongContent ? fullText.substring(0, 150) + '...' : fullText;
+
+    // Get category info
+    const categoryData = {
+        general: { name: 'General', icon: '💬' },
+        skincare: { name: 'Skincare', icon: '🧴' },
+        makeup: { name: 'Makeup', icon: '💄' },
+        haircare: { name: 'Hair Care', icon: '💇‍♀️' },
+        bodycare: { name: 'Body Care', icon: '🧼' }
+    };
+    const category = categoryData[postData.category] || categoryData.general;
+
+    // Create post HTML matching the exact structure from discussion-forum-page.ejs
     const postHTML = `
-        <div class="discussion-post new-post" data-post-id="${postId}" data-category="${postData.category}">
+        <div class="discussion-post new-post" 
+             data-post-id="${postId}" 
+             data-category="${postData.category}"
+             data-user-id="${window.currentUser?.userId || ''}"
+             data-created-date="${postData.timestamp}">
+
             <div class="post-meta">
                 <div class="post-header">
                     <span class="user-info">
                         <img src="${currentAvatar}" alt="User Icon" class="user-icon" />
-                        <span class="username">${currentUsername}</span>
-                        <span class="post-time">• ${timeAgo}</span>
+                        <span class="username">${escapeHtml(currentUsername)}</span>
+                        ${timeAgo}
                     </span>
                     <div class="post-category-container">
                         <span class="post-category ${postData.category}">
-                            ${getCategoryIcon(postData.category)} ${formatCategory(postData.category)}
+                            ${category.icon} ${category.name}
                         </span>
                     </div>
                 </div>
+
                 <div class="discussion-actions">
                     <button class="action-btn edit-btn" title="Edit Post">Edit</button>
                 </div>
@@ -291,7 +312,13 @@ function addPostToPage(postData) {
             <h2 class="post-title">${escapeHtml(postData.title)}</h2>
 
             <div class="post-content">
-                <p class="post-text">${escapeHtml(postData.text)}</p>
+                <p class="post-text">${escapeHtml(excerpt)}</p>
+                ${isLongContent ? `
+                <p class="post-text-full" style="display: none;">${escapeHtml(fullText)}</p>
+                <button class="read-more-btn" onclick="toggleContent(this, '${postId}')">
+                    Read more...
+                </button>
+                ` : ''}
             </div>
 
             <div class="post-actions">
@@ -477,6 +504,35 @@ async function savePostToServer(postData) {
 // Make functions globally available
 window.closeAddPostModal = closeAddPostModal;
 window.createNewPost = createNewPost;
+
+// Fallback toggleContent function if forum.js hasn't loaded
+if (!window.toggleContent) {
+    window.toggleContent = function (button, postId) {
+        // Stop event propagation to prevent post redirect
+        if (event) {
+            event.stopPropagation();
+            event.preventDefault();
+        }
+
+        const post = document.querySelector(`[data-post-id="${postId}"]`);
+        if (!post) return;
+
+        const excerpt = post.querySelector('.post-text');
+        const fullContent = post.querySelector('.post-text-full');
+
+        if (fullContent && fullContent.style.display === 'none') {
+            // Expand
+            if (excerpt) excerpt.style.display = 'none';
+            fullContent.style.display = 'block';
+            button.textContent = 'Show less';
+        } else if (fullContent) {
+            // Collapse
+            if (excerpt) excerpt.style.display = 'block';
+            fullContent.style.display = 'none';
+            button.textContent = 'Read more...';
+        }
+    };
+}
 
 // Initialize Add Post functionality
 function initializeAddPost() {

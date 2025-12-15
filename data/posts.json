@@ -1,5 +1,15 @@
 [
   {
+    "post_id": 22,
+    "user_id": "U2000",
+    "title": "this is a new post",
+    "body": "new post new post new post new post new post new post new post new post new post new post new post new post new post new post new post new post new post",
+    "category": "haircare",
+    "created_date": "2025-12-15T02:38:54.666Z",
+    "images": [],
+    "comments": []
+  },
+  {
     "post_id": 21,
     "user_id": "U2000",
     "title": "bfshfbhfvf d v",

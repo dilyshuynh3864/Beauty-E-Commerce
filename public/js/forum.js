@@ -82,7 +82,7 @@ function appendPostsToContainer(posts) {
 function createPostHTML(post) {
     const excerpt = post.body && post.body.length > 150 ? post.body.substring(0, 150) + '...' : (post.body || 'No content available');
     const readMoreBtn = post.body && post.body.length > 150 ?
-        `<button class="read-more-btn" onclick="viewPost('${post.postId}')">Read more...</button>` : '';
+        `<button class="read-more-btn" onclick="toggleContent(this, '${post.postId}')">Read more...</button>` : '';
 
     // Ensure category has default values
     const category = post.category || {
@@ -128,6 +128,7 @@ function createPostHTML(post) {
           
           <div class="post-content">
             <p class="post-text">${excerpt}</p>
+            <p class="post-text-full" style="display: none;">${post.body || 'No content available'}</p>
             ${readMoreBtn}
           </div>
 
@@ -153,6 +154,38 @@ function createPostHTML(post) {
         </div>
     `;
 }
+
+/**
+ * Toggle post content expansion
+ */
+function toggleContent(button, postId) {
+    // Stop event propagation to prevent post redirect
+    if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+    }
+
+    const post = document.querySelector(`[data-post-id="${postId}"]`);
+    if (!post) return;
+
+    const excerpt = post.querySelector('.post-text');
+    const fullContent = post.querySelector('.post-text-full');
+
+    if (fullContent && fullContent.style.display === 'none') {
+        // Expand
+        if (excerpt) excerpt.style.display = 'none';
+        fullContent.style.display = 'block';
+        button.textContent = 'Show less';
+    } else if (fullContent) {
+        // Collapse
+        if (excerpt) excerpt.style.display = 'block';
+        fullContent.style.display = 'none';
+        button.textContent = 'Read more...';
+    }
+}
+
+// Make function globally available
+window.toggleContent = toggleContent;
 
 function showEndMessage() {
     const container = document.getElementById('postsContainer');
