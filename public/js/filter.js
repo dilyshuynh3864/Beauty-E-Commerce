@@ -77,6 +77,164 @@ function initializeFilter() {
   });
 }
 
+// Levenshtein distance algorithm for fuzzy matching
+function levenshteinDistance(str1, str2) {
+  const len1 = str1.length;
+  const len2 = str2.length;
+  const matrix = [];
+
+  // Initialize matrix
+  for (let i = 0; i <= len1; i++) {
+    matrix[i] = [i];
+  }
+  for (let j = 0; j <= len2; j++) {
+    matrix[0][j] = j;
+  }
+
+  // Fill matrix
+  for (let i = 1; i <= len1; i++) {
+    for (let j = 1; j <= len2; j++) {
+      const cost = str1[i - 1] === str2[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(
+        matrix[i - 1][j] + 1,      // deletion
+        matrix[i][j - 1] + 1,      // insertion
+        matrix[i - 1][j - 1] + cost // substitution
+      );
+    }
+  }
+
+  return matrix[len1][len2];
+}
+
+// Calculate similarity score (0-1, where 1 is exact match)
+function calculateSimilarity(str1, str2) {
+  const distance = levenshteinDistance(str1.toLowerCase(), str2.toLowerCase());
+  const maxLength = Math.max(str1.length, str2.length);
+  return maxLength === 0 ? 1 : 1 - (distance / maxLength);
+}
+
+// Find similar usernames with fuzzy matching
+async function findSimilarUsernames(searchTerm, threshold = 0.6) {
+  try {
+    // Fetch all posts to get unique usernames
+    const response = await fetch('/api/posts');
+    if (!response.ok) {
+      throw new Error('Failed to fetch posts');
+    }
+
+    const postsData = await response.json();
+
+    // Get unique user IDs from posts
+    const uniqueUserIds = [...new Set(postsData.map(post => post.user_id))];
+
+    // Fetch user data to get actual usernames - USE API ENDPOINT
+    const usersResponse = await fetch('/api/users');
+    if (!usersResponse.ok) {
+      throw new Error('Failed to fetch users');
+    }
+
+    const usersData = await usersResponse.json();
+
+    // Create a map of usernames with their similarity scores
+    const matches = [];
+    const normalizedSearch = searchTerm.toLowerCase().replace('@', '').trim();
+
+    usersData.forEach(user => {
+      if (user.username && uniqueUserIds.includes(user.userId)) {
+        const username = user.username.toLowerCase();
+
+        // Check for exact match, starts with, contains, or similar
+        let similarity = 0;
+
+        if (username === normalizedSearch) {
+          similarity = 1.0; // Exact match
+        } else if (username.startsWith(normalizedSearch)) {
+          similarity = 0.9; // Starts with search term
+        } else if (username.includes(normalizedSearch)) {
+          similarity = 0.8; // Contains search term
+        } else {
+          similarity = calculateSimilarity(normalizedSearch, username);
+        }
+
+        if (similarity >= threshold) {
+          matches.push({
+            username: user.username,
+            userId: user.userId,
+            similarity: similarity
+          });
+        }
+      }
+    });
+
+    // Sort by similarity (highest first)
+    matches.sort((a, b) => b.similarity - a.similarity);
+
+    console.log(`🔍 Found ${matches.length} similar usernames for "${searchTerm}":`, matches.slice(0, 5));
+
+    return matches;
+
+  } catch (error) {
+    console.error('Error finding similar usernames:', error);
+    return [];
+  }
+}
+
+// Show username suggestions dropdown
+function showUsernameSuggestions(suggestions) {
+  const usernameSearchInput = document.getElementById('usernameSearchInput');
+  const searchContainer = usernameSearchInput.parentElement;
+
+  // Remove existing suggestions dropdown
+  let suggestionsDropdown = document.getElementById('usernameSuggestions');
+  if (suggestionsDropdown) {
+    suggestionsDropdown.remove();
+  }
+
+  if (suggestions.length === 0) {
+    return;
+  }
+
+  // Create suggestions dropdown
+  suggestionsDropdown = document.createElement('div');
+  suggestionsDropdown.id = 'usernameSuggestions';
+  suggestionsDropdown.className = 'username-suggestions';
+
+  suggestions.forEach(match => {
+    const suggestionItem = document.createElement('div');
+    suggestionItem.className = 'suggestion-item';
+
+    // Show similarity indicator
+    const similarityPercent = Math.round(match.similarity * 100);
+    const similarityClass = match.similarity === 1 ? 'exact' :
+      match.similarity >= 0.9 ? 'high' :
+        match.similarity >= 0.7 ? 'medium' : 'low';
+
+    suggestionItem.innerHTML = `
+      <span class="suggestion-username">@${match.username}</span>
+      <span class="suggestion-similarity ${similarityClass}">${similarityPercent}%</span>
+    `;
+
+    suggestionItem.addEventListener('click', () => {
+      applyUserFilter(match.username);
+      suggestionsDropdown.remove();
+    });
+
+    suggestionsDropdown.appendChild(suggestionItem);
+  });
+
+  searchContainer.appendChild(suggestionsDropdown);
+
+  // Close suggestions when clicking outside
+  setTimeout(() => {
+    document.addEventListener('click', function closeSuggestions(e) {
+      if (!searchContainer.contains(e.target)) {
+        suggestionsDropdown.remove();
+        document.removeEventListener('click', closeSuggestions);
+      }
+    });
+  }, 100);
+}
+
 // Initialize user filter functionality
 function initializeUserFilter() {
   const usernameSearchInput = document.getElementById('usernameSearchInput');
@@ -88,34 +246,55 @@ function initializeUserFilter() {
 
   if (!usernameSearchInput) return;
 
+  // Real-time suggestions as user types (with debounce)
+  let typingTimer;
+  usernameSearchInput.addEventListener('input', function () {
+    const searchTerm = this.value.trim();
+
+    // Show/hide clear button
+    if (userSearchClear) {
+      if (searchTerm) {
+        userSearchClear.classList.add('visible');
+      } else {
+        userSearchClear.classList.remove('visible');
+      }
+    }
+
+    // Clear previous timer
+    clearTimeout(typingTimer);
+
+    // Show suggestions after user stops typing for 300ms
+    if (searchTerm.length >= 2) {
+      typingTimer = setTimeout(async () => {
+        const suggestions = await findSimilarUsernames(searchTerm, 0.5);
+        showUsernameSuggestions(suggestions.slice(0, 5)); // Show top 5 matches
+      }, 300);
+    } else {
+      // Remove suggestions if search term is too short
+      const suggestionsDropdown = document.getElementById('usernameSuggestions');
+      if (suggestionsDropdown) {
+        suggestionsDropdown.remove();
+      }
+    }
+  });
+
   // Search button click
   if (userSearchBtn) {
-    userSearchBtn.addEventListener('click', function () {
+    userSearchBtn.addEventListener('click', async function () {
       const username = usernameSearchInput.value.trim();
       if (username) {
-        applyUserFilter(username);
+        await applyFuzzyUserFilter(username);
       }
     });
   }
 
   // Enter key in search input
-  usernameSearchInput.addEventListener('keypress', function (e) {
+  usernameSearchInput.addEventListener('keypress', async function (e) {
     if (e.key === 'Enter') {
       e.preventDefault();
       const username = this.value.trim();
       if (username) {
-        applyUserFilter(username);
-      }
-    }
-  });
-
-  // Show/hide clear button based on input
-  usernameSearchInput.addEventListener('input', function () {
-    if (userSearchClear) {
-      if (this.value) {
-        userSearchClear.classList.add('visible');
-      } else {
-        userSearchClear.classList.remove('visible');
+        await applyFuzzyUserFilter(username);
       }
     }
   });
@@ -155,6 +334,81 @@ function initializeUserFilter() {
       }
     });
   });
+}
+
+// Apply fuzzy user filter with similar matches
+async function applyFuzzyUserFilter(searchTerm) {
+  const userSearchResults = document.getElementById('userSearchResults');
+  const selectedUsername = document.getElementById('selectedUsername');
+  const usernameSearchInput = document.getElementById('usernameSearchInput');
+
+  console.log(`🔍 Fuzzy searching for username: "${searchTerm}"`);
+
+  // Find similar usernames
+  const matches = await findSimilarUsernames(searchTerm, 0.5);
+
+  if (matches.length === 0) {
+    // Hide all posts when no users are found
+    const posts = document.querySelectorAll('.discussion-post');
+    posts.forEach(post => {
+      post.style.display = 'none';
+      post.style.opacity = '0.3';
+      post.classList.add('filtered-out');
+      post.classList.add('user-filtered-out');
+    });
+
+    // Update UI
+    if (userSearchResults) {
+      userSearchResults.style.display = 'none';
+    }
+
+    // Show only the feedback message
+    showNoResultsMessage(`No users found similar to: @${searchTerm}`);
+    updateResultsCounter(0);
+    return;
+  }
+
+  // If exact match or very high similarity, apply filter directly
+  const bestMatch = matches[0];
+
+  if (bestMatch.similarity >= 0.9) {
+    // Apply filter for best match
+    applyUserFilter(bestMatch.username, false);
+
+    // Update UI to show the matched username
+    if (selectedUsername) {
+      const similarityInfo = bestMatch.similarity === 1 ? '' : ' (closest match)';
+      selectedUsername.textContent = `@${bestMatch.username}${similarityInfo}`;
+    }
+    if (usernameSearchInput) {
+      usernameSearchInput.value = bestMatch.username;
+    }
+
+    console.log(`✅ Applied filter for best match: ${bestMatch.username} (${Math.round(bestMatch.similarity * 100)}% match)`);
+  } else {
+    // Show multiple matches for user to choose from
+    showMultipleMatches(searchTerm, matches.slice(0, 5));
+  }
+}
+
+// Show multiple username matches for user to select
+function showMultipleMatches(searchTerm, matches) {
+  const message = `
+    <div class="no-results-icon">🔍</div>
+    <h3>Did you mean one of these?</h3>
+    <p>We found ${matches.length} similar username${matches.length > 1 ? 's' : ''} for "${searchTerm}":</p>
+    <div class="username-matches">
+      ${matches.map(match => `
+        <button class="username-match-btn" onclick="applyUserFilter('${match.username}')">
+          <span class="match-username">@${match.username}</span>
+          <span class="match-similarity">${Math.round(match.similarity * 100)}% match</span>
+        </button>
+      `).join('')}
+    </div>
+    <button class="btn-primary" onclick="clearUserFilterSelection()">Show All Posts</button>
+  `;
+
+  showNoResultsMessage(message);
 }
 
 // Show all users' posts
@@ -308,17 +562,32 @@ function showNoResultsMessage(message) {
     noResultsDiv.className = 'no-user-results';
     const postsContainer = document.getElementById('postsContainer');
     if (postsContainer) {
+      // Clear any existing content first to prevent layout shifts
+      const existingNoResults = postsContainer.querySelector('.no-user-results');
+      if (existingNoResults) {
+        existingNoResults.remove();
+      }
       postsContainer.insertBefore(noResultsDiv, postsContainer.firstChild);
     }
   }
 
-  noResultsDiv.innerHTML = `
-    <div class="no-results-icon">🔍</div>
-    <h3>${message}</h3>
-    <p>Try searching for a different username or view all posts.</p>
-    <button class="btn-primary" onclick="clearUserFilterSelection()">Show All Posts</button>
-  `;
-  noResultsDiv.style.display = 'block';
+  // Check if message contains HTML (for multiple matches) or is plain text
+  const isPlainTextMessage = !message.includes('<');
+
+  if (isPlainTextMessage) {
+    // Simple "no users found" message
+    noResultsDiv.innerHTML = `
+      <div class="no-results-icon">🔍</div>
+      <h3>${message}</h3>
+      <p>Try searching for a different username or view all posts.</p>
+      <button class="btn-primary" onclick="clearUserFilterSelection()">Show All Posts</button>
+    `;
+  } else {
+    // Multiple matches message (with HTML buttons)
+    noResultsDiv.innerHTML = message;
+  }
+
+  noResultsDiv.style.display = 'flex'; // Changed from 'block' to 'flex'
 }
 
 // Hide no results message
@@ -326,6 +595,8 @@ function hideNoResultsMessage() {
   const noResultsDiv = document.querySelector('.no-user-results');
   if (noResultsDiv) {
     noResultsDiv.style.display = 'none';
+    // Optionally remove it completely to prevent layout issues
+    noResultsDiv.remove();
   }
 }
 

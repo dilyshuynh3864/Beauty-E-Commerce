@@ -65,6 +65,33 @@ router.get('/api/posts', (req, res) => {
     }
 });
 
+// API route to get users for fuzzy search
+router.get('/api/users', (req, res) => {
+    try {
+        const usersPath = path.join(__dirname, '..', 'data', 'users.json');
+        console.log('📂 Reading users from:', usersPath);
+
+        if (!fs.existsSync(usersPath)) {
+            console.error('❌ users.json file not found at:', usersPath);
+            return res.status(404).json({ error: 'Users file not found' });
+        }
+
+        const usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
+
+        // Return only necessary user data (username, userId) for search purposes
+        const usersForSearch = usersData.map(user => ({
+            userId: user.userId,
+            username: user.username
+        }));
+
+        console.log(`✅ Serving ${usersForSearch.length} users for search`);
+        res.json(usersForSearch);
+    } catch (error) {
+        console.error('❌ Error serving users data:', error);
+        res.status(500).json({ error: 'Failed to load users data', details: error.message });
+    }
+});
+
 // POST endpoint for creating new posts
 router.post('/api/posts', requireAuth, createPost);
 
@@ -86,7 +113,7 @@ router.get('/api/post/:postId/votes', exclusiveVote)
 router.get('/api/check-username', checkUsernameAvailability);
 router.post('/api/cart/update', cartUpdate)
 router.delete('/api/cart/item/:productId', deleteCartItem)
-router.delete('/api/cart/selected', deleteSelectedCartItems) 
+router.delete('/api/cart/selected', deleteSelectedCartItems)
 
 // Other API routes
 router.get('/api/check-username', checkUsernameAvailability);
