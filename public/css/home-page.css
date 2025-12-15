@@ -831,15 +831,15 @@
   display: inline-block;
   cursor: pointer;
 }
-.filter-option input[type="radio"]~.checkmark {
+.filter-option input[type="radio"] ~ .checkmark {
   border-radius: 50%;
 }
-.filter-option input[type="radio"]:checked~.checkmark {
+.filter-option input[type="radio"]:checked ~ .checkmark {
   border-color: var(--dark-pink);
   background: var(--dark-pink);
   box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
 }
-.filter-option input[type="radio"]:checked~.checkmark::after {
+.filter-option input[type="radio"]:checked ~ .checkmark::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -850,15 +850,15 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
-.filter-option input[type="checkbox"]~.checkmark {
+.filter-option input[type="checkbox"] ~ .checkmark {
   border-radius: 4px;
 }
-.filter-option input[type="checkbox"]:checked~.checkmark {
+.filter-option input[type="checkbox"]:checked ~ .checkmark {
   border-color: var(--dark-pink);
   background: var(--dark-pink);
   box-shadow: 0 0 15px rgba(233, 30, 99, 0.4);
 }
-.filter-option input[type="checkbox"]:checked~.checkmark::after {
+.filter-option input[type="checkbox"]:checked ~ .checkmark::after {
   content: "✓";
   position: absolute;
   top: 50%;
@@ -887,8 +887,8 @@
 .filter-option:hover .option-text {
   color: var(--dark-pink);
 }
-.filter-option input[type="radio"]:checked~.option-text,
-.filter-option input[type="checkbox"]:checked~.option-text {
+.filter-option input[type="radio"]:checked ~ .option-text,
+.filter-option input[type="checkbox"]:checked ~ .option-text {
   color: var(--dark-pink);
   font-weight: 600;
   cursor: pointer;
