@@ -196,39 +196,67 @@ function cancelEdit(postElement) {
 }
 
 function saveToServer(postElement, title, text) {
-    // Get post identifier (you might need to add data attributes to posts)
-    const postId = postElement.getAttribute('data-post-id') || 'unknown';
-    const username = postElement.querySelector('.username').textContent;
+    // Get post identifier
+    const postId = postElement.getAttribute('data-post-id');
+    const category = postElement.getAttribute('data-category') || 'general';
 
-    console.log('Saving to server:', { postId, title, text, username });
+    if (!postId) {
+        console.error('No post ID found');
+        showErrorMessage('Unable to save changes: Post ID not found');
+        return;
+    }
 
-    // Example AJAX call (you'll need to implement the server endpoint)
-    /*
-    fetch('/api/posts/update', {
-        method: 'POST',
+    console.log('Saving to server:', { postId, title, text, category });
+
+    // Show saving indicator
+    const saveBtn = postElement.querySelector('.save-btn');
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+    }
+
+    // Send update request to server
+    fetch(`/api/posts/${postId}`, {
+        method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            postId: postId,
             title: title,
-            text: text
+            body: text,
+            category: category
         })
     })
-    .then(response => response.json())
-    .then(data => {
-        console.log('Server response:', data);
-        if (data.success) {
-            showSuccessMessage('Post updated successfully!');
-        } else {
-            showErrorMessage('Failed to update post. Please try again.');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showErrorMessage('An error occurred while updating the post.');
-    });
-    */
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Server response:', data);
+            if (data.success) {
+                showSuccessMessage('Post updated successfully!');
+
+                // Update data attributes
+                postElement.setAttribute('data-title', title);
+                postElement.setAttribute('data-body', text);
+
+                console.log('✅ Post saved to server successfully');
+            } else {
+                throw new Error(data.error || 'Failed to update post');
+            }
+        })
+        .catch(error => {
+            console.error('Error saving post:', error);
+            showErrorMessage('Failed to save changes. Please try again.');
+
+            // Revert to edit mode on error
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save';
+            }
+        });
 }
 
 function showSuccessMessage(message) {
@@ -560,41 +588,32 @@ function showEmptyState() {
 async function deletePostFromServer(postData) {
     console.log('Sending delete request to server:', postData);
 
-    // Simulate API call with realistic delay
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            // Simulate 95% success rate
-            if (Math.random() > 0.05) {
-                resolve({ success: true, message: 'Post deleted successfully' });
-            } else {
-                reject(new Error('Server error: Unable to delete post'));
-            }
-        }, 1500); // Realistic server response time
-    });
-
-    // Example real API call:
-    /*
     try {
-        const response = await fetch(`/api/discussion/posts/${postData.postId}`, {
+        const response = await fetch(`/api/posts/${postData.postId}`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                reason: 'User requested deletion'
-            })
+            }
         });
-        
+
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            const errorData = await response.json();
+            throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
         }
-        
-        return await response.json();
+
+        const data = await response.json();
+
+        if (data.success) {
+            console.log('✅ Post deleted from server successfully');
+            return data;
+        } else {
+            throw new Error(data.error || 'Failed to delete post');
+        }
+
     } catch (error) {
         console.error('Server delete error:', error);
         throw error;
     }
-    */
 }
 
 function showSuccessNotification(message) {

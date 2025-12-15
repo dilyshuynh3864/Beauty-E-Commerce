@@ -5,6 +5,7 @@ const fs = require("fs");
 const session = require("express-session");
 const flash = require("connect-flash");
 const { body } = require("express-validator");
+const methodOverride = require('method-override');
 // const cookieParser = require('cookie-parser');
 require('dotenv').config()
 

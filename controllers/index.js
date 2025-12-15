@@ -719,6 +719,184 @@ exports.createPost = async (req, res) => {
     }
 };
 
+// Controller function to update a post
+exports.updatePost = async (req, res) => {
+    try {
+        // Check authentication
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                error: 'You must be logged in to update a post'
+            });
+        }
+
+        const postId = parseInt(req.params.postId);
+        const { title, body, category } = req.body;
+
+        // Validate input
+        if (!title || !body) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title and body are required'
+            });
+        }
+
+        if (title.length < 5) {
+            return res.status(400).json({
+                success: false,
+                error: 'Title must be at least 5 characters long'
+            });
+        }
+
+        if (body.length < 10) {
+            return res.status(400).json({
+                success: false,
+                error: 'Post content must be at least 10 characters long'
+            });
+        }
+
+        // Find post
+        const postIndex = postsData.findIndex(p => p.post_id === postId);
+        if (postIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                error: 'Post not found'
+            });
+        }
+
+        const post = postsData[postIndex];
+
+        // Check if user owns the post
+        if (post.user_id !== req.session.user.userId) {
+            return res.status(403).json({
+                success: false,
+                error: 'You can only edit your own posts'
+            });
+        }
+
+        // Update post data
+        post.title = title.trim();
+        post.body = body.trim();
+        if (category) {
+            post.category = category;
+        }
+        post.updated_date = new Date().toISOString();
+
+        // Save to file
+        const saved = savePostsData();
+
+        if (!saved) {
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to save post updates'
+            });
+        }
+
+        console.log(`✅ Post ${postId} updated by user ${req.session.user.username}`);
+
+        res.json({
+            success: true,
+            post: {
+                postId: post.post_id,
+                title: post.title,
+                body: post.body,
+                category: post.category,
+                updatedAt: post.updated_date
+            },
+            message: 'Post updated successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Update post error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to update post',
+            details: error.message
+        });
+    }
+};
+
+// Controller function to delete a post
+exports.deletePost = async (req, res) => {
+    console.log('🔍 DELETE POST CONTROLLER CALLED');
+    console.log('Request params:', req.params);
+    console.log('Request method:', req.method);
+    console.log('Session user:', req.session?.user);
+
+    try {
+        // Check authentication
+        if (!req.session || !req.session.user) {
+            console.log('❌ Not authenticated');
+            return res.status(401).json({
+                success: false,
+                error: 'You must be logged in to delete a post'
+            });
+        }
+
+        const postId = parseInt(req.params.postId);
+        console.log('📝 Attempting to delete post:', postId);
+
+        // Find post
+        const postIndex = postsData.findIndex(p => p.post_id === postId);
+        console.log('Post index found:', postIndex);
+
+        if (postIndex === -1) {
+            console.log('❌ Post not found');
+            return res.status(404).json({
+                success: false,
+                error: 'Post not found'
+            });
+        }
+
+        const post = postsData[postIndex];
+        console.log('Post user_id:', post.user_id);
+        console.log('Session user userId:', req.session.user.userId);
+
+        // Check if user owns the post
+        if (post.user_id !== req.session.user.userId) {
+            console.log('❌ User does not own post');
+            return res.status(403).json({
+                success: false,
+                error: 'You can only delete your own posts'
+            });
+        }
+
+        // Store post title for logging
+        const postTitle = post.title;
+
+        // Remove post from array
+        postsData.splice(postIndex, 1);
+        console.log('✅ Post removed from array');
+
+        // Save to file
+        const saved = savePostsData();
+
+        if (!saved) {
+            console.log('❌ Failed to save');
+            return res.status(500).json({
+                success: false,
+                error: 'Failed to delete post'
+            });
+        }
+
+        console.log(`✅ Post ${postId} ("${postTitle}") deleted by user ${req.session.user.username}`);
+
+        res.json({
+            success: true,
+            postId: postId,
+            message: 'Post deleted successfully'
+        });
+
+    } catch (error) {
+        console.error('❌ Delete post error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to delete post',
+            details: error.message
+        });
+    }
+};
+
 // Helper function to get category icon from slug
 function getCategoryIcon(categorySlug) {
     const iconMap = {
@@ -769,7 +947,7 @@ exports.postID = (req, res) => {
             color: getCategoryColor(post.category)
         } : getCategoryFromTitle(post.title);
 
-        const postUser = usersData.find(u => u.userId === post.user_id);
+        const postUser = usersData.find(u => u.user_id === post.user_id);
         const username = postUser && postUser.username ? `@${postUser.username}` : generateDisplayUsername(post.user_id);
         const avatar = postUser && postUser.avatar ? postUser.avatar : '/images/user-icon.png';
 

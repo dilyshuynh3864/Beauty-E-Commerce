@@ -7,16 +7,32 @@ const {
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword,
     processForgotPassword, resetPassword, processResetPassword,
-    changePassword, verifyCurrentPassword, requireAuth, createPost
+    changePassword, verifyCurrentPassword, requireAuth, createPost,
+    updatePost, deletePost
 } = require("../controllers/index");
 
 // Main routes
 router.get('/', getHome)
 router.get('/cart', getCart)
 router.get('/forum', getForum)
-router.get('/discussion-page/:postId', postID)
 
-// API route to serve posts.json - MUST be before other API routes
+// API routes - MUST come before parameterized routes
+// Authentication check endpoint
+router.get('/api/check-auth', (req, res) => {
+    if (req.session && req.session.user) {
+        res.json({
+            authenticated: true,
+            user: {
+                username: req.session.user.username,
+                userId: req.session.user.userId
+            }
+        });
+    } else {
+        res.json({ authenticated: false });
+    }
+});
+
+// API route to serve posts.json
 router.get('/api/posts', (req, res) => {
     try {
         const postsPath = path.join(__dirname, '..', 'data', 'posts.json');
@@ -39,28 +55,29 @@ router.get('/api/posts', (req, res) => {
 // POST endpoint for creating new posts
 router.post('/api/posts', requireAuth, createPost);
 
-
-// Authentication check endpoint
-router.get('/api/check-auth', (req, res) => {
-    if (req.session && req.session.user) {
-        res.json({
-            authenticated: true,
-            user: {
-                username: req.session.user.username,
-                userId: req.session.user.userId
-            }
-        });
-    } else {
-        res.json({ authenticated: false });
-    }
+// PUT endpoint for updating posts - MUST be before DELETE
+router.put('/api/posts/:postId', requireAuth, (req, res, next) => {
+    console.log(`📝 PUT request received for post ${req.params.postId}`);
+    updatePost(req, res, next);
 });
 
-// Other API routes
+// DELETE endpoint for deleting posts
+router.delete('/api/posts/:postId', requireAuth, (req, res, next) => {
+    console.log(`🗑️ DELETE request received for post ${req.params.postId}`);
+    deletePost(req, res, next);
+});
+
+// Vote endpoints
 router.post('/api/vote', postVote)
 router.get('/api/post/:postId/votes', exclusiveVote)
+
+// Other API routes
 router.get('/api/check-username', checkUsernameAvailability);
 router.post('/api/verify-password', verifyCurrentPassword);
 router.post('/api/change-password', changePassword);
+
+// Discussion page route - comes AFTER API routes
+router.get('/discussion-page/:postId', postID)
 
 // Authentication routes
 router.get('/login', login);
