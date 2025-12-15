@@ -1,14 +1,18 @@
-var express = require("express");
+var express = require('express');
 var router = express.Router();
+const fs = require('fs');
+const path = require('path');
 const {
-    getForum, postID, postVote, exclusiveVote,
-    login, authenticateLogin, createAccount, processRegistration,
-    logout, getAccount, checkUsernameAvailability, forgotPassword,
-    processForgotPassword, resetPassword, processResetPassword,
-    changePassword, verifyCurrentPassword, requireAuth, createPost,
-    updatePost, deletePost,
-    authStatus, apiPost, apiUser
+    getForum, postID, postVote, exclusiveVote, createPost,
+    updatePost, deletePost, apiPost
 } = require("../controllers/forum");
+
+const {
+    checkUsernameAvailability, verifyCurrentPassword, changePassword, 
+    login, authenticateLogin, createAccount, processRegistration, logout,
+    getAccount, forgotPassword, processForgotPassword,
+    resetPassword, processResetPassword, authStatus
+} = require("../controllers/login");
 
 const {
     getCart, getPurchase, cartUpdate, deleteCartItem, deleteSelectedCartItems
@@ -23,16 +27,18 @@ const {
 } = require("../controllers/review");
 
 // Main routes
-router.get("/", getHome);
-router.get("/cart", getCart);
-router.get("/forum", getForum);
-router.get("/purchase", getPurhase);
-router.get("/discussion-page/:postId", postID);
+router.get('/', getHome)
+router.get('/cart', getCart)
+router.get('/forum', getForum)
+router.get('/purchase', getPurchase)
+router.get('/discussion-page/:postId', postID)
+router.get('/sitemap', getSiteMap);
 
 // Blog routes
-router.get("/blog-profiles", getBlogProfiles);
-router.get("/blog-page/:authorId", getBlogPage);
-router.get("/blog-content/:postId", getBlogContent);
+router.get('/blog-profiles', getBlogProfiles)
+router.get('/blog-page/:authorId', getBlogPage)
+router.get('/blog-content/:postId', getBlogContent)
+router.post('/blog-content/:postId/comment', addComment)
 
 // API routes
 
@@ -43,22 +49,22 @@ router.get('/api/check-auth', authStatus);
 router.get('/api/posts', apiPost);
 
 // API route to get users for fuzzy search
-router.get('/api/users', apiUser);
+// router.get('/api/users', apiUser);
 
 // POST endpoint for creating new posts
-router.post('/api/posts', requireAuth, createPost);
+// router.post('/api/posts', requireAuth, createPost);
 
 // PUT endpoint for updating posts - MUST be before DELETE
-router.put('/api/posts/:postId', requireAuth, (req, res, next) => {
-    console.log(`📝 PUT request received for post ${req.params.postId}`);
-    updatePost(req, res, next);
-});
+// router.put('/api/posts/:postId', requireAuth, (req, res, next) => {
+//     console.log(`📝 PUT request received for post ${req.params.postId}`);
+//     updatePost(req, res, next);
+// });
 
-// DELETE endpoint for deleting posts
-router.delete('/api/posts/:postId', requireAuth, (req, res, next) => {
-    console.log(`🗑️ DELETE request received for post ${req.params.postId}`);
-    deletePost(req, res, next);
-});
+// // DELETE endpoint for deleting posts
+// router.delete('/api/posts/:postId', requireAuth, (req, res, next) => {
+//     console.log(`🗑️ DELETE request received for post ${req.params.postId}`);
+//     deletePost(req, res, next);
+// });
 
 // Vote endpoints
 router.post('/api/vote', postVote)
@@ -77,27 +83,24 @@ router.post('/api/change-password', changePassword);
 router.get('/discussion-page/:postId', postID)
 
 // Authentication routes
-router.get("/login", login);
-router.post("/login", authenticateLogin);
-router.get("/create-account", createAccount);
-router.post("/create-account", processRegistration);
-router.post("/logout", logout);
+router.get('/login', login);
+router.post('/login', authenticateLogin);
+router.get('/create-account', createAccount);
+router.post('/create-account', processRegistration);
+router.post('/logout', logout);
 
 // Protected routes
-
-// Review page route
-router.get("/review-page", (req, res) => {
-  res.render("review-page");
-});
-
-router.get("/account", getAccount);
+router.get('/account', getAccount);
 
 // Forgot Password routes
-router.get("/forgot-password", forgotPassword);
-router.post("/forgot-password", processForgotPassword);
+router.get('/forgot-password', forgotPassword);
+router.post('/forgot-password', processForgotPassword);
 
 // Reset Password routes
-router.get("/reset-password", resetPassword);
-router.post("/reset-password", processResetPassword);
+router.get('/reset-password', resetPassword);
+router.post('/reset-password', processResetPassword);
+
+// 
+
 
 module.exports = router;
