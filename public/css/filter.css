@@ -214,6 +214,13 @@
     transition: all 0.3s ease;
 }
 
+.no-user-results .btn-primary.btn-show-all {
+    padding: 8px 35px;
+    min-width: 180px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
 .no-user-results .btn-primary:hover {
     background: var(--hd-color);
     transform: translateY(-2px);
@@ -886,6 +893,21 @@
         padding: 6px 12px;
         font-size: 11px;
     }
+
+    .no-user-results {
+        min-height: 300px;
+        padding: 40px 15px;
+    }
+
+    .no-user-results .btn-primary.btn-show-all {
+        padding: 4px 40px;
+        /* thinner (top/bottom), longer (left/right) */
+        min-width: 220px;
+        /* ensures length */
+        font-size: 12px;
+        /* slightly smaller text */
+        line-height: 1.2;
+    }
 }
 
 /* Animation for better UX */
@@ -898,9 +920,7 @@
         transform: translate(-50%, -50%) scale(1.2);
     }
 
-    100% {
-        transform: translate(-50%, -50%) scale(1);
-    }
+    100% {}
 }
 
 .filter-option input[type="radio"]:checked~.checkmark::after,

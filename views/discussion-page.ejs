@@ -32,7 +32,7 @@
       <div class="post-meta">
         <div class="post-header">
           <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
+            <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
             <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
             <span class="post-time">• <%= post.timeAgo || 'Just now' %></span>
             <span class="post-date">• <%= post.formattedDate || 'Unknown date' %></span>
@@ -98,7 +98,7 @@
       <div class="comment-thread" data-comment-id="<%= comment.comment_id %>">
         <!-- Comment Header -->
         <div class="comment-header">
-          <img src="<%= comment.user.avatar %>" alt="<%= comment.user.username %> Avatar" class="comment-avatar" />
+          <img src="<%= comment.user && comment.user.avatar ? comment.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= comment.user.username %> Avatar" class="comment-avatar" />
           <span class="comment-username"><%= comment.user.username %></span>
           <span class="comment-time"><%= comment.timeAgo %></span>
           <span class="comment-date">• <%= comment.formattedDate %></span>
@@ -128,7 +128,7 @@
           <% comment.replies.forEach((reply) => { %>
           <div class="comment-reply" data-reply-id="<%= reply.reply_id %>">
             <div class="comment-header">
-              <img src="/images/user-icon.png" alt="Reply Avatar" class="comment-avatar" />
+              <img src="<%= reply.user && reply.user.avatar ? reply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="Reply Avatar" class="comment-avatar" />
               <span class="comment-username">@ReplyUser</span>
               <span class="comment-time">Recently</span>
             </div>

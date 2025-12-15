@@ -405,7 +405,7 @@ function showMultipleMatches(searchTerm, matches) {
         </button>
       `).join('')}
     </div>
-    <button class="btn-primary" onclick="clearUserFilterSelection()">Show All Posts</button>
+    <button class="btn-primary btn-show-all" onclick="clearUserFilterSelection()">Show All Posts</button>
   `;
 
   showNoResultsMessage(message);
@@ -571,6 +571,12 @@ function showNoResultsMessage(message) {
     }
   }
 
+  // Hide "Load More Posts" button when showing no results
+  const loadMoreContainer = document.querySelector('.load-more-container');
+  if (loadMoreContainer) {
+    loadMoreContainer.style.display = 'none';
+  }
+
   // Check if message contains HTML (for multiple matches) or is plain text
   const isPlainTextMessage = !message.includes('<');
 
@@ -580,7 +586,7 @@ function showNoResultsMessage(message) {
       <div class="no-results-icon">🔍</div>
       <h3>${message}</h3>
       <p>Try searching for a different username or view all posts.</p>
-      <button class="btn-primary" onclick="clearUserFilterSelection()">Show All Posts</button>
+      <button class="btn-primary btn-show-all" onclick="clearUserFilterSelection()">Show All Posts</button>
     `;
   } else {
     // Multiple matches message (with HTML buttons)
@@ -597,6 +603,12 @@ function hideNoResultsMessage() {
     noResultsDiv.style.display = 'none';
     // Optionally remove it completely to prevent layout issues
     noResultsDiv.remove();
+  }
+
+  // Show "Load More Posts" button again when hiding no results
+  const loadMoreContainer = document.querySelector('.load-more-container');
+  if (loadMoreContainer) {
+    loadMoreContainer.style.display = 'block';
   }
 }
 

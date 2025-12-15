@@ -59,6 +59,19 @@ function savePostsData() {
     }
 }
 
+// Helper function to get random avatar
+function getRandomAvatar() {
+    const avatars = [
+        '/images/user-ava-1.png',
+        '/images/user-ava-2.png',
+        '/images/user-ava-3.png',
+        '/images/user-ava-4.png',
+        '/images/user-ava-5.png',
+        '/images/user-ava-6.png'
+    ];
+    return avatars[Math.floor(Math.random() * avatars.length)];
+}
+
 // Validation middleware for login
 const loginValidation = [
     body('email')
@@ -253,33 +266,6 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
-        // Load user's cart from carts.json
-        let userCart = [];
-        try {
-            const cartsPath = './data/carts.json';
-            if (fs.existsSync(cartsPath)) {
-                const cartsData = JSON.parse(fs.readFileSync(cartsPath, 'utf-8'));
-                const cartEntry = cartsData.find(cart => cart.userId === user.userId);
-                userCart = cartEntry ? cartEntry.items : [];
-                console.log(`🛒 Loaded ${userCart.length} items in cart for user: ${user.username}`);
-            }
-        } catch (cartError) {
-            console.error('❌ Error loading cart data:', cartError);
-        }
-
-        // Load user's orders from orders.json
-        let userOrders = [];
-        try {
-            const ordersPath = './data/orders.json';
-            if (fs.existsSync(ordersPath)) {
-                const ordersData = JSON.parse(fs.readFileSync(ordersPath, 'utf-8'));
-                userOrders = ordersData.filter(order => order.userId === user.userId);
-                console.log(`📦 Loaded ${userOrders.length} orders for user: ${user.username}`);
-            }
-        } catch (orderError) {
-            console.error('❌ Error loading orders data:', orderError);
-        }
-
         // Update last login time
         user.lastLogin = new Date().toISOString();
         saveUsersData();
@@ -294,7 +280,7 @@ exports.authenticateLogin = async (req, res) => {
             firstname: user.firstname,
             lastname: user.lastname,
             phone: user.phone,
-            avatar: user.avatar || '/images/user-icon.png',
+            avatar: user.avatar || getRandomAvatar(),
             loginTime: new Date().toISOString(),
             rememberMe: rememberMe === 'on',
             cart: userCart,
@@ -430,7 +416,7 @@ exports.processRegistration = async (req, res) => {
                 month: parseInt(month),
                 year: parseInt(year)
             },
-            avatar: '/images/user-icon.png',
+            avatar: getRandomAvatar(),
             createdAt: new Date().toISOString(),
             lastLogin: null,
             isActive: true,
@@ -614,7 +600,7 @@ exports.getForum = (req, res) => {
 
             const user = usersData.find(u => u.userId === post.user_id);
             const username = user && user.username ? `@${user.username}` : generateDisplayUsername(post.user_id);
-            const avatar = user && user.avatar ? user.avatar : '/images/user-icon.png';
+            const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
 
             return {
                 postId: post.post_id,
@@ -984,7 +970,7 @@ exports.postID = (req, res) => {
 
         const postUser = usersData.find(u => u.user_id === post.user_id);
         const username = postUser && postUser.username ? `@${postUser.username}` : generateDisplayUsername(post.user_id);
-        const avatar = postUser && postUser.avatar ? postUser.avatar : '/images/user-icon.png';
+        const avatar = postUser && postUser.avatar ? postUser.avatar : getRandomAvatar();
 
         // Normalize comments into an array (handles both arrays and objects)
         const rawCommentsSource = post.comments || [];
@@ -1002,7 +988,7 @@ exports.postID = (req, res) => {
             // Find the comment user in usersData
             const commentUser = usersData.find(u => u.userId === userId);
             const commentUsername = commentUser && commentUser.username ? `@${commentUser.username}` : generateDisplayUsername(userId);
-            const commentAvatar = commentUser && commentUser.avatar ? commentUser.avatar : '/images/user-icon.png';
+            const commentAvatar = commentUser && commentUser.avatar ? commentUser.avatar : getRandomAvatar();
 
             return {
                 comment_id: comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
@@ -1620,417 +1606,69 @@ exports.verifyCurrentPassword = async (req, res) => {
     }
 };
 
-// Controller function to handle the '/' route for home page
-exports.getHome = (req, res) => {
-    res.render("home-page");
-};
-
-// Load blog posts data
-let blogPostsData = [];
-try {
-    const blogPostsPath = './data/blogPosts.json';
-    blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
-    console.log(`✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`);
-} catch (error) {
-    console.error('❌ Error loading blogPosts.json:', error);
-    blogPostsData = [];
-}
-
-// Helper function to save blog posts data
-function saveBlogPostsData() {
-    try {
-        const blogPostsPath = './data/blogPosts.json';
-        fs.writeFileSync(blogPostsPath, JSON.stringify(blogPostsData, null, 2));
-        console.log('✅ Blog posts data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog posts data:', error);
-    }
-}
-
-// helpers to load admins and users data
-
-function enrichCommentWithUserData(comment) {
-    const user = usersData.find(u => u.id === comment.userId);
-    return {
-        ...comment,
-        userName: user ? user.username : "Anonymous"
-    };
-}
-
-// Helper function to enrich a post with author details
-function enrichPostWithAuthorData(post) {
-    const author = adminsData.find(admin => admin.id === post.authorId);
-
-    // enrich the post with author name
-    const enrichedPost = {
-        ...post,
-        authorName: author ? author.name : "Unknown Author",
-    };
-
-    // Enrich all comments in the post
-    if (enrichedPost.comments && Array.isArray(enrichedPost.comments)) {
-        enrichedPost.comments = enrichedPost.comments.map(enrichCommentWithUserData);
-    }
-
-    return enrichedPost;
-}
-
-
-// Blog controller: Get blog profiles page
-exports.getBlogProfiles = (req, res) => {
-    res.render("blog-profiles", { authors: adminsData });;
-};
-
-// Blog controller: Get blog posts by author
-exports.getBlogPage = (req, res) => {
-    const { authorId } = req.params;
-
-    // Get posts for this author
-    let authorPosts = blogPostsData.filter(post => post.authorId === authorId);
-
-    // Enrich all posts with author and comment data
-    authorPosts = authorPosts.map(enrichPostWithAuthorData);
-
-    // Find author details
-    const author = adminsData.find(admin => admin.id === authorId);
-
-    res.render("blog-page", {
-        posts: authorPosts,
-        author,
-        authorId
-    });
-};
-
-// Blog controller: Get single blog post
-exports.getBlogContent = (req, res) => {
-    const { postId } = req.params;
-
-    // Find the post
-    let post = blogPostsData.find(p => p.postId === postId);
-
-    if (!post) {
-        return res.status(404).render("error", { message: "Blog post not found" });
-    }
-
-    // Enrich post with author and comment user data
-    post = enrichPostWithAuthorData(post);
-
-    res.render("blog-content", { post });
-};
-
-// Blog controller: Add a comment to a blog post
-exports.addComment = (req, res) => {
-    try {
-        // Check if user is logged in
-        if (!req.session || !req.session.user) {
-            return res.status(401).redirect('/login');
-        }
-
-        const { postId } = req.params;
-        const { commentText } = req.body;
-
-        // Validate comment text
-        if (!commentText || commentText.trim().length === 0) {
-            return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
-        }
-
-        // Find the blog post
-        const post = blogPostsData.find(p => p.postId === postId);
-
-        if (!post) {
-            return res.status(404).render("error", { message: "Blog post not found" });
-        }
-
-        // Initialize comments array if it doesn't exist
-        if (!post.comments) {
-            post.comments = [];
-        }
-
-        // Create new comment object
-        const newComment = {
-            commentId: `COM${Date.now()}`, // Generate unique comment ID
-            userId: req.session.user.id,
-            userName: req.session.user.username,
-            text: commentText.trim(),
-            timestamp: new Date().toISOString()
-        };
-
-        // Add comment to the post
-        post.comments.push(newComment);
-
-        // Save the updated blog posts data
-        saveBlogPostsData();
-
-        console.log(`✅ Comment added to post ${postId} by user ${req.session.user.username}`);
-
-        // Redirect back to the blog post
-        res.redirect(`/blog-content/${postId}`);
-
-    } catch (error) {
-        console.error('❌ Error adding comment:', error);
-        res.status(500).render("error", {
-            message: "An error occurred while posting your comment. Please try again.",
-            error: error.message
+// Controller function to check authentication status /api/check-auth
+exports.authStatus = (req, res) => {
+    if (req.session && req.session.user) {
+        res.json({
+            authenticated: true,
+            user: {
+                username: req.session.user.username,
+                userId: req.session.user.userId
+            }
         });
+    } else {
+        res.json({ authenticated: false });
     }
 };
 
-const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
+// Controller function to serve posts data via API /api/posts
+exports.apiPost = (req, res) => {
+    try {
+        const postsPath = path.join(__dirname, '..', 'data', 'posts.json');
+        console.log('📂 Reading posts from:', postsPath);
 
-// Controller function to handle the '/cart' route
-const findOrCreateUserCart = (userId) => {
-    let userCart = cartsData.find(c => c.userId === userId);
-
-    if (!userCart) {
-        userCart = { userId, items: [] };
-        cartsData.push(userCart);
-    }
-    return userCart;
-};
-
-exports.getCart = (req, res) => {
-    const user = req.session.user;
-    if (!user) {
-        return res.render("cart-page", { cartItems: [], isAuthenticated: false });
-    }
-
-    const userCart = cartsData.find(c => c.userId === user.id) || { items: [] };
-
-    let subtotal = 0;
-    const shippingCost = 5.99;
-
-    const cartItems = (userCart.items || []).map(cartItem => {
-        const product = productsData.find(p => p.productId === cartItem.productId);
-
-        if (product) {
-            const price = product.price || 0;
-            const itemSubtotal = price * cartItem.quantity;
-            subtotal += itemSubtotal;
-
-            return {
-                ...product,
-                quantity: cartItem.quantity,
-                unitPrice: price.toFixed(2),
-                totalPrice: itemSubtotal.toFixed(2),
-            };
+        if (!fs.existsSync(postsPath)) {
+            console.error('❌ posts.json file not found at:', postsPath);
+            return res.status(404).json({ error: 'Posts file not found' });
         }
-        return null;
-    }).filter(item => item);
 
-    const totalAmount = subtotal + shippingCost;
-
-    res.render("cart-page", {
-        cartItems: cartItems,
-        isAuthenticated: true,
-        users: user,
-        subtotal: subtotal.toFixed(2),
-        shippingCost: shippingCost.toFixed(2),
-        totalAmount: totalAmount.toFixed(2)
-    });
+        const postsData = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
+        console.log(`✅ Serving ${postsData.length} posts via API`);
+        res.json(postsData);
+    } catch (error) {
+        console.error('❌ Error reading posts.json:', error);
+        res.status(500).json({ error: 'Failed to load posts data', details: error.message });
+    }
 };
 
-// API routes for cart operations /api/cart/update
-exports.cartUpdate = (req, res) => {
-    const user = req.session.user;
-    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+// Controller function to serve users data via API /api/users
+exports.apiUser = (req, res) => {
+    try {
+        const usersPath = path.join(__dirname, '..', 'data', 'users.json');
+        console.log('📂 Reading users from:', usersPath);
 
-    const { productId, quantity } = req.body;
-
-    let userCart = cartsData.find(c => c.userId === user.id);
-
-    if (!userCart) {
-        userCart = { userId: user.id, items: [] };
-        cartsData.push(userCart);
-    }
-
-    const cartItems = userCart.items;
-    const cartItemIndex = cartItems.findIndex(item => item.productId === productId);
-
-    if (cartItemIndex !== -1) {
-        if (quantity > 0) {
-            cartItems[cartItemIndex].quantity = quantity;
-        } else {
-            cartItems.splice(cartItemIndex, 1); // Xóa nếu quantity = 0
+        if (!fs.existsSync(usersPath)) {
+            console.error('❌ users.json file not found at:', usersPath);
+            return res.status(404).json({ error: 'Users file not found' });
         }
-    } else if (quantity > 0) {
-        cartItems.push({ productId, quantity });
+
+        const usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
+
+        // Return only necessary user data (username, userId) for search purposes
+        const usersForSearch = usersData.map(user => ({
+            userId: user.userId,
+            username: user.username
+        }));
+
+        console.log(`✅ Serving ${usersForSearch.length} users for search`);
+        res.json(usersForSearch);
+    } catch (error) {
+        console.error('❌ Error serving users data:', error);
+        res.status(500).json({ error: 'Failed to load users data', details: error.message });
     }
-
-    saveCartsData();
-
-    res.json({ success: true, totalItems: cartItems.length });
 };
 
-// API route to remove a single item from cart /api/cart/item/:productId
-exports.deleteCartItem = (req, res) => {
-    const user = req.session.user;
-    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
 
-    const { productId } = req.params;
 
-    const userCart = findOrCreateUserCart(user.id);
 
-    const initialLength = userCart.items.length;
-    userCart.items = userCart.items.filter(item => item.productId !== productId);
 
-    if (userCart.items.length < initialLength) {
-        saveCartsData();
-        return res.json({ success: true, message: "Item removed" });
-    }
-
-    res.status(404).json({ success: false, error: "Item not found in cart." });
-};
-
-// API route to remove selected items from cart /api/cart/selected
-exports.deleteSelectedCartItems = (req, res) => {
-    const user = req.session.user;
-    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
-
-    const { productIds } = req.body;
-
-    if (!Array.isArray(productIds)) {
-        return res.status(400).json({ success: false, error: "productIds must be an array." });
-    }
-
-    const userCart = findOrCreateUserCart(user.id);
-    const initialLength = userCart.items.length;
-
-    userCart.items = userCart.items.filter(item => !productIds.includes(item.productId));
-
-    if (userCart.items.length < initialLength) {
-        saveCartsData();
-        return res.json({ success: true, message: "Selected items removed." });
-    }
-
-    res.status(404).json({ success: false, error: "No items were removed." });
-};
-
-// Controller function to handle the '/purchase' route 
-exports.getPurchase = (req, res) => {
-    const isAuthenticated = req.session && req.session.user;
-
-    const currentUser = isAuthenticated ? req.session.user : null;
-
-    let totalAmount = 0;
-    let subtotal = 0;
-    let shippingCost = 5.99;
-    let userPaymentMethods = [];
-    let fullUserData = null;
-
-    if (isAuthenticated && currentUser) {
-
-        fullUserData = usersData.find(u =>
-            u.userId === currentUser.id ||
-            u.id === currentUser.id ||
-            u.username === currentUser.username ||
-            u.email === currentUser.email
-        );
-
-        console.log('🔍 Found full user data:', fullUserData ? fullUserData.username : 'not found');
-
-        if (fullUserData) {
-            console.log('🔍 Full user object:', JSON.stringify({
-                userId: fullUserData.userId,
-                username: fullUserData.username,
-                hasPaymentMethods: !!fullUserData.paymentMethods,
-                paymentMethodsCount: fullUserData.paymentMethods ? fullUserData.paymentMethods.length : 0
-            }));
-
-            if (fullUserData.paymentMethods && Array.isArray(fullUserData.paymentMethods)) {
-                userPaymentMethods = fullUserData.paymentMethods;
-                console.log('✅ Loaded payment methods:', userPaymentMethods.length);
-            } else {
-                console.log('⚠️ No paymentMethods array found on user object');
-            }
-
-            const userId = fullUserData.userId || fullUserData.id;
-            const userCart = findOrCreateUserCart(userId);
-
-            subtotal = userCart.items.reduce((sum, item) => {
-                const product = productsData.find(p => p.productId === item.productId);
-                return sum + (item.quantity * (product ? product.price : 0));
-            }, 0);
-
-            totalAmount = subtotal + shippingCost;
-        }
-    }
-
-    console.log('User payment methods:', userPaymentMethods.length);
-
-    res.render("purchase-page", {
-        isAuthenticated: isAuthenticated,
-        users: fullUserData || currentUser,
-        totalAmount: totalAmount || 0,
-        subtotal: subtotal,
-        shippingCost: shippingCost,
-        userPaymentData: userPaymentMethods,
-        safeBaseTotal: subtotal,
-        defaultShippingPrice: shippingCost
-    });
-};
-exports.getPurchase = (req, res) => {
-    const isAuthenticated = req.session && req.session.user;
-
-    const currentUser = isAuthenticated ? req.session.user : null;
-
-    let totalAmount = 0;
-    let subtotal = 0;
-    let shippingCost = 5.99;
-    let userPaymentMethods = [];
-    let fullUserData = null;
-
-    if (isAuthenticated && currentUser) {
-
-        fullUserData = usersData.find(u =>
-            u.userId === currentUser.id ||
-            u.id === currentUser.id ||
-            u.username === currentUser.username ||
-            u.email === currentUser.email
-        );
-
-        console.log('🔍 Found full user data:', fullUserData ? fullUserData.username : 'not found');
-
-        if (fullUserData) {
-            console.log('🔍 Full user object:', JSON.stringify({
-                userId: fullUserData.userId,
-                username: fullUserData.username,
-                hasPaymentMethods: !!fullUserData.paymentMethods,
-                paymentMethodsCount: fullUserData.paymentMethods ? fullUserData.paymentMethods.length : 0
-            }));
-
-            if (fullUserData.paymentMethods && Array.isArray(fullUserData.paymentMethods)) {
-                userPaymentMethods = fullUserData.paymentMethods;
-                console.log('✅ Loaded payment methods:', userPaymentMethods.length);
-            } else {
-                console.log('⚠️ No paymentMethods array found on user object');
-            }
-
-            const userId = fullUserData.userId || fullUserData.id;
-            const userCart = findOrCreateUserCart(userId);
-
-            subtotal = userCart.items.reduce((sum, item) => {
-                const product = productsData.find(p => p.productId === item.productId);
-                return sum + (item.quantity * (product ? product.price : 0));
-            }, 0);
-
-            totalAmount = subtotal + shippingCost;
-        }
-    }
-
-    console.log('User payment methods:', userPaymentMethods.length);
-
-    res.render("purchase-page", {
-        isAuthenticated: isAuthenticated,
-        users: fullUserData || currentUser,
-        totalAmount: totalAmount || 0,
-        subtotal: subtotal,
-        shippingCost: shippingCost,
-        userPaymentData: userPaymentMethods,
-        safeBaseTotal: subtotal,
-        defaultShippingPrice: shippingCost
-    });
-};
-// Controller function to handle the '/sitemap' route
-exports.getSiteMap = (req, res) => {
-    res.render("sitemap");
-};

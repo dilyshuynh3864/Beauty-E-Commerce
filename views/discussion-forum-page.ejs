@@ -72,7 +72,7 @@
       <div class="post-meta" onclick="event.stopPropagation();">
         <div class="post-header">
           <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
+            <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
             <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
             <%= post.formattedDate || 'Unknown date' %>
           </span>

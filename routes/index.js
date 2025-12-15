@@ -3,15 +3,26 @@ var router = express.Router();
 const fs = require('fs');
 const path = require('path');
 const {
-    getHome, getCart, getPurchase, getForum, postID, postVote, exclusiveVote,
+    getForum, postID, postVote, exclusiveVote,
     login, authenticateLogin, createAccount, processRegistration,
     logout, getAccount, checkUsernameAvailability, forgotPassword,
     processForgotPassword, resetPassword, processResetPassword,
     changePassword, verifyCurrentPassword, requireAuth, createPost,
     updatePost, deletePost,
-    getBlogProfiles, getBlogPage, getBlogContent, addComment,
-    cartUpdate, deleteCartItem, deleteSelectedCartItems, getSiteMap
-} = require("../controllers/index");
+    authStatus, apiPost, apiUser
+} = require("../controllers/forum");
+
+const {
+    getCart, getPurchase, cartUpdate, deleteCartItem, deleteSelectedCartItems
+} = require("../controllers/cart");
+
+const {
+    getBlogProfiles, getBlogPage, getBlogContent, addComment, getSiteMap
+} = require("../controllers/blog");
+
+const {
+    getHome
+} = require("../controllers/review");
 
 // Main routes
 router.get('/', getHome)
@@ -29,68 +40,14 @@ router.post('/blog-content/:postId/comment', addComment)
 
 // API routes
 
-// API routes - MUST come before parameterized routes
 // Authentication check endpoint
-router.get('/api/check-auth', (req, res) => {
-    if (req.session && req.session.user) {
-        res.json({
-            authenticated: true,
-            user: {
-                username: req.session.user.username,
-                userId: req.session.user.userId
-            }
-        });
-    } else {
-        res.json({ authenticated: false });
-    }
-});
+router.get('/api/check-auth', authStatus);
 
 // API route to serve posts.json
-router.get('/api/posts', (req, res) => {
-    try {
-        const postsPath = path.join(__dirname, '..', 'data', 'posts.json');
-        console.log('📂 Reading posts from:', postsPath);
-
-        if (!fs.existsSync(postsPath)) {
-            console.error('❌ posts.json file not found at:', postsPath);
-            return res.status(404).json({ error: 'Posts file not found' });
-        }
-
-        const postsData = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
-        console.log(`✅ Serving ${postsData.length} posts via API`);
-        res.json(postsData);
-    } catch (error) {
-        console.error('❌ Error reading posts.json:', error);
-        res.status(500).json({ error: 'Failed to load posts data', details: error.message });
-    }
-});
+router.get('/api/posts', apiPost);
 
 // API route to get users for fuzzy search
-router.get('/api/users', (req, res) => {
-    try {
-        const usersPath = path.join(__dirname, '..', 'data', 'users.json');
-        console.log('📂 Reading users from:', usersPath);
-
-        if (!fs.existsSync(usersPath)) {
-            console.error('❌ users.json file not found at:', usersPath);
-            return res.status(404).json({ error: 'Users file not found' });
-        }
-
-        const usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
-
-        // Return only necessary user data (username, userId) for search purposes
-        const usersForSearch = usersData.map(user => ({
-            userId: user.userId,
-            username: user.username
-        }));
-
-        console.log(`✅ Serving ${usersForSearch.length} users for search`);
-        res.json(usersForSearch);
-    } catch (error) {
-        console.error('❌ Error serving users data:', error);
-        res.status(500).json({ error: 'Failed to load users data', details: error.message });
-    }
-});
+router.get('/api/users', apiUser);
 
 // POST endpoint for creating new posts
 router.post('/api/posts', requireAuth, createPost);
@@ -120,7 +77,7 @@ router.get('/api/check-username', checkUsernameAvailability);
 router.post('/api/verify-password', verifyCurrentPassword);
 router.post('/api/change-password', changePassword);
 
-// Discussion page route - comes AFTER API routes
+// Discussion page route
 router.get('/discussion-page/:postId', postID)
 
 // Authentication routes

@@ -264,7 +264,7 @@ function addPostToPage(postData) {
 
     // Get current user info from window.currentUser
     const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
-    const currentAvatar = window.currentUser?.avatar || '/images/user-icon.png';
+    const currentAvatar = window.currentUser?.avatar || getRandomAvatar();
     const timeAgo = 'Just now';
 
     // Handle long content with excerpt (matching server-side logic)
@@ -558,4 +558,15 @@ function initializeAddPost() {
     });
 
     console.log('✅ Add Post initialization complete');
+}
+
+function getRandomAvatar() {
+    const avatars = [
+        '/images/avatar1.png',
+        '/images/avatar2.png',
+        '/images/avatar3.png',
+        '/images/avatar4.png',
+        '/images/avatar5.png'
+    ];
+    return avatars[Math.floor(Math.random() * avatars.length)];
 }

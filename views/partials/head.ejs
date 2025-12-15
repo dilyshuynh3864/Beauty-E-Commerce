@@ -11,4 +11,4 @@
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 
-<body data-user-authenticated="<%= locals.user ? 'true' : 'false' %>" data-user-info='<%= locals.user ? JSON.stringify({ username: locals.user.username, userId: locals.user.userId, avatar: locals.user.avatar || "/images/user-icon.png" }) : "null" %>'>
+<body data-user-authenticated="<%= locals.user ? 'true' : 'false' %>" data-user-info='<%= locals.user ? JSON.stringify({ username: locals.user.username, userId: locals.user.userId, avatar: locals.user.avatar || getRandomAvatar() }) : "null" %>'>
