@@ -1062,22 +1062,21 @@
   justify-content: center;
   font-size: 12px;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
-/* Hide broken image icon and show emoji fallback */
-.user-icon[src="/images/user-icon.png"] {
-  color: transparent;
-}
-
-.user-icon[src="/images/user-icon.png"]::before {
+/* Hide broken image and show emoji */
+.user-icon::after {
   content: "👤";
+  position: absolute;
   color: white;
   font-size: 14px;
 }
 
-/* Fallback when image fails to load */
-.user-icon[src="/images/user-icon.png"]::after {
-  content: "👤";
+/* Hide the actual broken image */
+.user-icon {
+  color: transparent;
+  font-size: 0;
 }
 
 .join-btn {
