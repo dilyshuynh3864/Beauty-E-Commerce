@@ -69,7 +69,7 @@
     <% posts.forEach((post, index) => { %>
     <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>" data-created-date="<%= post.createdAt %>">
 
-      <div class="post-meta">
+      <div class="post-meta" onclick="event.stopPropagation();">
         <div class="post-header">
           <span class="user-info">
             <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
@@ -98,9 +98,9 @@
         </div>
       </div>
 
-      <h2 class="post-title"><%= post.title || 'Untitled Post' %></h2>
+      <h2 class="post-title" title="View full post"><%= post.title || 'Untitled Post' %></h2>
 
-      <div class="post-content">
+      <div class="post-content" title="View full post">
         <p class="post-text"><%= post.excerpt || post.body || 'No content available' %></p>
         <% if (post.body && post.body.length > 150) { %>
         <p class="post-text-full" style="display: none;"><%= post.body %></p>

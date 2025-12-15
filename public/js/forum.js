@@ -217,3 +217,43 @@ function showNotification(message, type = 'info') {
         setTimeout(() => notification.remove(), 300);
     }, 3000);
 }
+
+// Prevent clicks on post headers from triggering post navigation
+document.addEventListener('DOMContentLoaded', function () {
+    const postMetas = document.querySelectorAll('.post-meta');
+
+    postMetas.forEach(meta => {
+        meta.addEventListener('click', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+        });
+    });
+
+    // Make post bodies clickable (title and content)
+    const posts = document.querySelectorAll('.discussion-post');
+
+    posts.forEach(post => {
+        const postId = post.dataset.postId;
+
+        // Add click handler to title
+        const title = post.querySelector('.post-title');
+        if (title) {
+            title.addEventListener('click', function (e) {
+                if (!e.target.closest('button, a')) {
+                    viewPost(postId);
+                }
+            });
+        }
+
+        // Add click handler to content area
+        const content = post.querySelector('.post-content');
+        if (content) {
+            content.addEventListener('click', function (e) {
+                // Don't redirect if clicking on read-more button
+                if (!e.target.closest('button, a')) {
+                    viewPost(postId);
+                }
+            });
+        }
+    });
+});

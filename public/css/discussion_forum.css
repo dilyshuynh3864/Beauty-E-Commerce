@@ -91,6 +91,15 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
+    pointer-events: none;
+    /* Prevent clicks on header */
+    cursor: default;
+}
+
+/* Allow clicks only on interactive elements within header */
+.post-meta .edit-btn,
+.post-meta button {
+    pointer-events: auto;
 }
 
 /* Right side container for category and edit button */
@@ -98,6 +107,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    pointer-events: none;
+    /* Prevent clicks */
 }
 
 /* Remove old post-category-container styling */
@@ -116,6 +127,8 @@
     height: fit-content;
     display: inline-flex;
     align-items: center;
+    pointer-events: none;
+    /* Prevent clicks */
 }
 
 /* Forum-specific hover effects */
@@ -141,6 +154,26 @@
 .discussion-post>* {
     position: relative;
     z-index: 2;
+}
+
+/* Post title - clickable */
+.post-title {
+    cursor: pointer;
+}
+
+/* Post content - clickable */
+.post-content {
+    cursor: pointer;
+}
+
+/* Post actions - clickable area but buttons handle their own clicks */
+.post-actions {
+    cursor: default;
+}
+
+/* Action buttons should have pointer cursor */
+.post-actions button {
+    cursor: pointer;
 }
 
 /* Read More Button */
