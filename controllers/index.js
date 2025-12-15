@@ -1024,10 +1024,6 @@ exports.getBlogContent = (req, res) => {
     res.render("blog-content", { post });
 };
 
-/////////////////////////
-// DUNG's controllers //
-///////////////////////
-// Load products data
 const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
 
 // Controller function to handle the '/cart' route
