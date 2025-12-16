@@ -133,11 +133,11 @@ window.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("div");
       card.className = "product-card";
       card.innerHTML = `
-        <img src="$
-          product.images && product.images[0]
-            ? product.images[0]
-            : "/images/placeholder.png"
-        }" alt="${product.name}" class="product-image" />
+          <img src="${
+            product.imageUrls && product.imageUrls[0]
+              ? product.imageUrls[0]
+              : "/images/placeholder.png"
+          }" alt="${product.name}" class="product-image" />
         <h3>${product.name}</h3>
         <div class="product-rating">${"★".repeat(
           Math.round(product.averageRating || 0)

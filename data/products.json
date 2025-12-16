@@ -400,7 +400,7 @@
     "stockQuantity": 77,
     "averageRating": 4.4,
     "numberOfReviews": 151,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -424,7 +424,7 @@
     "stockQuantity": 161,
     "averageRating": 3.5,
     "numberOfReviews": 58,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -448,7 +448,7 @@
     "stockQuantity": 204,
     "averageRating": 3.2,
     "numberOfReviews": 12,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -472,10 +472,25 @@
     "stockQuantity": 215,
     "averageRating": 3.8,
     "numberOfReviews": 17,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
+    "productId": "P002",
+    "name": "Calming Green Tea Toner",
+    "category": "skincare",
+    "subCategory": "sunscreen",
+    "description": "Lightweight sunscreen that protects skin from UVA and UVB rays.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": ["oily", "dry", "sensitive"],
+    "usage": "Apply daily for best results.",
+    "images": ["https://example.com/skincare/2.jpg"],
+    "price": 52.38,
     "productId": "P1019",
     "name": "Softening Conditioner",
     "category": "hair-care",
@@ -496,7 +511,7 @@
     "stockQuantity": 232,
     "averageRating": 4.4,
     "numberOfReviews": 179,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -520,7 +535,7 @@
     "stockQuantity": 181,
     "averageRating": 3.9,
     "numberOfReviews": 32,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -544,7 +559,7 @@
     "stockQuantity": 291,
     "averageRating": 3.4,
     "numberOfReviews": 153,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -568,7 +583,7 @@
     "stockQuantity": 126,
     "averageRating": 4.1,
     "numberOfReviews": 75,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -592,7 +607,7 @@
     "stockQuantity": 106,
     "averageRating": 3.5,
     "numberOfReviews": 86,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -616,7 +631,7 @@
     "stockQuantity": 162,
     "averageRating": 4.6,
     "numberOfReviews": 92,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -640,7 +655,7 @@
     "stockQuantity": 253,
     "averageRating": 3.5,
     "numberOfReviews": 25,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -664,7 +679,7 @@
     "stockQuantity": 52,
     "averageRating": 3.9,
     "numberOfReviews": 68,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -688,7 +703,7 @@
     "stockQuantity": 192,
     "averageRating": 3.6,
     "numberOfReviews": 173,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -712,7 +727,7 @@
     "stockQuantity": 130,
     "averageRating": 3.2,
     "numberOfReviews": 91,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -736,7 +751,7 @@
     "stockQuantity": 222,
     "averageRating": 3.3,
     "numberOfReviews": 3,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -760,7 +775,7 @@
     "stockQuantity": 100,
     "averageRating": 4.6,
     "numberOfReviews": 95,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -784,7 +799,7 @@
     "stockQuantity": 220,
     "averageRating": 3.9,
     "numberOfReviews": 38,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -808,7 +823,7 @@
     "stockQuantity": 15,
     "averageRating": 4.5,
     "numberOfReviews": 153,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -832,7 +847,7 @@
     "stockQuantity": 163,
     "averageRating": 3.2,
     "numberOfReviews": 94,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -856,7 +871,7 @@
     "stockQuantity": 136,
     "averageRating": 3.4,
     "numberOfReviews": 80,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -880,7 +895,7 @@
     "stockQuantity": 148,
     "averageRating": 4.0,
     "numberOfReviews": 173,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -904,7 +919,7 @@
     "stockQuantity": 212,
     "averageRating": 5.0,
     "numberOfReviews": 23,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -928,7 +943,7 @@
     "stockQuantity": 68,
     "averageRating": 3.9,
     "numberOfReviews": 139,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -952,7 +967,7 @@
     "stockQuantity": 43,
     "averageRating": 4.8,
     "numberOfReviews": 82,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
@@ -976,7 +991,7 @@
     "stockQuantity": 115,
     "averageRating": 4.8,
     "numberOfReviews": 196,
-    "flags": [],
+    "flags": ["best-seller"],
     "variants": []
   },
   {
@@ -1000,7 +1015,7 @@
     "stockQuantity": 295,
     "averageRating": 4.8,
     "numberOfReviews": 15,
-    "flags": [],
+    "flags": ["new-arrival"],
     "variants": []
   },
   {
@@ -1024,10 +1039,25 @@
     "stockQuantity": 40,
     "averageRating": 3.4,
     "numberOfReviews": 183,
-    "flags": [],
+    "flags": ["limited-edition"],
     "variants": []
   },
   {
+    "productId": "P003",
+    "name": "Matte Liquid Lipstick",
+    "category": "makeup",
+    "subCategory": "lipstick",
+    "description": "A premium lipstick in the makeup category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": [],
+    "usage": "Apply daily for best results.",
+    "images": ["https://example.com/makeup/3.jpg"],
+    "price": 59.53,
     "productId": "P1042",
     "name": "Lightweight Body Lotion",
     "category": "body-care",
@@ -1100,6 +1130,22 @@
     "variants": []
   },
   {
+    "productId": "P004",
+    "name": "Argan Oil Shampoo",
+    "category": "hair-care",
+    "subCategory": "conditioner",
+    "description": "A premium conditioner in the hair-care category designed for high performance.",
+    "ingredients": [
+      "water",
+      "glycerin",
+      "shea butter",
+      "cetearyl alcohol",
+      "panthenol"
+    ],
+    "skinType": ["oily", "dry", "sensitive"],
+    "usage": "Apply daily for best results.",
+    "images": ["https://example.com/skincare/7.jpg"],
+    "price": 26.51,
     "productId": "P1045",
     "name": "Daily Hydrating Body Lotion",
     "category": "body-care",
@@ -1196,6 +1242,42 @@
     "variants": []
   },
   {
+    "productId": "P015",
+    "name": "Daily SPF 50 Sunscreen",
+    "category": "skincare",
+    "subCategory": "moisturizer",
+    "description": "A daily moisturizer that provides long-lasting hydration and smooths the skin’s texture.",
+    "ingredients": [
+      "water",
+      "glycerin",
+      "shea butter",
+      "niacinamide",
+      "cetyl alcohol"
+    ],
+    "price": 33.78,
+    "discountPrice": 22.02,
+    "stock": 41,
+    "averageRating": 3.9,
+    "reviews": 42,
+    "flags": ["new-arrival"],
+    "variants": []
+  },
+  {
+    "productId": "P016",
+    "name": "Overnight Repair Mask",
+    "category": "skincare",
+    "subCategory": "moisturizer",
+    "description": "A premium moisturizer in the skincare category designed for high performance.",
+    "ingredients": [
+      "Ingredient A",
+      "Ingredient B",
+      "Ingredient C",
+      "Botanical Extract"
+    ],
+    "skinType": ["oily", "dry", "sensitive"],
+    "usage": "Apply daily for best results.",
+    "images": ["https://example.com/skincare/16.jpg"],
+    "price": 24.75,
     "productId": "P1049",
     "name": "Hydrating Face Moisturizer",
     "category": "skin-care",
