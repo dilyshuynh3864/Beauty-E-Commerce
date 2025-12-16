@@ -230,6 +230,13 @@
                 </div>
                 <span class="product-price">$${product.price}</span>
               `;
+              card.style.cursor = 'pointer';
+              card.addEventListener('click', function(e) {
+                e.preventDefault();
+                const url = `/review?id=${encodeURIComponent(product.productId)}`;
+                const popup = window.open(url, '_blank', 'width=900,height=700,noopener');
+                if (popup) { popup.focus(); }
+              });
               productsGrid.appendChild(card);
             });
           }
