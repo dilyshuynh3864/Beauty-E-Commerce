@@ -2,7 +2,7 @@
   {
     "postId": "BLOG001",
     "authorId": "DUNG",
-        "category": "makeup",
+    "category": "makeup",
     "title": "Beyond Hydration: New Trends in Body-Care Serums",
     "summary": "Exploring the latest innovations in body-care serums and their benefits for skin hydration.",
     "body": "Body-care serums are revolutionizing the way we care for our skin. Unlike traditional lotions, serums penetrate deeper into the skin layers, providing targeted hydration and nourishment. In 2025, we're seeing a shift towards lightweight, fast-absorbing formulas that combine multiple active ingredients.\n\nKey trends include:\n- Hyaluronic acid-based serums for intense hydration\n- Peptide complexes for skin firmness\n- Botanical extracts for natural nourishment\n- Oil-in-water emulsions for non-greasy feel\n\nThese products are perfect for those with busy lifestyles who want maximum benefits in minimal steps.",
@@ -13,21 +13,28 @@
       {
         "commentId": "COM001",
         "userId": "1",
-                "text": "Great insights on serum benefits! I've been recommending these to my clients.",
+        "text": "Great insights on serum benefits! I've been recommending these to my clients.",
         "timestamp": "2025-11-18T14:00:00Z"
       },
       {
         "commentId": "COM002",
         "userId": "2",
-                "text": "The peptide trend is really interesting. Do you have specific product recommendations?",
+        "text": "The peptide trend is really interesting. Do you have specific product recommendations?",
         "timestamp": "2025-11-18T16:30:00Z"
+      },
+      {
+        "commentId": "COM1765855911994",
+        "userId": "guest",
+        "userName": "Guest",
+        "text": "hello",
+        "timestamp": "2025-12-16T03:31:51.994Z"
       }
     ]
   },
   {
     "postId": "BLOG002",
     "authorId": "DUNG",
-        "category": "makeup",
+    "category": "makeup",
     "title": "Minimalist Hair Routines for Maximum Shine",
     "summary": "Learn how to achieve glossy, healthy-looking hair with a simplified routine.",
     "body": "If you're short on time but still want glossy, healthy-looking hair, a minimalist routine can make a big difference. Focus on a few reliable steps done consistently rather than dozens of products.\n\n## 1. Cleanse gently\nUse a sulfate-free shampoo 2–3 times a week or as needed depending on your scalp. Over-washing strips natural oils and leaves hair looking dull.\n\n## 2. Condition and protect\nApply conditioner from mid-length to ends every wash. Once or twice a week, add a lightweight mask or deep conditioner to nourish dry strands. Finish with a small amount of leave-in serum to tame frizz and boost shine.\n\n## 3. Focus on tools & technique\nUse a wide-tooth comb on wet hair and avoid high heat settings when blow-drying. A paddle brush and a cool blast at the end of styling will help seal the cuticle and create long-lasting shine.\n\nMinimal routines are sustainable and kinder to your hair — they reduce heat and chemical stress.",
@@ -39,7 +46,7 @@
   {
     "postId": "BLOG003",
     "authorId": "DUNG",
-        "category": "makeup",
+    "category": "makeup",
     "title": "Makeup Foundation Matching Guide for All Skin Tones",
     "summary": "Complete guide to finding the perfect foundation shade and undertone.",
     "body": "Finding the right foundation is crucial for a flawless makeup base. The key is understanding both your skin undertone and depth.\n\n## Understanding Undertones\n- Warm: Golden, peachy, or red undertones\n- Cool: Pink, red, or blue undertones\n- Neutral: Balanced mix of warm and cool\n\n## Finding Your Perfect Shade\n1. Test on your jawline in natural light\n2. Blend the foundation and check if it disappears into your skin\n3. The perfect shade should be invisible on your neck and jawline\n4. Compare with both wrist (for undertone) and face (for depth)\n\n## Pro Tips\n- Always test before purchasing\n- Consider your skin's undertone, not just depth\n- Mix two shades if needed for perfect match\n- Foundation should blend seamlessly with your neck\n\nRemember that foundation needs can change with seasons and skincare routines, so don't hesitate to adjust your choice.",
@@ -58,7 +65,7 @@
   {
     "postId": "BLOG004",
     "authorId": "DUNG",
-        "category": "makeup",
+    "category": "makeup",
     "title": "The Ultimate Contour and Highlight Tutorial",
     "summary": "Master the art of sculpting and brightening your face with makeup.",
     "body": "Contouring and highlighting have become essential makeup techniques for creating definition and dimension. Let me break down the process:\n\n## Contouring Basics\n- Use a shade 1-2 levels darker than your skin tone\n- Apply in the hollows of cheeks, sides of nose, and jawline\n- Blend thoroughly for a natural look\n- Placement creates the illusion of shadow\n\n## Highlighting Secrets\n- Choose a shade 1-2 levels lighter with a luminous finish\n- Apply to high points: cheekbones, brow bones, bridge of nose, cupid's bow\n- Less is more with highlighter\n- Cream highlighters give a more natural finish\n\n## Face Shape Specific Tips\n- Round face: Apply contour along temples and jawline\n- Oval face: Minimal contour needed, focus on enhancement\n- Square face: Soften jawline with strategic contour placement\n- Heart face: Apply contour to forehead temples\n\nPractice makes perfect! Start with light application and build gradually.",
@@ -70,7 +77,7 @@
   {
     "postId": "BLOG005",
     "authorId": "DUNG",
-        "category": "makeup",
+    "category": "makeup",
     "title": "Lip Care: From Exfoliation to Perfect Color",
     "summary": "Everything you need to know about maintaining beautiful, healthy lips.",
     "body": "Beautiful lips start with proper care. Let's explore a complete lip care routine:\n\n## Step 1: Exfoliate\n- Use a soft lip brush or gentle scrub 2-3 times weekly\n- Remove dead skin for smooth application\n- Be gentle - lips are sensitive\n\n## Step 2: Hydrate\n- Apply lip balm with SPF protection daily\n- Use rich moisturizers before bed\n- Stay hydrated internally with water\n\n## Step 3: Prep for Color\n- Prime lips with a thin layer of balm\n- Use lip liner to define shape\n- Apply lip color evenly\n\n## Color Selection\n- Fair skin: Pinks, berries, nudes\n- Medium skin: Warm reds, corals, browns\n- Deep skin: Bold reds, deep plums, warm tones\n- Undertone matters - test in natural light\n\n## Long-Wearing Tips\n- Use a lip stain as base\n- Apply lipstick, blot, reapply\n- Use a lip gloss for shine and hold\n- Keep balm handy for touch-ups\n\nConsistent care leads to healthier, more beautiful lips naturally.",
@@ -81,7 +88,7 @@
       {
         "commentId": "COM004",
         "userId": "3",
-                "text": "Love the comprehensive approach! Lip care is often overlooked.",
+        "text": "Love the comprehensive approach! Lip care is often overlooked.",
         "timestamp": "2025-07-22T16:20:00Z"
       }
     ]
@@ -89,7 +96,7 @@
   {
     "postId": "BLOG006",
     "authorId": "TU",
-        "category": "skincare",
+    "category": "skincare",
     "title": "20 Years of Skincare Expertise: My Philosophy",
     "summary": "Insights from two decades of skincare product development and research.",
     "body": "After 20 years in the skincare industry, I've learned that effective skincare is about understanding your skin's needs and using the right ingredients.\n\n## Core Principles\n1. Know Your Skin Type - Not all products work for everyone\n2. Consistency Matters - Results take time (usually 4-6 weeks)\n3. Quality Over Quantity - Few quality products beat many mediocre ones\n4. Ingredient Knowledge - Understand what you're putting on your skin\n5. Listen to Your Skin - Adjust as seasons and life circumstances change\n\n## The Basics Everyone Needs\n- Gentle cleanser appropriate for your skin type\n- Effective moisturizer\n- Broad-spectrum SPF 30+ sunscreen\n- Targeted treatments for specific concerns\n\n## Common Mistakes\n- Using products too frequently (overloading skin)\n- Ignoring sunscreen\n- Not patch testing new products\n- Expecting overnight results\n- Using harsh ingredients on sensitive skin\n\nSkincare is a journey, not a destination. Be patient, be consistent, and be kind to your skin.",
@@ -101,7 +108,7 @@
   {
     "postId": "BLOG007",
     "authorId": "TU",
-        "category": "skincare",
+    "category": "skincare",
     "title": "Vitamin C Serums: Science Behind the Glow",
     "summary": "Understanding vitamin C's role in skincare and how to use it effectively.",
     "body": "Vitamin C (ascorbic acid) is one of the most researched and effective skincare ingredients. Here's the science:\n\n## How Vitamin C Works\n- Antioxidant protection against free radicals\n- Stimulates collagen production\n- Brightens skin and fades hyperpigmentation\n- Stabilizes other antioxidants\n\n## Forms of Vitamin C\n- L-Ascorbic Acid: Most potent but unstable\n- Sodium Ascorbyl Phosphate: Stable, effective\n- Magnesium Ascorbyl Phosphate: Stable, gentle\n- Ascorbyl Glucoside: Stable but less potent\n\n## Using Vitamin C Effectively\n1. Choose a concentration of 10-20%\n2. Look for dark/opaque packaging\n3. Store in cool, dry place\n4. Use in AM routine (pairs well with SPF)\n5. Introduce gradually to avoid irritation\n6. Apply to clean, dry skin\n7. Follow with moisturizer and SPF\n\n## Expected Results\n- Brighter complexion: 2-4 weeks\n- Fine line reduction: 4-8 weeks\n- Hyperpigmentation fading: 8-12 weeks\n\nConsistency and proper formulation are key to seeing vitamin C benefits.",
@@ -112,7 +119,7 @@
       {
         "commentId": "COM005",
         "userId": "4",
-                "text": "Finally understand why my vitamin C serum wasn't working! Storage matters!",
+        "text": "Finally understand why my vitamin C serum wasn't working! Storage matters!",
         "timestamp": "2025-10-20T18:00:00Z"
       }
     ]
@@ -120,7 +127,7 @@
   {
     "postId": "BLOG008",
     "authorId": "TU",
-        "category": "skincare",
+    "category": "skincare",
     "title": "Hyaluronic Acid: Hydration at Every Level",
     "summary": "A deep dive into hyaluronic acid and how to maximize its hydrating benefits.",
     "body": "Hyaluronic acid (HA) is a humectant that can hold up to 1000 times its weight in water. Here's everything you need to know:\n\n## How It Works\n- Attracts water molecules from environment\n- Plumps skin from within\n- Creates visible smoothness\n- Maintains skin's moisture barrier\n\n## Molecular Weights Matter\n- High MW: Sits on surface, provides barrier support\n- Medium MW: Works through epidermis\n- Low MW: Penetrates deeper layers\n- Use multiple weights for comprehensive hydration\n\n## How to Use\n1. Apply to damp skin (70% effectiveness vs dry)\n2. Use in layering routine\n3. Follow with moisturizer to seal in hydration\n4. Use 0.1-2% concentration (most effective)\n\n## Combination Ingredients\n- HA + Glycerin = Enhanced hydration\n- HA + Ceramides = Barrier support\n- HA + Niacinamide = Pore minimizing\n- HA + Peptides = Anti-aging hydration\n\n## Pro Tips\n- Works best in humid climates\n- May feel drying in dry climates without sealing\n- Layer multiple HA products for depth\n- Use with humidifier in winter\n\nHyaluronic acid is suitable for all skin types and should be a staple in every skincare routine.",
@@ -132,7 +139,7 @@
   {
     "postId": "BLOG009",
     "authorId": "TU",
-        "category": "skincare",
+    "category": "skincare",
     "title": "Retinol: The Gold Standard Anti-Aging Ingredient",
     "summary": "Complete guide to using retinol safely and effectively for skin transformation.",
     "body": "Retinol is the gold standard anti-aging ingredient with decades of clinical research backing its effectiveness.\n\n## How Retinol Works\n- Increases cell turnover\n- Stimulates collagen production\n- Increases dermal thickness\n- Reduces fine lines and wrinkles\n- Improves skin texture and tone\n\n## Retinoid Strengths (Weakest to Strongest)\n1. Retinyl Palmitate (weakest, beginner-friendly)\n2. Retinol (moderate)\n3. Retinaldehyde (stronger)\n4. Tretinoin/Retin-A (prescription, strongest)\n\n## How to Start\n- Begin with lowest strength (0.25-0.3%)\n- Start 1-2 times per week\n- Gradually increase frequency\n- Use only at night\n- Always use SPF 30+ during day\n\n## Managing Side Effects\n- Retinization: 2-4 weeks of adjustment\n- Redness, flaking, sensitivity are normal\n- Use moisture barrier support\n- Never use with vitamin C in same step\n- Avoid other actives initially\n\n## Timeline for Results\n- 4 weeks: Improved texture\n- 8-12 weeks: Visible fine line reduction\n- 12-16 weeks: Significant anti-aging effects\n- 6+ months: Maximum transformation\n\nPatience and consistency are essential with retinol. Don't expect overnight results, but results will come.",
@@ -143,7 +150,7 @@
       {
         "commentId": "COM006",
         "userId": "5",
-                "text": "This is so detailed! I'm ready to start my retinol journey!",
+        "text": "This is so detailed! I'm ready to start my retinol journey!",
         "timestamp": "2025-08-15T16:45:00Z"
       }
     ]
@@ -151,7 +158,7 @@
   {
     "postId": "BLOG010",
     "authorId": "HANH",
-        "category": "bodycare",
+    "category": "bodycare",
     "title": "Body Skin Analysis: Understanding Your Largest Organ",
     "summary": "20 years of research insights into body skin types and care approaches.",
     "body": "Your body skin deserves as much attention as your face. With 20 years of bodycare research experience, here's what I've learned:\n\n## Body Skin is Different\n- Fewer oil glands than face\n- Thicker epidermis\n- Less exposed to sun (usually)\n- Often neglected in routines\n- More prone to dryness\n\n## Body Skin Types\n### Dry Body Skin\n- Feels tight after showering\n- Visible dry patches\n- Itches, especially in winter\n- Solution: Rich creams with ceramides\n\n### Oily Body Skin\n- Back and chest prone to breakouts\n- Glossy appearance\n- Regular deodorant needed\n- Solution: Lightweight, non-comedogenic products\n\n### Combination Body Skin\n- Different conditions in different areas\n- Most common type\n- Solution: Zone-specific treatments\n\n## Essential Body Care\n1. Exfoliate 2-3 times weekly\n2. Moisturize while skin is damp\n3. Use targeted treatments for problem areas\n4. Apply SPF to exposed areas\n5. Stay hydrated internally\n\n## Problem Areas\n- Elbows and knees: Extra moisturizing\n- Back: Gentle exfoliation for breakouts\n- Feet: Intensive treatment needed\n- Hands: Anti-aging care often forgotten\n\nYour body skin is an investment. Treat it with care and it will thank you.",
@@ -163,7 +170,7 @@
   {
     "postId": "BLOG011",
     "authorId": "HANH",
-        "category": "bodycare",
+    "category": "bodycare",
     "title": "Winter Body Care: Combating Seasonal Dryness",
     "summary": "Expert strategies for maintaining body skin health during cold, dry months.",
     "body": "Winter brings unique challenges for body skin. Here's how to combat seasonal dryness:\n\n## Why Winter Affects Body Skin\n- Lower humidity levels\n- Hot showers strip natural oils\n- Wind damage\n- Indoor heating systems\n- Less sun exposure\n\n## Winter Body Care Routine\n### Morning\n1. Lukewarm (not hot) shower\n2. Pat skin damp\n3. Apply moisturizer immediately\n4. Layer with heavier cream if needed\n5. Apply SPF (yes, even in winter!)\n\n### Evening\n1. Gentle exfoliate 2x weekly\n2. Cleanse thoroughly\n3. Apply intensive night cream\n4. Use body oils for extra nourishment\n5. Wear moisture-wicking sleepwear\n\n## Key Ingredients for Winter\n- Ceramides: Repair moisture barrier\n- Glycerin: Deep hydration\n- Oils: Nourishing and protective\n- Peptides: Support skin structure\n- Shea butter: Rich and luxurious\n\n## Special Attention Areas\n- Hands: Often ignored but most exposed\n- Feet: Need intensive moisture\n- Elbows/knees: Most prone to cracking\n- Chest/neck: Delicate and visible\n\n## Pro Tips\n- Use a humidifier in bedroom\n- Drink extra water\n- Avoid very hot showers\n- Layer products on damp skin\n- Wear protective clothing\n\nWinter skincare doesn't have to be complicated—consistency is key.",
@@ -174,7 +181,7 @@
       {
         "commentId": "COM007",
         "userId": "6",
-                "text": "Great seasonal advice! The humidifier tip is essential.",
+        "text": "Great seasonal advice! The humidifier tip is essential.",
         "timestamp": "2025-10-25T19:15:00Z"
       }
     ]
@@ -182,7 +189,7 @@
   {
     "postId": "BLOG012",
     "authorId": "HANH",
-        "category": "bodycare",
+    "category": "bodycare",
     "title": "Cellulite Management: What Works and What Doesn't",
     "summary": "Science-backed approaches to reducing the appearance of cellulite.",
     "body": "Cellulite affects 80-90% of women. Here's what research shows actually works:\n\n## Understanding Cellulite\n- Not a sign of poor health\n- Caused by fat deposits under skin\n- Hereditary component\n- More visible in some skin types\n- Cannot be completely eliminated\n\n## What Actually Works\n\n### Topical Solutions (Temporary)\n- Caffeine increases blood flow\n- Retinol improves skin texture\n- Dry brushing stimulates circulation\n- These provide temporary smoothing\n\n### Long-Term Approaches\n1. Strength training: Builds muscle tone\n2. Cardiovascular exercise: Reduces fat\n3. Hydration: Improves skin elasticity\n4. Moisturizing: Plumps skin\n5. Healthy diet: Supports skin health\n\n### Professional Treatments\n- Radiofrequency: Moderate results\n- Acoustic wave therapy: Some improvement\n- Mesotherapy: Mixed results\n- Liposuction: Surgical option\n\n## What Doesn't Work\n- Spot reduction (can't target areas)\n- Crash diets\n- Expensive cellulite creams alone\n- Single-solution approaches\n\n## Daily Routine for Best Results\n1. Dry brush before showering\n2. Exfoliate with scrub\n3. Apply caffeine/retinol cream\n4. Exercise regularly\n5. Stay hydrated\n6. Maintain healthy diet\n\n## Reality Check\nCellulite is normal. The goal is appearance improvement, not elimination. Consistency with multiple strategies works better than any single solution.",
@@ -194,7 +201,7 @@
   {
     "postId": "BLOG013",
     "authorId": "HANH",
-        "category": "bodycare",
+    "category": "bodycare",
     "title": "Acne-Prone Body Skin: Back and Chest Treatment Guide",
     "summary": "Targeted strategies for treating body acne effectively.",
     "body": "Body acne (especially on back and chest) is common but treatable. Here's my research-backed approach:\n\n## Why Body Acne Occurs\n- More sebaceous glands in certain areas\n- Friction from clothing\n- Sweat buildup\n- Bacterial growth\n- Hormonal influences\n\n## Treatment Protocol\n\n### Cleanse\n- Gentle, non-abrasive cleanser\n- Use soft cloth or hands only\n- Avoid excessive scrubbing\n- Cleanse after sweating\n\n### Treat\n- Salicylic acid (BHA): Exfoliates pores\n- Benzoyl peroxide: Antibacterial\n- Azelaic acid: Anti-inflammatory\n- Start low, go slow\n\n### Moisturize\n- Non-comedogenic formulas\n- Lightweight lotions\n- Hydration supports skin health\n\n### Protect\n- Wear breathable fabrics\n- Shower post-workout\n- Change damp clothing\n- Apply sunscreen\n\n## Targeted Ingredients\n- Salicylic Acid: 2% for body\n- Benzoyl Peroxide: 2.5-5%\n- Niacinamide: Sebum control\n- Zinc: Anti-inflammatory\n\n## Timeline\n- 2-4 weeks: Initial improvement\n- 4-8 weeks: Significant clearing\n- 8-12 weeks: Full results\n\n## When to See a Dermatologist\n- No improvement after 12 weeks\n- Severe or painful lesions\n- Spreading or worsening\n- Affecting self-esteem\n\nBody acne requires patience and consistency but is very treatable.",
@@ -205,7 +212,7 @@
       {
         "commentId": "COM008",
         "userId": "7",
-                "text": "Finally found someone addressing back acne seriously!",
+        "text": "Finally found someone addressing back acne seriously!",
         "timestamp": "2025-08-08T17:30:00Z"
       }
     ]
@@ -213,7 +220,7 @@
   {
     "postId": "BLOG014",
     "authorId": "ELLY",
-        "category": "haircare",
+    "category": "haircare",
     "title": "Hair Transformation: From Dry to Silky Long Hair",
     "summary": "My personal hair journey and the strategies that transformed my hair.",
     "body": "Hair transformation is possible with the right approach. Here's my personal journey and what I learned:\n\n## My Story\nI used to have extremely dry, damaged hair from years of heat styling and chemical treatments. Through dedicated care, I transformed my hair completely.\n\n## Phase 1: Damage Assessment\n- Evaluate current damage level\n- Check for split ends\n- Assess dryness\n- Understand your hair type\n\n## Phase 2: Deep Conditioning\n- Weekly deep conditioning treatments\n- Leave-in conditioners\n- Hair masks with beneficial oils\n- Heat-activated treatments\n\n## Phase 3: Minimize Damage\n- Reduce heat styling\n- Use heat protectant always\n- Air dry when possible\n- Gentle handling when wet\n\n## Key Products\n- Hydrating shampoo (sulfate-free)\n- Rich conditioner\n- Leave-in conditioner\n- Hair oil (argan, coconut)\n- Deep conditioning mask\n\n## Timeline\n- Week 1-2: Hydration visible\n- Week 4: Shine improvement\n- Week 8: Texture transformation\n- Week 12: Length improvement (less breakage)\n- Month 6: Noticeable growth\n\n## Professional Help\n- Regular trims every 6 weeks\n- Professional treatments\n- Hair cuts to remove damage\n- Professional keratin treatments (optional)\n\n## Nutrition\n- Biotin supplements\n- Protein-rich diet\n- Omega-3 fatty acids\n- Iron and zinc\n\nHair transformation takes time but is absolutely achievable with consistency and patience.",
@@ -225,7 +232,7 @@
   {
     "postId": "BLOG015",
     "authorId": "ELLY",
-        "category": "haircare",
+    "category": "haircare",
     "title": "Hair Porosity: The Missing Piece in Your Hair Care Puzzle",
     "summary": "Understanding hair porosity and how to care for your specific porosity type.",
     "body": "Hair porosity is crucial to understanding what your hair needs. Let me explain:\n\n## What is Hair Porosity?\n- Ability of hair to absorb and retain moisture\n- Determined by the state of your cuticles\n- Can vary throughout your hair\n- Affects how products work for you\n\n## Three Porosity Types\n\n### Low Porosity\n- Cuticles lying flat\n- Resists moisture absorption\n- Products sit on surface\n- Dries slowly\n- **Best for**: Lightweight moisturizers, acidic rinses\n\n### Medium Porosity\n- Balanced cuticle layer\n- Absorbs and retains moisture well\n- Products work effectively\n- **Best for**: Most standard products\n- Easiest to manage\n\n### High Porosity\n- Cuticles raised and open\n- Absorbs moisture quickly\n- Loses moisture quickly\n- Prone to frizz\n- **Best for**: Heavier creams, oils, protein\n\n## How to Test\n- Strand test: Hair floats = low, sinks quickly = high\n- Observation: How does your hair behave?\n- Professional assessment: Most accurate\n\n## Care Strategies\n\n### Low Porosity\n1. Use lighter products\n2. Apply heat for better absorption\n3. Use acidic rinses (apple cider vinegar)\n4. Less frequent washing\n\n### Medium Porosity\n1. Standard routine works\n2. Balance moisture and protein\n3. Regular maintenance\n4. Protect from heat/sun\n\n### High Porosity\n1. Heavy creams and oils essential\n2. Protein treatments regular\n3. Seal cuticles with cold water rinse\n4. More frequent deep conditioning\n\n## Game Changer\nUnderstanding your porosity changed everything for my hair care success. What works for others might not work for you—know your hair type.",
@@ -236,7 +243,7 @@
       {
         "commentId": "COM009",
         "userId": "6",
-                "text": "This changed my entire hair routine! Thank you!",
+        "text": "This changed my entire hair routine! Thank you!",
         "timestamp": "2025-10-12T18:45:00Z"
       }
     ]
@@ -244,7 +251,7 @@
   {
     "postId": "BLOG016",
     "authorId": "ELLY",
-        "category": "haircare",
+    "category": "haircare",
     "title": "Scalp Health: The Foundation of Beautiful Hair",
     "summary": "Why scalp health is essential and how to maintain it properly.",
     "body": "Beautiful hair starts with a healthy scalp. Let's explore scalp science:\n\n## Why Scalp Matters\n- Scalp is skin too\n- Produces sebum (natural conditioner)\n- Houses hair follicles\n- Affects overall hair health\n- Often neglected\n\n## Common Scalp Issues\n\n### Dry Scalp\n- Flaking, itching\n- Tight feeling\n- Causes: Harsh shampoos, low humidity, dehydration\n- Solution: Moisturizing scalp care\n\n### Oily Scalp\n- Greasy appearance\n- Quick oil buildup\n- Causes: Overactive sebaceous glands, over-cleansing\n- Solution: Balancing products, less frequent washing\n\n### Sensitive Scalp\n- Pain, irritation, burning\n- May have dermatitis\n- Causes: Product sensitivity, inflammatory conditions\n- Solution: Gentle, fragrance-free products\n\n## Scalp Care Routine\n\n### Weekly\n- Massage scalp 5 minutes (increases blood flow)\n- Use gentle shampoo\n- Don't skip scalp conditioning\n- Avoid hot water\n\n### Monthly\n- Scalp treatment/mask\n- Exfoliate scalp gently\n- Deep condition\n- Evaluate scalp health\n\n## Best Ingredients\n- Tea tree oil: Antibacterial\n- Salicylic acid: Gentle exfoliation\n- Zinc pyrithione: Dandruff control\n- Niacinamide: Sebum balance\n- Aloe vera: Soothing\n\n## Professional Solutions\n- Scalp treatments at salons\n- Dermatologist assessment\n- Prescription treatments if needed\n\n## The Connection\nScalp health directly impacts hair growth, strength, and appearance. Invest in your scalp and watch your hair improve.",
@@ -256,7 +263,7 @@
   {
     "postId": "BLOG017",
     "authorId": "ELLY",
-        "category": "haircare",
+    "category": "haircare",
     "title": "Heat Styling Without the Damage: Professional Techniques",
     "summary": "How to style your hair with heat while minimizing damage.",
     "body": "Heat styling doesn't have to mean damaged hair. Here's how to do it right:\n\n## Before Heat Styling\n1. Apply heat protectant spray\n2. Dry hair to 80% before styling\n3. Use fine-tooth comb for detangling\n4. Section hair for control\n5. Start with lowest effective temperature\n\n## Temperature Guidelines\n- Fine/Thin hair: 250-300°F\n- Medium hair: 300-350°F\n- Thick/Coarse hair: 350-400°F\n\n## Blow Drying\n- Use nozzle attachment\n- Point cuticles downward\n- Keep moving, don't stay on one spot\n- Use medium-high heat setting\n- Finish with cool air for shine\n\n## Flat Ironing\n- Glide smoothly without pausing\n- 1-2 seconds per section\n- Don't press too hard\n- Use padded plates\n- Never flat iron wet hair\n\n## Curling Iron\n- Wrap hair, hold 10-15 seconds\n- Don't clamp too tightly\n- Vary direction for natural look\n- Use barrel size appropriate for desired curl\n\n## Recovery Routine\n- Weekly deep conditioning\n- Leave-in conditioner daily\n- Hair oil for ends\n- Trim every 6 weeks\n- Take heat breaks (1-2 days per week)\n\n## Pro Tips\n- Invest in quality tools (ionic, tourmaline)\n- Replace tools every 2-3 years\n- Clean tools regularly\n- Don't use tools on damaged ends\n- Use silk pillowcase (less friction)\n\n## Signs of Heat Damage\n- Split ends\n- Brittleness\n- Breakage\n- Lack of shine\n- Difficulty styling\n\nProper technique and protection make heat styling safe and beautiful.",
@@ -267,7 +274,7 @@
       {
         "commentId": "COM010",
         "userId": "6",
-                "text": "Excellent technique breakdown! Will apply these immediately.",
+        "text": "Excellent technique breakdown! Will apply these immediately.",
         "timestamp": "2025-08-01T19:30:00Z"
       }
     ]

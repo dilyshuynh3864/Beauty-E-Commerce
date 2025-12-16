@@ -1033,11 +1033,6 @@ exports.getBlogContent = (req, res) => {
 // Blog controller: Add a comment to a blog post
 exports.addComment = (req, res) => {
     try {
-        // Check if user is logged in
-        if (!req.session || !req.session.user) {
-            return res.status(401).redirect('/login');
-        }
-
         const { postId } = req.params;
         const { commentText } = req.body;
 
@@ -1058,11 +1053,27 @@ exports.addComment = (req, res) => {
             post.comments = [];
         }
 
+        // Use guest user if not logged in
+        let userId = "guest";
+        let userName = "Guest";
+        /*
+        // Uncomment this block to require login for commenting
+        if (!req.session || !req.session.user) {
+            return res.status(401).redirect('/login');
+        }
+        userId = req.session.user.id;
+        userName = req.session.user.username;
+        */
+        if (req.session && req.session.user) {
+            userId = req.session.user.id;
+            userName = req.session.user.username;
+        }
+
         // Create new comment object
         const newComment = {
-            commentId: `COM${Date.now()}`, // Generate unique comment ID
-            userId: req.session.user.id,
-            userName: req.session.user.username,
+            commentId: `COM${Date.now()}`,
+            userId,
+            userName,
             text: commentText.trim(),
             timestamp: new Date().toISOString()
         };
@@ -1073,7 +1084,7 @@ exports.addComment = (req, res) => {
         // Save the updated blog posts data
         saveBlogPostsData();
 
-        console.log(`✅ Comment added to post ${postId} by user ${req.session.user.username}`);
+        console.log(`✅ Comment added to post ${postId} by user ${userName}`);
 
         // Redirect back to the blog post
         res.redirect(`/blog-content/${postId}`);

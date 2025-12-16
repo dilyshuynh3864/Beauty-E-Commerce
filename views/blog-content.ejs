@@ -80,6 +80,7 @@
                 <% } %>
 
           <!-- Add Comment Form -->
+          <!--
           <% if (user) { %>
             <form class="comment-form" action="/blog-content/<%= post.postId %>/comment" method="POST">
               <textarea name="commentText" placeholder="Add your comment..." required></textarea>
@@ -90,6 +91,11 @@
               <p>You must <a href="/login">log in</a> to comment on this post.</p>
             </div>
           <% } %>
+          -->
+          <form class="comment-form" action="/blog-content/<%= post.postId %>/comment" method="POST">
+            <textarea name="commentText" placeholder="Add your comment..." required></textarea>
+            <button type="submit">Post Comment</button>
+          </form>
         </section>
       </main>
       </div>

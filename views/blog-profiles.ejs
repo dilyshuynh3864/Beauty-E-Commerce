@@ -44,11 +44,11 @@
                     </span>
                     <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
                     <div class="card-info">
-                        <h4 class="card-title"><%= author.name.split(' ')[2] %></h4>
+                        <h4 class="card-title"><%= author.name.split(' ').pop() %></h4>
                         <p class="card-description"><%= author.description %></p>
                     </div>
                     <!-- mobile-only view button (appears under the card) -->
-                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ')[2] %>'s Posts</a>
+                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ').pop() %>'s Posts</a>
                 </div>
               <% }); %>
             </div>
@@ -64,11 +64,11 @@
                     </span>
                     <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
                     <div class="card-info">
-                        <h4 class="card-title"><%= author.name.split(' ')[2] %></h4>
+                        <h4 class="card-title"><%= author.name.split(' ').pop() %></h4>
                         <p class="card-description"><%= author.description %></p>
                     </div>
                     <!-- mobile-only view button (appears under the card) -->
-                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ')[2] %>'s Posts</a>
+                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ').pop() %>'s Posts</a>
                 </div>
               <% }); %>
             </div>
