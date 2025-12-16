@@ -4,13 +4,16 @@ const fs = require('fs');
 const path = require('path');
 const {
     getForum, postID, postVote, exclusiveVote,
-    login, authenticateLogin, createAccount, processRegistration,
-    logout, getAccount, checkUsernameAvailability, forgotPassword,
-    processForgotPassword, resetPassword, processResetPassword,
-    changePassword, verifyCurrentPassword, requireAuth, createPost,
-    updatePost, deletePost,
-    authStatus, apiPost, apiUser
+    createPost, updatePost, deletePost,
+    apiPost, apiUser, requireAuth
 } = require("../controllers/forum");
+
+const {
+    checkUsernameAvailability, verifyCurrentPassword, changePassword,
+    login, authenticateLogin, createAccount, processRegistration, logout,
+    getAccount, forgotPassword, processForgotPassword,
+    resetPassword, processResetPassword, authStatus
+} = require("../controllers/login");
 
 const {
     getCart, getPurchase, cartUpdate, deleteCartItem, deleteSelectedCartItems
