@@ -319,8 +319,7 @@
     position: relative;
     border: 1px solid transparent;
     background: #f8f9ff;
-    gap: 15px;
-    /* Add gap between input and text */
+    gap: 15px; /* Add gap between input and text */
 }
 
 .filter-option:hover {
@@ -332,8 +331,7 @@
     display: flex;
     align-items: center;
     position: relative;
-    flex-shrink: 0;
-    /* Prevent shrinking */
+    flex-shrink: 0; /* Prevent shrinking */
 }
 
 .filter-option input[type="radio"],
@@ -363,8 +361,7 @@
 
 /* Radio Button Styling */
 .filter-option input[type="radio"]~.checkmark {
-    border-radius: 50%;
-    /* Keep circular for radio */
+    border-radius: 50%; /* Keep circular for radio */
 }
 
 .filter-option input[type="radio"]:checked~.checkmark {
@@ -387,8 +384,7 @@
 
 /* Checkbox Styling */
 .filter-option input[type="checkbox"]~.checkmark {
-    border-radius: 4px;
-    /* Square with rounded corners for checkboxes */
+    border-radius: 4px; /* Square with rounded corners for checkboxes */
 }
 
 .filter-option input[type="checkbox"]:checked~.checkmark {
@@ -414,12 +410,10 @@
     font-size: 14px;
     color: #333;
     font-weight: 500;
-    flex: 1;
-    /* Take remaining space */
+    flex: 1; /* Take remaining space */
     text-align: left;
     line-height: 1.4;
-    user-select: none;
-    /* Prevent text selection */
+    user-select: none; /* Prevent text selection */
     cursor: pointer;
     transition: color 0.3s ease;
 }
@@ -493,340 +487,51 @@
     box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
 }
 
-/* Filter Action Buttons - HIDE THEM */
+/* Filter Action Buttons */
 .filter-actions {
-    display: none;
+    display: flex;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 2px solid #f0f0f0;
 }
 
-/* Add New Post Button Container */
-.add-post-button-container {
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    border: 1px solid #f0f0f0;
-}
-
-.add-new-post-btn {
-    width: 100%;
-    padding: 14px 20px;
-    background: var(--dark-pink);
-    color: white;
+.apply-filter-btn,
+.clear-filter-btn {
+    flex: 1;
+    padding: 15px 8px;
     border: none;
     border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-family: 'Avenir', sans-serif;
-    box-shadow: 0 2px 5px rgba(217, 117, 107, 0.2);
-}
-
-.add-new-post-btn:hover {
-    background: #c66459;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(217, 117, 107, 0.4);
-}
-
-.add-new-post-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 5px rgba(217, 117, 107, 0.2);
-}
-
-/* Animation for add button */
-@keyframes buttonPulse {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.05);
-    }
-}
-
-.add-new-post-btn:focus {
-    outline: 2px solid var(--dark-pink);
-    outline-offset: 2px;
-}
-
-/* User Search Filter Styles - Match Forum Search Box Exactly */
-.user-search-container {
-    margin-top: 15px;
-    padding: 0;
-    background: transparent;
-    border-radius: 0;
-    border: none;
-    display: block;
-    position: relative;
-}
-
-.user-search-input {
-    width: 100%;
-    padding: 12px 45px 12px 15px;
-    border: 2px solid var(--hd-color);
-    border-radius: 25px;
     font-size: 14px;
-    font-family: 'Avenir', sans-serif;
-    transition: all 0.3s ease;
-    background: white;
-}
-
-.user-search-input:focus {
-    outline: none;
-    border-color: var(--dark-pink);
-    box-shadow: 0 0 10px rgba(217, 117, 107, 0.2);
-}
-
-.user-search-input::placeholder {
-    color: #999;
-}
-
-.user-search-btn {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    color: var(--dark-pink);
-    padding: 8px;
-    transition: transform 0.2s ease;
-}
-
-.user-search-btn:hover {
-    transform: translateY(-50%) scale(1.1);
-}
-
-.user-search-clear {
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: #999;
-    font-size: 16px;
-    cursor: pointer;
-    padding: 5px;
-    transition: color 0.2s ease;
-    display: none;
-}
-
-.user-search-clear.visible {
-    display: block;
-}
-
-.user-search-clear:hover {
-    color: var(--dark-pink);
-}
-
-/* User Search Results Info - Match Forum Search Results */
-.user-search-results {
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: #f8f9fa;
-    border-radius: 8px;
-    font-size: 13px;
-    color: #666;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    border: none;
-}
-
-.user-search-text {
     font-weight: 600;
-    font-size: 12px;
-    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.user-search-text strong {
-    color: var(--dark-pink);
-    font-weight: bold;
-}
-
-.clear-user-filter-btn {
+.apply-filter-btn {
     background: var(--dark-pink);
     color: white;
-    border: none;
-    padding: 5px 12px;
-    border-radius: 12px;
-    font-size: 11px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
 }
 
-.clear-user-filter-btn:hover {
-    background: var(--hd-color);
-}
-
-/* User Filter Animation - Match Forum Search Animation */
-@keyframes userFilterHighlight {
-
-    0%,
-    100% {
-        background: transparent;
-    }
-
-    50% {
-        background: #e3f2fd;
-    }
-}
-
-.user-search-container.active {
-    animation: userFilterHighlight 0.5s ease-in-out;
-}
-
-/* Username suggestions dropdown */
-.username-suggestions {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    max-height: 250px;
-    overflow-y: auto;
-    z-index: 1000;
-    margin-top: 4px;
-}
-
-.suggestion-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.suggestion-item:last-child {
-    border-bottom: none;
-}
-
-.suggestion-item:hover {
-    background-color: #f8f9fa;
-}
-
-.suggestion-username {
-    font-weight: 500;
-    color: #333;
-}
-
-.suggestion-similarity {
-    font-size: 0.85em;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-weight: 600;
-}
-
-.suggestion-similarity.exact {
-    background-color: #28a745;
-    color: white;
-}
-
-.suggestion-similarity.high {
-    background-color: #17a2b8;
-    color: white;
-}
-
-.suggestion-similarity.medium {
-    background-color: #ffc107;
-    color: #333;
-}
-
-.suggestion-similarity.low {
-    background-color: #6c757d;
-    color: white;
-}
-
-/* Username matches display */
-.username-matches {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.username-match-btn {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 20px;
-    background: white;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1em;
-}
-
-.username-match-btn:hover {
-    border-color: #007bff;
-    background-color: #f8f9fa;
+.apply-filter-btn:hover {
+    background: var(--dark-pink);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
 }
 
-.match-username {
-    font-weight: 600;
+.clear-filter-btn {
+    background: #f0f0f0;
+    color: #666;
+    border: 1px solid #e0e0e0;
+}
+
+.clear-filter-btn:hover {
+    background: #e0e0e0;
     color: #333;
-    font-size: 1.1em;
-}
-
-.match-similarity {
-    padding: 4px 12px;
-    background-color: #17a2b8;
-    color: white;
-    border-radius: 12px;
-    font-size: 0.9em;
-    font-weight: 600;
+    border-color: #ccc;
 }
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
-    .forum-search-container {
-        padding: 12px;
-        margin-bottom: 8px;
-    }
-
-    .forum-search-input {
-        padding: 10px 40px 10px 12px;
-        font-size: 13px;
-    }
-
-    .search-icon-btn {
-        font-size: 16px;
-        right: 8px;
-    }
-
-    .search-results-info {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        font-size: 12px;
-    }
-
-    .clear-search-btn {
-        align-self: stretch;
-        padding: 6px 12px;
-        font-size: 11px;
-    }
-
     .filter-option {
         padding: 10px 12px;
         gap: 12px;

@@ -1,68 +1,143 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/review-page.css" />
 
-<main class="review-container">
-  <section class="hero-section">
-    <div class="hero-content">
-      <h2>Product Reviews</h2>
-      <p>
-        Read and share your experiences with our products. Your feedback helps
-        others make informed choices!
-      </p>
+<!-- Product Page Breadcrumbs -->
+<nav class="breadcrumbs product-breadcrumb">
+  <div class="breadcrumbs-container">
+    <div class="breadcrumb-nav">
+      <a href="home-page.html" class="breadcrumb-item">
+        <span class="breadcrumb-text">Home</span>
+      </a>
+      <span class="breadcrumb-separator">›</span>
+      <a href="product-page.html" class="breadcrumb-item">
+        <span class="breadcrumb-text">Product Details</span>
+      </a>
+    </div>
+  </div>
+</nav>
+<main class="product-page-container">
+  <!-- Product Section: Left (Image) and Right (Info) -->
+  <section class="product-section">
+    <div class="product-image-container">
+      <img
+        class="product-image"
+        src="/images/placeholder.png"
+        alt="Product Image"
+      />
+    </div>
+
+    <div class="product-info">
+      <h2 class="product-title"></h2>
+      <span class="product-price"></span>
+
+      <div class="product-card">
+        <p class="section-label">Description</p>
+        <p class="product-description"></p>
+
+        <div class="product-actions">
+          <input
+            type="number"
+            class="quantity-input"
+            value="1"
+            min="1"
+            max="10"
+          />
+          <button class="add-to-cart-btn">Add to cart</button>
+          <button class="add-to-cart-btn">Buy now</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="review-list-section">
-    <h2 class="section-title">Latest Reviews</h2>
-    <div class="review-grid">
-      <!-- Example review card -->
-      <div class="review-card">
-        <h3>Bee Wax Soap</h3>
-        <div class="review-rating">★★★★★</div>
-        <p class="review-text">
-          Amazing soap! My skin feels so soft and refreshed.
-        </p>
-        <span class="review-author">by Alice</span>
-      </div>
-      <div class="review-card">
-        <h3>Perfume</h3>
-        <div class="review-rating">★★★★☆</div>
-        <p class="review-text">Lovely scent, lasts all day!</p>
-        <span class="review-author">by Bob</span>
-      </div>
-      <div class="review-card">
-        <h3>Hydration Cream</h3>
-        <div class="review-rating">★★★★★</div>
-        <p class="review-text">Perfect for dry skin, highly recommend.</p>
-        <span class="review-author">by Carol</span>
-      </div>
-      <div class="review-card">
-        <h3>Detox Mask</h3>
-        <div class="review-rating">★★★★☆</div>
-        <p class="review-text">Great results after just one use.</p>
-        <span class="review-author">by Dave</span>
-      </div>
-    </div>
-  </section>
+  <!-- Reviews and Comments Section -->
+  <section class="reviews-comments-section">
+    <div class="rating-display"></div>
 
-  <section class="submit-review-section">
-    <h2 class="section-title">Submit Your Review</h2>
-    <form class="review-form">
-      <input type="text" name="product" placeholder="Product Name" required />
-      <input type="text" name="author" placeholder="Your Name" required />
-      <textarea name="review" placeholder="Your Review" required></textarea>
-      <select name="rating" required>
-        <option value="">Rating</option>
-        <option value="5">★★★★★</option>
-        <option value="4">★★★★☆</option>
-        <option value="3">★★★☆☆</option>
-        <option value="2">★★☆☆☆</option>
-        <option value="1">★☆☆☆☆</option>
-      </select>
-      <button type="submit">Submit Review</button>
-    </form>
+    <h3 class="comments-heading">Comments</h3>
+
+    <div class="comments-list"></div>
+
+    <button class="view-all-reviews-btn">View All Reviews</button>
   </section>
 </main>
 
+<script>
+  // Dynamically load product and review data from JSON
+  window.addEventListener("DOMContentLoaded", async function () {
+    function getProductIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("id");
+    }
+
+    const productId = getProductIdFromUrl();
+    if (!productId) return;
+
+    // Fetch product data
+    let product;
+    try {
+      const res = await fetch("/data/products.json");
+      const products = await res.json();
+      product = products.find((p) => p.productId === productId);
+      if (!product) throw new Error("Product not found");
+      document.querySelector(".product-title").textContent = product.name;
+      document.querySelector(
+        ".product-price"
+      ).textContent = `$${product.price}`;
+      document.querySelector(".product-image").src =
+        product.imageUrls && product.imageUrls[0]
+          ? product.imageUrls[0]
+          : "/images/placeholder.png";
+      document.querySelector(".product-description").textContent =
+        product.description || "";
+    } catch (err) {
+      document.querySelector(".product-title").textContent =
+        "Product not found";
+      document.querySelector(".product-description").textContent = "";
+      document.querySelector(".product-image").src = "/images/placeholder.png";
+      return;
+    }
+
+    // Fetch reviews for this product
+    try {
+      const res = await fetch("/data/reviews.json");
+      const reviews = await res.json();
+      const productReviews = reviews.filter((r) => r.productId === productId);
+      // Calculate average rating
+      let avgRating = 0;
+      if (productReviews.length > 0) {
+        avgRating =
+          productReviews.reduce((sum, r) => sum + (r.rating || 0), 0) /
+          productReviews.length;
+      }
+      document.querySelector(".rating-display").textContent =
+        productReviews.length > 0
+          ? `Rating: ${"⭐".repeat(Math.round(avgRating))}${"☆".repeat(
+              5 - Math.round(avgRating)
+            )} (${avgRating.toFixed(1)}/5)`
+          : "No ratings yet";
+      // Render comments
+      const commentsList = document.querySelector(".comments-list");
+      commentsList.innerHTML = "";
+      productReviews.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "comment-card";
+        div.innerHTML = `<span class="comment-user">User #${
+          r.userId
+        }</span><span class="comment-text">${
+          r.reviewText
+        }</span><span class="comment-date">${new Date(
+          r.timestamp
+        ).toLocaleDateString()}</span><div class="comment-rating">${"⭐".repeat(
+          r.rating
+        )}${"☆".repeat(5 - r.rating)}</div>`;
+        commentsList.appendChild(div);
+      });
+    } catch (err) {
+      document.querySelector(".rating-display").textContent = "No ratings yet";
+      document.querySelector(".comments-list").innerHTML = "";
+    }
+  });
+</script>
 <%- include('partials/footer') %>
 
 <script type="module" src="/js/review-page.js"></script>

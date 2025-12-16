@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
   initializeFilter();
-  initializeUserFilter();
 });
 
 function initializeFilter() {
   const filterToggle = document.getElementById('filterToggle');
   const filterDropdown = document.getElementById('filterDropdown');
+  const applyFilter = document.getElementById('applyFilter');
+  const clearFilter = document.getElementById('clearFilter');
 
   if (!filterDropdown) {
     console.log('Filter elements not found');
@@ -20,54 +21,8 @@ function initializeFilter() {
     filterToggle.style.display = 'none';
   }
 
-  // Handle category checkbox logic
-  const allCategoriesCheckbox = filterDropdown.querySelector('input[type="checkbox"][value="all"]');
-  const categoryCheckboxes = filterDropdown.querySelectorAll('input[type="checkbox"]:not([value="all"])');
-
-  // When "All Categories" is checked, uncheck all other category checkboxes
-  if (allCategoriesCheckbox) {
-    allCategoriesCheckbox.addEventListener('change', function () {
-      if (this.checked) {
-        categoryCheckboxes.forEach(checkbox => {
-          if (checkbox.name === 'category') {
-            checkbox.checked = false;
-          }
-        });
-        // Apply filters after clearing selections
-        const filters = collectFilterData();
-        console.log('All Categories selected, applying filters:', filters);
-        applyDiscussionFilters(filters);
-      }
-    });
-  }
-
-  // When any individual category is checked, uncheck "All Categories"
-  categoryCheckboxes.forEach(checkbox => {
-    if (checkbox.name === 'category') {
-      checkbox.addEventListener('change', function () {
-        // If any individual category is checked, uncheck "All Categories"
-        if (this.checked && allCategoriesCheckbox) {
-          allCategoriesCheckbox.checked = false;
-        }
-
-        // If no individual categories are checked, automatically check "All Categories"
-        const anyCategoryChecked = Array.from(categoryCheckboxes).some(cb =>
-          cb.name === 'category' && cb.checked
-        );
-        if (!anyCategoryChecked && allCategoriesCheckbox) {
-          allCategoriesCheckbox.checked = true;
-        }
-
-        // Apply filters after change
-        const filters = collectFilterData();
-        console.log('Category selection changed, applying filters:', filters);
-        applyDiscussionFilters(filters);
-      });
-    }
-  });
-
-  // Apply filters on radio button change (NOT checkboxes - they have their own handlers)
-  const filterInputs = filterDropdown.querySelectorAll('input[type="radio"]');
+  // Apply filters on input change (real-time filtering)
+  const filterInputs = filterDropdown.querySelectorAll('input[type="radio"], input[type="checkbox"]');
   filterInputs.forEach(input => {
     input.addEventListener('change', function () {
       const filters = collectFilterData();
@@ -75,265 +30,27 @@ function initializeFilter() {
       applyDiscussionFilters(filters);
     });
   });
-}
 
-// Levenshtein distance algorithm for fuzzy matching
-function levenshteinDistance(str1, str2) {
-  const len1 = str1.length;
-  const len2 = str2.length;
-  const matrix = [];
-
-  // Initialize matrix
-  for (let i = 0; i <= len1; i++) {
-    matrix[i] = [i];
-  }
-  for (let j = 0; j <= len2; j++) {
-    matrix[0][j] = j;
-  }
-
-  // Fill matrix
-  for (let i = 1; i <= len1; i++) {
-    for (let j = 1; j <= len2; j++) {
-      const cost = str1[i - 1] === str2[j - 1] ? 0 : 1;
-      matrix[i][j] = Math.min(
-        matrix[i - 1][j] + 1,      // deletion
-        matrix[i][j - 1] + 1,      // insertion
-        matrix[i - 1][j - 1] + cost // substitution
-      );
-    }
-  }
-
-  return matrix[len1][len2];
-}
-
-// Calculate similarity score (0-1, where 1 is exact match)
-function calculateSimilarity(str1, str2) {
-  const distance = levenshteinDistance(str1.toLowerCase(), str2.toLowerCase());
-  const maxLength = Math.max(str1.length, str2.length);
-  return maxLength === 0 ? 1 : 1 - (distance / maxLength);
-}
-
-// Find similar usernames with fuzzy matching
-async function findSimilarUsernames(searchTerm, threshold = 0.6) {
-  try {
-    // Fetch all posts to get unique usernames
-    const response = await fetch('/api/posts');
-    if (!response.ok) {
-      throw new Error('Failed to fetch posts');
-    }
-
-    const postsData = await response.json();
-
-    // Get unique user IDs from posts
-    const uniqueUserIds = [...new Set(postsData.map(post => post.user_id))];
-
-    // Fetch user data to get actual usernames - USE API ENDPOINT
-    const usersResponse = await fetch('/api/users');
-    if (!usersResponse.ok) {
-      throw new Error('Failed to fetch users');
-    }
-
-    const usersData = await usersResponse.json();
-
-    // Create a map of usernames with their similarity scores
-    const matches = [];
-    const normalizedSearch = searchTerm.toLowerCase().replace('@', '').trim();
-
-    usersData.forEach(user => {
-      if (user.username && uniqueUserIds.includes(user.userId)) {
-        const username = user.username.toLowerCase();
-
-        // Check for exact match, starts with, contains, or similar
-        let similarity = 0;
-
-        if (username === normalizedSearch) {
-          similarity = 1.0; // Exact match
-        } else if (username.startsWith(normalizedSearch)) {
-          similarity = 0.9; // Starts with search term
-        } else if (username.includes(normalizedSearch)) {
-          similarity = 0.8; // Contains search term
-        } else {
-          similarity = calculateSimilarity(normalizedSearch, username);
-        }
-
-        if (similarity >= threshold) {
-          matches.push({
-            username: user.username,
-            userId: user.userId,
-            similarity: similarity
-          });
-        }
-      }
-    });
-
-    // Sort by similarity (highest first)
-    matches.sort((a, b) => b.similarity - a.similarity);
-
-    console.log(`🔍 Found ${matches.length} similar usernames for "${searchTerm}":`, matches.slice(0, 5));
-
-    return matches;
-
-  } catch (error) {
-    console.error('Error finding similar usernames:', error);
-    return [];
-  }
-}
-
-// Show username suggestions dropdown
-function showUsernameSuggestions(suggestions) {
-  const usernameSearchInput = document.getElementById('usernameSearchInput');
-  const searchContainer = usernameSearchInput.parentElement;
-
-  // Remove existing suggestions dropdown
-  let suggestionsDropdown = document.getElementById('usernameSuggestions');
-  if (suggestionsDropdown) {
-    suggestionsDropdown.remove();
-  }
-
-  if (suggestions.length === 0) {
-    return;
-  }
-
-  // Create suggestions dropdown
-  suggestionsDropdown = document.createElement('div');
-  suggestionsDropdown.id = 'usernameSuggestions';
-  suggestionsDropdown.className = 'username-suggestions';
-
-  suggestions.forEach(match => {
-    const suggestionItem = document.createElement('div');
-    suggestionItem.className = 'suggestion-item';
-
-    // Show similarity indicator
-    const similarityPercent = Math.round(match.similarity * 100);
-    const similarityClass = match.similarity === 1 ? 'exact' :
-      match.similarity >= 0.9 ? 'high' :
-        match.similarity >= 0.7 ? 'medium' : 'low';
-
-    suggestionItem.innerHTML = `
-      <span class="suggestion-username">@${match.username}</span>
-      <span class="suggestion-similarity ${similarityClass}">${similarityPercent}%</span>
-    `;
-
-    suggestionItem.addEventListener('click', () => {
-      applyUserFilter(match.username);
-      suggestionsDropdown.remove();
-    });
-
-    suggestionsDropdown.appendChild(suggestionItem);
-  });
-
-  searchContainer.appendChild(suggestionsDropdown);
-
-  // Close suggestions when clicking outside
-  setTimeout(() => {
-    document.addEventListener('click', function closeSuggestions(e) {
-      if (!searchContainer.contains(e.target)) {
-        suggestionsDropdown.remove();
-        document.removeEventListener('click', closeSuggestions);
-      }
-    });
-  }, 100);
-}
-
-// Initialize user filter functionality
-function initializeUserFilter() {
-  const usernameSearchInput = document.getElementById('usernameSearchInput');
-  const userSearchBtn = document.getElementById('userSearchBtn');
-  const userSearchClear = document.getElementById('userSearchClear');
-  const clearUserFilter = document.getElementById('clearUserFilter');
-  const userSearchResults = document.getElementById('userSearchResults');
-  const selectedUsername = document.getElementById('selectedUsername');
-
-  if (!usernameSearchInput) return;
-
-  // Real-time suggestions as user types (with debounce)
-  let typingTimer;
-  usernameSearchInput.addEventListener('input', function () {
-    const searchTerm = this.value.trim();
-
-    // Show/hide clear button
-    if (userSearchClear) {
-      if (searchTerm) {
-        userSearchClear.classList.add('visible');
-      } else {
-        userSearchClear.classList.remove('visible');
-      }
-    }
-
-    // Clear previous timer
-    clearTimeout(typingTimer);
-
-    // Show suggestions after user stops typing for 300ms
-    if (searchTerm.length >= 2) {
-      typingTimer = setTimeout(async () => {
-        const suggestions = await findSimilarUsernames(searchTerm, 0.5);
-        showUsernameSuggestions(suggestions.slice(0, 5)); // Show top 5 matches
-      }, 300);
-    } else {
-      // Remove suggestions if search term is too short
-      const suggestionsDropdown = document.getElementById('usernameSuggestions');
-      if (suggestionsDropdown) {
-        suggestionsDropdown.remove();
-      }
-    }
-  });
-
-  // Search button click
-  if (userSearchBtn) {
-    userSearchBtn.addEventListener('click', async function () {
-      const username = usernameSearchInput.value.trim();
-      if (username) {
-        await applyFuzzyUserFilter(username);
-      }
-    });
-  }
-
-  // Enter key in search input
-  usernameSearchInput.addEventListener('keypress', async function (e) {
-    if (e.key === 'Enter') {
+  // Apply filters button (optional - for manual apply)
+  if (applyFilter) {
+    applyFilter.addEventListener('click', function (e) {
       e.preventDefault();
-      const username = this.value.trim();
-      if (username) {
-        await applyFuzzyUserFilter(username);
-      }
-    }
-  });
-
-  // Clear search input
-  if (userSearchClear) {
-    userSearchClear.addEventListener('click', function () {
-      usernameSearchInput.value = '';
-      this.classList.remove('visible');
-      usernameSearchInput.focus();
+      const filters = collectFilterData();
+      console.log('Manually applying filters:', filters);
+      applyDiscussionFilters(filters);
     });
   }
 
-  // Clear user filter
-  if (clearUserFilter) {
-    clearUserFilter.addEventListener('click', function () {
-      clearUserFilterSelection();
+  // Clear filters
+  if (clearFilter) {
+    clearFilter.addEventListener('click', function (e) {
+      e.preventDefault();
+      clearAllFilters();
     });
   }
 
-  // Radio button changes - "All Users" and "My Posts"
-  const userFilterRadios = document.querySelectorAll('input[name="userFilter"]');
-  userFilterRadios.forEach(radio => {
-    radio.addEventListener('change', function () {
-      if (this.value === 'all') {
-        // Show all users' posts
-        showAllUserPosts();
-      } else if (this.value === 'me') {
-        // Show only logged-in user's posts
-        const currentUser = this.getAttribute('data-username');
-        if (currentUser) {
-          applyUserFilter(currentUser, true);
-        } else {
-          alert('Please log in to view your posts');
-          document.querySelector('input[name="userFilter"][value="all"]').checked = true;
-        }
-      }
-    });
-  });
+  // Remove the "click outside to close" functionality since it's now static
+  // No longer needed for static filter
 }
 
 // Apply fuzzy user filter with similar matches
@@ -643,11 +360,6 @@ function collectFilterData() {
   const radioInputs = document.querySelectorAll('input[type="radio"]:checked');
   radioInputs.forEach(input => {
     filters[input.name] = input.value;
-
-    // Special handling for user filter
-    if (input.name === 'userFilter') {
-      filters.username = input.value === 'me' ? input.getAttribute('data-username') : null;
-    }
   });
 
   // Collect checkbox values
@@ -663,9 +375,6 @@ function collectFilterData() {
 // Function to clear all filters - Discussion and Home Page
 function clearAllFilters() {
   console.log('Clearing all filters...');
-
-  // Clear user filter
-  clearUserFilterSelection();
 
   // Find all inputs within the filter dropdown specifically
   const filterDropdown = document.getElementById('filterDropdown');
@@ -704,430 +413,119 @@ function clearAllFilters() {
 }
 
 // Apply real-time filtering for discussion posts
-async function applyDiscussionFilters(filters) {
+function applyDiscussionFilters(filters) {
   const posts = document.querySelectorAll('.discussion-post');
 
-  console.log('\n========== DETAILED FILTER DEBUG ==========');
-  console.log('Total posts found:', posts.length);
-  console.log('Raw filters received:', JSON.stringify(filters, null, 2));
-
-  // Show what the normalized categories will be
-  if (filters.category && filters.category.length > 0) {
-    console.log('\n🔍 Normalizing selected categories:');
-    filters.category.forEach(cat => {
-      console.log(`  "${cat}" → "${normalizeCategory(cat)}"`);
-    });
-  }
-
-  // Apply date/popularity sorting if specified
+  // Apply date sorting if specified
   if (filters.dateFilter) {
-    if (filters.dateFilter === 'popular') {
-      await sortPostsByPopularity();
-    } else {
-      await sortPostsByDate(filters.dateFilter);
-    }
+    sortPostsByDate(filters.dateFilter);
   }
 
-  // IMPORTANT: Reset filtered-out status for all posts EXCEPT user-filtered ones
-  // This ensures category filter can re-evaluate all posts
-  const userFilterActive = filters.username || (filters.userFilter && filters.userFilter !== 'all');
-  if (!userFilterActive) {
-    posts.forEach(post => {
-      post.classList.remove('filtered-out');
+  // Apply category and post type filtering
+  posts.forEach(post => {
+    let shouldShow = true;
+
+    // Check category filter
+    if (filters.category && filters.category.length > 0 && !filters.category.includes('all')) {
+      const postCategory = post.getAttribute('data-category') || getPostCategory(post);
+      if (!filters.category.includes(postCategory)) {
+        shouldShow = false;
+      }
+    }
+
+    // Check post type filter
+    if (filters.postType && filters.postType.length > 0) {
+      const postType = getPostType(post);
+      if (!filters.postType.includes(postType)) {
+        shouldShow = false;
+      }
+    }
+
+    // Show/hide post with animation
+    if (shouldShow) {
       post.style.display = 'block';
       post.style.opacity = '1';
-    });
-  }
-
-  // Apply category filtering
-  try {
-    // Fetch posts data from API endpoint
-    const response = await fetch('/api/posts');
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      post.classList.remove('filtered-out');
+    } else {
+      post.style.opacity = '0.3';
+      post.classList.add('filtered-out');
+      // Don't hide completely, just fade for better UX
     }
-
-    const postsData = await response.json();
-
-    console.log('\n📂 Posts data loaded:', postsData.length, 'posts');
-
-    // Create a map of post_id to category for quick lookup
-    const postCategoryMap = new Map();
-    postsData.forEach(post => {
-      postCategoryMap.set(post.post_id.toString(), post.category);
-    });
-
-    console.log('Category map created:', postCategoryMap.size, 'entries');
-
-    // Show ALL unique categories from posts.json
-    const uniqueCategories = [...new Set(Array.from(postCategoryMap.values()))];
-    console.log('\n📋 ALL categories in posts.json:', uniqueCategories);
-
-    // Show first 3 posts' details
-    console.log('\n📝 First 3 posts details:');
-    Array.from(posts).slice(0, 3).forEach(post => {
-      const postId = post.getAttribute('data-post-id');
-      const domCategory = post.getAttribute('data-category');
-      const jsonCategory = postCategoryMap.get(postId);
-      console.log(`  Post ${postId}:`);
-      console.log(`    - DOM data-category: "${domCategory}"`);
-      console.log(`    - JSON category: "${jsonCategory}"`);
-      console.log(`    - Normalized DOM: "${normalizeCategory(domCategory)}"`);
-      console.log(`    - Normalized JSON: "${normalizeCategory(jsonCategory)}"`);
-    });
-
-    let shownCount = 0;
-    let hiddenCount = 0;
-
-    posts.forEach(post => {
-      let shouldShow = true;
-
-      // Only skip user-filtered posts
-      const isUserFiltered = post.classList.contains('user-filtered-out');
-
-      if (!isUserFiltered) {
-        // Check category filter
-        // If "All Categories" is checked OR no category filter is set, show all posts
-        if (filters.category && filters.category.length > 0 && !filters.category.includes('all')) {
-          const postIdAttr = post.getAttribute('data-post-id');
-
-          if (!postIdAttr) {
-            console.warn('⚠️ Post missing data-post-id attribute:', post);
-            const postCategory = post.getAttribute('data-category') || getPostCategory(post);
-            const categoryMatch = matchCategory(postCategory, filters.category);
-            shouldShow = categoryMatch;
-          } else {
-            const postCategory = postCategoryMap.get(postIdAttr) || post.getAttribute('data-category') || getPostCategory(post);
-            const categoryMatch = matchCategory(postCategory, filters.category);
-            shouldShow = categoryMatch;
-          }
-        }
-        // If "all" is in the category array or category is empty, show all posts
-        else if (!filters.category || filters.category.length === 0 || filters.category.includes('all')) {
-          shouldShow = true;
-        }
-
-        // Show/hide post with animation
-        if (shouldShow) {
-          post.style.display = 'block';
-          post.style.opacity = '1';
-          post.classList.remove('filtered-out');
-          shownCount++;
-        } else {
-          post.style.display = 'none';
-          post.style.opacity = '0.3';
-          post.classList.add('filtered-out');
-          hiddenCount++;
-        }
-      }
-    });
-
-    console.log(`\n✅ Filtering complete: ${shownCount} shown, ${hiddenCount} hidden`);
-    console.log('========================================\n');
-  } catch (error) {
-    console.error('❌ Error fetching posts.json for category filtering:', error);
-    // Fallback to DOM-based category filtering
-    applyDiscussionFiltersFallback(filters, posts);
-  }
+  });
 
   // Update results counter
   updateResultsCounter();
 }
 
-// Helper function to match category with filters
-function matchCategory(postCategory, selectedCategories) {
-  const normalizedPostCategory = normalizeCategory(postCategory);
+// Add results counter function
+function updateResultsCounter() {
+  const visiblePosts = document.querySelectorAll('.discussion-post:not(.filtered-out)').length;
+  let counter = document.querySelector('.filter-results-counter');
 
-  return selectedCategories.some(filterCat => {
-    const normalizedFilter = normalizeCategory(filterCat);
-    const match = normalizedPostCategory === normalizedFilter;
-    console.log(`  Comparing: "${normalizedPostCategory}" === "${normalizedFilter}" = ${match}`);
-    return match;
-  });
-}
-
-// Helper function to normalize category names
-function normalizeCategory(category) {
-  if (!category) return '';
-
-  let normalized = category.toLowerCase().trim();
-
-  console.log(`🔧 Normalizing category: "${category}" -> "${normalized}"`);
-
-  // Remove spaces and special characters
-  normalized = normalized.replace(/\s+/g, '-');
-
-  // Standard mappings for all possible variations
-  const categoryMapping = {
-    'skincare': 'skin-care',
-    'skin-care': 'skin-care',
-    'haircare': 'hair-care',
-    'hair-care': 'hair-care',
-    'bodycare': 'body-care',
-    'body-care': 'body-care',
-    'makeup': 'make-up',
-    'make-up': 'make-up'
-  };
-
-  const result = categoryMapping[normalized] || normalized;
-  console.log(`🔧 Final normalized result: "${result}"`);
-
-  return result;
-}
-
-// Fallback category filtering using DOM data
-function applyDiscussionFiltersFallback(filters, posts) {
-  let shownCount = 0;
-  let hiddenCount = 0;
-
-  posts.forEach(post => {
-    let shouldShow = true;
-
-    if (!post.classList.contains('filtered-out')) {
-      if (filters.category && filters.category.length > 0 && !filters.category.includes('all')) {
-        const postCategory = post.getAttribute('data-category') || getPostCategory(post);
-        const categoryMatch = matchCategory(postCategory, filters.category);
-        shouldShow = categoryMatch;
-      }
-
-      if (shouldShow) {
-        post.style.display = 'block';
-        post.style.opacity = '1';
-        post.classList.remove('filtered-out');
-        shownCount++;
-      } else {
-        post.style.display = 'none';
-        post.style.opacity = '0.3';
-        post.classList.add('filtered-out');
-        hiddenCount++;
-      }
+  if (!counter) {
+    counter = document.createElement('div');
+    counter.className = 'filter-results-counter';
+    const filterSection = document.querySelector('.filter-section') || document.querySelector('#filterDropdown');
+    if (filterSection) {
+      filterSection.appendChild(counter);
     }
-  });
+  }
 
-  console.log(`✅ Fallback filtering complete: ${shownCount} shown, ${hiddenCount} hidden`);
+  counter.textContent = `Showing ${visiblePosts} posts`;
 }
 
-// Sort posts by date (newest or oldest)
-async function sortPostsByDate(order) {
+// Rest of your existing functions...
+function getPostCategory(post) {
+  // First try to get from data attribute
+  const dataCategory = post.getAttribute('data-category');
+  if (dataCategory) return dataCategory;
+
+  // Fallback to content analysis
+  const content = post.textContent.toLowerCase();
+  if (content.includes('skincare') || content.includes('serum') || content.includes('routine')) return 'skincare';
+  if (content.includes('makeup') || content.includes('smokey') || content.includes('eye')) return 'makeup';
+  if (content.includes('hair')) return 'haircare';
+  if (content.includes('body')) return 'bodycare';
+  return 'general';
+}
+
+function getPostType(post) {
+  const content = post.textContent.toLowerCase();
+  if (content.includes('?') || content.includes('question')) return 'question';
+  if (content.includes('review') || content.includes('recommend')) return 'review';
+  return 'tips';
+}
+
+function sortPostsByDate(order) {
   const container = document.querySelector('.discussion-post-section');
   if (!container) return;
 
   const posts = Array.from(container.querySelectorAll('.discussion-post'));
   const loadMoreContainer = container.querySelector('.load-more-container');
-  const emptyState = container.querySelector('.empty-state');
-  const errorState = container.querySelector('.error-state');
 
-  try {
-    // Fetch posts data from API endpoint
-    const response = await fetch('/api/posts');
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const postsData = await response.json();
-
-    // Create a map of post_id to created_date for quick lookup
-    const postDateMap = new Map();
-    postsData.forEach(post => {
-      postDateMap.set(post.post_id.toString(), new Date(post.created_date));
-    });
-
-    // Sort posts using actual created_date from JSON
-    posts.sort((a, b) => {
-      const postIdA = a.getAttribute('data-post-id');
-      const postIdB = b.getAttribute('data-post-id');
-
-      const dateA = postDateMap.get(postIdA) || new Date(0);
-      const dateB = postDateMap.get(postIdB) || new Date(0);
-
-      if (order === 'newest') {
-        return dateB - dateA; // Newest first (descending)
-      } else if (order === 'oldest') {
-        return dateA - dateB; // Oldest first (ascending)
-      }
-      return 0;
-    });
-
-    // Re-append sorted posts
-    posts.forEach(post => {
-      if (loadMoreContainer) {
-        container.insertBefore(post, loadMoreContainer);
-      } else if (emptyState) {
-        container.insertBefore(post, emptyState);
-      } else if (errorState) {
-        container.insertBefore(post, errorState);
-      } else {
-        container.appendChild(post);
-      }
-    });
-
-    console.log(`📅 Posts sorted by date: ${order}`);
-  } catch (error) {
-    console.error('Error sorting posts by date:', error);
-    // Fallback to existing method if fetch fails
-    sortPostsByDateFallback(order, posts, container, loadMoreContainer, emptyState, errorState);
-  }
-}
-
-// Fallback sorting method using DOM data
-function sortPostsByDateFallback(order, posts, container, loadMoreContainer, emptyState, errorState) {
   posts.sort((a, b) => {
     const dateA = getPostDate(a);
     const dateB = getPostDate(b);
 
-    if (order === 'newest') {
-      return dateB - dateA;
-    } else if (order === 'oldest') {
-      return dateA - dateB;
+    if (order === 'newest' || order === 'recent') {
+      return dateB - dateA; // Newest first
+    } else {
+      return dateA - dateB; // Oldest first
     }
-    return 0;
   });
 
+  // Re-append sorted posts (before load more button)
   posts.forEach(post => {
     if (loadMoreContainer) {
       container.insertBefore(post, loadMoreContainer);
-    } else if (emptyState) {
-      container.insertBefore(post, emptyState);
-    } else if (errorState) {
-      container.insertBefore(post, errorState);
     } else {
       container.appendChild(post);
     }
   });
 }
 
-// Sort posts by popularity (number of likes), then by date
-async function sortPostsByPopularity() {
-  const container = document.querySelector('.discussion-post-section');
-  if (!container) return;
-
-  const posts = Array.from(container.querySelectorAll('.discussion-post'));
-  const loadMoreContainer = container.querySelector('.load-more-container');
-  const emptyState = container.querySelector('.empty-state');
-  const errorState = container.querySelector('.error-state');
-
-  try {
-    // Fetch posts data from API endpoint
-    const response = await fetch('/api/posts');
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const postsData = await response.json();
-
-    // Create a map of post_id to created_date for quick lookup
-    const postDateMap = new Map();
-    postsData.forEach(post => {
-      postDateMap.set(post.post_id.toString(), new Date(post.created_date));
-    });
-
-    posts.sort((a, b) => {
-      // Get like counts from vote buttons
-      const likesA = getPostLikeCount(a);
-      const likesB = getPostLikeCount(b);
-
-      // First, sort by likes (descending - most popular first)
-      if (likesB !== likesA) {
-        return likesB - likesA;
-      }
-
-      // If likes are equal, sort by date using created_date from JSON (newest first)
-      const postIdA = a.getAttribute('data-post-id');
-      const postIdB = b.getAttribute('data-post-id');
-
-      const dateA = postDateMap.get(postIdA) || new Date(0);
-      const dateB = postDateMap.get(postIdB) || new Date(0);
-
-      return dateB - dateA; // Newest first when likes are equal
-    });
-
-    // Re-append sorted posts
-    posts.forEach(post => {
-      if (loadMoreContainer) {
-        container.insertBefore(post, loadMoreContainer);
-      } else if (emptyState) {
-        container.insertBefore(post, emptyState);
-      } else if (errorState) {
-        container.insertBefore(post, errorState);
-      } else {
-        container.appendChild(post);
-      }
-    });
-
-    console.log(`❤️ Posts sorted by popularity (likes + created_date from JSON)`);
-  } catch (error) {
-    console.error('Error sorting posts by popularity:', error);
-    // Fallback to existing method if fetch fails
-    sortPostsByPopularityFallback(posts, container, loadMoreContainer, emptyState, errorState);
-  }
-}
-
-// Fallback sorting method using DOM data
-function sortPostsByPopularityFallback(posts, container, loadMoreContainer, emptyState, errorState) {
-  posts.sort((a, b) => {
-    const likesA = getPostLikeCount(a);
-    const likesB = getPostLikeCount(b);
-
-    if (likesB !== likesA) {
-      return likesB - likesA;
-    }
-
-    const dateA = getPostDate(a);
-    const dateB = getPostDate(b);
-    return dateB - dateA;
-  });
-
-  posts.forEach(post => {
-    if (loadMoreContainer) {
-      container.insertBefore(post, loadMoreContainer);
-    } else if (emptyState) {
-      container.insertBefore(post, emptyState);
-    } else if (errorState) {
-      container.insertBefore(post, errorState);
-    } else {
-      container.appendChild(post);
-    }
-  });
-}
-
-// Get like count from a post
-function getPostLikeCount(post) {
-  const voteCountElement = post.querySelector('.vote-count');
-  if (voteCountElement) {
-    const count = parseInt(voteCountElement.textContent) || 0;
-    return count;
-  }
-  return 0;
-}
-
-// Get post date from various possible sources
 function getPostDate(post) {
-  // Try to get from data-created-date attribute first
-  const createdDateAttr = post.getAttribute('data-created-date');
-  if (createdDateAttr) {
-    const date = new Date(createdDateAttr);
-    if (!isNaN(date.getTime())) {
-      return date;
-    }
-  }
-
-  // Try to get from user-info span with date text
-  const userInfo = post.querySelector('.user-info');
-  if (userInfo) {
-    // Look for date text in format "Jan 10, 2025" or similar
-    const dateText = userInfo.textContent.match(/([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})/);
-    if (dateText && dateText[1]) {
-      const date = new Date(dateText[1]);
-      if (!isNaN(date.getTime())) {
-        return date;
-      }
-    }
-  }
-
-  // Try to get from time element or data attribute
+  // Try to get from time element or data attribute first
   const timeElement = post.querySelector('.post-time');
   if (timeElement) {
     const timeText = timeElement.textContent;
@@ -1151,40 +549,5 @@ function getPostDate(post) {
     }
   }
 
-  // Last resort: try to parse any date-like text in the post meta
-  const postMeta = post.querySelector('.post-meta');
-  if (postMeta) {
-    const metaText = postMeta.textContent;
-    const dateMatch = metaText.match(/\d{4}-\d{2}-\d{2}/);
-    if (dateMatch) {
-      const date = new Date(dateMatch[0]);
-      if (!isNaN(date.getTime())) {
-        return date;
-      }
-    }
-  }
-
-  return new Date(0); // Default to epoch if no date found
-}
-
-// Rest of your existing functions...
-function getPostCategory(post) {
-  // First try to get from data attribute
-  const dataCategory = post.getAttribute('data-category');
-  if (dataCategory) return dataCategory;
-
-  // Fallback to content analysis
-  const content = post.textContent.toLowerCase();
-  if (content.includes('skincare') || content.includes('serum') || content.includes('routine')) return 'skincare';
-  if (content.includes('makeup') || content.includes('smokey') || content.includes('eye')) return 'makeup';
-  if (content.includes('hair')) return 'haircare';
-  if (content.includes('body')) return 'bodycare';
-  return 'general';
-}
-
-function getPostType(post) {
-  const content = post.textContent.toLowerCase();
-  if (content.includes('?') || content.includes('question')) return 'question';
-  if (content.includes('review') || content.includes('recommend')) return 'review';
-  return 'tips';
+  return new Date(); // Default to now
 }

@@ -20,36 +20,30 @@
       <div class="error-icon">❌</div>
       <h2>Post Not Found</h2>
       <p><%= error %></p>
-      <div class="error-actions">
-        <a href="/forum" class="btn-primary">← Back to Forum</a>
-        <button class="btn-secondary" onclick="location.reload()">🔄 Retry</button>
-      </div>
     </div>
     <% } else if (locals.post) { %>
 
     <!-- Dynamic Post Content -->
     <article class="discussion-post" data-post-id="<%= post.postId %>">
       <div class="post-meta">
-        <div class="post-header">
-          <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
-            <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
-            <span class="post-time">• <%= post.timeAgo || 'Just now' %></span>
-            <span class="post-date">• <%= post.formattedDate || 'Unknown date' %></span>
-          </span>
-
-          <div class="post-category-container">
-            <% if (post.category) { %>
-            <span class="post-category <%= post.category.slug %>">
-              <%= post.category.icon %> <%= post.category.name %>
-            </span>
-            <% } %>
-          </div>
+        <div class="user-info">
+          <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
+          <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
+          <span class="post-time">• <%= post.timeAgo || 'Just now' %></span>
+          <span class="post-date">• <%= post.formattedDate || 'Unknown date' %></span>
         </div>
 
-        <div class="discussion-actions">
-          <button class="action-btn edit-btn" title="Edit Post">Edit</button>
-          <button class="action-btn delete-btn" title="Delete Post">Delete</button>
+        <div class="post-meta-right">
+          <% if (post.category) { %>
+          <span class="post-category <%= post.category.slug %>">
+            <%= post.category.icon %> <%= post.category.name %>
+          </span>
+          <% } %>
+          <% if (locals.user && locals.user.userId === post.userId) { %>
+          <div class="discussion-actions">
+            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+          </div>
+          <% } %>
         </div>
       </div>
 
@@ -83,6 +77,7 @@
         <button class="share-btn" onclick="sharePost('<%= post.postId %>')">
           📤 Share
         </button>
+        <a href="/forum" class="back-btn">← Back to Forum</a>
       </div>
     </article>
 

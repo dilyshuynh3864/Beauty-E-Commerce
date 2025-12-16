@@ -4,13 +4,16 @@ const fs = require('fs');
 const path = require('path');
 const {
     getForum, postID, postVote, exclusiveVote,
-    login, authenticateLogin, createAccount, processRegistration,
-    logout, getAccount, checkUsernameAvailability, forgotPassword,
-    processForgotPassword, resetPassword, processResetPassword,
-    changePassword, verifyCurrentPassword, requireAuth, createPost,
-    updatePost, deletePost,
-    authStatus, apiPost, apiUser
+    createPost, updatePost, deletePost,
+    apiPost, apiUser, requireAuth
 } = require("../controllers/forum");
+
+const {
+    checkUsernameAvailability, verifyCurrentPassword, changePassword,
+    login, authenticateLogin, createAccount, processRegistration, logout,
+    getAccount, forgotPassword, processForgotPassword,
+    resetPassword, processResetPassword, authStatus
+} = require("../controllers/login");
 
 const {
     getCart, getPurchase, cartUpdate, deleteCartItem, deleteSelectedCartItems
@@ -53,16 +56,10 @@ router.get('/api/users', apiUser);
 router.post('/api/posts', requireAuth, createPost);
 
 // PUT endpoint for updating posts - MUST be before DELETE
-router.put('/api/posts/:postId', requireAuth, (req, res, next) => {
-    console.log(`📝 PUT request received for post ${req.params.postId}`);
-    updatePost(req, res, next);
-});
+router.put('/api/posts/:postId', requireAuth, apiPost, updatePost);
 
-// DELETE endpoint for deleting posts
-router.delete('/api/posts/:postId', requireAuth, (req, res, next) => {
-    console.log(`🗑️ DELETE request received for post ${req.params.postId}`);
-    deletePost(req, res, next);
-});
+// // DELETE endpoint for deleting posts
+router.delete('/api/posts/:postId', requireAuth, deletePost);
 
 // Vote endpoints
 router.post('/api/vote', postVote)

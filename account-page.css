@@ -1,0 +1,436 @@
+/* Header and About Section styles from cart-page.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  --bg-color: #f5f5f5;
+  --hd-color: #d4a5a5;
+  --contentbg-color: #e8d4d4;
+}
+body {
+  font-family: "Avenir", sans-serif;
+  background-color: var(--bg-color);
+}
+header {
+  background-color: var(--hd-color);
+}
+.container {
+  display: flex;
+  padding: 30px;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo-section {
+  text-align: left;
+}
+.logo {
+  text-align: left;
+}
+.logo-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+.brand-title {
+  font-size: 60px;
+  font-family: "Dancing Script", cursive;
+  color: #333;
+  flex: 1;
+  text-align: center;
+}
+.header-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-left: auto;
+}
+.search-box {
+  background: white;
+  border-radius: 25px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 220px;
+}
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+}
+.cart-icon,
+.menu-icon {
+  width: 45px;
+  height: 45px;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 24px;
+  transition: background 0.3s;
+}
+.cart-icon:hover,
+.menu-icon:hover {
+  background: var(--contentbg-color);
+}
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100px;
+  right: 150px;
+  background: white;
+  border: 2px solid var(--hd-color);
+  border-radius: 8px;
+  z-index: 1000;
+  min-width: 200px;
+}
+.menu-dropdown.active {
+  display: block;
+}
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.menu-list li {
+  border-bottom: 1px solid var(--hd-color);
+}
+.menu-list li:last-child {
+  border-bottom: none;
+}
+.menu-list a {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.menu-list a:hover {
+  background: var(--contentbg-color);
+  color: #c97070;
+}
+@media (max-width: 768px) {
+  header > div.container {
+    flex-direction: row;
+    padding: 10px 20px;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo-section {
+    display: flex;
+    align-items: center;
+  }
+  .logo-image {
+    width: 40px;
+    height: 40px;
+  }
+  .brand-title {
+    font-size: 24px;
+    text-align: center;
+    flex: 1;
+    margin: 0;
+  }
+  .header-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+  }
+  .search-box {
+    width: 100px;
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+  .search-box input {
+    font-size: 11px;
+  }
+  .cart-icon,
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+  }
+  .menu-dropdown {
+    top: 160px;
+    right: 20px;
+    width: 70%;
+  }
+}
+.about-section {
+  background: #d4a5a5;
+  padding: 20px;
+  margin-top: 30px;
+  text-align: center;
+}
+.about-section h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+.about-section p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+/* Account page specific tweaks for mobile */
+.account-mobile-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 24px;
+  gap: 0;
+}
+.account-mobile-container {
+  width: 98vw;
+  max-width: 1100px;
+  min-width: 320px;
+  margin: 0 auto 0 auto;
+  background: transparent;
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 18px 8px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.account-sidebar {
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (min-width: 900px) {
+  .account-mobile-flex {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    column-gap: 40px;
+  }
+  .account-mobile-container {
+    flex-direction: row;
+    align-items: stretch;
+    width: 98vw;
+    max-width: 1100px;
+    min-width: 700px;
+    padding: 32px 0 32px 0;
+    background: transparent;
+  }
+  .account-sidebar {
+    width: 50%;
+    max-width: 340px;
+    min-width: 260px;
+    margin-bottom: 0;
+    border-radius: 16px 0 0 16px;
+    background: transparent;
+    align-items: flex-start;
+    padding: 0 0 0 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .main-panel {
+    width: 50%;
+    min-width: 340px;
+    max-width: 700px;
+    margin: 0;
+    border-radius: 0 16px 16px 0;
+    padding: 32px 44px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+}
+.avatar-username-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 18px 0 8px 0;
+  width: 100%;
+  padding-left: 8px;
+}
+.account-sidebar {
+  align-items: flex-start;
+}
+.username {
+  text-align: left;
+  margin: 0;
+  white-space: nowrap;
+}
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #d4a5a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0;
+}
+.username {
+  font-family: Itim;
+  font-size: 18px;
+  text-align: left;
+  margin: 0;
+  white-space: nowrap;
+}
+.side-btn {
+  width: 95%;
+  display: block;
+  margin: 10px auto 0 auto;
+  background: #d4a5a5;
+  border: none;
+  border-radius: 8px;
+  font-family: Itim;
+  font-size: 17px;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: 0.18s;
+}
+.side-btn.active,
+.side-btn:active {
+  background: #c58989;
+  font-weight: bold;
+}
+.nav-list {
+  background: #e5b2b2;
+  width: 98%;
+  margin: 10px auto;
+  border-radius: 9px;
+  padding: 8px 0;
+}
+.nav-list button {
+  display: block;
+  width: 98%;
+  margin: 6px auto;
+  border: none;
+  background: transparent;
+  font-family: Itim;
+  font-size: 15px;
+  padding: 7px 0;
+  text-align: left;
+  cursor: pointer;
+  color: #222;
+}
+/* Keep active category background same as hover */
+.nav-list button.active,
+.nav-list button:active,
+.nav-list button:hover {
+  background: #d4a5a5;
+  border-radius: 7px;
+  font-weight: 700;
+}
+.main-panel {
+  background: #f3dada;
+  border-radius: 10px;
+  margin: 0 auto;
+  padding: 18px 8px;
+  min-height: 300px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.main-panel h2 {
+  font-family: Itim;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.form-row label,
+.detail-label {
+  font-weight: bold;
+  font-family: Itim;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.form-row input,
+.form-row select {
+  background: #d49a9a;
+  border: none;
+  border-radius: 7px;
+  color: #fff;
+  font-size: 15px;
+  padding: 7px 12px;
+  margin-left: 0;
+}
+.form-row input::placeholder {
+  color: #ffe7e7;
+}
+.gender-group label {
+  margin-right: 18px;
+}
+.main-panel .add-btn,
+.main-panel .edit-btn,
+.main-panel .review-btn {
+  background: #d49a9a;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-family: Itim;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.main-panel .add-btn:hover,
+.main-panel .edit-btn:hover {
+  background: #c58989;
+  font-weight: bold;
+}
+.purchase-info {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+.purchase-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 7px;
+  margin-right: 10px;
+  object-fit: cover;
+}
+.purchase-details {
+  font-size: 16px;
+}
+.purchase-actions button {
+  margin-right: 8px;
+  margin-top: 7px;
+  background: #d49a9a;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: Itim;
+  font-size: 14px;
+  cursor: pointer;
+}
+.purchase-actions button:hover {
+  background: #c58989;
+}
+@media (min-width: 700px) {
+  .account-mobile-container {
+    padding: 32px 36px 36px 36px;
+  }
+  .main-panel {
+    padding: 32px 44px;
+  }
+}

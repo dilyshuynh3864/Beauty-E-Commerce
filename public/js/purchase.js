@@ -1,9 +1,8 @@
 
-
 // Purchase page functionality
 document.addEventListener('DOMContentLoaded', function () {
     console.log('🚀 Purchase.js loaded - DOMContentLoaded fired');
-
+    
     const popupOverlay = document.getElementById('popupOverlay');
     const popupBox = document.getElementById('popupBox');
     const popupTitle = document.getElementById('popupTitle');
@@ -11,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const savePopupBtn = document.querySelector('.save-popup');
     const addNewAddressBtn = document.querySelector('.add-new-address-btn');
     const totalAmountDisplay = document.getElementById('total-amount-display');
-
+    
     console.log('🔍 Elements found:', {
         popupOverlay: !!popupOverlay,
         popupBox: !!popupBox,
@@ -22,40 +21,40 @@ document.addEventListener('DOMContentLoaded', function () {
         totalAmountDisplay: !!totalAmountDisplay
     });
 
-    let baseTotalAmount = parseFloat(window.baseTotal || 0);
-    let currentShippingCost = parseFloat(window.defaultShippingCost || 5.99);
+    let baseTotalAmount = parseFloat(window.baseTotal || 0); 
+    let currentShippingCost = parseFloat(window.defaultShippingCost || 5.99); 
     let currentVoucherDiscount = 0;
 
     // TRONG purchase.js (Định nghĩa lại openPopup)
-    function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback = closePopup) {
-        console.log('🔔 openPopup called with:', { title, hasHtml: !!html, showAddNew, popupBoxExists: !!popupBox });
+function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback = closePopup) {
+    console.log('🔔 openPopup called with:', { title, hasHtml: !!html, showAddNew, popupBoxExists: !!popupBox });
+    
+    if (!popupBox) {
+        console.error('❌ popupBox element not found!');
+        return;
+    }
+    
+    popupTitle.textContent = title || 'Payment';
+    popupContent.innerHTML = html || '';
+    popupBox.style.display = 'block';
+    popupOverlay.style.display = 'block';
+    
+    console.log('✅ Popup displayed:', popupBox.style.display, popupOverlay.style.display);
+    
+    if (savePopupBtn) {
+        savePopupBtn.removeEventListener('click', closePopup); 
+        savePopupBtn.onclick = saveCallback; 
+    }
 
-        if (!popupBox) {
-            console.error('❌ popupBox element not found!');
-            return;
-        }
-
-        popupTitle.textContent = title || 'Payment';
-        popupContent.innerHTML = html || '';
-        popupBox.style.display = 'block';
-        popupOverlay.style.display = 'block';
-
-        console.log('✅ Popup displayed:', popupBox.style.display, popupOverlay.style.display);
-
-        if (savePopupBtn) {
-            savePopupBtn.removeEventListener('click', closePopup);
-            savePopupBtn.onclick = saveCallback;
-        }
-
-        if (addNewAddressBtn) {
-            if (showAddNew) {
-                addNewAddressBtn.style.display = 'inline-block';
-                addNewAddressBtn.onclick = addNewCallback || (() => console.log('Add New clicked without specific function.'));
-            } else {
-                addNewAddressBtn.style.display = 'none';
-            }
+    if (addNewAddressBtn) {
+        if (showAddNew) {
+            addNewAddressBtn.style.display = 'inline-block';
+            addNewAddressBtn.onclick = addNewCallback || (() => console.log('Add New clicked without specific function.'));
+        } else {
+            addNewAddressBtn.style.display = 'none';
         }
     }
+}
 
     function closePopup() {
         if (!popupBox) return;
@@ -70,10 +69,10 @@ document.addEventListener('DOMContentLoaded', function () {
         cards.forEach((card, index) => {
             const isDefault = index === 0;
             const imgType = (card.type || '').toLowerCase().replace(/\s+/g, '');
-
+            
             const safeCardNumber = String(card.cardNumber || '0000');
             const lastFour = safeCardNumber.slice(-4);
-
+            
             cardHTML += `
                 <label class="card-option">
                     <input type="radio" name="selectedCard" value="${card.cardNumber}" ${isDefault ? 'checked' : ''}>
@@ -117,18 +116,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const paymentButtons = document.querySelectorAll('.payment-btn');
     console.log('Found payment buttons:', paymentButtons.length);
-
+    
     paymentButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault(); // Prevent default button behavior
-
+            
             const img = btn.querySelector('img');
             const altText = (img && img.alt ? img.alt : '').toLowerCase();
 
             const isAuthenticated = !!window.isAuthenticated;
             const userCards = Array.isArray(window.userCards) ? window.userCards : [];
-
-
+            
+            
 
             if (!isAuthenticated) {
                 console.log('Opening new card form for guest');
@@ -136,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            const byType = (t) => userCards.filter(c => (c.type || '').toLowerCase().includes(t));
+            const byType = (t) => userCards.filter(c => (c.type || '').toLowerCase().includes(t)); 
             let matchingCards = [];
 
             if (altText.includes('visa')) {
@@ -160,15 +159,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log('🔵 Add new card action called');
                 openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
             };
-
+            
             if (matchingCards.length > 0) {
                 openPopup(
-                    `My ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Cards`,
-                    buildSavedCardsHTML(matchingCards),
-                    true,
-                    addNewCardAction
+                    `My ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Cards`, 
+                    buildSavedCardsHTML(matchingCards), 
+                    true, 
+                    addNewCardAction 
                 );
-
+                
                 if (addNewAddressBtn) {
                     addNewAddressBtn.textContent = '+ Add New Card';
                 }
@@ -181,18 +180,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const addAddressBtn = document.querySelector('.add-address-btn');
     if (addAddressBtn) {
         addAddressBtn.addEventListener('click', () => {
-
+            
             const addNewAddressAction = () => {
-                openPopup("Add New Address", '<h3>(New Address Form Here)</h3>', false);
+                openPopup("Add New Address", '<h3>(New Address Form Here)</h3>', false); 
             };
-
+            
             openPopup(
-                "My address",
+                "My address", 
                 `<label><input type="checkbox"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</label> <br>`,
-                true,
-                addNewAddressAction
+                true, 
+                addNewAddressAction 
             );
-
+            
             if (addNewAddressBtn) {
                 addNewAddressBtn.textContent = "+ Add New Address";
             }
@@ -202,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const applyVoucherBtn = document.querySelector('.apply-voucher-btn');
     if (applyVoucherBtn) {
         applyVoucherBtn.addEventListener('click', () => {
-
+            
             const voucherHTML = `
                 <div class="voucher-selection">
                     <label class="voucher-option">
@@ -232,21 +231,21 @@ document.addEventListener('DOMContentLoaded', function () {
                     </label>
                 </div>
             `;
-
+            
             const saveVoucherAction = () => {
                 const selectedVoucher = document.querySelector('input[name="voucher"]:checked');
                 if (selectedVoucher) {
                     applyVoucher(selectedVoucher);
                 }
-                closePopup();
+                closePopup(); 
             };
 
             openPopup(
-                "Available Vouchers",
-                voucherHTML,
-                false,
-                null,
-                saveVoucherAction
+                "Available Vouchers", 
+                voucherHTML, 
+                false, 
+                null, 
+                saveVoucherAction 
             );
         });
     }
@@ -351,29 +350,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateTotal() {
-        const taxRate = 0.10;
+        const taxRate = 0.10; 
         let subTotalWithShip = baseTotalAmount + currentShippingCost;
-
-
+        
+       
         let finalAmountBeforeTax = subTotalWithShip - currentVoucherDiscount;
         if (finalAmountBeforeTax < 0) {
-            finalAmountBeforeTax = 0;
+            finalAmountBeforeTax = 0; 
         }
 
         const currentTax = finalAmountBeforeTax * taxRate;
-
+        
         const finalTotal = finalAmountBeforeTax + currentTax;
 
         if (totalAmountDisplay) {
             totalAmountDisplay.textContent = `$${finalTotal.toFixed(2)}`;
         }
-
-        const taxDisplay = document.getElementById('tax-display');
+        
+        const taxDisplay = document.getElementById('tax-display'); 
         if (taxDisplay) {
             taxDisplay.textContent = `$${currentTax.toFixed(2)}`;
         }
     }
 
-
-    updateTotal();
+    
+    updateTotal(); 
 });

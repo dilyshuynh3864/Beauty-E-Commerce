@@ -2,10 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Load existing vote counts on page load
     loadVoteCounts();
 
-    // Initialize vote buttons based on auth status
-    initializeVoteButtons();
-
-    // Use event delegation for better performance and dynamic content
+    /// Use event delegation for better performance and dynamic content
     document.addEventListener('click', function (e) {
         const button = e.target.closest('.vote-btn, .vote-comment');
 
@@ -22,18 +19,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     async function handleVoteClick(button) {
-        // Check authentication first
-        if (!isUserAuthenticated()) {
-            showLoginPromptForVote();
-            return;
-        }
-
-        // Store original content at the beginning
-        const originalContent = button.innerHTML;
-
         try {
             // Prevent double clicking
             if (button.disabled) return;
+
+            // Show loading state
+            const originalContent = button.innerHTML;
+            const countSpan = button.querySelector('.vote-count');
+            if (countSpan) {
+                countSpan.textContent = '...';
+            }
+            button.disabled = true;
 
             // Get post ID and comment ID
             const postId = button.getAttribute('data-post-id') ||
@@ -44,7 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!postId) {
                 console.error('No post ID found for button:', button);
-                showNotification('Unable to find post ID', 'error');
+                button.innerHTML = originalContent;
+                button.disabled = false;
                 return;
             }
 
@@ -53,13 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 commentId: commentId,
                 type: commentId ? 'comment' : 'post'
             });
-
-            // Show loading state
-            const countSpan = button.querySelector('.vote-count');
-            if (countSpan) {
-                countSpan.textContent = '...';
-            }
-            button.disabled = true;
 
             // Determine if currently voted
             const isVoted = button.classList.contains("voted");
@@ -79,8 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             if (!response.ok) {
-                const errorData = await response.json().catch(() => ({}));
-                throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+                throw new Error(`HTTP error! status: ${response.status}`);
             }
 
             const data = await response.json();
@@ -152,42 +141,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Function to initialize vote button for a new post
-    window.initializeVoteButton = function (postId) {
-        console.log('Initializing vote button for new post:', postId);
-
-        const postElement = document.querySelector(`.discussion-post[data-post-id="${postId}"]`);
-        if (!postElement) {
-            console.error('Post element not found:', postId);
-            return;
-        }
-
-        const voteBtn = postElement.querySelector('.vote-btn');
-        if (!voteBtn) {
-            console.error('Vote button not found for post:', postId);
-            return;
-        }
-
-        // Ensure the button has the data-post-id attribute
-        if (!voteBtn.getAttribute('data-post-id')) {
-            voteBtn.setAttribute('data-post-id', postId);
-        }
-
-        // Check auth status and update button state
-        if (!isUserAuthenticated()) {
-            voteBtn.title = "Login to like this post";
-        }
-
-        // Initialize with default state (0 votes, not voted)
-        updateVoteButton(voteBtn, 0, false);
-        console.log('Vote button initialized for post:', postId);
-    };
-
     // Updated updateVoteButton function for consistency
     function updateVoteButton(button, count, hasVoted) {
+        // Find or create vote count span
+        let countSpan = button.querySelector('.vote-count');
+        if (!countSpan) {
+            countSpan = document.createElement('span');
+            countSpan.className = 'vote-count';
+            button.appendChild(countSpan);
+        }
+
         // Update vote count
-        const heartEmoji = hasVoted ? "❤️" : "🤍";
-        button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
+        countSpan.textContent = count || 0;
 
         // Update button state - consistent styling
         if (hasVoted) {
@@ -197,6 +162,10 @@ document.addEventListener("DOMContentLoaded", function () {
             button.classList.remove("voted");
             button.title = "Click to like";
         }
+
+        // Update heart emoji - create proper structure
+        const heartEmoji = hasVoted ? "❤️" : "🤍";
+        button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
     }
 
     // Simple notification function - NO ANIMATIONS
@@ -216,37 +185,4 @@ document.addEventListener("DOMContentLoaded", function () {
             notification.remove();
         }, 2000);
     }
-
-    // Function to initialize vote buttons based on auth status
-    function initializeVoteButtons() {
-        const allVoteButtons = document.querySelectorAll('.vote-btn, .vote-comment');
-
-        allVoteButtons.forEach(button => {
-            if (!isUserAuthenticated()) {
-                button.title = "Login to like this post";
-                button.style.cursor = "pointer";
-            }
-        });
-    }
-
-    // Check if user is authenticated
-    function isUserAuthenticated() {
-        // Use server-provided authentication status
-        if (typeof window.isUserAuthenticated !== 'undefined') {
-            return window.isUserAuthenticated === true;
-        }
-        return false;
-    }
-
-    // Show login prompt for voting
-    function showLoginPromptForVote() {
-        if (confirm('You need to be logged in to vote. Would you like to login now?')) {
-            // Store current URL to redirect back after login
-            sessionStorage.setItem('redirectAfterLogin', window.location.pathname);
-            window.location.href = '/login';
-        }
-    }
-
-    // Make loadVoteCounts available globally for refreshing after new post
-    window.refreshVoteCounts = loadVoteCounts;
 });
