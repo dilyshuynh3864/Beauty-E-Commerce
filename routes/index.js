@@ -3,12 +3,13 @@ var router = express.Router();
 const fs = require('fs');
 const path = require('path');
 const {
-    getForum, postID, postVote, exclusiveVote, createPost,
-    updatePost, deletePost, apiPost
+    getForum, postID, postVote, exclusiveVote,
+    createPost, updatePost, deletePost,
+    apiPost, apiUser, requireAuth
 } = require("../controllers/forum");
 
 const {
-    checkUsernameAvailability, verifyCurrentPassword, changePassword, 
+    checkUsernameAvailability, verifyCurrentPassword, changePassword,
     login, authenticateLogin, createAccount, processRegistration, logout,
     getAccount, forgotPassword, processForgotPassword,
     resetPassword, processResetPassword, authStatus
@@ -49,22 +50,16 @@ router.get('/api/check-auth', authStatus);
 router.get('/api/posts', apiPost);
 
 // API route to get users for fuzzy search
-// router.get('/api/users', apiUser);
+router.get('/api/users', apiUser);
 
 // POST endpoint for creating new posts
-// router.post('/api/posts', requireAuth, createPost);
+router.post('/api/posts', requireAuth, createPost);
 
 // PUT endpoint for updating posts - MUST be before DELETE
-// router.put('/api/posts/:postId', requireAuth, (req, res, next) => {
-//     console.log(`📝 PUT request received for post ${req.params.postId}`);
-//     updatePost(req, res, next);
-// });
+router.put('/api/posts/:postId', requireAuth, apiPost, updatePost);
 
 // // DELETE endpoint for deleting posts
-// router.delete('/api/posts/:postId', requireAuth, (req, res, next) => {
-//     console.log(`🗑️ DELETE request received for post ${req.params.postId}`);
-//     deletePost(req, res, next);
-// });
+router.delete('/api/posts/:postId', requireAuth, deletePost);
 
 // Vote endpoints
 router.post('/api/vote', postVote)

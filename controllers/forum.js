@@ -54,6 +54,30 @@ function getRandomAvatar() {
     return avatars[Math.floor(Math.random() * avatars.length)];
 }
 
+// Add the missing requireAuth middleware export
+exports.requireAuth = (req, res, next) => {
+    if (req.session && req.session.user) {
+        // Refresh session
+        req.session.touch();
+        next();
+    } else {
+        req.session.redirectTo = req.originalUrl;
+        res.redirect('/login');
+    }
+};
+
+// Helper function to check authentication (middleware)
+exports.requireAuth = (req, res, next) => {
+    if (req.session && req.session.user) {
+        // Refresh session
+        req.session.touch();
+        next();
+    } else {
+        req.session.redirectTo = req.originalUrl;
+        res.redirect('/login');
+    }
+};
+
 // Category mapping based on beauty topics
 const categoryMapping = {
     'foundation': { name: 'Makeup', slug: 'makeup', icon: '💄', color: '#dc3545' },
@@ -684,7 +708,7 @@ exports.exclusiveVote = (req, res) => {
     }
 };
 
-// Serve posts data via API
+// Controller function to serve posts data via API /api/posts
 exports.apiPost = (req, res) => {
     try {
         const postsPath = path.join(__dirname, '..', 'data', 'posts.json');

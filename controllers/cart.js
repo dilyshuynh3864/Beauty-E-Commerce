@@ -2,6 +2,7 @@ const path = require('path');
 const fs = require("fs");
 
 // Load carts data from JSON file
+const cartsData = JSON.parse(fs.readFileSync(path.join("./data/carts.json"), "utf8"));
 const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
 
 // Controller function to handle the '/cart' route

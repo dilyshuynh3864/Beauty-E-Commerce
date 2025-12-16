@@ -201,6 +201,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  pointer-events: auto;
 }
 
 .action-btn {
@@ -1058,9 +1059,18 @@
   align-items: center;
   font-size: 14px;
   color: #666;
-  padding-bottom: 5px;
-  /* CHANGED: Use a pink border line */
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--hd-color);
+  margin-bottom: 10px;
+  pointer-events: none;
+}
+
+/* Right side container for category and edit button */
+.post-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
 }
 
 .user-info {
@@ -1089,6 +1099,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  background-color: var(--hd-color);
+  pointer-events: none;
 }
 
 .post-title {

@@ -6,10 +6,10 @@
     max-width: none; /* Remove max-width constraint */
     width: 90%; /* Use 90% of screen width */
     margin: 0 auto;
-    padding: 20px 5%; /* 5% padding on each side */
+    padding: 20px 0;
 }
 
-/* Post article styling for single page - UPDATED */
+/* Post article styling for single page - USE SAME STYLING AS FORUM */
 .discussion-container.single-column .discussion-post {
     background: white;
     border: 1px solid #e0e0e0;
@@ -48,14 +48,13 @@
     line-height: 1.3;
 }
 
-/* Enhanced Post Actions - Post page only */
+/* Enhanced Post Actions - MATCH FORUM LAYOUT */
 .discussion-container.single-column .post-actions {
     display: flex;
     gap: 15px;
-    padding: 25px 0;
-    border-top: 2px solid #f0f0f0;
+    padding: 20px 0;
+    border-top: 1px solid var(--hd-color);
     flex-wrap: wrap;
-    justify-content: center;
 }
 
 /* Better spacing for comments header */
@@ -227,6 +226,32 @@
 .action-reddit:hover {
     background: #f0f0f0;
     color: var(--dark-pink);
+}
+
+/* Discussion actions container */
+.discussion-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Action buttons - Edit only */
+.action-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: var(--hd-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* No Comments State - Post page only */

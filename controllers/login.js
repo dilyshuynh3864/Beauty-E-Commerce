@@ -71,6 +71,7 @@ const registrationValidation = [
         .matches(/^[a-zA-Z0-9_]+$/)
         .withMessage('Username can only contain letters, numbers, and underscores')
         .custom(async (username) => {
+            // Check against the loaded users data
             const existingUser = usersData.find(u =>
                 u.username && u.username.toLowerCase() === username.toLowerCase()
             );
@@ -84,6 +85,7 @@ const registrationValidation = [
         .normalizeEmail()
         .withMessage('Please provide a valid email address')
         .custom(async (email) => {
+            // Check against the loaded users data
             const existingUser = usersData.find(u =>
                 u.email && u.email.toLowerCase() === email.toLowerCase()
             );
@@ -121,7 +123,7 @@ const registrationValidation = [
         .withMessage('Please select a valid birth year')
 ];
 
-// Check username availability
+// Add this new function for real-time username checking
 exports.checkUsernameAvailability = (req, res) => {
     try {
         const { username } = req.query;
@@ -144,6 +146,7 @@ exports.checkUsernameAvailability = (req, res) => {
             });
         }
 
+        // Check if username exists in the users data
         const existingUser = usersData.find(u =>
             u.username && u.username.toLowerCase() === username.toLowerCase()
         );
@@ -166,9 +169,10 @@ exports.checkUsernameAvailability = (req, res) => {
     }
 };
 
-// Authenticate login
+// Controller function to handle POST '/login' route with authentication
 exports.authenticateLogin = async (req, res) => {
     try {
+        // Validate form inputs
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             const errorMessages = errors.array().map(err => err.msg);
@@ -183,6 +187,7 @@ exports.authenticateLogin = async (req, res) => {
 
         console.log(`🔐 Login attempt for: ${email}`);
 
+        // Find user by email or username
         const user = usersData.find(u =>
             u.email.toLowerCase() === email.toLowerCase() ||
             (u.username && u.username.toLowerCase() === email.toLowerCase())
@@ -198,7 +203,10 @@ exports.authenticateLogin = async (req, res) => {
         }
 
         console.log(`🔍 Found user: ${user.username || user.email}`);
+        console.log(`🔍 User has password field: ${!!user.password}`);
+        console.log(`🔍 User has passwordHash field: ${!!user.passwordHash}`);
 
+        // Check if user account status (only if status field exists)
         if (user.status && user.status !== 'active') {
             return res.render('login-page', {
                 error: `Your account is ${user.status}. Please contact support.`,
@@ -207,6 +215,7 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
+        // Get the stored password hash (check both fields for backwards compatibility)
         const storedHash = user.password || user.passwordHash;
 
         if (!storedHash) {
@@ -218,6 +227,7 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
+        // Verify password
         const isPasswordValid = await bcrypt.compare(password, storedHash);
 
         console.log(`🔐 Password validation result: ${isPasswordValid}`);
@@ -231,9 +241,11 @@ exports.authenticateLogin = async (req, res) => {
             });
         }
 
+        // Update last login time
         user.lastLogin = new Date().toISOString();
         saveUsersData();
 
+        // Create session with user data, cart, and orders
         const sessionData = {
             id: user.userId || user.id,
             userId: user.userId || user.id,
@@ -245,20 +257,25 @@ exports.authenticateLogin = async (req, res) => {
             phone: user.phone,
             avatar: user.avatar || getRandomAvatar(),
             loginTime: new Date().toISOString(),
-            rememberMe: rememberMe === 'on'
+            rememberMe: rememberMe === 'on',
+            cart: userCart,
+            orders: userOrders
         };
 
         req.session.user = sessionData;
 
+        // Extend session expiry if "Remember Me" is checked
         if (rememberMe === 'on') {
             req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 30; // 30 days
             console.log(`✅ Remember Me enabled for ${user.username} - Session extended to 30 days`);
         } else {
-            req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days
+            req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days (default)
         }
 
-        console.log(`✅ Successful login: ${user.username} (${user.email})`);
+        console.log(`✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.length} items, Orders: ${userOrders.length}`);
 
+        // Redirect to account page after successful login
+        // Or use stored redirect path if it exists
         const redirectTo = req.session.redirectTo || '/account';
         delete req.session.redirectTo;
 
@@ -274,8 +291,9 @@ exports.authenticateLogin = async (req, res) => {
     }
 };
 
-// Show login page
+// Controller function to handle GET '/login' route 
 exports.login = (req, res) => {
+    // If user is already logged in, redirect to account page
     if (req.session && req.session.user) {
         return res.redirect('/account');
     }
@@ -287,9 +305,10 @@ exports.login = (req, res) => {
     });
 };
 
-// Require authentication middleware
+// Add the missing requireAuth middleware export
 exports.requireAuth = (req, res, next) => {
     if (req.session && req.session.user) {
+        // Refresh session
         req.session.touch();
         next();
     } else {
@@ -298,7 +317,7 @@ exports.requireAuth = (req, res, next) => {
     }
 };
 
-// Logout
+// Controller function to handle logout
 exports.logout = (req, res) => {
     const username = req.session.user ? req.session.user.username : 'Unknown';
 
@@ -313,8 +332,9 @@ exports.logout = (req, res) => {
     });
 };
 
-// Show create account page
+// Controller function to handle GET '/create-account' route 
 exports.createAccount = (req, res) => {
+    // If user is already logged in, redirect to account page
     if (req.session && req.session.user) {
         return res.redirect('/account');
     }
@@ -326,24 +346,27 @@ exports.createAccount = (req, res) => {
     });
 };
 
-// Process registration
+// Controller function to handle POST '/create-account' route with registration
 exports.processRegistration = async (req, res) => {
     try {
+        // Validate form inputs
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             const errorMessages = errors.array().map(err => err.msg);
             return res.render('create-account', {
                 error: errorMessages.join(', '),
                 success: null,
-                formData: req.body
+                formData: req.body // Keep form data to repopulate
             });
         }
 
         const { username, fullname, email, phone, password, gender, day, month, year } = req.body;
 
+        // Hash password
         const saltRounds = 12;
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
+        // Generate unique user ID
         const maxUserId = usersData.length > 0
             ? Math.max(...usersData.map(u => {
                 const id = u.userId || u.id;
@@ -352,6 +375,7 @@ exports.processRegistration = async (req, res) => {
             : 2000;
         const newUserId = `U${maxUserId + 1}`;
 
+        // Create user object
         const newUser = {
             userId: newUserId,
             id: newUserId,
@@ -359,7 +383,7 @@ exports.processRegistration = async (req, res) => {
             fullname: fullname.trim(),
             email: email.toLowerCase().trim(),
             phone: phone.trim(),
-            password: hashedPassword,
+            password: hashedPassword, // Store as 'password' field
             gender,
             dob: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
             dateOfBirth: {
@@ -376,11 +400,13 @@ exports.processRegistration = async (req, res) => {
             accountVerified: true
         };
 
+        // Add to users array and save
         usersData.push(newUser);
         saveUsersData();
 
         console.log(`✅ New user registered: ${newUser.username} (${newUser.email})`);
 
+        // Render login page with success message
         res.render('login-page', {
             success: 'Account created successfully! Please log in with your credentials.',
             error: null,
@@ -397,26 +423,31 @@ exports.processRegistration = async (req, res) => {
     }
 };
 
-// Get account page
+// Controller function to handle the '/account' route 
 exports.getAccount = (req, res) => {
+    // Check if user is authenticated
     if (!req.session || !req.session.user) {
         req.session.redirectTo = '/account';
         return res.redirect('/login');
     }
 
+    // Find full user data by userId (not id)
     const user = usersData.find(u => u.userId === req.session.user.userId);
 
     if (!user) {
+        // User not found in database, destroy session
         req.session.destroy();
         return res.redirect('/login');
     }
 
+    // Format date of birth for display
     const dobFormatted = user.dob ? new Date(user.dob).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
     }) : 'Not provided';
 
+    // Parse dob for form fields
     let dobDay = '', dobMonth = '', dobYear = '';
     if (user.dob) {
         const dobDate = new Date(user.dob);
@@ -437,7 +468,19 @@ exports.getAccount = (req, res) => {
     });
 };
 
-// Get current user
+// Helper function to check authentication (middleware)
+exports.requireAuth = (req, res, next) => {
+    if (req.session && req.session.user) {
+        // Refresh session
+        req.session.touch();
+        next();
+    } else {
+        req.session.redirectTo = req.originalUrl;
+        res.redirect('/login');
+    }
+};
+
+// Function to get current user data
 exports.getCurrentUser = (req) => {
     if (req.session && req.session.user) {
         return usersData.find(u => u.id === req.session.user.id);
@@ -447,14 +490,14 @@ exports.getCurrentUser = (req) => {
 
 // Configure email transporter
 const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    service: 'gmail', // or your email service
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASSWORD
     }
 });
 
-// Show forgot password page
+// Controller function to handle GET '/forgot-password' route
 exports.forgotPassword = (req, res) => {
     res.render("reset-password", {
         token: null,
@@ -463,7 +506,7 @@ exports.forgotPassword = (req, res) => {
     });
 };
 
-// Process forgot password
+// Controller function to handle POST '/forgot-password' route
 exports.processForgotPassword = async (req, res) => {
     try {
         const { email } = req.body;
@@ -476,11 +519,13 @@ exports.processForgotPassword = async (req, res) => {
             });
         }
 
+        // Find user by email
         const user = usersData.find(u =>
             u.email.toLowerCase() === email.toLowerCase()
         );
 
         if (!user) {
+            // For security, don't reveal if email exists or not
             return res.render('reset-password', {
                 token: null,
                 success: 'If an account with that email exists, we\'ve sent you a password reset link.',
@@ -488,15 +533,19 @@ exports.processForgotPassword = async (req, res) => {
             });
         }
 
+        // Generate reset token using crypto
         const resetToken = crypto.randomBytes(32).toString('hex');
         const resetTokenExpiry = Date.now() + 3600000; // 1 hour
 
+        // Store reset token in user data
         user.resetToken = resetToken;
         user.resetExpiry = resetTokenExpiry;
         saveUsersData();
 
+        // Create reset URL
         const resetUrl = `${req.protocol}://${req.get('host')}/reset-password?token=${resetToken}`;
 
+        // Send email
         try {
             await transporter.sendMail({
                 from: process.env.EMAIL_USER,
@@ -533,7 +582,7 @@ exports.processForgotPassword = async (req, res) => {
             });
 
             console.log(`📧 Password reset email sent to: ${user.email}`);
-            console.log(`🔗 Reset link: ${resetUrl}`);
+            console.log(`🔗 Reset link: ${resetUrl}`); // For development testing
 
             res.render('reset-password', {
                 token: null,
@@ -543,6 +592,8 @@ exports.processForgotPassword = async (req, res) => {
 
         } catch (emailError) {
             console.error('❌ Email sending error:', emailError);
+
+            // Still log the reset link for development
             console.log(`🔗 Reset link (email failed): ${resetUrl}`);
 
             res.render('reset-password', {
@@ -562,7 +613,7 @@ exports.processForgotPassword = async (req, res) => {
     }
 };
 
-// Show reset password page
+// Controller function to handle GET '/reset-password' route
 exports.resetPassword = async (req, res) => {
     const { token } = req.query;
 
@@ -575,6 +626,7 @@ exports.resetPassword = async (req, res) => {
     }
 
     try {
+        // Find user with valid reset token
         const user = usersData.find(u =>
             u.resetToken === token && u.resetExpiry > Date.now()
         );
@@ -603,7 +655,7 @@ exports.resetPassword = async (req, res) => {
     }
 };
 
-// Process reset password
+// Controller function to handle POST '/reset-password' route
 exports.processResetPassword = async (req, res) => {
     try {
         const { token, password, confirmPassword } = req.body;
@@ -640,6 +692,7 @@ exports.processResetPassword = async (req, res) => {
             });
         }
 
+        // Find user with valid reset token
         const user = usersData.find(u =>
             u.resetToken === token && u.resetExpiry > Date.now()
         );
@@ -652,9 +705,11 @@ exports.processResetPassword = async (req, res) => {
             });
         }
 
+        // Hash new password
         const saltRounds = 12;
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
+        // Update user password and clear reset token
         user.password = hashedPassword;
         user.resetToken = null;
         user.resetExpiry = null;
@@ -663,6 +718,7 @@ exports.processResetPassword = async (req, res) => {
 
         console.log(`✅ Password reset successful for: ${user.email}`);
 
+        // Redirect to login with success message
         res.render('login-page', {
             success: 'Password successfully reset! You can now login with your new password.',
             error: null,
@@ -679,9 +735,10 @@ exports.processResetPassword = async (req, res) => {
     }
 };
 
-// Change password
+// Controller function to handle password change
 exports.changePassword = async (req, res) => {
     try {
+        // Check if user is authenticated
         if (!req.session || !req.session.user) {
             return res.status(401).json({
                 success: false,
@@ -691,6 +748,7 @@ exports.changePassword = async (req, res) => {
 
         const { currentPassword, newPassword, confirmPassword } = req.body;
 
+        // Validate input
         if (!currentPassword || !newPassword || !confirmPassword) {
             return res.status(400).json({
                 success: false,
@@ -712,6 +770,7 @@ exports.changePassword = async (req, res) => {
             });
         }
 
+        // Password strength validation
         const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
         if (!passwordRegex.test(newPassword)) {
             return res.status(400).json({
@@ -720,6 +779,7 @@ exports.changePassword = async (req, res) => {
             });
         }
 
+        // Find user in database
         const user = usersData.find(u => u.userId === req.session.user.userId);
 
         if (!user) {
@@ -729,6 +789,7 @@ exports.changePassword = async (req, res) => {
             });
         }
 
+        // Get the stored password hash (check both password and passwordHash fields)
         const storedHash = user.password || user.passwordHash;
 
         if (!storedHash) {
@@ -739,6 +800,7 @@ exports.changePassword = async (req, res) => {
             });
         }
 
+        // Verify current password
         const isCurrentPasswordValid = await bcrypt.compare(currentPassword, storedHash);
         if (!isCurrentPasswordValid) {
             console.log(`❌ Failed password change attempt for: ${user.email} - incorrect current password`);
@@ -748,6 +810,7 @@ exports.changePassword = async (req, res) => {
             });
         }
 
+        // Check if new password is same as current password
         const isSamePassword = await bcrypt.compare(newPassword, storedHash);
         if (isSamePassword) {
             return res.status(400).json({
@@ -756,9 +819,11 @@ exports.changePassword = async (req, res) => {
             });
         }
 
+        // Hash new password
         const saltRounds = 12;
         const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
 
+        // Update user password (store in 'password' field and remove 'passwordHash' if it exists)
         user.password = hashedPassword;
         if (user.passwordHash) {
             delete user.passwordHash;
@@ -783,9 +848,10 @@ exports.changePassword = async (req, res) => {
     }
 };
 
-// Verify current password
+// Controller function to verify current password
 exports.verifyCurrentPassword = async (req, res) => {
     try {
+        // Check if user is authenticated
         if (!req.session || !req.session.user) {
             return res.status(401).json({
                 success: false,
@@ -795,6 +861,7 @@ exports.verifyCurrentPassword = async (req, res) => {
 
         const { currentPassword } = req.body;
 
+        // Validate input
         if (!currentPassword) {
             return res.status(400).json({
                 success: false,
@@ -802,6 +869,7 @@ exports.verifyCurrentPassword = async (req, res) => {
             });
         }
 
+        // Find user in database
         const user = usersData.find(u => u.userId === req.session.user.userId);
 
         if (!user) {
@@ -811,6 +879,7 @@ exports.verifyCurrentPassword = async (req, res) => {
             });
         }
 
+        // Get the stored password hash (check both password and passwordHash fields)
         const storedHash = user.password || user.passwordHash;
 
         if (!storedHash) {
@@ -821,6 +890,7 @@ exports.verifyCurrentPassword = async (req, res) => {
             });
         }
 
+        // Verify current password
         const isCurrentPasswordValid = await bcrypt.compare(currentPassword, storedHash);
         if (!isCurrentPasswordValid) {
             console.log(`❌ Password verification failed for: ${user.email}`);
@@ -846,7 +916,7 @@ exports.verifyCurrentPassword = async (req, res) => {
     }
 };
 
-// Check authentication status
+// Controller function to check authentication status /api/check-auth
 exports.authStatus = (req, res) => {
     if (req.session && req.session.user) {
         res.json({
@@ -861,45 +931,7 @@ exports.authStatus = (req, res) => {
     }
 };
 
-// Serve users data via API
-exports.apiUser = (req, res) => {
-    try {
-        const usersPath = path.join(__dirname, '..', 'data', 'users.json');
-        console.log('📂 Reading users from:', usersPath);
 
-        if (!fs.existsSync(usersPath)) {
-            console.error('❌ users.json file not found at:', usersPath);
-            return res.status(404).json({ error: 'Users file not found' });
-        }
 
-        const usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
 
-        const usersForSearch = usersData.map(user => ({
-            userId: user.userId,
-            username: user.username
-        }));
 
-        console.log(`✅ Serving ${usersForSearch.length} users for search`);
-        res.json(usersForSearch);
-    } catch (error) {
-        console.error('❌ Error serving users data:', error);
-        res.status(500).json({ error: 'Failed to load users data', details: error.message });
-    }
-};
-
-// If you need additional exports, add them here
-// Example:
-exports.getAllUsers = (req, res) => {
-    try {
-        const usersForResponse = usersData.map(user => ({
-            userId: user.userId,
-            username: user.username,
-            email: user.email,
-            avatar: user.avatar
-        }));
-        res.json(usersForResponse);
-    } catch (error) {
-        console.error('❌ Error getting users:', error);
-        res.status(500).json({ error: 'Failed to get users' });
-    }
-};
