@@ -170,6 +170,8 @@ try {
   usersData = [];
 }
 
+
+
 // Helper function to save users data
 function saveUsersData() {
   try {
@@ -1256,7 +1258,6 @@ exports.getBlogContent = (req, res) => {
 // DUNG's controllers //
 ///////////////////////
 // Load products data
-const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
 
 // Controller function to handle the '/cart' route
 const findOrCreateUserCart = (userId) => {
