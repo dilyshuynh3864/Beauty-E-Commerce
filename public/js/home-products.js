@@ -54,11 +54,21 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function applyProductFilters(filters) {
     let filtered = filterProductsByCategory(allProducts, currentCategory);
-    // Collections filter (updated to match product flag values)
+    // Collections filter
     if (filters.collection) {
-      filtered = filtered.filter(
-        (p) => Array.isArray(p.flags) && p.flags.includes(filters.collection)
-      );
+      if (filters.collection === "bestsellers") {
+        filtered = filtered.filter(
+          (p) => Array.isArray(p.flags) && p.flags.includes("best-seller")
+        );
+      } else if (filters.collection === "new") {
+        filtered = filtered.filter(
+          (p) => Array.isArray(p.flags) && p.flags.includes("new-arrival")
+        );
+      } else if (filters.collection === "limited") {
+        filtered = filtered.filter(
+          (p) => Array.isArray(p.flags) && p.flags.includes("limited-edition")
+        );
+      }
     }
     // Price sort filter
     if (filters.priceSort) {
@@ -185,62 +195,176 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // Category buttons
-  // Only declare categoryButtons once at the top of the file
-  if (typeof categoryButtons === "undefined") {
-    var categoryButtons = document.querySelectorAll(".category-card");
-    categoryButtons.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const text = btn.textContent.toLowerCase();
-        let category = "all";
-        if (text.includes("make-up")) category = "make-up";
-        else if (text.includes("skin-care")) category = "skin-care";
-        else if (text.includes("body care")) category = "body-care";
-        else if (text.includes("hair care")) category = "hair-care";
-        // Show sub-category checkboxes if available
-        if (subCategories[category]) {
-          subCategoryContainer.innerHTML = "";
-          subCategoryContainer.style.display = "block";
-          const label = document.createElement("div");
-          label.textContent = "Filter by Subcategory:";
-          label.className = "sub-category-label";
-          subCategoryContainer.appendChild(label);
-          subCategories[category].forEach((subCat) => {
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.value = subCat;
-            checkbox.className = "sub-category-checkbox";
-            checkbox.id = `subcat-${subCat.replace(/\s+/g, "-")}`;
-            const checkboxLabel = document.createElement("label");
-            checkboxLabel.htmlFor = checkbox.id;
-            checkboxLabel.textContent = subCat
-              .split(" ")
-              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-              .join(" ");
-            checkbox.addEventListener("change", () => {
-              const checked = Array.from(
-                subCategoryContainer.querySelectorAll(
-                  "input.sub-category-checkbox:checked"
-                )
-              ).map((cb) => cb.value);
-              showProductsByCategory(category, checked);
-            });
-            const wrapper = document.createElement("div");
-            wrapper.style.display = "inline-block";
-            wrapper.style.marginRight = "12px";
-            wrapper.appendChild(checkbox);
-            wrapper.appendChild(checkboxLabel);
-            subCategoryContainer.appendChild(wrapper);
+  const categoryButtons = document.querySelectorAll(".category-card");
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const text = btn.textContent.toLowerCase();
+      let category = "all";
+      if (text.includes("make-up")) category = "make-up";
+      else if (text.includes("skin-care")) category = "skin-care";
+      else if (text.includes("body care")) category = "body-care";
+      else if (text.includes("hair care")) category = "hair-care";
+      // Show sub-category checkboxes if available
+      if (subCategories[category]) {
+        subCategoryContainer.innerHTML = "";
+        subCategoryContainer.style.display = "block";
+        const label = document.createElement("div");
+        label.textContent = "Filter by Subcategory:";
+        label.className = "sub-category-label";
+        subCategoryContainer.appendChild(label);
+        subCategories[category].forEach((subCat) => {
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = subCat;
+          checkbox.className = "sub-category-checkbox";
+          checkbox.id = `subcat-${subCat.replace(/\s+/g, "-")}`;
+          const checkboxLabel = document.createElement("label");
+          checkboxLabel.htmlFor = checkbox.id;
+          checkboxLabel.textContent = subCat
+            .split(" ")
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ");
+          checkbox.addEventListener("change", () => {
+            const checked = Array.from(
+              subCategoryContainer.querySelectorAll(
+                "input.sub-category-checkbox:checked"
+              )
+            ).map((cb) => cb.value);
+            showProductsByCategory(category, checked);
           });
-        } else {
-          subCategoryContainer.innerHTML = "";
-          subCategoryContainer.style.display = "none";
-        }
-        currentSubCategory = null;
-        showProductsByCategory(category);
-      });
+          const wrapper = document.createElement("div");
+          wrapper.style.display = "inline-block";
+          wrapper.style.marginRight = "12px";
+          wrapper.appendChild(checkbox);
+          wrapper.appendChild(checkboxLabel);
+          subCategoryContainer.appendChild(wrapper);
+        });
+      } else {
+        subCategoryContainer.innerHTML = "";
+        subCategoryContainer.style.display = "none";
+      }
+      currentSubCategory = null;
+      showProductsByCategory(category);
+    });
+  });
+
+  // Initial load
+  fetchAllProducts().then((products) => {
+    allProducts = products;
+    showProductsByCategory("all", []);
+  });
+
+  // Show More button logic
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener("click", () => {
+      let filtered = filterProductsByCategory(allProducts, currentCategory);
+      if (Array.isArray(currentSubCategory) && currentSubCategory.length > 0) {
+        filtered = filtered.filter(
+          (p) =>
+            p.subCategory &&
+            currentSubCategory.some(
+              (sc) =>
+                p.subCategory.toLowerCase().replace(/\s+/g, "") ===
+                sc.toLowerCase().replace(/\s+/g, "")
+            )
+        );
+      }
+      let currentCount = document.querySelectorAll(".product-card").length;
+      let nextCount = currentCount + showMoreBatch;
+      let toShow = filtered.slice(0, nextCount);
+      renderProducts(toShow);
+      showMoreBtn.style.display =
+        toShow.length < filtered.length ? "block" : "none";
     });
   }
+
+  function showProductsByCategory(category) {
+    currentCategory = category;
+    offset = 0;
+    let filtered = filterProductsByCategory(allProducts, category);
+    if (Array.isArray(subCategory) && subCategory.length > 0) {
+      currentSubCategory = subCategory;
+      filtered = filtered.filter(
+        (p) =>
+          p.subCategory &&
+          subCategory.some(
+            (sc) =>
+              p.subCategory.toLowerCase().replace(/\s+/g, "") ===
+              sc.toLowerCase().replace(/\s+/g, "")
+          )
+      );
+    } else {
+      currentSubCategory = null;
+    }
+    // Only show initial batch if not filtering by subcategory
+    let toShow = filtered;
+    if (
+      (!Array.isArray(subCategory) || subCategory.length === 0) &&
+      category === "all"
+    ) {
+      toShow = filtered.slice(0, initialBatch);
+    }
+    renderProducts(toShow);
+    // Show More button only if there are more products to display
+    showMoreBtn.style.display =
+      toShow.length < filtered.length ? "block" : "none";
+  }
+
+  // Category buttons
+  const categoryButtons = document.querySelectorAll(".category-card");
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const text = btn.textContent.toLowerCase();
+      let category = "all";
+      if (text.includes("make-up")) category = "make-up";
+      else if (text.includes("skin-care")) category = "skin-care";
+      else if (text.includes("body care")) category = "body-care";
+      else if (text.includes("hair care")) category = "hair-care";
+      // Show sub-category checkboxes if available
+      if (subCategories[category]) {
+        subCategoryContainer.innerHTML = "";
+        subCategoryContainer.style.display = "block";
+        const label = document.createElement("div");
+        label.textContent = "Filter by Subcategory:";
+        label.className = "sub-category-label";
+        subCategoryContainer.appendChild(label);
+        subCategories[category].forEach((subCat) => {
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = subCat;
+          checkbox.className = "sub-category-checkbox";
+          checkbox.id = `subcat-${subCat.replace(/\s+/g, "-")}`;
+          const checkboxLabel = document.createElement("label");
+          checkboxLabel.htmlFor = checkbox.id;
+          checkboxLabel.textContent = subCat
+            .split(" ")
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ");
+          checkbox.addEventListener("change", () => {
+            const checked = Array.from(
+              subCategoryContainer.querySelectorAll(
+                "input.sub-category-checkbox:checked"
+              )
+            ).map((cb) => cb.value);
+            showProductsByCategory(category, checked);
+          });
+          const wrapper = document.createElement("div");
+          wrapper.style.display = "inline-block";
+          wrapper.style.marginRight = "12px";
+          wrapper.appendChild(checkbox);
+          wrapper.appendChild(checkboxLabel);
+          subCategoryContainer.appendChild(wrapper);
+        });
+      } else {
+        subCategoryContainer.innerHTML = "";
+        subCategoryContainer.style.display = "none";
+      }
+      currentSubCategory = null;
+      showProductsByCategory(category);
+    });
+  });
 
   // Initial load
   fetchAllProducts().then((products) => {

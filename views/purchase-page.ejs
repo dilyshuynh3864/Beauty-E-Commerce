@@ -3,6 +3,11 @@
 
 <link rel="stylesheet" href="/css/purchase-page.css" />
 
+<%
+  // Safe variable initialization to prevent ReferenceError
+  const currentUser = (typeof users !== 'undefined' && users) ? users : null;
+%>
+
 <main class="payment-container">
   <!--Payment Method Section-->
   <section class="payment-section">

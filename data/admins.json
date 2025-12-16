@@ -1,0 +1,34 @@
+[
+  {
+    "id": "DUNG",
+    "name": "Thanh Dung Huynh",
+    "category": "makeup",
+    "icon": "💄",
+    "description": "Won top award in makeup at 2 years old",
+    "image": "/images/makeup.png"
+  },
+  {
+    "id": "TU",
+    "name": "Ngoc Thanh Tu Vo",
+    "category": "skincare",
+    "icon": "✨",
+    "description": "20+ years of mastery in developing skincare products",
+    "image": "/images/skincare.png"
+  },
+  {
+    "id": "HANH",
+    "name": "Thi Minh Hanh Ho",
+    "category": "bodycare",
+    "icon": "🧴",
+    "description": "Bodycare research background. 20 years of experience",
+    "image": "/images/bodycare.png"
+  },
+  {
+    "id": "ELLY",
+    "name": "Elly Pham",
+    "category": "haircare",
+    "icon": "💇",
+    "description": "It can help you transform your hair from dry to silky long hair",
+    "image": "/images/haircare.png"
+  }
+]

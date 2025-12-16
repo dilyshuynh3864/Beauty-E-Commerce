@@ -10,6 +10,262 @@
     height: fit-content;
 }
 
+/* Forum Search Bar in Filter */
+.forum-search-container {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+}
+
+.forum-search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.forum-search-input,
+.user-search-input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 2px solid var(--hd-color);
+    border-radius: 25px;
+    font-size: 14px;
+    font-family: 'Avenir', sans-serif;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.forum-search-input:focus,
+.user-search-input:focus {
+    outline: none;
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 10px rgba(217, 117, 107, 0.2);
+}
+
+.forum-search-input::placeholder,
+.user-search-input::placeholder {
+    color: #999;
+}
+
+.search-icon-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--dark-pink);
+    padding: 8px;
+    transition: transform 0.2s ease;
+}
+
+.search-icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 45px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #999;
+    padding: 5px;
+    display: none;
+}
+
+.search-clear-btn.visible {
+    display: block;
+}
+
+.search-clear-btn:hover {
+    color: var(--dark-pink);
+}
+
+/* Search Results Info */
+.search-results-info {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #666;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.search-results-info.visible {
+    display: flex;
+}
+
+.search-results-text {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.search-results-text .search-term {
+    color: var(--dark-pink);
+    font-weight: bold;
+}
+
+.clear-search-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.clear-search-btn:hover {
+    background: var(--hd-color);
+}
+
+/* Search Highlight */
+.search-highlight {
+    background-color: #fff3cd;
+    font-weight: bold;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* No Results State */
+.no-search-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    background: var(--contentbg-color);
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.no-search-results .search-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.no-search-results h3 {
+    font-size: 20px;
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.no-search-results p {
+    font-size: 14px;
+    margin: 0 0 20px 0;
+}
+
+/* No user results message */
+.no-user-results {
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.no-results-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.no-user-results h3 {
+    font-size: 24px;
+    margin: 0 0 15px 0;
+    color: #333;
+    text-align: center;
+}
+
+.no-user-results p {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 25px 0;
+    text-align: center;
+    max-width: 500px;
+}
+
+.no-user-results .btn-primary {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.no-user-results .btn-primary.btn-show-all {
+    padding: 8px 35px;
+    min-width: 180px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.no-user-results .btn-primary:hover {
+    background: var(--hd-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(217, 117, 107, 0.3);
+}
+
+.no-user-results {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.no-user-results h3 {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.no-user-results p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.filter-results-counter {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
 /* Static Filter Dropdown - Always Visible */
 .filter-dropdown.static-filter {
     position: static;
@@ -298,6 +554,65 @@
     .option-text {
         font-size: 13px;
     }
+
+    .add-post-button-container {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .add-new-post-btn {
+        padding: 12px 18px;
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .user-search-container {
+        padding: 0;
+        margin-top: 12px;
+    }
+
+    .user-search-input {
+        padding: 10px 40px 10px 12px;
+        font-size: 13px;
+    }
+
+    .user-search-btn {
+        font-size: 16px;
+        right: 8px;
+    }
+
+    .user-search-clear {
+        right: 40px;
+        font-size: 14px;
+    }
+
+    .user-search-results {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .clear-user-filter-btn {
+        align-self: stretch;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .no-user-results {
+        min-height: 300px;
+        padding: 40px 15px;
+    }
+
+    .no-user-results .btn-primary.btn-show-all {
+        padding: 4px 40px;
+        /* thinner (top/bottom), longer (left/right) */
+        min-width: 220px;
+        /* ensures length */
+        font-size: 12px;
+        /* slightly smaller text */
+        line-height: 1.2;
+    }
 }
 
 /* Animation for better UX */
@@ -310,9 +625,7 @@
         transform: translate(-50%, -50%) scale(1.2);
     }
 
-    100% {
-        transform: translate(-50%, -50%) scale(1);
-    }
+    100% {}
 }
 
 .filter-option input[type="radio"]:checked~.checkmark::after,

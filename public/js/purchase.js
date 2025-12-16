@@ -8,6 +8,32 @@ document.addEventListener('DOMContentLoaded', function () {
     const savePopupBtn = document.querySelector('.save-popup');
     const addNewAddressBtn = document.querySelector(".add-new-address-btn");
 
+    // Global state tracking for consistent calculations
+    let baseTotalAmount = null;
+    let currentShippingCost = 5.99; // Default shipping
+    let currentVoucherDiscount = 0;
+
+    // Initialize base total on page load
+    const initializeBaseTotal = () => {
+        const totalDisplay = document.getElementById('total-amount-display');
+        if (totalDisplay && baseTotalAmount === null) {
+            const currentTotal = parseFloat(totalDisplay.textContent.replace('$', '')) || 0;
+            // Base total = current total - default shipping cost
+            baseTotalAmount = currentTotal - currentShippingCost;
+        }
+    };
+
+    // Function to recalculate and update total
+    function updateTotal() {
+        const totalDisplay = document.getElementById('total-amount-display');
+        if (totalDisplay && baseTotalAmount !== null) {
+            const newTotal = baseTotalAmount + currentShippingCost - currentVoucherDiscount;
+            totalDisplay.textContent = '$' + Math.max(0, newTotal).toFixed(2);
+        }
+    }
+
+    initializeBaseTotal();
+
     function openPopup(title, contentHTML, showAddNewButton) {
         popupTitle.textContent = title;
         popupContent.innerHTML = contentHTML;
@@ -39,8 +65,8 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.payment-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             openPopup("My card", `
-                <label><input type="checkbox"> <img src="/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default) </label> <br>
-                <label><input type="checkbox"> <img src="/images/images.png" alt="Visa Logo" class="mc-icon"> *********456 </label> <br>
+                <label><input type="checkbox"> <img src="/images/mastercard.png" alt="MasterCard Logo" class="mc-icon"> *********123 (default)</label> <br>
+                <label><input type="checkbox"> <img src="/images/images.png" alt="Visa Logo" class="mc-icon"> *********456</label> <br>
             `, true);
             if (addNewAddressBtn) {
                 addNewAddressBtn.textContent = "+ Add New Card";
@@ -64,9 +90,33 @@ document.addEventListener('DOMContentLoaded', function () {
     if (applyVoucherBtn) {
         applyVoucherBtn.addEventListener('click', () => {
             openPopup("Available Vouchers", `
-                <label><input type="checkbox"> Free Shipping</label><br>
-                <label><input type="checkbox"> 10% off for bill over $1000</label><br>
-                <label><input type="checkbox"> 20% off for bill over $2500</label><br>
+                <div class="voucher-selection">
+                    <label class="voucher-option">
+                        <input type="radio" name="voucher" value="FREESHIP" data-type="shipping" data-discount="5.99">
+                        <span class="voucher-info">
+                            <strong>FREESHIP</strong> - Free Standard Shipping<br>
+                        </span>
+                    </label><br>
+                    <label class="voucher-option">
+                        <input type="radio" name="voucher" value="SAVE10" data-type="percent" data-discount="10">
+                        <span class="voucher-info">
+                            <strong>SAVE10</strong> - 10% off orders over $50<br>
+                        </span>
+                    </label><br>
+                    <label class="voucher-option">
+                        <input type="radio" name="voucher" value="SAVE20" data-type="percent" data-discount="20">
+                        <span class="voucher-info">
+                            <strong>SAVE20</strong> - 20% off orders over $100<br>
+                        </span>
+                    </label><br>
+                    <label class="voucher-option">
+                        <input type="radio" name="voucher" value="FIXED25" data-type="fixed" data-discount="25">
+                        <span class="voucher-info">
+                            <strong>FIXED25</strong> - $25 off orders over $150<br>
+                            <small>Fixed discount amount</small>
+                        </span>
+                    </label>
+                </div>
             `, false);
 
             // Add event listener for voucher selection

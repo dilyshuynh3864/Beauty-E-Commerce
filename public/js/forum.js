@@ -96,6 +96,9 @@ function createPostHTML(post) {
     const categoryIcon = category.icon || '💬';
     const categoryColor = category.color || '#6c757d';
 
+    // Use random avatar function
+    const userAvatar = post.user?.avatar || getRandomAvatar();
+
     return `
         <div class="discussion-post" 
              data-post-id="${post.postId}" 
@@ -105,7 +108,7 @@ function createPostHTML(post) {
           <div class="post-meta">
             <div class="post-header">
               <span class="user-info">
-                <img src="${post.user?.avatar || '/images/user-icon.png'}" alt="User Icon" class="user-icon" />
+                <img src="${userAvatar}" alt="User Icon" class="user-icon" />
                 <span class="username">${post.user?.username || '@Unknown'}</span> 
                 <span class="post-time">• ${post.timeAgo || 'Just now'}</span>
               </span>

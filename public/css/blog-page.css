@@ -1524,3 +1524,34 @@ header .container {
     width: 100%;
   }
 }
+
+/* Login Prompt for Comments */
+.login-prompt {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #f9e0e3 100%);
+  border-left: 4px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: none;
+}
+
+.login-prompt p {
+  color: var(--color-text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.login-prompt a {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  border-bottom: 2px solid transparent;
+}
+
+.login-prompt a:hover {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}

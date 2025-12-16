@@ -12,8 +12,8 @@
   ]
 }) %>
 
-<main class="discussion-container">
-  <!-- Filter Section -->
+<main class="discussion-container two-column">
+  <!-- Filter Section with Integrated Search -->
   <%- include('partials/filter-dropdown.ejs', {
     filterConfig: {
       categories: [
@@ -28,7 +28,7 @@
           ]
         },
         {
-          title: 'Category',
+          title: 'Sort by Category',
           name: 'category',
           type: 'checkbox',
           options: [
@@ -37,6 +37,15 @@
             { text: 'Makeup', value: 'makeup', checked: false },
             { text: 'Hair Care', value: 'haircare', checked: false },
             { text: 'Body Care', value: 'bodycare', checked: false }
+          ]
+        },
+        {
+          title: 'Sort by User',
+          name: 'userFilter',
+          type: 'user-search',
+          options: [
+            { text: 'All Users', value: 'all', checked: true },
+            { text: 'My Posts', value: 'me', checked: false, currentUser: user ? user.username : null }
           ]
         }
       ]
@@ -58,51 +67,51 @@
     <% } else if (locals.posts && posts.length > 0) { %>
     <!-- Posts Loop -->
     <% posts.forEach((post, index) => { %>
-    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>">
+    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>" data-created-date="<%= post.createdAt %>">
 
-      <div class="post-meta">
+      <div class="post-meta" onclick="event.stopPropagation();">
         <div class="post-header">
           <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : '/images/user-icon.png' %>" alt="User Icon" class="user-icon" />
+            <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
             <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
             <%= post.formattedDate || 'Unknown date' %>
-            <!-- <span class="post-time">• <%= post.timeAgo || 'Just now' %></span> -->
           </span>
-          <div class="post-category-container">
-            <%
-              // Safely handle category with fallback
-              const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
-              const categorySlug = category.slug || 'general';
-              const categoryName = category.name || 'General';
-              const categoryIcon = category.icon || '💬';
-              const categoryColor = category.color || '#f5f5f5';
-            %>
-            <span class="post-category <%= categorySlug %>">
-              <%= categoryIcon %> <%= categoryName %>
-            </span>
-          </div>
         </div>
 
-        <div class="discussion-actions">
-          <button class="action-btn edit-btn" title="Edit Post">Edit</button>
-          <button class="action-btn add-btn" title="Add New Post">Add</button>
-          <button class="action-btn delete-btn" title="Delete Post">Delete</button>
+        <div class="post-meta-right">
+          <%
+            // Safely handle category with fallback
+            const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
+            const categorySlug = category.slug || 'general';
+            const categoryName = category.name || 'General';
+            const categoryIcon = category.icon || '💬';
+          %>
+          <span class="post-category <%= categorySlug %>">
+            <%= categoryIcon %> <%= categoryName %>
+          </span>
+
+          <% if (locals.user && locals.user.userId === post.userId) { %>
+          <div class="discussion-actions">
+            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+          </div>
+          <% } %>
         </div>
       </div>
 
-      <h2 class="post-title"><%= post.title || 'Untitled Post' %></h2>
+      <h2 class="post-title" title="View full post"><%= post.title || 'Untitled Post' %></h2>
 
-      <div class="post-content">
+      <div class="post-content" title="View full post">
         <p class="post-text"><%= post.excerpt || post.body || 'No content available' %></p>
         <% if (post.body && post.body.length > 150) { %>
-        <button class="read-more-btn" onclick="viewPost('<%= post.postId %>')">
+        <p class="post-text-full" style="display: none;"><%= post.body %></p>
+        <button class="read-more-btn" onclick="toggleContent(this, '<%= post.postId %>'); event.stopPropagation();">
           Read more...
         </button>
         <% } %>
       </div>
 
       <div class="post-actions">
-        <button class="vote-btn" data-post-id="<%= post.postId %>" title="Like this post">
+        <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
           🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="viewPost('<%= post.postId %>')">
@@ -115,7 +124,7 @@
     </div>
     <% }); %>
 
-    <!-- Load More Section - NOW INSIDE THE POSTS CONTAINER AFTER ALL POSTS -->
+    <!-- Load More Section -->
     <% if (posts.length >= 10) { %>
     <div class="load-more-container">
       <button id="loadMoreBtn" class="btn-load-more">
@@ -145,8 +154,14 @@
   </section>
 </main>
 
-<!-- Header functions -->
+<!-- Header -->
 <script src="/js/header.js"></script>
+
+<!-- Auth status script - MUST load first -->
+<script src="/js/auth-status.js"></script>
+
+<!-- Post content toggle -->
+<script src="/js/post-content-toggle.js"></script>
 
 <!-- Filter -->
 <script src="/js/filter.js"></script>
@@ -154,19 +169,19 @@
 <!-- Vote (heart) -->
 <script src="/js/vote.js"></script>
 
-<!-- Post (connect to discussion posts) -->
-<script src="/js/post.js"></script>
-
 <!-- Edit post -->
 <script src="/js/edit-post.js"></script>
 
 <!-- Add new post -->
 <script src="/js/add-post.js"></script>
 
-<!-- Delete post -->
-<script src="/js/delete-post.js"></script>
-
 <!-- Forum -->
 <script src="/js/forum.js"></script>
+
+<!-- Forum Search -->
+<script src="/js/forum-search.js"></script>
+
+<!-- Auth redirect handler -->
+<script src="/js/auth-redirect.js"></script>
 
 <%- include ('partials/footer') %>
