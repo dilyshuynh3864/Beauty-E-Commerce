@@ -728,6 +728,33 @@ exports.apiPost = (req, res) => {
     }
 };
 
+// Controller function to serve users data via API /api/users
+exports.apiUser = (req, res) => {
+    try {
+        const usersPath = path.join(__dirname, '..', 'data', 'users.json');
+        console.log('📂 Reading users from:', usersPath);
+
+        if (!fs.existsSync(usersPath)) {
+            console.error('❌ users.json file not found at:', usersPath);
+            return res.status(404).json({ error: 'Users file not found' });
+        }
+
+        const usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
+
+        // Return only necessary user data (username, userId) for search purposes
+        const usersForSearch = usersData.map(user => ({
+            userId: user.userId,
+            username: user.username
+        }));
+
+        console.log(`✅ Serving ${usersForSearch.length} users for search`);
+        res.json(usersForSearch);
+    } catch (error) {
+        console.error('❌ Error serving users data:', error);
+        res.status(500).json({ error: 'Failed to load users data', details: error.message });
+    }
+};
+
 
 
 
