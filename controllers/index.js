@@ -939,6 +939,8 @@ exports.getHome = (req, res) => {
 
 // Load blog posts data
 let blogPostsData = [];
+let blogCommentsData = [];
+
 try {
     const blogPostsPath = './data/blogPosts.json';
     blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
@@ -946,6 +948,15 @@ try {
 } catch (error) {
     console.error('❌ Error loading blogPosts.json:', error);
     blogPostsData = [];
+}
+
+try {
+    const blogCommentsPath = './data/blogComments.json';
+    blogCommentsData = JSON.parse(fs.readFileSync(blogCommentsPath, 'utf8'));
+    console.log(`✅ Loaded blog comments from blogComments.json`);
+} catch (error) {
+    console.error('❌ Error loading blogComments.json:', error);
+    blogCommentsData = [];
 }
 
 // Helper function to save blog posts data
@@ -956,6 +967,17 @@ function saveBlogPostsData() {
         console.log('✅ Blog posts data saved successfully');
     } catch (error) {
         console.error('❌ Error saving blog posts data:', error);
+    }
+}
+
+// Helper function to save blog comments data
+function saveBlogCommentsData() {
+    try {
+        const blogCommentsPath = './data/blogComments.json';
+        fs.writeFileSync(blogCommentsPath, JSON.stringify(blogCommentsData, null, 2));
+        console.log('✅ Blog comments data saved successfully');
+    } catch (error) {
+        console.error('❌ Error saving blog comments data:', error);
     }
 }
 
@@ -973,17 +995,17 @@ function enrichCommentWithUserData(comment) {
 function enrichPostWithAuthorData(post) {
     const author = adminsData.find(admin => admin.id === post.authorId);
 
-    // enrich the post with author name
+    // Find comments for this post from the separate comments file
+    const postComments = blogCommentsData.find(entry => entry.postId === post.postId);
+    const comments = postComments ? postComments.comments : [];
+
+    // Enrich the post with author name and comments
     const enrichedPost = {
         ...post,
         authorName: author ? author.name : "Unknown Author",
+        comments: comments.map(enrichCommentWithUserData)
     };
 
-    // Enrich all comments in the post
-    if (enrichedPost.comments && Array.isArray(enrichedPost.comments)) {
-        enrichedPost.comments = enrichedPost.comments.map(enrichCommentWithUserData);
-    }
-    
     return enrichedPost;
 }
 
@@ -1041,16 +1063,11 @@ exports.addComment = (req, res) => {
             return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
         }
 
-        // Find the blog post
+        // Check if the blog post exists
         const post = blogPostsData.find(p => p.postId === postId);
 
         if (!post) {
             return res.status(404).render("error", { message: "Blog post not found" });
-        }
-
-        // Initialize comments array if it doesn't exist
-        if (!post.comments) {
-            post.comments = [];
         }
 
         // Use guest user if not logged in
@@ -1078,11 +1095,23 @@ exports.addComment = (req, res) => {
             timestamp: new Date().toISOString()
         };
 
-        // Add comment to the post
-        post.comments.push(newComment);
+        // Find or create the post's comment entry in blogComments
+        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
+        
+        if (!postCommentsEntry) {
+            // Create new entry if it doesn't exist
+            postCommentsEntry = {
+                postId,
+                comments: []
+            };
+            blogCommentsData.push(postCommentsEntry);
+        }
 
-        // Save the updated blog posts data
-        saveBlogPostsData();
+        // Add comment to the post's comments
+        postCommentsEntry.comments.push(newComment);
+
+        // Save the updated blog comments data
+        saveBlogCommentsData();
 
         console.log(`✅ Comment added to post ${postId} by user ${userName}`);
 
