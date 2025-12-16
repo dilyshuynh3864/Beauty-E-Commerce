@@ -45,7 +45,6 @@
   </section>
 
   <div class="product-card" style="width: 100%; margin: 1.5rem auto">
-
     <p class="product-description"></p>
 
     <p class="product-skin-types"></p>
@@ -130,7 +129,10 @@
     }
 
     // Find reviews for this product from server data
+    console.log("allReviews", allReviews);
+    console.log("productId", productId);
     const productReviews = allReviews.filter((r) => r.productId === productId);
+    console.log("productReviews", productReviews);
     // Calculate average rating
     let avgRating = 0;
     if (productReviews.length > 0) {
