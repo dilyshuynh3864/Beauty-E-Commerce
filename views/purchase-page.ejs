@@ -4,181 +4,179 @@
 <link rel="stylesheet" href="/css/purchase-page.css" />
 
 <%
+  // Safe variable initialization to prevent ReferenceError
   const currentUser = (typeof users !== 'undefined' && users) ? users : null;
-
-  const localPaymentData = (typeof userPaymentData !== 'undefined' && Array.isArray(userPaymentData) && userPaymentData.length > 0) 
-    ? userPaymentData 
-    : (currentUser && Array.isArray(currentUser.paymentMethods)) 
-      ? currentUser.paymentMethods 
-      : [];
-
-  const safeBaseTotal = (typeof subtotal !== 'undefined') ? parseFloat(subtotal) : 0.00;
-
-  const defaultShippingPrice = (typeof shippingCost !== 'undefined') ? parseFloat(shippingCost) : 5.99;
-  
-  // Helper variables for confirmation display 
-  const defaultUserAddress = (currentUser && currentUser.addresses && currentUser.addresses.length > 0) 
-      ? currentUser.addresses[0].replace(/\\n/g, ', ') 
-      : 'No address provided';
-  const userPaymentMethod = (currentUser && currentUser.preferredPayment) 
-      ? currentUser.preferredPayment 
-      : 'Not selected';
 %>
 
 <main class="payment-container">
-    
-    <section class="payment-section">
-        <h2> Purchase Method</h2>
-        <div class="payment-methods">
-            <button type="button" class="payment-btn">
-                <img src="/images/visa.png" alt="visa" class="payment-logo">
-            </button>
-            <button type="button" class="payment-btn">
-                <img src="/images/mastercard.svg" alt="mastercard" class="payment-logo">
-            </button>
-            <button type="button" class="payment-btn">
-                <img src="/images/amex.png" alt="amex" class="payment-logo">
-            </button>
-            <button type="button" class="payment-btn">
-                <img src="/images/discover.png" alt="discover" class="payment-logo">
-            </button>
-        </div>
+  <!--Payment Method Section-->
+  <section class="payment-section">
+    <h2> Purchase Method</h2>
+    <div class="payment-methods">
+      <button class="payment-btn">
+        <img src="/images/images.png" alt="Visa Logo" class="payment-logo">
+      </button>
+      <button class="payment-btn">
+        <img src="/images/mastercard.png" alt="MasterCard Logo" class="payment-logo">
+      </button>
+      <button class="payment-btn">
+        <img src="/images/apple.png" alt="Apple Logo" class="payment-logo">
+      </button>
+      <button class="payment-btn">
+        <img src="/images/google.png" alt="Google Logo" class="payment-logo">
+      </button>
+    </div>
 
-        <div class="card-details">
-            <div class="form-group">
-                <label for="card-name">Card Holder Name</label>
-                <input type="text" id="card-name" placeholder="John Doe" required>
-            </div>
-            <div class="form-group">
-                <label for="card-number">Card Number</label>
-                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
-            </div>
-            <div class="form-group">
-                <label for="expiry-date">Expiration Date</label>
-                <input type="text" id="expiry-date" placeholder="MM/YY" required>
-            </div>
-            <div class="form-group">
-                <label for="cvv">CVV</label>
-                <input type="text" id="cvv" placeholder="123" required>
-            </div>
-        </div>
-    </section>
+    <!--Card Details-->
+    <div class="card-details">
+      <div class="form-group">
+        <label for="card-number">Card Holder Name</label>
+        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+      </div>
+      <div class="form-group">
+        <label for="card-name">Card Number</label>
+        <input type="text" id="card-name" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label for="expiry-date">Expiration Date</label>
+        <input type="text" id="expiry-date" placeholder="MM/YY" required>
+      </div>
+      <div class="form-group">
+        <label for="cvv">CVV</label>
+        <input type="text" id="cvv" placeholder="123" required>
+      </div>
+    </div>
+  </section>
 
-    <div class="three-column-section">
-        <section class="info-box">
-            <h2>Shipping Address</h2>
-            <% 
+  <!--Three Column Section-->
+  <div class="three-column-section">
+    <!--Purchase Information-->
+    <section class="info-box">
+      <h2>Shipping Address</h2>
+      <% 
             const userAddresses = (typeof users !== 'undefined' && users && users.addresses) ? users.addresses : [];
             %>
-            
-            <% if (userAddresses.length > 0) { %>
-                <div class="address-list">
-                    <% userAddresses.forEach((address, index) => { %>
-                    <label class="address-option">
-                        <div class="address-content">
-                            <input type="radio" name="shippingAddress" value="<%= index %>" <%= index === 0 ? 'checked' : '' %>>
-                            <% if (index === 0) { %>
-                                <span class="address-label">(Default)</span>
-                            <% } %>
-                            <span class="address-text"><%= address.replace(/\\n/g, ', ') %></span>
-                        </div>
-                    </label>
-                    <% }); %>
-                </div>
-            <% } else { %>
-                <p class="no-address">No saved addresses found</p>
+
+      <% if (userAddresses.length > 0) { %>
+      <div class="address-list">
+        <% userAddresses.forEach((address, index) => { %>
+        <label class="address-option">
+          <div class="address-content">
+            <input type="radio" name="shippingAddress" value="<%= index %>" <%= index === 0 ? 'checked' : '' %>>
+            <% if (index === 0) { %>
+            <span class="address-label">(Default)</span>
             <% } %>
-            
-            <button type="button" class="add-address-btn">+ Add New Address</button>
-        </section>
+            <span class="address-text"><%= address.replace(/\\n/g, ', ') %></span>
+          </div>
+        </label>
+        <% }); %>
+      </div>
+      <% } else { %>
+      <p class="no-address">No saved addresses found</p>
+      <% } %>
 
-        <section class="info-box">
-            <h2> Shipping Method</h2>
-            <select class="dropdown" id="shipping-method-select">
-                <option value="standard" data-price="5.99"> Standard Shipping - $5.99</option>
-                <option value="express" data-price="12.99"> Express Shipping - $12.99</option>
-                <option value="overnight" data-price="24.99"> Overnight Shipping - $24.99</option>
-            </select>
-        </section>
-
-        <section class="info-box">
-            <h2> Vouchers</h2>
-            <button class="apply-voucher-btn"> Apply Voucher</button>
-        </section>
-    </div>
-
-    <section class="confirmation-section">
-        <h2>Confirm Order</h2>
-        <div class="confirmation-grid">
-            <div class="confirmation-row">
-                <span class="label">Customer Name</span>
-                <span class="value">
-                <%= (typeof users !== 'undefined' && users && users.username) ? users.username : 'N/A' %>
-                </span>
-            </div>
-            <div class="confirmation-row">
-                <span class="label">Phone Number</span>
-                <span class="value">
-                <%= (typeof users !== 'undefined' && users && users.phone) ? users.phone : 'Not provided' %>
-                </span>
-            </div>
-            <div class="confirmation-row">
-                <span class="label">Email Address</span>
-                <span class="value">
-                <%= (typeof users !== 'undefined' && users && users.email) ? users.email : 'Not provided' %>
-                </span>
-            </div>
-            <div class="confirmation-row">
-                <span class="label">Shipping Address</span>
-                <span class="value"><%= defaultUserAddress %></span>
-            </div>
-            <div class="confirmation-row">
-                <span class="label">Shipping Method</span>
-                <span class="value" id="shipping-method-display">Standard Shipping - $5.99</span>
-            </div>
-            <div class="confirmation-row">
-                <span class="label">Purchase method</span>
-                <span class="value">
-                <% if (userPaymentMethod === 'credit-card') { %>
-                <img src="/images/mastercard.png" alt="Credit Card" class="mc-icon"> ****1234
-                <% } else if (userPaymentMethod === 'cod') { %>
-                Cash on Delivery
-                <% } else { %>
-                <%= userPaymentMethod %>
-                <% } %>
-                </span>
-            </div>
-            <div class="confirmation-row">
-                <span class="label">Vouchers</span>
-                <span class="value">No vouchers applied</span>
-            </div>
-            <div class="confirmation-row total-amount">
-                <span class="label">Total Amount</span>
-                <span class="value" id="total-amount-display">$<%= typeof totalAmount === 'number' ? totalAmount.toFixed(2) : (totalAmount || '0.00') %></span>
-            </div>
-        </div>
-
-        <button type="submit" class="pay-now-btn">Pay Now</button>
+      <button type="button" class="add-address-btn">+ Add New Address</button>
     </section>
-    
-    <div id="popupOverlay" class="popup-overlay"></div>
-    <div id="popupBox" class="popup-box" style="display:none;">
-      <div class="popup-header"><h3 id="popupTitle">Payment</h3><button type="button" class="save-popup">Save</button></div>
-      <div id="popupContent" class="popup-content"></div>
-      <div class="popup-footer"><button type="button" class="add-new-address-btn">+ Add New</button></div>
+
+    <!--Shipping Method-->
+    <section class="info-box">
+      <h2> Shipping Method</h2>
+      <select class="dropdown" id="shipping-method-select">
+        <option value="standard" data-price="5.99"> Standard Shipping - $5.99</option>
+        <option value="express" data-price="12.99"> Express Shipping - $12.99</option>
+        <option value="overnight" data-price="24.99"> Overnight Shipping - $24.99</option>
+      </select>
+    </section>
+
+    <!--Vouchers-->
+    <section class="info-box">
+      <h2> Vouchers</h2>
+      <button class="apply-voucher-btn"> Apply Voucher</button>
+    </section>
+  </div>
+
+  <!--Confirmation Section-->
+  <% 
+    // Helper variables for confirmation display using database data
+    const defaultUserAddress = (typeof users !== 'undefined' && users && users.addresses && users.addresses.length > 0) 
+        ? users.addresses[0].replace(/\\n/g, ', ') 
+        : 'No address provided';
+    const userPaymentMethod = (typeof users !== 'undefined' && users && users.preferredPayment) 
+        ? users.preferredPayment 
+        : 'Not selected';
+    %>
+  <section class="confirmation-section">
+    <h2>Confirm Order</h2>
+    <div class="confirmation-grid">
+      <div class="confirmation-row">
+        <span class="label">Customer Name</span>
+        <span class="value">
+          <%= (typeof users !== 'undefined' && users && users.username) ? users.username : 'N/A' %>
+        </span>
+      </div>
+      <div class="confirmation-row">
+        <span class="label">Phone Number</span>
+        <span class="value">
+          <%= (typeof users !== 'undefined' && users && users.phone) ? users.phone : 'Not provided' %>
+        </span>
+      </div>
+      <div class="confirmation-row">
+        <span class="label">Email Address</span>
+        <span class="value">
+          <%= (typeof users !== 'undefined' && users && users.email) ? users.email : 'Not provided' %>
+        </span>
+      </div>
+      <div class="confirmation-row">
+        <span class="label">Shipping Address</span>
+        <span class="value"><%= defaultUserAddress %></span>
+      </div>
+      <div class="confirmation-row">
+        <span class="label">Shipping Method</span>
+        <span class="value" id="shipping-method-display">Standard Shipping - $5.99</span>
+      </div>
+      <div class="confirmation-row">
+        <span class="label">Purchase method</span>
+        <span class="value">
+          <% if (userPaymentMethod === 'credit-card') { %>
+          <img src="/images/mastercard.png" alt="Credit Card" class="mc-icon"> ****1234
+          <% } else if (userPaymentMethod === 'cod') { %>
+          Cash on Delivery
+          <% } else { %>
+          <%= userPaymentMethod %>
+          <% } %>
+        </span>
+      </div>
+      <div class="confirmation-row">
+        <span class="label">Vouchers</span>
+        <span class="value">No vouchers applied</span>
+      </div>
+      <div class="confirmation-row total-amount">
+        <span class="label">Total Amount</span>
+        <span class="value" id="total-amount-display">$<%= typeof totalAmount !== 'undefined' ? totalAmount.toFixed(2) : '0.00' %></span>
+      </div>
     </div>
 
+    <button type="submit" class="pay-now-btn">Pay Now</button>
+
+  </section>
 </main>
 
-<script>
-  window.isAuthenticated = <%- JSON.stringify(Boolean(isAuthenticated)) %>;
+<!--Popup Overlay-->
+<div id="popupOverlay" class="popup-overlay"></div>
 
-  window.userCards = <%- JSON.stringify(localPaymentData) %>; 
- 
-  window.baseTotal = <%= safeBaseTotal.toFixed(2) %>; 
-  window.defaultShippingCost = <%= defaultShippingPrice.toFixed(2) %>;
-</script>
+<!--Popup Window-->
+<div id="popupBox" class="popup-box">
+  <div class="popup-header">
+    <h3 id="popupTitle">Title Here </h3>
+    <button class="add-new-address-btn">+ Add New Address</button>
+  </div>
+  <div id="popupContent"></div>
+  <button class="save-popup">Save</button>
+</div>
 
-<script src="/js/purchase.js"></script> 
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+<!-- Purchase page functionality -->
+<script src="/js/purchase.js"></script>
 
 <%- include('partials/footer') %>

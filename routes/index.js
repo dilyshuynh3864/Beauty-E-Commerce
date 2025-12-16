@@ -56,16 +56,10 @@ router.get('/api/users', apiUser);
 router.post('/api/posts', requireAuth, createPost);
 
 // PUT endpoint for updating posts - MUST be before DELETE
-router.put('/api/posts/:postId', requireAuth, (req, res, next) => {
-    console.log(`📝 PUT request received for post ${req.params.postId}`);
-    updatePost(req, res, next);
-});
+router.put('/api/posts/:postId', requireAuth, apiPost, updatePost);
 
-// DELETE endpoint for deleting posts
-router.delete('/api/posts/:postId', requireAuth, (req, res, next) => {
-    console.log(`🗑️ DELETE request received for post ${req.params.postId}`);
-    deletePost(req, res, next);
-});
+// // DELETE endpoint for deleting posts
+router.delete('/api/posts/:postId', requireAuth, deletePost);
 
 // Vote endpoints
 router.post('/api/vote', postVote)
