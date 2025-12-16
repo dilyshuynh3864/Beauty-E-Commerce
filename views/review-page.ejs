@@ -29,25 +29,43 @@
     <div class="product-info">
       <h2 class="product-title"></h2>
       <span class="product-price"></span>
-
-      <div class="product-card">
-        <p class="section-label">Description</p>
-        <p class="product-description"></p>
-
-        <div class="product-actions">
-          <input
-            type="number"
-            class="quantity-input"
-            value="1"
-            min="1"
-            max="10"
-          />
-          <button class="add-to-cart-btn">Add to cart</button>
-          <button class="add-to-cart-btn">Buy now</button>
-        </div>
+      <div class="product-actions" style="margin: 1rem 0">
+        <input
+          type="number"
+          class="quantity-input"
+          value="1"
+          min="1"
+          max="10"
+        />
+        <button class="add-to-cart-btn">Add to cart</button>
+        <button class="add-to-cart-btn">Buy now</button>
       </div>
+      <!-- Product Description moved below image and buttons -->
     </div>
   </section>
+
+  <div class="product-card" style="width: 100%; margin: 1.5rem auto">
+
+    <p class="product-description"></p>
+
+    <p class="product-skin-types"></p>
+
+    <p class="product-usage"></p>
+
+    <p class="product-ingredients"></p>
+
+    <!-- <div class="product-details-extra">
+      <p class="product-description"></p>
+      <div class="product-skin-types" style="margin-top: 1rem"></div>
+      <div class="product-usage" style="margin-top: 0.5rem"></div>
+      <div class="product-ingredients" style="margin-top: 0.5rem"></div>
+    </div> -->
+  </div>
+
+  <!-- Reviews and Comments Section
+  <section class="reviews-comments-section">
+    </div>
+  </section> -->
 
   <!-- Reviews and Comments Section -->
   <section class="reviews-comments-section">
@@ -79,7 +97,7 @@
     let product = allProducts.find((p) => p.productId === productId);
     if (!product) {
       document.querySelector(".product-title").textContent = "Product not found";
-      document.querySelector(".product-description").textContent = "";
+      // document.querySelector(".product-description").textContent = "";
       document.querySelector(".product-image").src = "/images/placeholder.png";
       return;
     }
@@ -89,7 +107,27 @@
       product.imageUrls && product.imageUrls[0]
         ? product.imageUrls[0]
         : "/images/placeholder.png";
-    document.querySelector(".product-description").textContent = product.description || "";
+    // document.querySelector(".product-description").textContent = product.description || "";
+
+    // Display extra product details
+    const productDescription = document.querySelector('.product-description');
+    if (product.description) {
+      productDescription.innerHTML = `<strong>Description:</strong> ${product.description}`;
+    }
+
+
+    const skinTypesDiv = document.querySelector('.product-skin-types');
+    const usageDiv = document.querySelector('.product-usage');
+    const ingredientsDiv = document.querySelector('.product-ingredients');
+    if (product.skinTypes && product.skinTypes.length) {
+      skinTypesDiv.innerHTML = `<strong>Skin Types:</strong> ${product.skinTypes.join(', ')}`;
+    }
+    if (product.usage) {
+      usageDiv.innerHTML = `<strong>Usage:</strong> ${product.usage}`;
+    }
+    if (product.ingredients && product.ingredients.length) {
+      ingredientsDiv.innerHTML = `<strong>Ingredients:</strong> ${product.ingredients.join(', ')}`;
+    }
 
     // Find reviews for this product from server data
     const productReviews = allReviews.filter((r) => r.productId === productId);
