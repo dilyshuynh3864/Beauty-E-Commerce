@@ -12,6 +12,28 @@ try {
     blogPostsData = [];
 }
 
+// Load admins data
+let adminsData = [];
+try {
+    const adminsPath = './data/admins.json';
+    adminsData = JSON.parse(fs.readFileSync(adminsPath, 'utf8'));
+    console.log(`✅ Loaded ${adminsData.length} admins from admins.json`);
+} catch (error) {
+    console.error('❌ Error loading admins.json:', error);
+    adminsData = [];
+}
+
+// Load users data
+let usersData = [];
+try {
+    const usersPath = './data/users.json';
+    usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
+    console.log(`✅ Loaded ${usersData.length} users from users.json`);
+} catch (error) {
+    console.error('❌ Error loading users.json:', error);
+    usersData = [];
+}
+
 // Helper function to save blog posts data
 function saveBlogPostsData() {
     try {
