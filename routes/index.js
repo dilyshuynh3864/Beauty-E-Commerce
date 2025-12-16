@@ -1,13 +1,31 @@
 var express = require('express');
 var router = express.Router();
+const fs = require('fs');
+const path = require('path');
 const {
-    getHome, getCart, getPurchase, getForum, postID, postVote, exclusiveVote,
-    login, authenticateLogin, createAccount, processRegistration,
-    logout, getAccount, checkUsernameAvailability, forgotPassword, 
-    processForgotPassword, resetPassword, processResetPassword,
-    getBlogProfiles, getBlogPage, getBlogContent, addComment,
-    cartUpdate, deleteCartItem, deleteSelectedCartItems, getSiteMap
-} = require("../controllers/index");
+    getForum, postID, postVote, exclusiveVote,
+    createPost, updatePost, deletePost,
+    apiPost, apiUser, requireAuth
+} = require("../controllers/forum");
+
+const {
+    checkUsernameAvailability, verifyCurrentPassword, changePassword,
+    login, authenticateLogin, createAccount, processRegistration, logout,
+    getAccount, forgotPassword, processForgotPassword,
+    resetPassword, processResetPassword, authStatus
+} = require("../controllers/login");
+
+const {
+    getCart, getPurchase, cartUpdate, deleteCartItem, deleteSelectedCartItems
+} = require("../controllers/cart");
+
+const {
+    getBlogProfiles, getBlogPage, getBlogContent, addComment, getSiteMap
+} = require("../controllers/blog");
+
+const {
+    getHome
+} = require("../controllers/review");
 
 // Main routes
 router.get('/', getHome)
@@ -24,12 +42,40 @@ router.get('/blog-content/:postId', getBlogContent)
 router.post('/blog-content/:postId/comment', addComment)
 
 // API routes
+
+// Authentication check endpoint
+router.get('/api/check-auth', authStatus);
+
+// API route to serve posts.json
+router.get('/api/posts', apiPost);
+
+// API route to get users for fuzzy search
+router.get('/api/users', apiUser);
+
+// POST endpoint for creating new posts
+router.post('/api/posts', requireAuth, createPost);
+
+// PUT endpoint for updating posts - MUST be before DELETE
+router.put('/api/posts/:postId', requireAuth, apiPost, updatePost);
+
+// // DELETE endpoint for deleting posts
+router.delete('/api/posts/:postId', requireAuth, deletePost);
+
+// Vote endpoints
 router.post('/api/vote', postVote)
 router.get('/api/post/:postId/votes', exclusiveVote)
 router.get('/api/check-username', checkUsernameAvailability);
 router.post('/api/cart/update', cartUpdate)
 router.delete('/api/cart/item/:productId', deleteCartItem)
-router.delete('/api/cart/selected', deleteSelectedCartItems) 
+router.delete('/api/cart/selected', deleteSelectedCartItems)
+
+// Other API routes
+router.get('/api/check-username', checkUsernameAvailability);
+router.post('/api/verify-password', verifyCurrentPassword);
+router.post('/api/change-password', changePassword);
+
+// Discussion page route
+router.get('/discussion-page/:postId', postID)
 
 // Authentication routes
 router.get('/login', login);

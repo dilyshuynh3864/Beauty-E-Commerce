@@ -208,9 +208,17 @@ function createNewPost() {
 function addPostToPage(postData) {
     console.log('Adding post to page:', postData);
 
-    // Generate unique post ID
-    const postId = 'post_' + Date.now();
-    const currentUser = '@CurrentUser'; // You'll get this from your user session
+    // Use the real post ID from server
+    const postId = postData.postId || postData.serverData?.postId;
+
+    if (!postId) {
+        console.error('No valid post ID received from server');
+        return;
+    }
+
+    // Get current user info from window.currentUser
+    const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
+    const currentAvatar = window.currentUser?.avatar || getRandomAvatar();
     const timeAgo = 'Just now';
 
     // Create post HTML
@@ -401,3 +409,69 @@ async function savePostToServer(postData) {
 // Make functions globally available
 window.closeAddPostModal = closeAddPostModal;
 window.createNewPost = createNewPost;
+
+// Fallback toggleContent function if forum.js hasn't loaded
+if (!window.toggleContent) {
+    window.toggleContent = function (button, postId) {
+        // Stop event propagation to prevent post redirect
+        if (event) {
+            event.stopPropagation();
+            event.preventDefault();
+        }
+
+        const post = document.querySelector(`[data-post-id="${postId}"]`);
+        if (!post) return;
+
+        const excerpt = post.querySelector('.post-text');
+        const fullContent = post.querySelector('.post-text-full');
+
+        if (fullContent && fullContent.style.display === 'none') {
+            // Expand
+            if (excerpt) excerpt.style.display = 'none';
+            fullContent.style.display = 'block';
+            button.textContent = 'Show less';
+        } else if (fullContent) {
+            // Collapse
+            if (excerpt) excerpt.style.display = 'block';
+            fullContent.style.display = 'none';
+            button.textContent = 'Read more...';
+        }
+    };
+}
+
+// Initialize Add Post functionality
+function initializeAddPost() {
+    console.log('🚀 Initializing Add Post functionality...');
+
+    // Listen for the new Add New Post button in sidebar
+    const addNewPostBtn = document.getElementById('addNewPostBtn');
+
+    if (addNewPostBtn) {
+        addNewPostBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            checkAuthAndOpenModal();
+        });
+        console.log('✅ Add New Post button (sidebar) initialized');
+    }
+
+    // Keep support for old add buttons in posts (for backwards compatibility)
+    document.addEventListener('click', function (event) {
+        if (event.target.classList.contains('add-btn')) {
+            event.preventDefault();
+            checkAuthAndOpenModal();
+        }
+    });
+
+    console.log('✅ Add Post initialization complete');
+}
+
+function getRandomAvatar() {
+    const avatars = [
+        '/images/avatar1.png',
+        '/images/avatar2.png',
+        '/images/avatar3.png',
+        '/images/avatar4.png',
+        '/images/avatar5.png'
+    ];
+    return avatars[Math.floor(Math.random() * avatars.length)];
+}

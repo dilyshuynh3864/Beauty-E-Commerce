@@ -2,7 +2,11 @@
   <div class="container">
     <div class="logo-section">
       <div class="logo">
-        <img src="./images/logo1.png" alt="Beauté d'Amies Logo" class="logo-image" />
+        <img
+          src="./images/logo1.png"
+          alt="Beauté d'Amies Logo"
+          class="logo-image"
+        />
       </div>
     </div>
     <h1 class="brand-title">Beauté d'Amies</h1>
@@ -11,14 +15,16 @@
         <span>🔍</span>
         <input type="text" placeholder="Search" />
       </div>
-      <div class="cart-icon">🛒</div>
+      <div class="cart-icon" onclick="window.location.href='/cart'">
+        🛒
+      </div>
       <div class="menu-icon" id="menuToggle">☰</div>
       <div class="menu-dropdown" id="menuDropdown">
         <ul class="menu-list">
           <li><a href="/"> Home</a></li>
           <li><a href="/product"> Products</a></li>
-          <li><a href="/discussion-forum"> Discussion Forum</a></li>
-          <li><a href="/blog"> Blog</a></li>
+          <li><a href="/forum"> Discussion Forum</a></li>
+          <li><a href="/blog-profiles"> Blog</a></li>
           <li><a href="/cart"> Cart</a></li>
           <li><a href="/login"> Login / Signup</a></li>
           <li><a href="/account"> My Account</a></li>
