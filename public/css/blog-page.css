@@ -830,6 +830,9 @@ header .container {
   border-radius: var(--radius-lg);
   padding: var(--spacing-xl);
   box-shadow: var(--shadow-sm);
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 .comments-title {
