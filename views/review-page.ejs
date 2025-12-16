@@ -5,11 +5,11 @@
 <nav class="breadcrumbs product-breadcrumb">
   <div class="breadcrumbs-container">
     <div class="breadcrumb-nav">
-      <a href="home-page.html" class="breadcrumb-item">
+      <a href="/" class="breadcrumb-item">
         <span class="breadcrumb-text">Home</span>
       </a>
       <span class="breadcrumb-separator">›</span>
-      <a href="product-page.html" class="breadcrumb-item">
+      <a href="#" class="breadcrumb-item">
         <span class="breadcrumb-text">Product Details</span>
       </a>
     </div>
@@ -63,7 +63,10 @@
 
 <script>
   // Dynamically load product and review data from JSON
-  window.addEventListener("DOMContentLoaded", async function () {
+  // Use server-passed products and reviews
+  const allProducts = <%- JSON.stringify(products || []) %>;
+  const allReviews = <%- JSON.stringify(reviews || []) %>;
+  window.addEventListener("DOMContentLoaded", function () {
     function getProductIdFromUrl() {
       const params = new URLSearchParams(window.location.search);
       return params.get("id");
@@ -72,70 +75,42 @@
     const productId = getProductIdFromUrl();
     if (!productId) return;
 
-    // Fetch product data
-    let product;
-    try {
-      const res = await fetch("/data/products.json");
-      const products = await res.json();
-      product = products.find((p) => p.productId === productId);
-      if (!product) throw new Error("Product not found");
-      document.querySelector(".product-title").textContent = product.name;
-      document.querySelector(
-        ".product-price"
-      ).textContent = `$${product.price}`;
-      document.querySelector(".product-image").src =
-        product.imageUrls && product.imageUrls[0]
-          ? product.imageUrls[0]
-          : "/images/placeholder.png";
-      document.querySelector(".product-description").textContent =
-        product.description || "";
-    } catch (err) {
-      document.querySelector(".product-title").textContent =
-        "Product not found";
+    // Find product from server data
+    let product = allProducts.find((p) => p.productId === productId);
+    if (!product) {
+      document.querySelector(".product-title").textContent = "Product not found";
       document.querySelector(".product-description").textContent = "";
       document.querySelector(".product-image").src = "/images/placeholder.png";
       return;
     }
+    document.querySelector(".product-title").textContent = product.name;
+    document.querySelector(".product-price").textContent = `$${product.price}`;
+    document.querySelector(".product-image").src =
+      product.imageUrls && product.imageUrls[0]
+        ? product.imageUrls[0]
+        : "/images/placeholder.png";
+    document.querySelector(".product-description").textContent = product.description || "";
 
-    // Fetch reviews for this product
-    try {
-      const res = await fetch("/data/reviews.json");
-      const reviews = await res.json();
-      const productReviews = reviews.filter((r) => r.productId === productId);
-      // Calculate average rating
-      let avgRating = 0;
-      if (productReviews.length > 0) {
-        avgRating =
-          productReviews.reduce((sum, r) => sum + (r.rating || 0), 0) /
-          productReviews.length;
-      }
-      document.querySelector(".rating-display").textContent =
-        productReviews.length > 0
-          ? `Rating: ${"⭐".repeat(Math.round(avgRating))}${"☆".repeat(
-              5 - Math.round(avgRating)
-            )} (${avgRating.toFixed(1)}/5)`
-          : "No ratings yet";
-      // Render comments
-      const commentsList = document.querySelector(".comments-list");
-      commentsList.innerHTML = "";
-      productReviews.forEach((r) => {
-        const div = document.createElement("div");
-        div.className = "comment-card";
-        div.innerHTML = `<span class="comment-user">User #${
-          r.userId
-        }</span><span class="comment-text">${
-          r.reviewText
-        }</span><span class="comment-date">${new Date(
-          r.timestamp
-        ).toLocaleDateString()}</span><div class="comment-rating">${"⭐".repeat(
-          r.rating
-        )}${"☆".repeat(5 - r.rating)}</div>`;
-        commentsList.appendChild(div);
-      });
-    } catch (err) {
-      document.querySelector(".rating-display").textContent = "No ratings yet";
-      document.querySelector(".comments-list").innerHTML = "";
+    // Find reviews for this product from server data
+    const productReviews = allReviews.filter((r) => r.productId === productId);
+    // Calculate average rating
+    let avgRating = 0;
+    if (productReviews.length > 0) {
+      avgRating = productReviews.reduce((sum, r) => sum + (r.rating || 0), 0) / productReviews.length;
     }
+    document.querySelector(".rating-display").textContent =
+      productReviews.length > 0
+        ? `Rating: ${"⭐".repeat(Math.round(avgRating))}${"☆".repeat(5 - Math.round(avgRating))} (${avgRating.toFixed(1)}/5)`
+        : "No ratings yet";
+    // Render comments
+    const commentsList = document.querySelector(".comments-list");
+    commentsList.innerHTML = "";
+    productReviews.forEach((r) => {
+      const div = document.createElement("div");
+      div.className = "comment-card";
+      div.innerHTML = `<span class="comment-user">User #${r.userId}</span><span class="comment-text">${r.reviewText}</span><span class="comment-date">${new Date(r.timestamp).toLocaleDateString()}</span><div class="comment-rating">${"⭐".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>`;
+      commentsList.appendChild(div);
+    });
   });
 </script>
 <%- include('partials/footer') %>

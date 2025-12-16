@@ -48,10 +48,11 @@ const {
   getSiteMap,
 } = require("../controllers/blog");
 
-const { getHome } = require("../controllers/review");
+const { getHome, getReviewPage } = require("../controllers/review");
 
 // Main routes
 router.get("/", getHome);
+router.get("/review", getReviewPage);
 router.get("/cart", getCart);
 router.get("/forum", getForum);
 router.get("/purchase", getPurchase);
