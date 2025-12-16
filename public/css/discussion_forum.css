@@ -109,7 +109,8 @@
 
 /* Allow clicks only on interactive elements within header */
 .post-meta .edit-btn,
-.post-meta button {
+.post-meta button,
+.post-meta .discussion-actions {
     pointer-events: auto;
 }
 
@@ -140,6 +141,31 @@
     align-items: center;
     pointer-events: none;
     /* Prevent clicks */
+}
+
+/* Discussion actions container */
+.post-meta .discussion-actions {
+    display: flex;
+    gap: 5px;
+}
+
+/* Edit button styling */
+.action-btn.edit-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.action-btn.edit-btn:hover {
+    background: var(--hd-color);
+    transform: translateY(-1px);
 }
 
 /* Forum-specific hover effects */

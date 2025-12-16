@@ -92,7 +92,7 @@
 
           <% if (locals.user && locals.user.userId === post.userId) { %>
           <div class="discussion-actions">
-            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+            <button class="action-btn edit-btn" title="Edit Post" onclick="event.stopPropagation();">Edit</button>
           </div>
           <% } %>
         </div>
