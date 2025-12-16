@@ -6,19 +6,19 @@ const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 
 // Load data
-// let postsData = [];
+let postsData = [];
 let usersData = [];
 const cartsData = JSON.parse(fs.readFileSync(path.join("./data/carts.json"), "utf8"));
 
-// try {
-//     // Load posts data
-//     const postsPath = './data/posts.json';
-//     postsData = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
-//     console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
-// } catch (error) {
-//     console.error('❌ Error loading posts.json:', error);
-//     postsData = [];
-// }
+try {
+    // Load posts data
+    const postsPath = './data/posts.json';
+    postsData = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
+    console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
+} catch (error) {
+    console.error('❌ Error loading posts.json:', error);
+    postsData = [];
+}
 
 // Load users data
 try {
