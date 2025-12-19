@@ -1,16 +1,5 @@
 [
   {
-    "postId": "BLOG001",
-    "authorId": "DUNG",
-    "category": "makeup",
-    "title": "Beyond Hydration: New Trends in Body-Care Serums",
-    "summary": "Exploring the latest innovations in body-care serums and their benefits for skin hydration.",
-    "body": "Body-care serums are revolutionizing the way we care for our skin. Unlike traditional lotions, serums penetrate deeper into the skin layers, providing targeted hydration and nourishment. In 2025, we're seeing a shift towards lightweight, fast-absorbing formulas that combine multiple active ingredients.\n\nKey trends include:\n- Hyaluronic acid-based serums for intense hydration\n- Peptide complexes for skin firmness\n- Botanical extracts for natural nourishment\n- Oil-in-water emulsions for non-greasy feel\n\nThese products are perfect for those with busy lifestyles who want maximum benefits in minimal steps.",
-    "featuredImage": "/images/serum.png",
-    "createdAt": "2025-11-18T10:30:00Z",
-    "updatedAt": "2025-11-18T10:30:00Z"
-  },
-  {
     "postId": "BLOG003",
     "authorId": "DUNG",
     "category": "makeup",
@@ -86,17 +75,6 @@
     "featuredImage": "/images/skincare.png",
     "createdAt": "2025-08-15T10:20:00Z",
     "updatedAt": "2025-08-15T10:20:00Z"
-  },
-  {
-    "postId": "BLOG010",
-    "authorId": "HANH",
-    "category": "bodycare",
-    "title": "Body Skin Analysis: Understanding Your Largest Organ",
-    "summary": "20 years of research insights into body skin types and care approaches.",
-    "body": "Your body skin deserves as much attention as your face. With 20 years of bodycare research experience, here's what I've learned:\n\n## Body Skin is Different\n- Fewer oil glands than face\n- Thicker epidermis\n- Less exposed to sun (usually)\n- Often neglected in routines\n- More prone to dryness\n\n## Body Skin Types\n### Dry Body Skin\n- Feels tight after showering\n- Visible dry patches\n- Itches, especially in winter\n- Solution: Rich creams with ceramides\n\n### Oily Body Skin\n- Back and chest prone to breakouts\n- Glossy appearance\n- Regular deodorant needed\n- Solution: Lightweight, non-comedogenic products\n\n### Combination Body Skin\n- Different conditions in different areas\n- Most common type\n- Solution: Zone-specific treatments\n\n## Essential Body Care\n1. Exfoliate 2-3 times weekly\n2. Moisturize while skin is damp\n3. Use targeted treatments for problem areas\n4. Apply SPF to exposed areas\n5. Stay hydrated internally\n\n## Problem Areas\n- Elbows and knees: Extra moisturizing\n- Back: Gentle exfoliation for breakouts\n- Feet: Intensive treatment needed\n- Hands: Anti-aging care often forgotten\n\nYour body skin is an investment. Treat it with care and it will thank you.",
-    "featuredImage": "/images/bodycare.png",
-    "createdAt": "2025-11-05T13:10:00Z",
-    "updatedAt": "2025-11-05T13:10:00Z"
   },
   {
     "postId": "BLOG011",

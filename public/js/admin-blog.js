@@ -31,10 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const category = this.dataset.postCategory;
       const summary = this.dataset.postSummary;
       const image = this.dataset.postImage;
-      const bodyBase64 = this.dataset.postBody;
-      
-      // Decode base64 body
-      const body = atob(bodyBase64);
+      const body = this.dataset.postBody;
 
       document.getElementById('post-title').value = title;
       document.getElementById('post-category').value = category;
@@ -134,17 +131,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function openForm() {
-    formContainer.style.display = 'block';
-    setTimeout(() => {
-      formContainer.classList.add('active');
-    }, 10);
+    formContainer.classList.add('active');
   }
 
   function closeForm() {
     formContainer.classList.remove('active');
-    setTimeout(() => {
-      formContainer.style.display = 'none';
-    }, 300);
   }
 
   if (closeFormBtn) closeFormBtn.addEventListener('click', closeForm);

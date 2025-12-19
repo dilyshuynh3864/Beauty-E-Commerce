@@ -9,6 +9,7 @@ const nodemailer = require('nodemailer');
 let usersData = [];
 let cartsData = [];
 let ordersData = [];
+let adminsData = [];
 
 // Load users data
 try {
@@ -55,6 +56,21 @@ try {
     ordersData = [];
 }
 
+// Load admins data
+try {
+    const adminsPath = './data/admins.json';
+    if (fs.existsSync(adminsPath)) {
+        adminsData = JSON.parse(fs.readFileSync(adminsPath, 'utf8'));
+        console.log(`✅ Loaded ${adminsData.length} admins from admins.json`);
+    } else {
+        console.log('📝 No admins.json found');
+        adminsData = [];
+    }
+} catch (error) {
+    console.error('❌ Error loading admins.json:', error);
+    adminsData = [];
+}
+
 // Helper function to save users data
 function saveUsersData() {
     try {
@@ -62,9 +78,17 @@ function saveUsersData() {
         fs.writeFileSync(usersPath, JSON.stringify(usersData, null, 2));
         console.log('✅ Users data saved successfully');
     } catch (error) {
-        console.error('❌ Error saving users data:', error);
-    }
+        console.error('❌ Error saving users data:', error);    }
 }
+
+// Helper function to check if user is admin
+function isUserAdmin(username, email) {
+    return adminsData.some(admin => 
+        (admin.username && admin.username.toLowerCase() === username.toLowerCase()) ||
+        (admin.email && admin.email.toLowerCase() === email.toLowerCase())
+    );
+}    
+
 
 // Helper function to get random avatar
 function getRandomAvatar() {
@@ -219,7 +243,70 @@ exports.authenticateLogin = async (req, res) => {
 
         console.log(`🔐 Login attempt for: ${email}`);
 
-        // Find user by email or username
+        // Check if it's an admin login first
+        const admin = adminsData.find(a =>
+            a.email.toLowerCase() === email.toLowerCase() ||
+            (a.username && a.username.toLowerCase() === email.toLowerCase())
+        );
+
+        if (admin) {
+            console.log(`👨‍💼 Admin account found: ${admin.username}`);
+            
+            // Verify admin password
+            if (!admin.password) {
+                console.error(`❌ No password hash found for admin: ${admin.email}`);
+                return res.render('login-page', {
+                    error: 'Admin account error. Please contact support.',
+                    success: null,
+                    email: email
+                });
+            }
+
+            const isAdminPasswordValid = await bcrypt.compare(password, admin.password);
+            console.log(`🔐 Admin password validation result: ${isAdminPasswordValid}`);
+
+            if (!isAdminPasswordValid) {
+                console.log(`❌ Failed admin login attempt for: ${email} - incorrect password`);
+                return res.render('login-page', {
+                    error: 'Invalid email/username or password',
+                    success: null,
+                    email: email
+                });
+            }
+
+            console.log(`✅ Admin authentication successful for: ${admin.username}`);
+
+            // Create admin session
+            const sessionData = {
+                id: admin.username,  // Use username as ID to match authorId in blog posts
+                userId: admin.id,    // Store the actual ID for reference
+                username: admin.username,
+                email: admin.email,
+                name: admin.name,
+                avatar: admin.image || getRandomAvatar(),
+                loginTime: new Date().toISOString(),
+                rememberMe: rememberMe === 'on',
+                isAdmin: true,
+                cart: { items: [] },
+                orders: []
+            };
+
+            req.session.user = sessionData;
+
+            // Extend session expiry if "Remember Me" is checked
+            if (rememberMe === 'on') {
+                req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 30; // 30 days
+                console.log(`✅ Remember Me enabled for admin ${admin.username} - Session extended to 30 days`);
+            } else {
+                req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days
+            }
+
+            console.log(`✅ Successful admin login: ${admin.username} (${admin.email})`);
+            res.redirect('/admin/blog');
+            return;
+        }
+
+        // Find regular user by email or username
         const user = usersData.find(u =>
             u.email.toLowerCase() === email.toLowerCase() ||
             (u.username && u.username.toLowerCase() === email.toLowerCase())
@@ -296,7 +383,8 @@ exports.authenticateLogin = async (req, res) => {
             loginTime: new Date().toISOString(),
             rememberMe: rememberMe === 'on',
             cart: userCart,
-            orders: userOrders
+            orders: userOrders,
+            isAdmin: false
         };
 
         req.session.user = sessionData;
@@ -960,11 +1048,26 @@ exports.authStatus = (req, res) => {
             authenticated: true,
             user: {
                 username: req.session.user.username,
-                userId: req.session.user.userId
+                userId: req.session.user.userId,
+                isAdmin: req.session.user.isAdmin || false
             }
         });
     } else {
         res.json({ authenticated: false });
+    }
+};
+
+// Middleware to require admin authentication
+exports.requireAdmin = (req, res, next) => {
+    if (req.session && req.session.user && req.session.user.isAdmin) {
+        // Refresh session
+        req.session.touch();
+        next();
+    } else {
+        console.warn(`⚠️ Admin access denied for user: ${req.session?.user?.username || 'Unknown'}`);
+        res.status(403).json({ 
+            error: 'Admin access required. You do not have permission to perform this action.' 
+        });
     }
 };
 

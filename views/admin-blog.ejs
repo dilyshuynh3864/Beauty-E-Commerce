@@ -1,20 +1,18 @@
-<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/blog-page.css" />
 
-    <!-- Breadcrumb -->
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/">Home</a></li>
-          <li aria-current="page">Admin Blog Dashboard</li>
-        </ol>
-      </nav>
-    </div>
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Admin Blog Dashboard', url: null }
+  ]
+}) %>
 
-    <!-- Main Content -->
-    <div class="container">
-      <div class="admin-dashboard">
-        <h1 class="admin-title">📝 Blog Post Management</h1>
+<!-- Main Content -->
+<div class="container">
+  <div class="admin-dashboard">
+    <h1 class="admin-title">📝 Blog Post Management</h1>
         <p class="admin-subtitle">Manage your blog posts - Create, Edit, and Delete</p>
 
         <!-- Create New Post Button -->
@@ -104,7 +102,7 @@
                     data-post-category="<%= post.category %>" 
                     data-post-summary="<%= post.summary.replace(/"/g, '&quot;') %>" 
                     data-post-image="<%= post.featuredImage.replace(/"/g, '&quot;') %>"
-                    data-post-body="<%= Buffer.from(post.body).toString('base64') %>">
+                    data-post-body="<%= post.body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') %>">
                     <span class="action-icon">✏️</span>
                     Edit
                   </button>

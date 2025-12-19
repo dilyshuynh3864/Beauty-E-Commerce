@@ -1,20 +1,18 @@
-<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/blog-page.css" />
 
-    <!-- Breadcrumb (aligned to header container) -->
-    <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/">Home</a></li>
-          <li aria-current="page">Blog</li>
-        </ol>
-      </nav>
-    </div>
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Blog', url: null }
+  ]
+}) %>
 
-    <!-- Main Content -->
-    <div class="container">
-      <div class="page-container">
-        <!-- Category Sidebar -->
+<!-- Main Content -->
+<div class="container">
+  <div class="page-container">
+    <!-- Category Sidebar -->
         <aside class="category-sidebar">
           <button class="category-btn makeup-btn">
           <span class="category-icon">💄</span>
@@ -85,38 +83,7 @@
 
 <script src="/js/blog-profiles.js"></script>
 
-    <!-- Enhanced JavaScript -->
-    <!-- <script>
-      // Make profile cards clickable on desktop only (viewport > 480px)
-      (function () {
-        function activateProfileLinks() {
-          document.querySelectorAll('.profile-link[data-href]').forEach((el) => {
-            // remove previous handlers if any
-            el.onclick = null;
-            el.onkeydown = null;
-            if (window.innerWidth > 480) {
-              el.addEventListener('click', function () {
-                window.location.href = el.dataset.href;
-              });
-              el.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  window.location.href = el.dataset.href;
-                }
-              });
-            }
-          });
-        }
 
-        // activate on load
-        activateProfileLinks();
-        // re-activate on resize (debounced)
-        let t;
-        window.addEventListener('resize', function () {
-          clearTimeout(t);
-          t = setTimeout(activateProfileLinks, 150);
-        });
-      })();
-    </script> -->
    
-  </body>
+
 

@@ -6,6 +6,19 @@ let blogPostsData = [];
 let blogCommentsData = [];
 let postLikesData = {}; // In-memory storage for likes: { postId: [userId1, userId2, ...] }
 
+// Load likes data from file
+function loadLikesData() {
+    try {
+        const likesPath = './data/blogLikes.json';
+        const likesContent = fs.readFileSync(likesPath, 'utf8');
+        postLikesData = JSON.parse(likesContent);
+        console.log(`✅ Loaded blog likes data from blogLikes.json`);
+    } catch (error) {
+        console.log('ℹ️ No existing blogLikes.json, will create on first like');
+        postLikesData = {};
+    }
+}
+
 try {
     const blogPostsPath = './data/blogPosts.json';
     blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
@@ -47,6 +60,9 @@ try {
     usersData = [];
 }
 
+// Load likes data after other data is loaded
+loadLikesData();
+
 // Helper function to save blog posts data
 function saveBlogPostsData() {
     try {
@@ -69,10 +85,22 @@ function saveBlogCommentsData() {
     }
 }
 
+// Helper function to save likes data
+function saveLikesData() {
+    try {
+        const likesPath = './data/blogLikes.json';
+        fs.writeFileSync(likesPath, JSON.stringify(postLikesData, null, 2));
+        console.log('✅ Blog likes data saved successfully');
+    } catch (error) {
+        console.error('❌ Error saving blog likes data:', error);
+    }
+}
+
 // helpers to load admins and users data
 
 function enrichCommentWithUserData(comment) {
-    const user = usersData.find(u => u.id === comment.userId);
+    // Check both 'id' and 'userId' fields for backwards compatibility
+    const user = usersData.find(u => u.userId === comment.userId || u.id === comment.userId);
     return {
         ...comment,
         userName: user ? user.username : "Anonymous"
@@ -86,12 +114,16 @@ function enrichPostWithAuthorData(post) {
     // Find comments for this post from the separate comments file
     const postComments = blogCommentsData.find(entry => entry.postId === post.postId);
     const comments = postComments ? postComments.comments : [];
+    
+    // Get likes for this post
+    const likeCount = postLikesData[post.postId] ? postLikesData[post.postId].length : 0;
 
     // Enrich the post with author name and comments
     const enrichedPost = {
         ...post,
         authorName: author ? author.name : "Unknown Author",
-        comments: comments.map(enrichCommentWithUserData)
+        comments: comments.map(enrichCommentWithUserData),
+        likeCount: likeCount
     };
 
     return enrichedPost;
@@ -245,9 +277,9 @@ exports.editComment = (req, res) => {
             return res.status(404).render("error", { message: "Comment not found" });
         }
 
-        // Check authorization: user can only edit their own comments
+        // Check authorization: admin can edit any comment, users can only edit their own
         const currentUserId = req.session.user.id;
-        if (comment.userId !== currentUserId) {
+        if (comment.userId !== currentUserId && !req.session.user.isAdmin) {
             return res.status(403).render("error", { message: "You can only edit your own comments" });
         }
 
@@ -302,9 +334,9 @@ exports.deleteComment = (req, res) => {
 
         const comment = postCommentsEntry.comments[commentIndex];
 
-        // Check authorization: user can only delete their own comments
+        // Check authorization: admin can delete any comment, users can only delete their own
         const currentUserId = req.session.user.id;
-        if (comment.userId !== currentUserId) {
+        if (comment.userId !== currentUserId && !req.session.user.isAdmin) {
             return res.status(403).render("error", { message: "You can only delete your own comments" });
         }
 
@@ -330,9 +362,7 @@ exports.deleteComment = (req, res) => {
 
 // Admin: Check if user is an admin
 function isAdmin(req) {
-    // TODO: TEMPORARY BYPASS FOR TESTING - REMOVE BEFORE PRODUCTION
-    return true;
-    // return req.session && req.session.user && req.session.user.isAdmin;
+    return req.session && req.session.user && req.session.user.isAdmin === true;
 }
 
 // Admin: Get admin dashboard to view/create/edit posts
@@ -342,20 +372,26 @@ exports.getAdminDashboard = (req, res) => {
         return res.status(403).redirect('/login');
     }
 
-    // Get admin ID from session or use first admin for testing (bypass)
-    const adminId = req.session?.user?.id || adminsData[0]?.id || 'DUNG';
+    // Get admin ID (username) and actual ID from session
+    const adminId = req.session?.user?.id;  // This is the username (e.g., "DUNG")
+    const adminUserId = req.session?.user?.userId;  // This is the actual ID (e.g., "s3938224")
+    
+    // Verify admin exists in admins.json
+    const admin = adminsData.find(a => a.id === adminUserId || a.username === adminId);
+    if (!admin) {
+        return res.status(403).render("error", { message: "Admin profile not found" });
+    }
+    
     const adminPosts = blogPostsData.filter(post => post.authorId === adminId);
     
     // Enrich posts with author data for display
     const enrichedPosts = adminPosts.map(enrichPostWithAuthorData);
-    
-    const admin = adminsData.find(a => a.id === adminId);
 
     res.render("admin-blog", {
         posts: enrichedPosts,
         admin,
         adminId,
-        adminName: admin ? admin.name : "Admin",
+        adminName: admin.name,
         user: req.session?.user || null
     });
 };
@@ -375,13 +411,12 @@ exports.createBlogPost = (req, res) => {
             return res.status(400).json({ error: "Title, body, and category are required" });
         }
 
-        const adminId = req.session?.user?.id || adminsData[0]?.id || 'DUNG';
+        const adminId = req.session?.user?.id;  // Username from session
         
-        // Validate adminId exists in admins
-        const adminExists = adminsData.some(a => a.id === adminId);
-        if (!adminExists) {
-            console.error(`❌ Invalid admin ID: ${adminId}`);
-            return res.status(403).json({ error: "Admin not found" });
+        // Validate adminId exists and is not empty
+        if (!adminId) {
+            console.error(`❌ Admin ID not found in session`);
+            return res.status(403).json({ error: "Admin session not found. Please log in again." });
         }
 
         const newPost = {
@@ -424,16 +459,22 @@ exports.updateBlogPost = (req, res) => {
             return res.status(403).json({ error: "Only admins can edit blog posts" });
         }
 
+        // Get admin ID from session
+        const adminId = req.session?.user?.id;
+        if (!adminId) {
+            return res.status(403).json({ error: "Admin session not found. Please log in again." });
+        }
+
         // Find the post
         const post = blogPostsData.find(p => p.postId === postId);
         if (!post) {
             return res.status(404).json({ error: "Blog post not found" });
         }
-
-        // Check if admin owns this post
-        const adminId = req.session?.user?.id || adminsData[0]?.id || 'DUNG';
+        
+        // Verify that the admin owns this post (only admins can edit their own posts)
         if (post.authorId !== adminId) {
-            return res.status(403).json({ error: "You can only edit your own posts" });
+            console.error(`❌ Admin ${adminId} tried to edit post by ${post.authorId}`);
+            return res.status(403).json({ error: "You can only edit your own blog posts" });
         }
 
         // Validate required fields
@@ -442,6 +483,7 @@ exports.updateBlogPost = (req, res) => {
         }
 
         // Update post
+        const adminUsername = req.session?.user?.username || 'Admin';
         post.title = title.trim();
         post.body = body.trim();
         post.category = category;
@@ -451,7 +493,7 @@ exports.updateBlogPost = (req, res) => {
 
         saveBlogPostsData();
 
-        console.log(`✅ Blog post ${postId} updated by admin ${adminId}`);
+        console.log(`✅ Blog post ${postId} updated by admin ${adminUsername} (${adminId})`);
         
         res.json({ 
             success: true, 
@@ -474,6 +516,13 @@ exports.deleteBlogPost = (req, res) => {
             return res.status(403).json({ error: "Only admins can delete blog posts" });
         }
 
+        // Get admin ID from session
+        const adminId = req.session?.user?.id;
+        const adminUsername = req.session?.user?.username || 'Admin';
+        if (!adminId) {
+            return res.status(403).json({ error: "Admin session not found. Please log in again." });
+        }
+
         // Find the post
         const postIndex = blogPostsData.findIndex(p => p.postId === postId);
         if (postIndex === -1) {
@@ -481,11 +530,11 @@ exports.deleteBlogPost = (req, res) => {
         }
 
         const post = blogPostsData[postIndex];
-        const adminId = req.session?.user?.id || adminsData[0]?.id || 'DUNG';
-
-        // Check if admin owns this post
+        
+        // Verify that the admin owns this post (only admins can delete their own posts)
         if (post.authorId !== adminId) {
-            return res.status(403).json({ error: "You can only delete your own posts" });
+            console.error(`❌ Admin ${adminId} tried to delete post by ${post.authorId}`);
+            return res.status(403).json({ error: "You can only delete your own blog posts" });
         }
 
         // Remove post from array
@@ -500,7 +549,7 @@ exports.deleteBlogPost = (req, res) => {
         saveBlogPostsData();
         saveBlogCommentsData();
 
-        console.log(`✅ Blog post ${postId} deleted by admin ${adminId}`);
+        console.log(`✅ Blog post ${postId} deleted by admin ${adminUsername} (${adminId})`);
         
         res.json({ 
             success: true, 
@@ -538,6 +587,8 @@ exports.toggleLike = (req, res) => {
         if (likeIndex > -1) {
             // User already liked, so remove the like
             likesArray.splice(likeIndex, 1);
+            saveLikesData();
+            console.log(`✅ Like removed from post ${postId} by user ${userId}`);
             return res.json({ 
                 success: true, 
                 liked: false,
@@ -546,6 +597,8 @@ exports.toggleLike = (req, res) => {
         } else {
             // Add like
             likesArray.push(userId);
+            saveLikesData();
+            console.log(`✅ Like added to post ${postId} by user ${userId}`);
             return res.json({ 
                 success: true, 
                 liked: true,

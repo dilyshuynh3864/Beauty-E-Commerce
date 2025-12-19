@@ -90,7 +90,7 @@
             <%= categoryIcon %> <%= categoryName %>
           </span>
 
-          <% if (locals.user && locals.user.userId === post.userId) { %>
+          <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
           <div class="discussion-actions">
             <button class="action-btn edit-btn" title="Edit Post">Edit</button>
           </div>
