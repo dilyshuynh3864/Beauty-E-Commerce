@@ -307,26 +307,56 @@
           // Add to cart function
           async function addToCart(product) {
             try {
-              const response = await fetch('/cart/add', {
+              console.log('Add to cart clicked. ProductId:', product.productId);
+              
+              const response = await fetch('/api/cart/add', {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                  productId: product.productId,
-                  quantity: 1
-                })
+                body: JSON.stringify({ productId: product.productId })
               });
               
-              if (response.ok) {
-                alert(`${product.name} added to cart!`);
-              } else {
-                const error = await response.json();
-                alert(error.message || 'Failed to add to cart. Please log in.');
+              console.log('Response status:', response.status);
+              const data = await response.json();
+              console.log('Response data:', data);
+              
+              if (!data.success) {
+                if (response.status === 401) {
+                  alert('Please login to add items to cart');
+                  window.location.href = '/login';
+                  return;
+                } else {
+                  alert(data.error || 'Failed to add product to cart');
+                  return;
+                }
               }
+              
+              // Update cart count in navigation
+              if (data.cartItemCount) {
+                let cartCountElement = document.querySelector('.cart-count');
+                if (data.cartItemCount > 0) {
+                  if (!cartCountElement) {
+                    const cartIcon = document.querySelector('.cart-icon');
+                    if (cartIcon) {
+                      cartCountElement = document.createElement('span');
+                      cartCountElement.className = 'cart-count';
+                      cartIcon.appendChild(cartCountElement);
+                    }
+                  }
+                  if (cartCountElement) {
+                    cartCountElement.textContent = data.cartItemCount;
+                    cartCountElement.style.display = 'inline-block';
+                  }
+                }
+              }
+              
+              // Show success message with visual feedback
+              alert(`${product.name} added to cart!`);
+              
             } catch (error) {
-              console.error('Error adding to cart:', error);
-              alert('Error adding to cart. Please try again.');
+              console.error('Detailed error adding to cart:', error);
+              alert('An error occurred: ' + error.message);
             }
           }
 
