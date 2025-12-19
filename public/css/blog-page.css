@@ -1797,3 +1797,172 @@ body {
     max-height: 95vh;
   }
 }
+/* =============================================
+   Additional Classes for Blog Pages (No Inline CSS)
+   ============================================= */
+
+/* Admin Dashboard Link Button */
+.admin-dashboard-link {
+  text-decoration: none;
+  background: #d4a5a5;
+  margin-bottom: 15px;
+}
+
+/* Sidebar Admin Dashboard Link */
+.sidebar-admin-link {
+  text-decoration: none;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4a5a5;
+  color: #333;
+}
+
+/* Sidebar Search Input */
+.sidebar-search-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* Filter Options Container */
+.filter-options-container {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  background: white;
+}
+
+/* Filter Options Label */
+.filter-option-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.filter-option-label:last-child {
+  margin-bottom: 0;
+}
+
+/* Comment Actions Container */
+.comment-actions {
+  display: inline-flex;
+  gap: 10px;
+  margin-left: 10px;
+}
+
+/* Comment Action Buttons */
+.comment-edit-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.comment-edit-btn:hover {
+  background: #0056b3;
+}
+
+.comment-delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.comment-delete-btn:hover {
+  background: #c82333;
+}
+
+/* Comment Edit Form */
+.comment-edit-form {
+  display: none;
+  margin-top: 10px;
+}
+
+.comment-edit-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.comment-edit-form-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.comment-save-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.comment-save-btn:hover {
+  background: #218838;
+}
+
+.comment-cancel-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.comment-cancel-btn:hover {
+  background: #5a6268;
+}
+
+/* Login Prompt */
+.login-prompt {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.login-prompt p {
+  margin: 0;
+  color: #856404;
+}
+
+.login-prompt a {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+/* Admin Navigation Links */
+.admin-nav-links {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.admin-nav-links a {
+  text-decoration: none;
+}
+
+/* Delete form inline */
+.comment-delete-form {
+  display: inline;
+}

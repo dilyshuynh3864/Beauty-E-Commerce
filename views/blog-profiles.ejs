@@ -1,6 +1,8 @@
 <%- include ('partials/head') %>
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/blog-page.css" />
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
+<link rel="stylesheet" href="/css/style.css" />
 
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
@@ -14,6 +16,12 @@
   <div class="page-container">
     <!-- Category Sidebar -->
         <aside class="category-sidebar">
+          <% if (locals.user && locals.user.isAdmin) { %>
+          <a href="/admin/blog" class="category-btn admin-dashboard-link">
+            <span class="category-icon">⚙️</span>
+            Admin Dashboard
+          </a>
+          <% } %>
           <button class="category-btn makeup-btn">
           <span class="category-icon">💄</span>
           Make-up

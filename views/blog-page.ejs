@@ -1,6 +1,8 @@
 <%- include ('partials/head') %>
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/blog-page.css" />
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
+<link rel="stylesheet" href="/css/style.css" />
 
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
@@ -15,24 +17,30 @@
   <div class="page-container">
     <!-- Sidebar -->
         <aside class="sidebar">
-          <input type="text" id="search-input" class="sidebar-search-input" placeholder="Search posts..." style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+          <% if (locals.user && locals.user.isAdmin && locals.user.id === author.username) { %>
+          <a href="/admin/blog" class="sidebar-btn sidebar-admin-link">
+            <span class="btn-icon">⚙️</span>
+            Admin Dashboard
+          </a>
+          <% } %>
+          <input type="text" id="search-input" class="sidebar-search-input" placeholder="Search posts...">
           <button class="sidebar-btn search-btn" id="search-btn">
             <span class="btn-icon">🔍</span>
             Search
           </button>
-          <div id="filter-options" style="display: none; margin-top: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
-            <label style="display: block; margin-bottom: 8px;">
+          <div id="filter-options" class="filter-options-container">
+            <label class="filter-option-label">
               <input type="radio" name="sort" value="newest" checked> Newest First
             </label>
-            <label style="display: block; margin-bottom: 8px;">
+            <label class="filter-option-label">
               <input type="radio" name="sort" value="oldest"> Oldest First
             </label>
-            <label style="display: block;">
+            <label class="filter-option-label">
               <input type="radio" name="sort" value="title"> Alphabetical
             </label>
           </div>
           <button class="sidebar-btn filter-btn" id="filter-btn">
-            <span class="btn-icon"><i class="fa-solid fa-filter" style="color: black"></i></span>
+            <span class="btn-icon"><i class="fa-solid fa-filter"></i></span>
             Filtered By:
           </button>
         </aside>

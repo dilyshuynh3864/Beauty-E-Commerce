@@ -1,6 +1,8 @@
 <%- include ('partials/head') %>
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/blog-page.css" />
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
+<link rel="stylesheet" href="/css/style.css" />
 
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
@@ -14,6 +16,18 @@
   <div class="admin-dashboard">
     <h1 class="admin-title">📝 Blog Post Management</h1>
         <p class="admin-subtitle">Manage your blog posts - Create, Edit, and Delete</p>
+
+        <!-- Admin Navigation Links -->
+        <div class="admin-nav-links">
+          <a href="/blog-page/<%= adminId %>" class="admin-btn view-public-btn">
+            <span class="btn-icon">👁️</span>
+            View My Public Blog
+          </a>
+          <a href="/blog-profiles" class="admin-btn view-all-btn">
+            <span class="btn-icon">📚</span>
+            View All Blogs
+          </a>
+        </div>
 
         <!-- Create New Post Button -->
         <button class="admin-btn create-post-btn" id="create-post-btn">
