@@ -169,9 +169,16 @@ document.addEventListener("DOMContentLoaded", function () {
   // Reply functionality for comments
   document.addEventListener("click", function (e) {
     if (e.target.classList.contains("reply-comment")) {
+      // Check if user is authenticated
+      if (!window.isUserAuthenticated) {
+        openLoginPromptModal();
+        return;
+      }
+
       const commentId = e.target.getAttribute("data-comment-id");
       console.log("Replying to comment:", commentId);
-      showNotification("Reply feature coming soon!", "info");
+      // Open the comment modal for reply
+      openCommentModal();
     }
 
     if (e.target.classList.contains("edit-comment")) {

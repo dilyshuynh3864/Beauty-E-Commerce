@@ -114,7 +114,7 @@ router.get("/api/post/:postId/votes", exclusiveVote);
 // Comment endpoints
 router.post("/api/posts/:postId/comments", requireAuth, addForumComment);
 
-router.get("/api/check-username", checkUsernameAvailability);
+// Cart routes
 router.post("/api/cart/add", addToCart);
 router.post("/api/cart/update", cartUpdate);
 router.delete("/api/cart/item/:productId", deleteCartItem);
@@ -124,9 +124,6 @@ router.delete("/api/cart/selected", deleteSelectedCartItems);
 router.get("/api/check-username", checkUsernameAvailability);
 router.post("/api/verify-password", verifyCurrentPassword);
 router.post("/api/change-password", changePassword);
-
-// Discussion page route
-router.get("/discussion-page/:postId", postID);
 
 // Authentication routes
 router.get("/login", login);
@@ -145,7 +142,5 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
-
-//
 
 module.exports = router;

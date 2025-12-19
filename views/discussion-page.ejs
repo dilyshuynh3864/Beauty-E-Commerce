@@ -115,6 +115,15 @@ null} ] }) %>
           <span class="comment-username"><%= comment.user.username %></span>
           <span class="comment-time"><%= comment.timeAgo %></span>
           <span class="comment-date">• <%= comment.formattedDate %></span>
+          <% if (locals.user && locals.user.userId === comment.userId) { %>
+          <button
+            class="action-btn edit-btn edit-comment"
+            data-comment-id="<%= comment.comment_id %>"
+            title="Edit Comment"
+          >
+            Edit
+          </button>
+          <% } %>
         </div>
 
         <!-- Comment Body -->
@@ -140,12 +149,6 @@ null} ] }) %>
             data-comment-id="<%= comment.comment_id %>"
           >
             💬 Reply
-          </button>
-          <button
-            class="share-btn edit-comment"
-            data-comment-id="<%= comment.comment_id %>"
-          >
-            ✏️ Edit
           </button>
         </div>
 
