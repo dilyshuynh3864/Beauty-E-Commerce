@@ -1,0 +1,133 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/blog-page.css" />
+
+    <!-- Breadcrumb -->
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Admin Blog Dashboard</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="admin-dashboard">
+        <h1 class="admin-title">📝 Blog Post Management</h1>
+        <p class="admin-subtitle">Manage your blog posts - Create, Edit, and Delete</p>
+
+        <!-- Create New Post Button -->
+        <button class="admin-btn create-post-btn" id="create-post-btn">
+          <span class="btn-icon">➕</span>
+          Create New Post
+        </button>
+
+        <!-- Create/Edit Post Form (Hidden by default) -->
+        <div class="post-form-container" id="post-form-container" style="display: none;">
+          <div class="post-form-overlay" id="post-form-overlay"></div>
+          <div class="post-form-modal">
+            <div class="post-form-header">
+              <h2 id="form-title">Create New Blog Post</h2>
+              <button class="close-form-btn" id="close-form-btn">&times;</button>
+            </div>
+
+            <form id="post-form" class="post-form">
+              <input type="hidden" id="post-id" value="">
+
+              <div class="form-group">
+                <label for="post-title">Post Title *</label>
+                <input type="text" id="post-title" name="title" required placeholder="Enter post title">
+              </div>
+
+              <div class="form-group">
+                <label for="post-category">Category *</label>
+                <select id="post-category" name="category" required>
+                  <option value="">-- Select Category --</option>
+                  <option value="makeup">Makeup</option>
+                  <option value="skincare">Skincare</option>
+                  <option value="bodycare">Body Care</option>
+                  <option value="haircare">Hair Care</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="post-summary">Summary</label>
+                <input type="text" id="post-summary" name="summary" placeholder="Brief summary of the post">
+              </div>
+
+              <div class="form-group">
+                <label for="post-image">Featured Image URL</label>
+                <input type="url" id="post-image" name="featuredImage" placeholder="https://example.com/image.png">
+              </div>
+
+              <div class="form-group">
+                <label for="post-body">Post Content *</label>
+                <textarea id="post-body" name="body" required placeholder="Write your post content here..." rows="10"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="submit-btn">Save Post</button>
+                <button type="button" class="cancel-btn" id="cancel-form-btn">Cancel</button>
+              </div>
+
+              <div id="form-message" class="form-message" style="display: none;"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Posts List -->
+        <div class="posts-list">
+          <h2 class="posts-list-title">Your Posts (<%= posts.length %>)</h2>
+
+          <% if (posts && posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+              <div class="post-item">
+                <div class="post-item-image">
+                  <img src="<%= post.featuredImage %>" alt="<%= post.title %>">
+                </div>
+                <div class="post-item-content">
+                  <h3 class="post-item-title"><%= post.title %></h3>
+                  <div class="post-item-meta">
+                    <span class="post-item-category"><%= post.category %></span>
+                    <span class="post-item-date">📅 <%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></span>
+                    <% if (post.createdAt !== post.updatedAt) { %>
+                      <span class="post-item-edited">✏️ Edited <%= new Date(post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></span>
+                    <% } %>
+                  </div>
+                  <p class="post-item-summary"><%= post.summary %></p>
+                </div>
+                <div class="post-item-actions">
+                  <button class="action-btn edit-btn" data-post-id="<%= post.postId %>" data-post-title="<%= post.title %>" data-post-category="<%= post.category %>" data-post-summary="<%= post.summary %>" data-post-image="<%= post.featuredImage %>" data-post-body="<%= post.body.replace(/"/g, '&quot;') %>">
+                    <span class="action-icon">✏️</span>
+                    Edit
+                  </button>
+                  <a href="/blog-content/<%= post.postId %>" class="action-btn view-btn">
+                    <span class="action-icon">👁️</span>
+                    View
+                  </a>
+                  <button class="action-btn delete-btn" data-post-id="<%= post.postId %>" data-post-title="<%= post.title %>">
+                    <span class="action-icon">🗑️</span>
+                    Delete
+                  </button>
+                </div>
+              </div>
+            <% }); %>
+          <% } else { %>
+            <div class="empty-posts-state">
+              <p class="empty-icon">📭</p>
+              <p>You haven't created any blog posts yet.</p>
+              <p class="empty-hint">Click "Create New Post" above to get started!</p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+
+<!-- Admin Blog Management -->
+<script src="/js/admin-blog.js"></script>
+
+<%- include('partials/footer') %>

@@ -3,121 +3,18 @@
     "postId": "BLOG001",
     "comments": [
       {
-        "commentId": "COM001",
-        "userId": "1",
-        "userName": "Anonymous",
-        "text": "Great insights on serum benefits! I've been recommending these to my clients.",
-        "timestamp": "2025-11-18T14:00:00Z"
-      },
-      {
-        "commentId": "COM002",
-        "userId": "2",
-        "userName": "Anonymous",
-        "text": "The peptide trend is really interesting. Do you have specific product recommendations?",
-        "timestamp": "2025-11-18T16:30:00Z"
-      },
-      {
-        "commentId": "COM1765855911994",
+        "commentId": "COM1765953570239",
         "userId": "guest",
         "userName": "Guest",
-        "text": "hello",
-        "timestamp": "2025-12-16T03:31:51.994Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG003",
-    "comments": [
+        "text": "hihih",
+        "timestamp": "2025-12-17T06:39:30.239Z"
+      },
       {
-        "commentId": "COM003",
-        "userId": "1",
-        "userName": "Anonymous",
-        "text": "This is so helpful! I've been struggling to find my foundation shade.",
-        "timestamp": "2025-10-05T15:45:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG005",
-    "comments": [
-      {
-        "commentId": "COM004",
-        "userId": "3",
-        "userName": "Anonymous",
-        "text": "Love the comprehensive approach! Lip care is often overlooked.",
-        "timestamp": "2025-07-22T16:20:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG007",
-    "comments": [
-      {
-        "commentId": "COM005",
-        "userId": "4",
-        "userName": "Anonymous",
-        "text": "Finally understand why my vitamin C serum wasn't working! Storage matters!",
-        "timestamp": "2025-10-20T18:00:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG009",
-    "comments": [
-      {
-        "commentId": "COM006",
-        "userId": "5",
-        "userName": "Anonymous",
-        "text": "This is so detailed! I'm ready to start my retinol journey!",
-        "timestamp": "2025-08-15T16:45:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG011",
-    "comments": [
-      {
-        "commentId": "COM007",
-        "userId": "6",
-        "userName": "Anonymous",
-        "text": "Great seasonal advice! The humidifier tip is essential.",
-        "timestamp": "2025-10-25T19:15:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG013",
-    "comments": [
-      {
-        "commentId": "COM008",
-        "userId": "7",
-        "userName": "Anonymous",
-        "text": "Finally found someone addressing back acne seriously!",
-        "timestamp": "2025-08-08T17:30:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG015",
-    "comments": [
-      {
-        "commentId": "COM009",
-        "userId": "6",
-        "userName": "Anonymous",
-        "text": "This changed my entire hair routine! Thank you!",
-        "timestamp": "2025-10-12T18:45:00Z"
-      }
-    ]
-  },
-  {
-    "postId": "BLOG017",
-    "comments": [
-      {
-        "commentId": "COM010",
-        "userId": "6",
-        "userName": "Anonymous",
-        "text": "Excellent technique breakdown! Will apply these immediately.",
-        "timestamp": "2025-08-01T19:30:00Z"
+        "commentId": "COM1765953576010",
+        "userId": "guest",
+        "userName": "Guest",
+        "text": "hrllo",
+        "timestamp": "2025-12-17T06:39:36.010Z"
       }
     ]
   }

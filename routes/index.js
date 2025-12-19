@@ -45,7 +45,15 @@ const {
   getBlogPage,
   getBlogContent,
   addComment,
+  editComment,
+  deleteComment,
   getSiteMap,
+  getAdminDashboard,
+  createBlogPost,
+  updateBlogPost,
+  deleteBlogPost,
+  toggleLike,
+  getLikeStatus,
 } = require("../controllers/blog");
 
 const { getHome, getReviewPage } = require("../controllers/review");
@@ -64,6 +72,18 @@ router.get("/blog-profiles", getBlogProfiles);
 router.get("/blog-page/:authorId", getBlogPage);
 router.get("/blog-content/:postId", getBlogContent);
 router.post("/blog-content/:postId/comment", addComment);
+router.post("/blog-content/:postId/comment/:commentId/edit", editComment);
+router.post("/blog-content/:postId/comment/:commentId/delete", deleteComment);
+
+// Admin blog routes
+router.get("/admin/blog", getAdminDashboard);
+router.post("/api/blog-posts", createBlogPost);
+router.put("/api/blog-posts/:postId", updateBlogPost);
+router.delete("/api/blog-posts/:postId", deleteBlogPost);
+
+// Blog like routes
+router.post("/api/blog-posts/:postId/like", toggleLike);
+router.get("/api/blog-posts/:postId/like-status", getLikeStatus);
 
 // API routes
 

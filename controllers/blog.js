@@ -4,6 +4,7 @@ const fs = require("fs");
 // Load blog posts data
 let blogPostsData = [];
 let blogCommentsData = [];
+let postLikesData = {}; // In-memory storage for likes: { postId: [userId1, userId2, ...] }
 
 try {
     const blogPostsPath = './data/blogPosts.json';
@@ -135,6 +136,11 @@ exports.addComment = (req, res) => {
         const { postId } = req.params;
         const { commentText } = req.body;
 
+        // REQUIRE LOGIN to comment
+        if (!req.session || !req.session.user) {
+            return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
+        }
+
         // Validate comment text
         if (!commentText || commentText.trim().length === 0) {
             return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
@@ -147,21 +153,9 @@ exports.addComment = (req, res) => {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        // Use guest user if not logged in
-        let userId = "guest";
-        let userName = "Guest";
-        /*
-        // Uncomment this block to require login for commenting
-        if (!req.session || !req.session.user) {
-            return res.status(401).redirect('/login');
-        }
-        userId = req.session.user.id;
-        userName = req.session.user.username;
-        */
-        if (req.session && req.session.user) {
-            userId = req.session.user.id;
-            userName = req.session.user.username;
-        }
+        // Get logged-in user info
+        const userId = req.session.user.id;
+        const userName = req.session.user.username;
 
         // Create new comment object
         const newComment = {
@@ -201,6 +195,369 @@ exports.addComment = (req, res) => {
             message: "An error occurred while posting your comment. Please try again.",
             error: error.message
         });
+    }
+};
+
+// Blog controller: Edit a comment
+exports.editComment = (req, res) => {
+    try {
+        const { postId, commentId } = req.params;
+        const { commentText } = req.body;
+
+        // REQUIRE LOGIN to edit comment
+        if (!req.session || !req.session.user) {
+            return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
+        }
+
+        // Validate comment text
+        if (!commentText || commentText.trim().length === 0) {
+            return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
+        }
+
+        // Check if the blog post exists
+        const post = blogPostsData.find(p => p.postId === postId);
+        if (!post) {
+            return res.status(404).render("error", { message: "Blog post not found" });
+        }
+
+        // Find the post's comments
+        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
+        if (!postCommentsEntry) {
+            return res.status(404).render("error", { message: "Comments not found" });
+        }
+
+        // Find the comment
+        const comment = postCommentsEntry.comments.find(c => c.commentId === commentId);
+        if (!comment) {
+            return res.status(404).render("error", { message: "Comment not found" });
+        }
+
+        // Check authorization: user can only edit their own comments
+        const currentUserId = req.session.user.id;
+        if (comment.userId !== currentUserId) {
+            return res.status(403).render("error", { message: "You can only edit your own comments" });
+        }
+
+        // Update comment
+        comment.text = commentText.trim();
+        comment.timestamp = new Date().toISOString();
+
+        // Save the updated blog comments data
+        saveBlogCommentsData();
+
+        console.log(`✅ Comment ${commentId} edited by user ${comment.userName}`);
+
+        // Redirect back to the blog post
+        res.redirect(`/blog-content/${postId}`);
+
+    } catch (error) {
+        console.error('❌ Error editing comment:', error);
+        res.status(500).render("error", { 
+            message: "An error occurred while editing your comment. Please try again.",
+            error: error.message
+        });
+    }
+};
+
+// Blog controller: Delete a comment
+exports.deleteComment = (req, res) => {
+    try {
+        const { postId, commentId } = req.params;
+
+        // REQUIRE LOGIN to delete comment
+        if (!req.session || !req.session.user) {
+            return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
+        }
+
+        // Check if the blog post exists
+        const post = blogPostsData.find(p => p.postId === postId);
+        if (!post) {
+            return res.status(404).render("error", { message: "Blog post not found" });
+        }
+
+        // Find the post's comments
+        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
+        if (!postCommentsEntry) {
+            return res.status(404).render("error", { message: "Comments not found" });
+        }
+
+        // Find the comment index
+        const commentIndex = postCommentsEntry.comments.findIndex(c => c.commentId === commentId);
+        if (commentIndex === -1) {
+            return res.status(404).render("error", { message: "Comment not found" });
+        }
+
+        const comment = postCommentsEntry.comments[commentIndex];
+
+        // Check authorization: user can only delete their own comments
+        const currentUserId = req.session.user.id;
+        if (comment.userId !== currentUserId) {
+            return res.status(403).render("error", { message: "You can only delete your own comments" });
+        }
+
+        // Remove the comment
+        postCommentsEntry.comments.splice(commentIndex, 1);
+
+        // Save the updated blog comments data
+        saveBlogCommentsData();
+
+        console.log(`✅ Comment ${commentId} deleted by user ${comment.userName}`);
+
+        // Redirect back to the blog post
+        res.redirect(`/blog-content/${postId}`);
+
+    } catch (error) {
+        console.error('❌ Error deleting comment:', error);
+        res.status(500).render("error", { 
+            message: "An error occurred while deleting your comment. Please try again.",
+            error: error.message
+        });
+    }
+};
+
+// Admin: Check if user is an admin
+function isAdmin(req) {
+    return req.session && req.session.user && req.session.user.isAdmin;
+}
+
+// Admin: Get admin dashboard to view/create/edit posts
+exports.getAdminDashboard = (req, res) => {
+    // Check if user is logged in as admin
+    if (!isAdmin(req)) {
+        return res.status(403).redirect('/login');
+    }
+
+    const adminId = req.session.user.id;
+    const adminPosts = blogPostsData.filter(post => post.authorId === adminId);
+    
+    // Enrich posts with author data for display
+    const enrichedPosts = adminPosts.map(enrichPostWithAuthorData);
+    
+    const admin = adminsData.find(a => a.id === adminId);
+
+    res.render("admin-blog", {
+        posts: enrichedPosts,
+        admin,
+        adminId,
+        adminName: admin ? admin.name : "Admin"
+    });
+};
+
+// Admin: Create new blog post
+exports.createBlogPost = (req, res) => {
+    try {
+        // Check if user is admin
+        if (!isAdmin(req)) {
+            return res.status(403).json({ error: "Only admins can create blog posts" });
+        }
+
+        const { title, body, category, featuredImage, summary } = req.body;
+
+        // Validate required fields
+        if (!title || !body || !category) {
+            return res.status(400).json({ error: "Title, body, and category are required" });
+        }
+
+        const adminId = req.session.user.id;
+        const newPost = {
+            postId: `BLOG${Date.now()}`,
+            authorId: adminId,
+            category,
+            title: title.trim(),
+            summary: summary ? summary.trim() : title.trim(),
+            body: body.trim(),
+            featuredImage: featuredImage || '/images/default-blog.png',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        };
+
+        blogPostsData.push(newPost);
+        saveBlogPostsData();
+
+        console.log(`✅ Blog post ${newPost.postId} created by admin ${adminId}`);
+        
+        res.status(201).json({ 
+            success: true, 
+            message: "Blog post created successfully",
+            postId: newPost.postId
+        });
+
+    } catch (error) {
+        console.error('❌ Error creating blog post:', error);
+        res.status(500).json({ error: "Failed to create blog post" });
+    }
+};
+
+// Admin: Update blog post
+exports.updateBlogPost = (req, res) => {
+    try {
+        const { postId } = req.params;
+        const { title, body, category, featuredImage, summary } = req.body;
+
+        // Check if user is admin
+        if (!isAdmin(req)) {
+            return res.status(403).json({ error: "Only admins can edit blog posts" });
+        }
+
+        // Find the post
+        const post = blogPostsData.find(p => p.postId === postId);
+        if (!post) {
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        // Check if admin owns this post
+        const adminId = req.session.user.id;
+        if (post.authorId !== adminId) {
+            return res.status(403).json({ error: "You can only edit your own posts" });
+        }
+
+        // Validate required fields
+        if (!title || !body || !category) {
+            return res.status(400).json({ error: "Title, body, and category are required" });
+        }
+
+        // Update post
+        post.title = title.trim();
+        post.body = body.trim();
+        post.category = category;
+        post.summary = summary ? summary.trim() : title.trim();
+        if (featuredImage) post.featuredImage = featuredImage;
+        post.updatedAt = new Date().toISOString();
+
+        saveBlogPostsData();
+
+        console.log(`✅ Blog post ${postId} updated by admin ${adminId}`);
+        
+        res.json({ 
+            success: true, 
+            message: "Blog post updated successfully"
+        });
+
+    } catch (error) {
+        console.error('❌ Error updating blog post:', error);
+        res.status(500).json({ error: "Failed to update blog post" });
+    }
+};
+
+// Admin: Delete blog post
+exports.deleteBlogPost = (req, res) => {
+    try {
+        const { postId } = req.params;
+
+        // Check if user is admin
+        if (!isAdmin(req)) {
+            return res.status(403).json({ error: "Only admins can delete blog posts" });
+        }
+
+        // Find the post
+        const postIndex = blogPostsData.findIndex(p => p.postId === postId);
+        if (postIndex === -1) {
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        const post = blogPostsData[postIndex];
+        const adminId = req.session.user.id;
+
+        // Check if admin owns this post
+        if (post.authorId !== adminId) {
+            return res.status(403).json({ error: "You can only delete your own posts" });
+        }
+
+        // Remove post from array
+        blogPostsData.splice(postIndex, 1);
+
+        // Remove associated comments
+        const commentIndex = blogCommentsData.findIndex(entry => entry.postId === postId);
+        if (commentIndex !== -1) {
+            blogCommentsData.splice(commentIndex, 1);
+        }
+
+        saveBlogPostsData();
+        saveBlogCommentsData();
+
+        console.log(`✅ Blog post ${postId} deleted by admin ${adminId}`);
+        
+        res.json({ 
+            success: true, 
+            message: "Blog post deleted successfully"
+        });
+
+    } catch (error) {
+        console.error('❌ Error deleting blog post:', error);
+        res.status(500).json({ error: "Failed to delete blog post" });
+    }
+};
+
+// Blog: Toggle like on a post
+exports.toggleLike = (req, res) => {
+    try {
+        const { postId } = req.params;
+
+        // Check if the blog post exists
+        const post = blogPostsData.find(p => p.postId === postId);
+        if (!post) {
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        // Initialize likes array for this post if it doesn't exist
+        if (!postLikesData[postId]) {
+            postLikesData[postId] = [];
+        }
+
+        // Get current user ID (use "anonymous" if not logged in)
+        const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
+
+        const likesArray = postLikesData[postId];
+        const likeIndex = likesArray.indexOf(userId);
+
+        if (likeIndex > -1) {
+            // User already liked, so remove the like
+            likesArray.splice(likeIndex, 1);
+            return res.json({ 
+                success: true, 
+                liked: false,
+                likeCount: likesArray.length
+            });
+        } else {
+            // Add like
+            likesArray.push(userId);
+            return res.json({ 
+                success: true, 
+                liked: true,
+                likeCount: likesArray.length
+            });
+        }
+
+    } catch (error) {
+        console.error('❌ Error toggling like:', error);
+        res.status(500).json({ error: "Failed to toggle like" });
+    }
+};
+
+// Blog: Get like count and status for a post
+exports.getLikeStatus = (req, res) => {
+    try {
+        const { postId } = req.params;
+
+        // Check if the blog post exists
+        const post = blogPostsData.find(p => p.postId === postId);
+        if (!post) {
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        const likesArray = postLikesData[postId] || [];
+        const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
+        const isLiked = likesArray.includes(userId);
+
+        res.json({
+            postId,
+            likeCount: likesArray.length,
+            isLiked
+        });
+
+    } catch (error) {
+        console.error('❌ Error getting like status:', error);
+        res.status(500).json({ error: "Failed to get like status" });
     }
 };
 

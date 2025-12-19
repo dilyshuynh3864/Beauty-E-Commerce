@@ -17,22 +17,34 @@
       <div class="page-container">
         <!-- Sidebar -->
         <aside class="sidebar">
-          <button class="sidebar-btn search-btn">
-          <span class="btn-icon">🔍</span>
-          Search
-        </button>
-        <button class="sidebar-btn filter-btn">
-          <span class="btn-icon"><i class="fa-solid fa-filter" style="color: black"></i></span>
-          Filtered By:
-        </button>
-      </aside>
+          <input type="text" id="search-input" class="sidebar-search-input" placeholder="Search posts..." style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px;">
+          <button class="sidebar-btn search-btn" id="search-btn">
+            <span class="btn-icon">🔍</span>
+            Search
+          </button>
+          <div id="filter-options" style="display: none; margin-top: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 10px;">
+            <label style="display: block; margin-bottom: 8px;">
+              <input type="radio" name="sort" value="newest" checked> Newest First
+            </label>
+            <label style="display: block; margin-bottom: 8px;">
+              <input type="radio" name="sort" value="oldest"> Oldest First
+            </label>
+            <label style="display: block;">
+              <input type="radio" name="sort" value="title"> Alphabetical
+            </label>
+          </div>
+          <button class="sidebar-btn filter-btn" id="filter-btn">
+            <span class="btn-icon"><i class="fa-solid fa-filter" style="color: black"></i></span>
+            Filtered By:
+          </button>
+        </aside>
 
       <!-- Blog Posts -->
-      <main class="blog-content">
+      <main class="blog-content" id="blog-posts-container">
         <% if (posts && posts.length > 0) { %>
           <% posts.forEach(post => { %>
             <!-- Blog Post Card -->
-            <a href="/blog-content/<%= post.postId %>">
+            <a href="/blog-content/<%= post.postId %>" class="blog-post-link" data-title="<%= post.title %>" data-date="<%= post.createdAt %>">
               <article class="blog-card">
                 <img src="<%= post.featuredImage %>" alt="<%= post.title %>" class="blog-image" />
                 <div class="blog-info">
@@ -47,7 +59,7 @@
             </a>
           <% }); %>
         <% } else { %>
-          <p>No blog posts available for this author.</p>
+          <p id="no-posts-message">No blog posts available for this author.</p>
         <% } %>
       </main>
       </div>
@@ -55,6 +67,84 @@
 
 <!-- Header functions -->
 <script src="/js/header.js"></script>
+
+<!-- Blog Search and Filter functionality -->
+<script>
+  const filterBtn = document.getElementById('filter-btn');
+  const filterOptions = document.getElementById('filter-options');
+  const searchBtn = document.getElementById('search-btn');
+  const searchInput = document.getElementById('search-input');
+  const blogPostsContainer = document.getElementById('blog-posts-container');
+  const noPostsMessage = document.getElementById('no-posts-message');
+
+  // Toggle filter options
+  filterBtn.addEventListener('click', function() {
+    filterOptions.style.display = filterOptions.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Search functionality
+  searchBtn.addEventListener('click', performSearch);
+  searchInput.addEventListener('keyup', function(e) {
+    if (e.key === 'Enter') {
+      performSearch();
+    }
+  });
+
+  function performSearch() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const posts = document.querySelectorAll('.blog-post-link');
+    let visibleCount = 0;
+
+    posts.forEach(post => {
+      const title = post.dataset.title.toLowerCase();
+      if (title.includes(searchTerm) || searchTerm === '') {
+        post.style.display = 'block';
+        visibleCount++;
+      } else {
+        post.style.display = 'none';
+      }
+    });
+
+    // Show/hide "no posts" message
+    if (visibleCount === 0) {
+      noPostsMessage.style.display = 'block';
+    } else {
+      noPostsMessage.style.display = 'none';
+    }
+  }
+
+  // Sort functionality
+  document.querySelectorAll('input[name="sort"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const sortType = this.value;
+      const posts = Array.from(document.querySelectorAll('.blog-post-link'));
+      
+      posts.sort((a, b) => {
+        const titleA = a.dataset.title;
+        const titleB = b.dataset.title;
+        const dateA = new Date(a.dataset.date);
+        const dateB = new Date(b.dataset.date);
+
+        if (sortType === 'newest') {
+          return dateB - dateA;
+        } else if (sortType === 'oldest') {
+          return dateA - dateB;
+        } else if (sortType === 'title') {
+          return titleA.localeCompare(titleB);
+        }
+      });
+
+      // Re-render sorted posts
+      const container = blogPostsContainer;
+      posts.forEach(post => {
+        if (post.style.display !== 'none') {
+          container.appendChild(post);
+        }
+      });
+    });
+  });
+</script>
+
 <%- include('partials/footer') %>
   
   </body>
