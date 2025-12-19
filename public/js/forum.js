@@ -82,7 +82,7 @@ function appendPostsToContainer(posts) {
 function createPostHTML(post) {
     const excerpt = post.body && post.body.length > 150 ? post.body.substring(0, 150) + '...' : (post.body || 'No content available');
     const readMoreBtn = post.body && post.body.length > 150 ?
-        `<button class="read-more-btn" onclick="viewPost('${post.postId}')">Read more...</button>` : '';
+        `<button class="read-more-btn" onclick="toggleContent(this, '${post.postId}')">Read more...</button>` : '';
 
     // Ensure category has default values
     const category = post.category || {
@@ -131,6 +131,7 @@ function createPostHTML(post) {
           
           <div class="post-content">
             <p class="post-text">${excerpt}</p>
+            <p class="post-text-full" style="display: none;">${post.body || 'No content available'}</p>
             ${readMoreBtn}
           </div>
 
@@ -156,6 +157,38 @@ function createPostHTML(post) {
         </div>
     `;
 }
+
+/**
+ * Toggle post content expansion
+ */
+function toggleContent(button, postId) {
+    // Stop event propagation to prevent post redirect
+    if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+    }
+
+    const post = document.querySelector(`[data-post-id="${postId}"]`);
+    if (!post) return;
+
+    const excerpt = post.querySelector('.post-text');
+    const fullContent = post.querySelector('.post-text-full');
+
+    if (fullContent && fullContent.style.display === 'none') {
+        // Expand
+        if (excerpt) excerpt.style.display = 'none';
+        fullContent.style.display = 'block';
+        button.textContent = 'Show less';
+    } else if (fullContent) {
+        // Collapse
+        if (excerpt) excerpt.style.display = 'block';
+        fullContent.style.display = 'none';
+        button.textContent = 'Read more...';
+    }
+}
+
+// Make function globally available
+window.toggleContent = toggleContent;
 
 function showEndMessage() {
     const container = document.getElementById('postsContainer');
@@ -187,3 +220,43 @@ function showNotification(message, type = 'info') {
         setTimeout(() => notification.remove(), 300);
     }, 3000);
 }
+
+// Prevent clicks on post headers from triggering post navigation
+document.addEventListener('DOMContentLoaded', function () {
+    const postMetas = document.querySelectorAll('.post-meta');
+
+    postMetas.forEach(meta => {
+        meta.addEventListener('click', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+        });
+    });
+
+    // Make post bodies clickable (title and content)
+    const posts = document.querySelectorAll('.discussion-post');
+
+    posts.forEach(post => {
+        const postId = post.dataset.postId;
+
+        // Add click handler to title
+        const title = post.querySelector('.post-title');
+        if (title) {
+            title.addEventListener('click', function (e) {
+                if (!e.target.closest('button, a')) {
+                    viewPost(postId);
+                }
+            });
+        }
+
+        // Add click handler to content area
+        const content = post.querySelector('.post-content');
+        if (content) {
+            content.addEventListener('click', function (e) {
+                // Don't redirect if clicking on read-more button
+                if (!e.target.closest('button, a')) {
+                    viewPost(postId);
+                }
+            });
+        }
+    });
+});
