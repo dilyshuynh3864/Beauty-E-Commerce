@@ -61,7 +61,13 @@ const {
   getLikeStatus,
 } = require("../controllers/blog");
 
-const { getHome, getReviewPage } = require("../controllers/review");
+const {
+  getHome,
+  getReviewPage,
+  addReview,
+  editReview,
+  deleteReview,
+} = require("../controllers/review");
 
 // Main routes
 router.get("/", getHome);
@@ -89,6 +95,11 @@ router.delete("/api/blog-posts/:postId", requireAdmin, deleteBlogPost);
 // Blog like routes
 router.post("/api/blog-posts/:postId/like", toggleLike);
 router.get("/api/blog-posts/:postId/like-status", getLikeStatus);
+
+// Review/Comment routes for review page
+router.post("/review-page/comment", addReview);
+router.post("/review-page/comment/:reviewId/edit", editReview);
+router.post("/review-page/comment/:reviewId/delete", deleteReview);
 
 // API routes
 

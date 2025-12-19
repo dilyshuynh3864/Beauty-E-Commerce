@@ -1,6 +1,52 @@
 <%- include ('partials/head') %> 
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/home-page.css" />
+<style>
+  .product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .product-card .product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .product-card h3 {
+    min-height: 3em;
+    flex-grow: 1;
+  }
+  .product-card .product-rating {
+    margin: 8px 0;
+  }
+  .product-card .product-price {
+    margin: 8px 0;
+    display: block;
+  }
+  .product-card .cart-btn {
+    align-self: flex-end;
+    margin-top: 10px;
+    background-color: #d4a5a5;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+  }
+  .product-card .cart-btn:hover {
+    background-color: #a85555;
+  }
+  .product-card .cart-btn:active {
+    transform: scale(0.95);
+  }
+</style>
 
 <main class="home-container">
   <section class="hero-section">
@@ -231,15 +277,87 @@
                   ${'★'.repeat(Math.round(product.averageRating || 0))}${'☆'.repeat(5 - Math.round(product.averageRating || 0))}
                 </div>
                 <span class="product-price">$${product.price}</span>
+                <button class="cart-btn" data-product-id="${product.productId}">
+                  🛒
+                </button>
               `;
               card.style.cursor = 'pointer';
+              
+              // Add click handler for the entire card (open product details)
               card.addEventListener('click', function(e) {
+                // Don't navigate if clicking the cart button
+                if (e.target.closest('.cart-btn')) return;
                 e.preventDefault();
                 const url = `/review?id=${encodeURIComponent(product.productId)}`;
                 window.open(url, '_blank'); // Open in new tab so URL is visible
               });
+              
+              // Add click handler for the cart button
+              const cartBtn = card.querySelector('.cart-btn');
+              cartBtn.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent card click event
+                e.preventDefault();
+                addToCart(product);
+              });
+              
               productsGrid.appendChild(card);
             });
+          }
+          
+          // Add to cart function
+          async function addToCart(product) {
+            try {
+              console.log('Add to cart clicked. ProductId:', product.productId);
+              
+              const response = await fetch('/api/cart/add', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ productId: product.productId })
+              });
+              
+              console.log('Response status:', response.status);
+              const data = await response.json();
+              console.log('Response data:', data);
+              
+              if (!data.success) {
+                if (response.status === 401) {
+                  alert('Please login to add items to cart');
+                  window.location.href = '/login';
+                  return;
+                } else {
+                  alert(data.error || 'Failed to add product to cart');
+                  return;
+                }
+              }
+              
+              // Update cart count in navigation
+              if (data.cartItemCount) {
+                let cartCountElement = document.querySelector('.cart-count');
+                if (data.cartItemCount > 0) {
+                  if (!cartCountElement) {
+                    const cartIcon = document.querySelector('.cart-icon');
+                    if (cartIcon) {
+                      cartCountElement = document.createElement('span');
+                      cartCountElement.className = 'cart-count';
+                      cartIcon.appendChild(cartCountElement);
+                    }
+                  }
+                  if (cartCountElement) {
+                    cartCountElement.textContent = data.cartItemCount;
+                    cartCountElement.style.display = 'inline-block';
+                  }
+                }
+              }
+              
+              // Show success message with visual feedback
+              alert(`${product.name} added to cart!`);
+              
+            } catch (error) {
+              console.error('Detailed error adding to cart:', error);
+              alert('An error occurred: ' + error.message);
+            }
           }
 
           // --- Show More Button Handler ---
