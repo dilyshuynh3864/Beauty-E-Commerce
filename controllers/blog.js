@@ -139,14 +139,20 @@ exports.getBlogProfiles = (req, res) => {
 exports.getBlogPage = (req, res) => {
     const { authorId } = req.params;
 
-    // Get posts for this author
-    let authorPosts = blogPostsData.filter(post => post.authorId === authorId);
+    // Find author by id or username (authorId in URL can be either)
+    const author = adminsData.find(admin => admin.id === authorId || admin.username === authorId);
+    
+    if (!author) {
+        return res.status(404).render("error", { message: "Author not found" });
+    }
+
+    // Get posts for this author - match by username (which is used as authorId in posts)
+    let authorPosts = blogPostsData.filter(post => 
+        post.authorId === author.username || post.authorId === author.id
+    );
     
     // Enrich all posts with author and comment data
     authorPosts = authorPosts.map(enrichPostWithAuthorData);
-
-    // Find author details
-    const author = adminsData.find(admin => admin.id === authorId);
 
     res.render("blog-page", {
         posts: authorPosts,
