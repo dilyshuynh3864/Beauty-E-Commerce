@@ -5,6 +5,30 @@ const fs = require("fs");
 const cartsData = JSON.parse(fs.readFileSync(path.join("./data/carts.json"), "utf8"));
 const productsData = JSON.parse(fs.readFileSync(path.join("./data/products.json"), "utf8"));
 
+// Load users data
+let usersData = [];
+try {
+    const usersPath = './data/users.json';
+    if (fs.existsSync(usersPath)) {
+        usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
+        console.log(`✅ Loaded ${usersData.length} users in cart.js`);
+    }
+} catch (error) {
+    console.error('❌ Error loading users.json in cart.js:', error);
+    usersData = [];
+}
+
+// Helper function to save carts data
+function saveCartsData() {
+    try {
+        const cartsPath = './data/carts.json';
+        fs.writeFileSync(cartsPath, JSON.stringify(cartsData, null, 2));
+        console.log('✅ Carts data saved successfully');
+    } catch (error) {
+        console.error('❌ Error saving carts data:', error);
+    }
+}
+
 // Controller function to handle the '/cart' route
 const findOrCreateUserCart = (userId) => {
     let userCart = cartsData.find(c => c.userId === userId);

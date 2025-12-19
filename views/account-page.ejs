@@ -47,25 +47,25 @@
         </h2>
         <div class="form-row">
           <label>Username</label>
-          <input type="text" readonly value="<%= user.username || '' %>" />
+          <input type="text" readonly value="<%= accountUser.username || '' %>" />
         </div>
         <div class="form-row">
           <label>Name</label>
-          <input type="text" readonly value="<%= user.firstname && user.lastname ? user.firstname + ' ' + user.lastname : (user.fullname || '') %>" />
+          <input type="text" readonly value="<%= accountUser.firstname && accountUser.lastname ? accountUser.firstname + ' ' + accountUser.lastname : (accountUser.fullname || '') %>" />
         </div>
         <div class="form-row">
           <label>Email</label>
-          <input type="email" readonly value="<%= user.email || '' %>" />
+          <input type="email" readonly value="<%= accountUser.email || '' %>" />
         </div>
         <div class="form-row">
           <label>Phone number</label>
-          <input type="tel" readonly value="<%= user.phone || '' %>" />
+          <input type="tel" readonly value="<%= accountUser.phone || '' %>" />
         </div>
         <div class="form-row">
           <label>Gender</label>
           <span class="gender-group">
-            <input type="radio" name="gender" value="male" <%= user.gender === 'male' ? 'checked' : '' %> disabled />Male
-            <input type="radio" name="gender" value="female" <%= user.gender === 'female' ? 'checked' : '' %> disabled />Female
+            <input type="radio" name="gender" value="male" <%= accountUser.gender === 'male' ? 'checked' : '' %> disabled />Male
+            <input type="radio" name="gender" value="female" <%= accountUser.gender === 'female' ? 'checked' : '' %> disabled />Female
           </span>
         </div>
         <div class="form-row">
@@ -145,8 +145,8 @@
       <div id="bank-panel" style="display: none">
         <h2>Banks & Cards</h2>
         <button class="add-btn">+ Add card</button>
-        <% if (user.paymentMethods && user.paymentMethods.length > 0) { %>
-          <% user.paymentMethods.forEach((card, index) => { %>
+        <% if (accountUser.paymentMethods && accountUser.paymentMethods.length > 0) { %>
+          <% accountUser.paymentMethods.forEach((card, index) => { %>
             <div class="form-row">
               <span class="detail-label"><%= index === 0 ? 'My Card:' : '' %></span>
               <span>
@@ -173,8 +173,8 @@
       <div id="address-panel" style="display: none">
         <h2>Addresses</h2>
         <button class="add-btn">+ Add address</button>
-        <% if (user.addresses && user.addresses.length > 0) { %>
-          <% user.addresses.forEach((address, index) => { %>
+        <% if (accountUser.addresses && accountUser.addresses.length > 0) { %>
+          <% accountUser.addresses.forEach((address, index) => { %>
             <div class="form-row">
               <span class="detail-label"><%= index === 0 ? 'My address:' : '' %></span>
               <%= address %> <%= index === 0 ? '(default)' : '' %>
@@ -192,15 +192,15 @@
         <h2>Personal Information</h2>
         <div class="form-row">
           <label>Name:</label>
-          <input type="text" readonly value="<%= user.firstname && user.lastname ? user.firstname + ' ' + user.lastname : (user.fullname || '') %>" />
+          <input type="text" readonly value="<%= accountUser.firstname && accountUser.lastname ? accountUser.firstname + ' ' + accountUser.lastname : (accountUser.fullname || '') %>" />
         </div>
         <div class="form-row">
           <label>Address:</label>
-          <input type="text" readonly value="<%= user.addresses && user.addresses.length > 0 ? user.addresses[0] : '' %>" />
+          <input type="text" readonly value="<%= accountUser.addresses && accountUser.addresses.length > 0 ? accountUser.addresses[0] : '' %>" />
         </div>
         <div class="form-row">
           <label>Phone number:</label>
-          <input type="tel" readonly value="<%= user.phone || '' %>" />
+          <input type="tel" readonly value="<%= accountUser.phone || '' %>" />
         </div>
       </div>
       <!-- PASSWORD PANEL -->
