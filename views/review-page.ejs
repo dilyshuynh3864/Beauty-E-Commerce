@@ -339,7 +339,6 @@
     // Filter functionality
     const filterBtn = document.getElementById('comment-filter-btn');
     const filterOptions = document.getElementById('filter-options');
-    const commentsContainer = document.getElementById('comments-container');
 
     // Toggle filter options
     if (filterBtn) {
@@ -359,6 +358,8 @@
     function sortComments(sortType) {
       const commentItems = Array.from(document.querySelectorAll('.comment-item'));
 
+      if (commentItems.length === 0) return;
+
       commentItems.sort((a, b) => {
         const timeA = new Date(a.dataset.timestamp).getTime();
         const timeB = new Date(b.dataset.timestamp).getTime();
@@ -375,9 +376,9 @@
         return 0;
       });
 
-      // Re-append sorted comments
+      // Re-append sorted comments to the comments list
       commentItems.forEach(item => {
-        commentsContainer.appendChild(item);
+        commentsList.appendChild(item);
       });
     }
 
