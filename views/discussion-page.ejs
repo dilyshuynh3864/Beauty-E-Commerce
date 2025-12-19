@@ -1,16 +1,13 @@
-<%- include ('partials/head') %>
-<%- include ('partials/nav') %>
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/discussion-page.css" />
 <link rel="stylesheet" href="/css/discussion-post.css" />
 <link rel="stylesheet" href="/css/vote.css" />
 
 <!-- Dynamic Breadcrumbs -->
-<%- include('partials/breadcrumbs', {
-  breadcrumbs: [
-    { text: 'Discussion Forum', url: '/forum' },
-    { text: locals.post && post.title ? (post.title.length > 30 ? post.title.substring(0, 30) + '...' : post.title) : 'Post Discussion', url: null}
-  ]
-}) %>
+<%- include('partials/breadcrumbs', { breadcrumbs: [ { text: 'Discussion Forum',
+url: '/forum' }, { text: locals.post && post.title ? (post.title.length > 30 ?
+post.title.substring(0, 30) + '...' : post.title) : 'Post Discussion', url:
+null} ] }) %>
 
 <main class="discussion-container single-column">
   <section class="discussion-post-section">
@@ -27,10 +24,19 @@
     <article class="discussion-post" data-post-id="<%= post.postId %>">
       <div class="post-meta">
         <div class="user-info">
-          <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
-          <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
+          <img
+            src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
+            alt="User Icon"
+            class="user-icon"
+          />
+          <span class="username"
+            ><%= post.user && post.user.username ? post.user.username :
+            '@Unknown' %></span
+          >
           <span class="post-time">• <%= post.timeAgo || 'Just now' %></span>
-          <span class="post-date">• <%= post.formattedDate || 'Unknown date' %></span>
+          <span class="post-date"
+            >• <%= post.formattedDate || 'Unknown date' %></span
+          >
         </div>
 
         <div class="post-meta-right">
@@ -38,8 +44,7 @@
           <span class="post-category <%= post.category.slug %>">
             <%= post.category.icon %> <%= post.category.name %>
           </span>
-          <% } %>
-          <% if (locals.user && locals.user.userId === post.userId) { %>
+          <% } %> <% if (locals.user && locals.user.userId === post.userId) { %>
           <div class="discussion-actions">
             <button class="action-btn edit-btn" title="Edit Post">Edit</button>
           </div>
@@ -59,7 +64,13 @@
         <div class="post-images-gallery">
           <% post.images.forEach((image, index) => { %>
           <div class="image-container">
-            <img src="/images/<%= image %>" alt="Post image <%= index + 1 %>" class="post-image-full" onclick="openImageModal(this.src)" onerror="this.parentElement.style.display='none'">
+            <img
+              src="/images/<%= image %>"
+              alt="Post image <%= index + 1 %>"
+              class="post-image-full"
+              onclick="openImageModal(this.src)"
+              onerror="this.parentElement.style.display='none'"
+            />
           </div>
           <% }); %>
         </div>
@@ -68,7 +79,11 @@
 
       <!-- Post Actions with Vote Button -->
       <div class="post-actions">
-        <button class="vote-btn" data-post-id="<%= post.postId %>" title="Like this post">
+        <button
+          class="vote-btn"
+          data-post-id="<%= post.postId %>"
+          title="Like this post"
+        >
           🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="scrollToComments()">
@@ -87,32 +102,53 @@
         <button class="btn-primary" id="addCommentBtn">💬 Add Comment</button>
       </div>
 
-      <% if (post.enrichedComments && post.enrichedComments.length > 0) { %>
-      <% post.enrichedComments.forEach((comment, index) => { %>
+      <% if (post.enrichedComments && post.enrichedComments.length > 0) { %> <%
+      post.enrichedComments.forEach((comment, index) => { %>
       <div class="comment-thread" data-comment-id="<%= comment.comment_id %>">
         <!-- Comment Header -->
         <div class="comment-header">
-          <img src="<%= comment.user && comment.user.avatar ? comment.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= comment.user.username %> Avatar" class="comment-avatar" />
+          <img
+            src="<%= comment.user && comment.user.avatar ? comment.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
+            alt="<%= comment.user.username %> Avatar"
+            class="comment-avatar"
+          />
           <span class="comment-username"><%= comment.user.username %></span>
           <span class="comment-time"><%= comment.timeAgo %></span>
           <span class="comment-date">• <%= comment.formattedDate %></span>
+          <% if (locals.user && locals.user.userId === comment.userId) { %>
+          <button
+            class="action-btn edit-btn edit-comment"
+            data-comment-id="<%= comment.comment_id %>"
+            title="Edit Comment"
+          >
+            Edit
+          </button>
+          <% } %>
         </div>
 
         <!-- Comment Body -->
         <div class="comment-body">
-          <p><%= comment.text || comment.content || 'No comment text available' %></p>
+          <p>
+            <%= comment.text || comment.content || 'No comment text available'
+            %>
+          </p>
         </div>
 
         <!-- Comment Actions with Vote Button -->
         <div class="comment-actions">
-          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="Like this comment">
+          <button
+            class="vote-btn vote-comment"
+            data-post-id="<%= post.postId %>"
+            data-comment-id="<%= comment.comment_id %>"
+            title="Like this comment"
+          >
             🤍 <span class="vote-count">0</span>
           </button>
-          <button class="comment-btn reply-comment" data-comment-id="<%= comment.comment_id %>">
+          <button
+            class="comment-btn reply-comment"
+            data-comment-id="<%= comment.comment_id %>"
+          >
             💬 Reply
-          </button>
-          <button class="share-btn edit-comment" data-comment-id="<%= comment.comment_id %>">
-            ✏️ Edit
           </button>
         </div>
 
@@ -122,7 +158,11 @@
           <% comment.replies.forEach((reply) => { %>
           <div class="comment-reply" data-reply-id="<%= reply.reply_id %>">
             <div class="comment-header">
-              <img src="<%= reply.user && reply.user.avatar ? reply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="Reply Avatar" class="comment-avatar" />
+              <img
+                src="<%= reply.user && reply.user.avatar ? reply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
+                alt="Reply Avatar"
+                class="comment-avatar"
+              />
               <span class="comment-username">@ReplyUser</span>
               <span class="comment-time">Recently</span>
             </div>
@@ -130,10 +170,18 @@
               <p><%= reply.text %></p>
             </div>
             <div class="comment-actions">
-              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.reply_id %>" title="Like this reply">
+              <button
+                class="vote-btn vote-comment"
+                data-post-id="<%= post.postId %>"
+                data-comment-id="<%= reply.reply_id %>"
+                title="Like this reply"
+              >
                 🤍 <span class="vote-count">0</span>
               </button>
-              <button class="comment-btn reply-comment" data-comment-id="<%= reply.reply_id %>">
+              <button
+                class="comment-btn reply-comment"
+                data-comment-id="<%= reply.reply_id %>"
+              >
                 💬 Reply
               </button>
             </div>
@@ -142,14 +190,13 @@
         </div>
         <% } %>
       </div>
-      <% }); %>
-      <% } else { %>
+      <% }); %> <% } else { %>
       <!-- No Comments State -->
       <div class="no-comments">
         <div class="no-comments-icon">💭</div>
         <h4>No comments yet</h4>
         <p>Be the first to share your thoughts on this post!</p>
-        <button class="btn-primary" onclick="document.getElementById('addCommentBtn').click()">
+        <button class="btn-primary" id="addFirstCommentBtn">
           💬 Add the first comment
         </button>
       </div>
@@ -171,11 +218,11 @@
 <!-- Image Modal for Full View -->
 <div id="imageModal" class="image-modal" onclick="closeImageModal()">
   <span class="modal-close">&times;</span>
-  <img class="modal-content" id="modalImage">
+  <img class="modal-content" id="modalImage" />
 </div>
 
 <!-- Comment Form Modal -->
-<div id="commentModal" class="comment-modal" style="display: none;">
+<div id="commentModal" class="comment-modal" style="display: none">
   <div class="modal-content-comment">
     <div class="modal-header">
       <h3>Add a Comment</h3>
@@ -183,9 +230,19 @@
     </div>
     <div class="modal-body">
       <form id="commentForm">
-        <textarea id="commentText" placeholder="Share your thoughts..." required></textarea>
+        <textarea
+          id="commentText"
+          placeholder="Share your thoughts..."
+          required
+        ></textarea>
         <div class="comment-form-actions">
-          <button type="button" class="btn-secondary" onclick="closeCommentModal()">Cancel</button>
+          <button
+            type="button"
+            class="btn-secondary"
+            onclick="closeCommentModal()"
+          >
+            Cancel
+          </button>
           <button type="submit" class="btn-primary">Post Comment</button>
         </div>
       </form>
@@ -193,8 +250,38 @@
   </div>
 </div>
 
+<!-- Login Prompt Modal -->
+<div id="loginPromptModal" class="comment-modal" style="display: none">
+  <div class="modal-content-comment">
+    <div class="modal-header">
+      <h3>🔐 Login Required</h3>
+      <span class="close-login-prompt-modal">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p style="text-align: center; margin-bottom: 20px; color: #666">
+        You need to be logged in to add comments.
+      </p>
+      <div class="comment-form-actions">
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="closeLoginPromptModal()"
+        >
+          Cancel
+        </button>
+        <button type="button" class="btn-primary" onclick="goToLogin()">
+          Go to Login
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Load existing scripts -->
 <script src="/js/header.js"></script>
+
+<!-- Auth status -->
+<script src="/js/auth-status.js"></script>
 
 <!-- Vote (heart) -->
 <script src="/js/vote.js"></script>

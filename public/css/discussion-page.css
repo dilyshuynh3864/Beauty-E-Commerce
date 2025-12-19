@@ -781,7 +781,7 @@
 }
 
 .discussion-post.deleting::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -1003,10 +1003,12 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(217, 117, 107, 0.1),
-      transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(217, 117, 107, 0.1),
+    transparent
+  );
   transition: left 0.5s ease;
   z-index: 1;
 }
@@ -1026,7 +1028,7 @@
 }
 
 /* Ensure content stays above the animation */
-.discussion-post>* {
+.discussion-post > * {
   position: relative;
   z-index: 2;
 }
@@ -1155,8 +1157,6 @@
   padding: 2px 6px;
   border-radius: 4px;
 }
-
-
 
 .post-meta .username {
   /* CHANGED: Pink username */
@@ -1316,7 +1316,6 @@
 }
 
 @keyframes bounce {
-
   0%,
   80%,
   100% {
@@ -1390,9 +1389,11 @@
 .comment-header {
   display: flex;
   align-items: center;
+  gap: 8px;
   margin-bottom: 5px;
   font-size: 14px;
   color: #666;
+  position: relative;
 }
 
 .comment-avatar {
@@ -1400,13 +1401,12 @@
   height: 24px;
   border-radius: 50%;
   background-color: var(--hd-color);
-  margin-right: 8px;
+  flex-shrink: 0;
 }
 
 .comment-username {
   font-weight: bold;
   color: var(--dark-pink);
-  margin-right: 8px;
 }
 
 .comment-time {
@@ -1426,6 +1426,13 @@
   gap: 10px;
   margin-top: 10px;
   padding-left: 32px;
+}
+
+.comment-header .action-btn.edit-btn {
+  margin-left: auto;
+  font-size: 14px;
+  padding: 5px 12px;
+  min-width: 60px;
 }
 
 .comment-reply {
@@ -1553,9 +1560,8 @@
 
 /* === SHARED MOBILE RESPONSIVENESS === */
 @media (max-width: 768px) {
-
   /* Header Mobile Styles */
-  header>div.container {
+  header > div.container {
     padding: 10px 15px;
     flex-wrap: wrap;
   }
@@ -1750,7 +1756,6 @@
 
 /* Touch-friendly improvements for all mobile devices */
 @media (max-width: 768px) {
-
   /* Larger touch targets */
   .vote-btn,
   .comment-btn,
