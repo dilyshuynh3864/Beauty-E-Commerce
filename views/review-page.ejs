@@ -283,11 +283,11 @@
         const commentFormContainer = document.getElementById('comment-form-container');
         if (currentUser) {
           commentFormContainer.innerHTML = `
-            <form class="comment-form" action="/review-page/comment?productId=${productId}" method="POST" style="margin-top: 20px;">
+            <form class="comment-form" id="new-review-form" action="/review-page/comment?productId=${productId}" method="POST" style="margin-top: 20px;">
               <textarea name="reviewText" placeholder="Write your review..." required style="width: 100%; min-height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
               <div style="margin-top: 10px;">
                 <label>Rating: </label>
-                <select name="rating" required style="padding: 6px;">
+                <select name="rating" id="rating-select" required style="padding: 6px;">
                   <option value="">Select rating</option>
                   <option value="5">5 Stars - Excellent</option>
                   <option value="4">4 Stars - Good</option>
@@ -299,6 +299,31 @@
               <button type="submit" style="margin-top: 10px; background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Post Review</button>
             </form>
           `;
+
+          // Add form validation
+          const reviewForm = document.getElementById('new-review-form');
+          if (reviewForm) {
+            reviewForm.addEventListener('submit', function(e) {
+              const ratingSelect = document.getElementById('rating-select');
+              const reviewText = this.querySelector('textarea[name="reviewText"]');
+
+              // Check if rating is selected
+              if (!ratingSelect.value || ratingSelect.value === '') {
+                e.preventDefault();
+                alert('Please select a rating before posting your review.');
+                ratingSelect.focus();
+                return false;
+              }
+
+              // Check if review text is not empty
+              if (!reviewText.value.trim()) {
+                e.preventDefault();
+                alert('Please write a review before posting.');
+                reviewText.focus();
+                return false;
+              }
+            });
+          }
         } else {
           commentFormContainer.innerHTML = `
             <div class="login-prompt" style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 4px; margin-top: 20px; text-align: center;">
