@@ -1,5 +1,8 @@
-<%- include ('partials/head') %>
-<%- include ('partials/nav') %>
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', { breadcrumbs: [ { text: 'Error', url: null
+} ] }) %>
 
 <style>
   .error-container {
@@ -11,26 +14,26 @@
     text-align: center;
     padding: 2rem;
   }
-  
+
   .error-icon {
     font-size: 5rem;
     color: #dc3545;
     margin-bottom: 1rem;
   }
-  
+
   .error-title {
     font-size: 2rem;
     font-weight: bold;
     color: #333;
     margin: 0 0 1rem 0;
   }
-  
+
   .error-message {
     font-size: 1.2rem;
     color: #666;
     margin-bottom: 0.5rem;
   }
-  
+
   .error-details {
     font-size: 0.9rem;
     color: #888;
@@ -41,7 +44,7 @@
     max-width: 600px;
     word-wrap: break-word;
   }
-  
+
   .back-home-btn {
     padding: 0.75rem 2rem;
     background-color: #007bff;
@@ -51,7 +54,7 @@
     font-size: 1rem;
     transition: background-color 0.3s;
   }
-  
+
   .back-home-btn:hover {
     background-color: #0056b3;
   }
@@ -60,14 +63,17 @@
 <main class="error-container">
   <div class="error-icon">⚠️</div>
   <h1 class="error-title">Oops! Something went wrong</h1>
-  <p class="error-message">We encountered an error while processing your request.</p>
-  
+  <p class="error-message">
+    We encountered an error while processing your request.
+  </p>
+
   <% if (typeof error !== 'undefined' && error) { %>
-    <div class="error-details">
-      <strong>Error:</strong> <%= error.message || 'An unexpected error occurred' %>
-    </div>
+  <div class="error-details">
+    <strong>Error:</strong> <%= error.message || 'An unexpected error occurred'
+    %>
+  </div>
   <% } %>
-  
+
   <a href="/" class="back-home-btn">Back to Home</a>
 </main>
 

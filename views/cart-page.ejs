@@ -2,6 +2,14 @@
 <%- include ('partials/nav') %>
 
 <link rel="stylesheet" href="/css/cart-page.css" />
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Cart', url: null }
+  ]
+}) %>
 
 <div class="container">
   <div class="cart-items">

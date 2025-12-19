@@ -3,6 +3,13 @@
 
 <link rel="stylesheet" href="/css/purchase-page.css" />
 
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Purchase', url: null }
+  ]
+}) %>
+
 <%
   const currentUser = (typeof users !== 'undefined' && users) ? users : null;
 
