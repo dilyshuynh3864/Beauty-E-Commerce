@@ -58,6 +58,15 @@ function openCommentModal() {
 function closeCommentModal() {
   document.getElementById("commentModal").style.display = "none";
   document.getElementById("commentForm").reset();
+
+  // Reset reply state
+  window.replyingToCommentId = null;
+
+  // Reset modal title
+  const modalTitle = document.querySelector("#commentModal .modal-header h3");
+  if (modalTitle) {
+    modalTitle.textContent = "Add a Comment";
+  }
 }
 
 // Login prompt modal functions
@@ -115,25 +124,42 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         try {
+          // Prepare request body
+          const requestBody = { commentText: commentText };
+
+          // Add parent comment ID if this is a reply
+          if (window.replyingToCommentId) {
+            requestBody.parentCommentId = window.replyingToCommentId;
+          }
+
           // Send comment to server
           const response = await fetch(`/api/posts/${postId}/comments`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ commentText: commentText }),
+            body: JSON.stringify(requestBody),
           });
 
           const data = await response.json();
 
           if (response.ok && data.success) {
             // Add the comment to the page
-            addCommentToPage(data.comment);
+            addCommentToPage(data.comment, window.replyingToCommentId);
 
             // Update comment count
             updateCommentCount();
 
-            showNotification("Comment posted successfully!", "success");
+            showNotification(
+              window.replyingToCommentId
+                ? "Reply posted successfully!"
+                : "Comment posted successfully!",
+              "success"
+            );
+
+            // Reset reply state
+            window.replyingToCommentId = null;
+
             closeCommentModal();
           } else {
             showNotification(data.error || "Failed to post comment", "error");
@@ -177,6 +203,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const commentId = e.target.getAttribute("data-comment-id");
       console.log("Replying to comment:", commentId);
+      // Store the parent comment ID in a global variable
+      window.replyingToCommentId = commentId;
+      // Update modal title to indicate it's a reply
+      const modalTitle = document.querySelector(
+        "#commentModal .modal-header h3"
+      );
+      if (modalTitle) {
+        modalTitle.textContent = "Add a Reply";
+      }
       // Open the comment modal for reply
       openCommentModal();
     }
@@ -199,7 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Function to add a comment to the page dynamically
-function addCommentToPage(commentData) {
+function addCommentToPage(commentData, parentCommentId) {
   const commentsSection = document.getElementById("commentsSection");
 
   // Remove "no comments" message if it exists
@@ -219,7 +254,7 @@ function addCommentToPage(commentData) {
 
   // Create comment HTML
   const commentHTML = `
-    <div class="comment-thread" data-comment-id="${commentData.comment_id}">
+    <div class="comment-reply" data-comment-id="${commentData.comment_id}">
       <div class="comment-header">
         <div class="comment-header-left">
           <img
@@ -263,12 +298,37 @@ function addCommentToPage(commentData) {
     </div>
   `;
 
+  // If this is a reply to an existing comment
+  if (parentCommentId) {
+    const parentComment = document.querySelector(
+      `.comment-thread[data-comment-id="${parentCommentId}"]`
+    );
+    if (parentComment) {
+      // Find or create the replies container
+      let repliesContainer = parentComment.querySelector(".comment-replies");
+      if (!repliesContainer) {
+        repliesContainer = document.createElement("div");
+        repliesContainer.className = "comment-replies";
+        parentComment.appendChild(repliesContainer);
+      }
+      // Add the reply to the replies container
+      repliesContainer.insertAdjacentHTML("beforeend", commentHTML);
+      return;
+    }
+  }
+
+  // If not a reply or parent not found, add as a top-level comment
+  const topLevelCommentHTML = commentHTML.replace(
+    'class="comment-reply"',
+    'class="comment-thread"'
+  );
+
   // Insert the new comment at the end of comments section (before any footer/pagination)
   const commentsHeader = commentsSection.querySelector(".comments-header");
   if (commentsHeader) {
-    commentsHeader.insertAdjacentHTML("afterend", commentHTML);
+    commentsHeader.insertAdjacentHTML("afterend", topLevelCommentHTML);
   } else {
-    commentsSection.insertAdjacentHTML("beforeend", commentHTML);
+    commentsSection.insertAdjacentHTML("beforeend", topLevelCommentHTML);
   }
 }
 

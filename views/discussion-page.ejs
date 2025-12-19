@@ -160,15 +160,29 @@ null} ] }) %>
         <% if (comment.replies && comment.replies.length > 0) { %>
         <div class="comment-replies">
           <% comment.replies.forEach((reply) => { %>
-          <div class="comment-reply" data-reply-id="<%= reply.reply_id %>">
+          <div class="comment-reply" data-comment-id="<%= reply.comment_id %>">
             <div class="comment-header">
-              <img
-                src="<%= reply.user && reply.user.avatar ? reply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
-                alt="Reply Avatar"
-                class="comment-avatar"
-              />
-              <span class="comment-username">@ReplyUser</span>
-              <span class="comment-time">Recently</span>
+              <div class="comment-header-left">
+                <img
+                  src="<%= reply.user && reply.user.avatar ? reply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
+                  alt="<%= reply.user.username %> Avatar"
+                  class="comment-avatar"
+                />
+                <span class="comment-username"><%= reply.user.username %></span>
+                <span class="comment-time"><%= reply.timeAgo %></span>
+                <span class="comment-date">• <%= reply.formattedDate %></span>
+              </div>
+              <% if (locals.user && locals.user.userId === reply.userId) { %>
+              <div class="comment-header-right">
+                <button
+                  class="action-btn edit-btn edit-comment"
+                  data-comment-id="<%= reply.comment_id %>"
+                  title="Edit Comment"
+                >
+                  Edit
+                </button>
+              </div>
+              <% } %>
             </div>
             <div class="comment-body">
               <p><%= reply.text %></p>
@@ -177,14 +191,14 @@ null} ] }) %>
               <button
                 class="vote-btn vote-comment"
                 data-post-id="<%= post.postId %>"
-                data-comment-id="<%= reply.reply_id %>"
+                data-comment-id="<%= reply.comment_id %>"
                 title="Like this reply"
               >
                 🤍 <span class="vote-count">0</span>
               </button>
               <button
                 class="comment-btn reply-comment"
-                data-comment-id="<%= reply.reply_id %>"
+                data-comment-id="<%= reply.comment_id %>"
               >
                 💬 Reply
               </button>

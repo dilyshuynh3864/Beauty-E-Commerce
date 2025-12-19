@@ -801,6 +801,7 @@ exports.postID = (req, res) => {
           comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
         user_id: userId,
         userId: userId,
+        parent_comment_id: comment.parent_comment_id || null,
         text:
           comment.comment_text ||
           comment.text ||
@@ -814,23 +815,38 @@ exports.postID = (req, res) => {
         },
         timeAgo: getTimeAgo(timestamp),
         formattedDate: new Date(timestamp).toLocaleDateString(),
-        replies: Array.isArray(comment.replies)
-          ? comment.replies
-          : comment.replies
-          ? Object.values(comment.replies)
-          : [],
+        replies: [],
       };
     });
 
-    const topLevelCount = enrichedComments.length;
-    const totalWithReplies = enrichedComments.reduce((acc, c) => {
-      const repliesCount = Array.isArray(c.replies) ? c.replies.length : 0;
-      return acc + 1 + repliesCount;
-    }, 0);
+    // Build nested comment structure
+    const commentMap = {};
+    const topLevelComments = [];
+
+    // First pass: create a map of all comments
+    enrichedComments.forEach((comment) => {
+      commentMap[comment.comment_id] = comment;
+    });
+
+    // Second pass: organize into nested structure
+    enrichedComments.forEach((comment) => {
+      if (comment.parent_comment_id && commentMap[comment.parent_comment_id]) {
+        // This is a reply, add it to parent's replies array
+        commentMap[comment.parent_comment_id].replies.push(comment);
+      } else {
+        // This is a top-level comment
+        topLevelComments.push(comment);
+      }
+    });
+
+    // Calculate comment counts
+    const topLevelCount = topLevelComments.length;
+    const totalWithReplies = enrichedComments.length;
 
     console.log("Calculated comment counts:", {
       topLevelCount,
       totalWithReplies,
+      totalEnriched: enrichedComments.length,
     });
 
     const enrichedPost = {
@@ -840,7 +856,7 @@ exports.postID = (req, res) => {
       body: post.body,
       images: post.images || [],
       createdAt: post.created_date,
-      comments: enrichedComments,
+      comments: topLevelComments,
       user: {
         username,
         avatar: avatar,
@@ -849,7 +865,7 @@ exports.postID = (req, res) => {
       category,
       timeAgo: getTimeAgo(post.created_date),
       formattedDate: new Date(post.created_date).toLocaleDateString(),
-      enrichedComments,
+      enrichedComments: topLevelComments,
       commentCount: topLevelCount,
       totalCommentCount: totalWithReplies,
     };
@@ -1050,7 +1066,7 @@ exports.apiUser = (req, res) => {
 exports.addForumComment = (req, res) => {
   try {
     const postId = parseInt(req.params.postId);
-    const { commentText } = req.body;
+    const { commentText, parentCommentId } = req.body;
     const userId = req.session?.user?.userId;
 
     // Validation
@@ -1094,6 +1110,11 @@ exports.addForumComment = (req, res) => {
       comment_text: commentText.trim(),
       timestamp: new Date().toISOString(),
     };
+
+    // Add parent_comment_id if this is a reply
+    if (parentCommentId) {
+      newComment.parent_comment_id = parseInt(parentCommentId);
+    }
 
     // Add comment to post
     post.comments.push(newComment);

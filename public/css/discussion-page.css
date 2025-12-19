@@ -1554,11 +1554,30 @@
   }
 }
 
+/* Nested comment replies container */
+.comment-replies {
+  margin-top: 15px;
+  margin-left: 40px;
+  padding-left: 20px;
+  border-left: 3px solid var(--hd-color);
+}
+
+/* Individual nested reply */
 .comment-reply {
-  margin-top: 10px;
-  margin-left: 20px;
-  padding-left: 10px;
-  border-left: 2px solid var(--hd-color);
+  margin-bottom: 15px;
+  padding: 12px;
+  background: rgba(217, 117, 107, 0.03);
+  border-radius: 8px;
+  position: relative;
+}
+
+.comment-reply:last-child {
+  margin-bottom: 0;
+}
+
+/* Hover effect for nested replies */
+.comment-reply:hover {
+  background: rgba(217, 117, 107, 0.06);
 }
 
 /* --- FOOTER STYLES (Copied from PurchasePage.css) --- */
@@ -1788,9 +1807,14 @@
     gap: 8px;
   }
 
+  .comment-replies {
+    margin-left: 20px;
+    padding-left: 10px;
+    border-left-width: 2px;
+  }
+
   .comment-reply {
-    margin-left: 15px;
-    padding-left: 8px;
+    padding: 8px;
   }
 
   .notification {
