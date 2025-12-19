@@ -1,0 +1,186 @@
+/* =============================================
+   BLOG PROFILES PAGE STYLES
+   Styles for the author profile cards grid (blog-profiles.ejs)
+   ============================================= */
+
+/* Profile link style - make cards clickable without default link styles */
+.profile-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  text-decoration: none;
+}
+
+/* Mobile-only profile view button (hidden by default) */
+.profile-view-btn {
+  display: none;
+}
+
+/* Grid Content */
+.grid-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: 0;
+}
+
+.grid-content.full-width {
+  max-width: 100%;
+  width: 100%;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+/* Category Cards */
+.category-card {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  position: relative;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid transparent;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.makeup-card {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #f9e0e3 100%);
+}
+
+.skincare-card {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-light) 0%,
+    #f5d9dd 100%
+  );
+}
+
+.bodycare-card {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #f9e0e3 100%);
+}
+
+.haircare-card {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-light) 0%,
+    #f5d9dd 100%
+  );
+}
+
+.card-category-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-card:hover .card-image {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.card-description {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Responsive - Profiles */
+@media (max-width: 768px) {
+  .grid-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-row {
+    display: block;
+  }
+
+  .category-card,
+  .profile-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-description {
+    font-size: 14px;
+  }
+
+  .profile-link .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .profile-view-btn {
+    display: block;
+    margin-top: 8px;
+    background: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .category-card {
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+  }
+}

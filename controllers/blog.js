@@ -109,7 +109,7 @@ function enrichCommentWithUserData(comment) {
 
 // Helper function to enrich a post with author details
 function enrichPostWithAuthorData(post) {
-    const author = adminsData.find(admin => admin.id === post.authorId);
+    const author = adminsData.find(admin => admin.id === post.authorId || admin.username === post.authorId);
 
     // Find comments for this post from the separate comments file
     const postComments = blogCommentsData.find(entry => entry.postId === post.postId);
