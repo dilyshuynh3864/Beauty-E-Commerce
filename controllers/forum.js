@@ -649,16 +649,20 @@ exports.postID = (req, res) => {
   try {
     const postId = parseInt(req.params.postId);
     if (isNaN(postId)) {
-      return res
-        .status(400)
-        .render("discussion-page", { post: null, error: "Invalid post ID" });
+      return res.status(400).render("discussion-page", {
+        post: null,
+        error: "Invalid post ID",
+        user: req.session && req.session.user ? req.session.user : null,
+      });
     }
 
     const post = postsData.find((p) => p.post_id === postId);
     if (!post) {
-      return res
-        .status(404)
-        .render("discussion-page", { post: null, error: "Post not found" });
+      return res.status(404).render("discussion-page", {
+        post: null,
+        error: "Post not found",
+        user: req.session && req.session.user ? req.session.user : null,
+      });
     }
 
     const category = post.category
@@ -706,6 +710,7 @@ exports.postID = (req, res) => {
         comment_id:
           comment.comment_id || `comment_${Date.now()}_${Math.random()}`,
         user_id: userId,
+        userId: userId,
         text:
           comment.comment_text ||
           comment.text ||
@@ -766,12 +771,17 @@ exports.postID = (req, res) => {
       totalComments: enrichedPost.totalCommentCount,
     });
 
-    res.render("discussion-page", { post: enrichedPost, error: null });
+    res.render("discussion-page", {
+      post: enrichedPost,
+      error: null,
+      user: req.session && req.session.user ? req.session.user : null,
+    });
   } catch (error) {
     console.error("❌ Error serving single post:", error);
     res.status(500).render("discussion-page", {
       post: null,
       error: "Internal server error",
+      user: req.session && req.session.user ? req.session.user : null,
     });
   }
 };
