@@ -36,7 +36,8 @@
     </div>
     <div
       id="sub-category-container"
-      class="sub-category-container hidden"
+      class="sub-category-container"
+      style="display: none"
     ></div>
   </section>
 
@@ -260,43 +261,53 @@
           // --- Sub-category Filter UI ---
           function renderSubCategoryCheckboxes(category) {
             subCategoryContainer.innerHTML = '';
-              if (subCategories[category]) {
-                subCategoryContainer.classList.remove('hidden');
-                const label = document.createElement('div');
-                label.textContent = 'Filter by Subcategory:';
-                label.className = 'sub-category-label';
-                subCategoryContainer.appendChild(label);
-                subCategories[category].forEach(subCat => {
-                  const checkbox = document.createElement('input');
-                  checkbox.type = 'checkbox';
-                  checkbox.value = subCat;
-                  checkbox.className = 'sub-category-checkbox';
-                  checkbox.id = `subcat-${subCat.replace(/\s+/g, '-')}`;
-                  // Keep checked if in currentSubCategories
-                  if (currentSubCategories.includes(subCat)) {
-                    checkbox.checked = true;
-                  }
-                  const checkboxLabel = document.createElement('label');
-                  checkboxLabel.htmlFor = checkbox.id;
-                  checkboxLabel.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
-                  // Add checked class if checked
-                  if (currentSubCategories.includes(subCat)) {
-                    checkboxLabel.className = 'checked';
-                  }
-                  checkbox.addEventListener('change', () => {
-                    const checked = Array.from(subCategoryContainer.querySelectorAll('input.sub-category-checkbox:checked')).map(cb => cb.value);
-                    currentSubCategories = checked;
-                    filterByCategory(currentCategory, currentSubCategories);
-                  });
-                  const wrapper = document.createElement('div');
-                  wrapper.className = 'sub-category-checkbox-wrapper';
-                  wrapper.appendChild(checkbox);
-                  wrapper.appendChild(checkboxLabel);
-                  subCategoryContainer.appendChild(wrapper);
+            if (subCategories[category]) {
+              subCategoryContainer.style.display = 'block';
+              const label = document.createElement('div');
+              label.textContent = 'Filter by Subcategory:';
+              label.className = 'sub-category-label';
+              subCategoryContainer.appendChild(label);
+              subCategories[category].forEach(subCat => {
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = subCat;
+                checkbox.className = 'sub-category-checkbox';
+                checkbox.id = `subcat-${subCat.replace(/\s+/g, '-')}`;
+                // Keep checked if in currentSubCategories
+                if (currentSubCategories.includes(subCat)) {
+                  checkbox.checked = true;
+                }
+                const checkboxLabel = document.createElement('label');
+                checkboxLabel.htmlFor = checkbox.id;
+                checkboxLabel.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
+                // Highlight label if checked (background and border, not font weight)
+                if (currentSubCategories.includes(subCat)) {
+                  checkboxLabel.style.background = '#f8d7da';
+                  checkboxLabel.style.border = '1.5px solid #c96b6b';
+                  checkboxLabel.style.borderRadius = '6px';
+                  checkboxLabel.style.color = '#c96b6b';
+                } else {
+                  checkboxLabel.style.background = 'transparent';
+                  checkboxLabel.style.border = '1.5px solid transparent';
+                  checkboxLabel.style.color = '';
+                }
+                checkboxLabel.style.padding = '2px 8px';
+                checkboxLabel.style.minWidth = '80px';
+                checkbox.addEventListener('change', () => {
+                  const checked = Array.from(subCategoryContainer.querySelectorAll('input.sub-category-checkbox:checked')).map(cb => cb.value);
+                  currentSubCategories = checked;
+                  filterByCategory(currentCategory, currentSubCategories);
                 });
-              } else {
-                subCategoryContainer.classList.add('hidden');
-              }
+                const wrapper = document.createElement('div');
+                wrapper.style.display = 'inline-block';
+                wrapper.style.marginRight = '12px';
+                wrapper.appendChild(checkbox);
+                wrapper.appendChild(checkboxLabel);
+                subCategoryContainer.appendChild(wrapper);
+              });
+            } else {
+              subCategoryContainer.style.display = 'none';
+            }
           }
 
           // --- Category and Sub-category Filtering ---

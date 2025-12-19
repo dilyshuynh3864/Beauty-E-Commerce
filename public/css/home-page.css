@@ -1,22 +1,3 @@
-/* Utility class for hiding elements */
-.hidden {
-  display: none !important;
-}
-
-/* Highlight checked sub-category label */
-.sub-category-checkbox:checked + label,
-.sub-category-label.checked {
-  background: #f8d7da !important;
-  border: 1.5px solid #c96b6b !important;
-  border-radius: 6px !important;
-  color: #c96b6b !important;
-}
-
-/* Wrapper for sub-category checkboxes */
-.sub-category-checkbox-wrapper {
-  display: inline-block;
-  margin-right: 12px;
-}
 /* Ensure filter options are always visible */
 .filter-options {
   display: flex !important;
