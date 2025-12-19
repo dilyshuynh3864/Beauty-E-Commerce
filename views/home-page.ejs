@@ -1,6 +1,38 @@
 <%- include ('partials/head') %> 
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/home-page.css" />
+<link rel="stylesheet" href="/css/hero-animation.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Hero Animation Overlay (Hidden by default) -->
+<div class="hero-animation-overlay" id="hero-animation">
+  <!-- Sparkles -->
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+
+  <!-- Floating Petals -->
+  <div class="anim-particles">
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+  </div>
+  
+  <div class="anim-text-container">
+    <h1 class="anim-title">Nature's Touch, Your Beauty</h1>
+    <div class="anim-line"></div>
+    <p class="anim-subtitle">Discover our exquisite collection of natural skincare, bodycare, and hair and great make-up products crafted with love.</p>
+  </div>
+
+  <span class="anim-close-hint">Click anywhere to continue</span>
+</div>
+
 <style>
   .product-card {
     position: relative;
@@ -49,7 +81,19 @@
 </style>
 
 <main class="home-container">
-  <section class="hero-section">
+  <section class="hero-section" id="hero-section">
+    <!-- Mini Sparkles -->
+    <div class="hero-sparkle"></div>
+    <div class="hero-sparkle"></div>
+    <div class="hero-sparkle"></div>
+    <div class="hero-sparkle"></div>
+    
+    <!-- Mini Floating Petals -->
+    <div class="hero-petal"></div>
+    <div class="hero-petal"></div>
+    <div class="hero-petal"></div>
+    <div class="hero-petal"></div>
+    
     <div class="hero-content">
       <h2>Nature's Touch, Your Beauty</h2>
       <p>
@@ -481,3 +525,4 @@
 <%- include('partials/footer') %>
 <script src="/js/header.js"></script>
 <script src="/js/home-products.js"></script>
+<script src="/js/hero-animation.js"></script>
