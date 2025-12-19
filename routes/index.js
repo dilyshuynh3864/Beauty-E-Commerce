@@ -9,6 +9,7 @@ const {
   exclusiveVote,
   createPost,
   updatePost,
+  updateComment,
   deletePost,
   apiPost,
   apiUser,
@@ -104,6 +105,14 @@ router.post("/api/posts", requireAuth, createPost);
 
 // PUT endpoint for updating posts - MUST be before DELETE
 router.put("/api/posts/:postId", requireAuth, apiPost, updatePost);
+
+// PUT endpoint for updating comments
+router.put(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  apiPost,
+  updateComment
+);
 
 // // DELETE endpoint for deleting posts
 router.delete("/api/posts/:postId", requireAuth, deletePost);

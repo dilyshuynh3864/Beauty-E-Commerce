@@ -183,8 +183,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (e.target.classList.contains("edit-comment")) {
       const commentId = e.target.getAttribute("data-comment-id");
+      const commentThread = e.target.closest(".comment-thread");
       console.log("Editing comment:", commentId);
-      showNotification("Edit comment feature coming soon!", "info");
+      toggleCommentEditMode(commentThread);
     }
 
     if (e.target.classList.contains("delete-comment")) {
@@ -304,6 +305,188 @@ function getTimeAgo(date) {
   if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
   if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? "s" : ""} ago`;
   return date.toLocaleDateString();
+}
+
+// Comment edit functionality
+function toggleCommentEditMode(commentThread) {
+  const isEditing = commentThread.classList.contains("editing");
+
+  if (!isEditing) {
+    enterCommentEditMode(commentThread);
+  } else {
+    saveCommentEditChanges(commentThread);
+  }
+}
+
+function enterCommentEditMode(commentThread) {
+  console.log("Entering comment edit mode...");
+
+  // Add editing class
+  commentThread.classList.add("editing");
+
+  // Get current content
+  const commentBody = commentThread.querySelector(".comment-body p");
+  const editButton = commentThread.querySelector(".edit-comment");
+
+  // Store original content
+  const originalText = commentBody.textContent;
+  commentBody.setAttribute("data-original-text", originalText);
+
+  // Replace text with textarea
+  const textTextarea = document.createElement("textarea");
+  textTextarea.value = originalText.trim();
+  textTextarea.className = "edit-comment-input";
+  textTextarea.rows = 3;
+  commentBody.style.display = "none";
+  commentBody.parentNode.insertBefore(textTextarea, commentBody);
+
+  // Change button text and add cancel button
+  editButton.textContent = "Save";
+  editButton.classList.add("save-comment");
+
+  // Add cancel button
+  const cancelButton = document.createElement("button");
+  cancelButton.textContent = "Cancel";
+  cancelButton.className = "action-btn cancel-btn cancel-comment";
+  cancelButton.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    cancelCommentEdit(commentThread);
+  });
+
+  editButton.parentNode.insertBefore(cancelButton, editButton.nextSibling);
+
+  // Focus on textarea
+  textTextarea.focus();
+  textTextarea.select();
+
+  console.log("Comment edit mode activated");
+}
+
+function saveCommentEditChanges(commentThread) {
+  console.log("Saving comment changes...");
+
+  // Get input elements
+  const textTextarea = commentThread.querySelector(".edit-comment-input");
+  const commentBody = commentThread.querySelector(".comment-body p");
+  const editButton = commentThread.querySelector(".edit-comment");
+  const cancelButton = commentThread.querySelector(".cancel-comment");
+
+  // Get new value
+  const newText = textTextarea.value.trim();
+
+  // Validate input
+  if (!newText) {
+    showNotification("Comment text cannot be empty", "error");
+    return;
+  }
+
+  if (newText.length < 3) {
+    showNotification("Comment must be at least 3 characters long", "error");
+    return;
+  }
+
+  // Get comment and post IDs
+  const commentId = commentThread.getAttribute("data-comment-id");
+  const postElement = document.querySelector(".discussion-post");
+  const postId = postElement ? postElement.getAttribute("data-post-id") : null;
+
+  if (!postId || !commentId) {
+    showNotification("Error: Could not identify comment", "error");
+    return;
+  }
+
+  // Save to server
+  saveCommentToServer(postId, commentId, newText, commentThread, {
+    textTextarea,
+    commentBody,
+    editButton,
+    cancelButton,
+  });
+}
+
+function cancelCommentEdit(commentThread) {
+  console.log("Canceling comment edit...");
+
+  // Get input elements
+  const textTextarea = commentThread.querySelector(".edit-comment-input");
+  const commentBody = commentThread.querySelector(".comment-body p");
+  const editButton = commentThread.querySelector(".edit-comment");
+  const cancelButton = commentThread.querySelector(".cancel-comment");
+
+  // Show original element
+  commentBody.style.display = "block";
+
+  // Remove input element
+  if (textTextarea) textTextarea.remove();
+
+  // Reset button
+  editButton.textContent = "Edit";
+  editButton.classList.remove("save-comment");
+
+  // Remove cancel button
+  if (cancelButton) cancelButton.remove();
+
+  // Remove editing class
+  commentThread.classList.remove("editing");
+
+  console.log("Comment edit canceled");
+}
+
+function saveCommentToServer(postId, commentId, text, commentThread, elements) {
+  const { textTextarea, commentBody, editButton, cancelButton } = elements;
+
+  fetch(`/api/posts/${postId}/comments/${commentId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ text }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        // Update content
+        commentBody.textContent = text;
+
+        // Show original element
+        commentBody.style.display = "block";
+
+        // Remove input element
+        if (textTextarea) textTextarea.remove();
+
+        // Reset button
+        editButton.textContent = "Edit";
+        editButton.classList.remove("save-comment");
+
+        // Remove cancel button
+        if (cancelButton) cancelButton.remove();
+
+        // Remove editing class
+        commentThread.classList.remove("editing");
+
+        // Add visual feedback
+        commentThread.classList.add("just-edited");
+        setTimeout(() => {
+          commentThread.classList.remove("just-edited");
+        }, 2000);
+
+        showNotification("Comment updated successfully!", "success");
+        console.log("Comment saved successfully");
+      } else {
+        showNotification(
+          data.error || "Failed to update comment. Please try again.",
+          "error"
+        );
+      }
+    })
+    .catch((error) => {
+      console.error("Error:", error);
+      showNotification(
+        "An error occurred while updating the comment.",
+        "error"
+      );
+    });
 }
 
 // Notification system
