@@ -1,5 +1,15 @@
 [
   {
+    "post_id": 23,
+    "user_id": "U2000",
+    "title": "This is another new post!!!!!!!!!!!!!!",
+    "body": "This is another sampleeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "category": "skincare",
+    "created_date": "2025-12-19T07:40:49.191Z",
+    "images": [],
+    "comments": []
+  },
+  {
     "post_id": 22,
     "user_id": "U2000",
     "title": "this is a new post",
@@ -21,13 +31,6 @@
         "user_id": "U2000",
         "comment_text": "shfsjhdgfsjhd",
         "timestamp": "2025-12-19T07:21:48.747Z"
-      },
-      {
-        "comment_id": 204,
-        "post_id": 22,
-        "user_id": "U2000",
-        "comment_text": "shdfgdsfdfbshgf",
-        "timestamp": "2025-12-19T07:24:40.396Z"
       }
     ]
   },

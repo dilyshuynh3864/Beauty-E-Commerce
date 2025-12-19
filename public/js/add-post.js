@@ -1,24 +1,101 @@
-document.addEventListener('DOMContentLoaded', function () {
-    initializeAddPostFunctionality();
+document.addEventListener("DOMContentLoaded", function () {
+  initializeAddPost();
 });
 
 function initializeAddPostFunctionality() {
-    // Add event listeners to all add buttons
-    const addButtons = document.querySelectorAll('.add-btn');
+  // Add event listeners to all add buttons
+  const addButtons = document.querySelectorAll(".add-btn");
 
-    addButtons.forEach(button => {
-        button.addEventListener('click', function (e) {
-            e.preventDefault();
-            openAddPostModal();
-        });
+  addButtons.forEach((button) => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      checkAuthAndOpenModal();
+    });
+  });
+}
+
+function checkAuthAndOpenModal() {
+  // Check if user is authenticated
+  if (!window.isUserAuthenticated || !window.currentUser) {
+    // User is not logged in - show login prompt
+    showLoginPrompt();
+    return;
+  }
+
+  // User is authenticated - open the modal
+  openAddPostModal();
+}
+
+function showLoginPrompt() {
+  // Create login prompt modal
+  const promptHTML = `
+    <div class="add-post-modal-overlay" id="loginPromptModal">
+      <div class="add-post-modal" style="max-width: 400px;">
+        <div class="modal-header">
+          <h3>Login Required</h3>
+          <button class="modal-close-btn" onclick="closeLoginPrompt()">&times;</button>
+        </div>
+        
+        <div class="modal-body" style="text-align: center; padding: 30px 20px;">
+          <div style="font-size: 48px; margin-bottom: 20px;">🔒</div>
+          <p style="font-size: 16px; color: #666; margin-bottom: 25px;">
+            You need to be logged in to create a discussion post.
+          </p>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeLoginPrompt()" style="width: 100%;">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="goToLogin()" style="width: 100%; margin-top: 10px;">
+            Go to Login Page
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Add modal to page
+  document.body.insertAdjacentHTML("beforeend", promptHTML);
+
+  // Close on escape key
+  document.addEventListener("keydown", handleLoginPromptEscape);
+
+  // Close on outside click
+  document
+    .getElementById("loginPromptModal")
+    .addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeLoginPrompt();
+      }
     });
 }
 
-function openAddPostModal() {
-    console.log('Opening add post modal...');
+function closeLoginPrompt() {
+  const modal = document.getElementById("loginPromptModal");
+  if (modal) {
+    modal.remove();
+    document.removeEventListener("keydown", handleLoginPromptEscape);
+  }
+}
 
-    // Create modal HTML
-    const modalHTML = `
+function handleLoginPromptEscape(e) {
+  if (e.key === "Escape") {
+    closeLoginPrompt();
+  }
+}
+
+function goToLogin() {
+  // Store current URL to redirect back after login
+  sessionStorage.setItem("redirectAfterLogin", window.location.pathname);
+  window.location.href = "/login";
+}
+
+function openAddPostModal() {
+  console.log("Opening add post modal...");
+
+  // Create modal HTML
+  const modalHTML = `
         <div class="add-post-modal-overlay" id="addPostModal">
             <div class="add-post-modal">
                 <div class="modal-header">
@@ -57,172 +134,164 @@ function openAddPostModal() {
                             <option value="bodycare">Body Care</option>
                         </select>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="postType">Post Type</label>
-                        <select id="postType" class="form-select">
-                            <option value="question">Question</option>
-                            <option value="review">Review</option>
-                            <option value="tips">Tips & Tricks</option>
-                            <option value="discussion">Discussion</option>
-                        </select>
-                    </div>
                 </div>
                 
                 <div class="modal-actions">
-                    <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">
-                        Create Post
-                    </button>
                     <button class="btn-secondary" onclick="closeAddPostModal()">
                         Cancel
+                    </button>
+                    <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">
+                        Create Post
                     </button>
                 </div>
             </div>
         </div>
     `;
 
-    // Add modal to page
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
+  // Add modal to page
+  document.body.insertAdjacentHTML("beforeend", modalHTML);
 
-    // Initialize modal functionality
-    initializeModalEvents();
+  // Initialize modal functionality
+  initializeModalEvents();
 
-    // Focus on title input
-    setTimeout(() => {
-        document.getElementById('newPostTitle').focus();
-    }, 100);
+  // Focus on title input
+  setTimeout(() => {
+    document.getElementById("newPostTitle").focus();
+  }, 100);
 }
 
 function initializeModalEvents() {
-    const titleInput = document.getElementById('newPostTitle');
-    const textInput = document.getElementById('newPostText');
-    const titleCounter = document.getElementById('titleCharCount');
-    const textCounter = document.getElementById('textCharCount');
+  const titleInput = document.getElementById("newPostTitle");
+  const textInput = document.getElementById("newPostText");
+  const titleCounter = document.getElementById("titleCharCount");
+  const textCounter = document.getElementById("textCharCount");
 
-    // Character counting
-    titleInput.addEventListener('input', function () {
-        const count = this.value.length;
-        titleCounter.textContent = `${count}/100`;
-        titleCounter.style.color = count > 90 ? '#dc3545' : '#666';
-    });
+  // Character counting
+  titleInput.addEventListener("input", function () {
+    const count = this.value.length;
+    titleCounter.textContent = `${count}/100`;
+    titleCounter.style.color = count > 90 ? "#dc3545" : "#666";
+  });
 
-    textInput.addEventListener('input', function () {
-        const count = this.value.length;
-        textCounter.textContent = `${count}/1000`;
-        textCounter.style.color = count > 950 ? '#dc3545' : '#666';
-    });
+  textInput.addEventListener("input", function () {
+    const count = this.value.length;
+    textCounter.textContent = `${count}/1000`;
+    textCounter.style.color = count > 950 ? "#dc3545" : "#666";
+  });
 
-    // Enter key handling
-    titleInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            textInput.focus();
-        }
-    });
+  // Enter key handling
+  titleInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      textInput.focus();
+    }
+  });
 
-    // Escape key to close
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            closeAddPostModal();
-        }
-    });
+  // Escape key to close
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAddPostModal();
+    }
+  });
 
-    // Click outside to close
-    document.getElementById('addPostModal').addEventListener('click', function (e) {
-        if (e.target === this) {
-            closeAddPostModal();
-        }
+  // Click outside to close
+  document
+    .getElementById("addPostModal")
+    .addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeAddPostModal();
+      }
     });
 }
 
 function createNewPost() {
-    console.log('Creating new post...');
+  console.log("Creating new post...");
 
-    // Get form values
-    const title = document.getElementById('newPostTitle').value.trim();
-    const text = document.getElementById('newPostText').value.trim();
-    const category = document.getElementById('postCategory').value;
-    const type = document.getElementById('postType').value;
+  // Get form values
+  const title = document.getElementById("newPostTitle").value.trim();
+  const text = document.getElementById("newPostText").value.trim();
+  const category = document.getElementById("postCategory").value;
 
-    // Validate inputs
-    if (!title) {
-        showValidationError('Please enter a post title.');
-        document.getElementById('newPostTitle').focus();
-        return;
-    }
+  // Validate inputs
+  if (!title) {
+    showValidationError("Please enter a post title.");
+    document.getElementById("newPostTitle").focus();
+    return;
+  }
 
-    if (!text) {
-        showValidationError('Please enter post content.');
-        document.getElementById('newPostText').focus();
-        return;
-    }
+  if (!text) {
+    showValidationError("Please enter post content.");
+    document.getElementById("newPostText").focus();
+    return;
+  }
 
-    if (title.length < 5) {
-        showValidationError('Post title must be at least 5 characters long.');
-        document.getElementById('newPostTitle').focus();
-        return;
-    }
+  if (title.length < 5) {
+    showValidationError("Post title must be at least 5 characters long.");
+    document.getElementById("newPostTitle").focus();
+    return;
+  }
 
-    if (text.length < 10) {
-        showValidationError('Post content must be at least 10 characters long.');
-        document.getElementById('newPostText').focus();
-        return;
-    }
+  if (text.length < 10) {
+    showValidationError("Post content must be at least 10 characters long.");
+    document.getElementById("newPostText").focus();
+    return;
+  }
 
-    // Disable create button during submission
-    const createBtn = document.getElementById('createPostBtn');
-    createBtn.disabled = true;
-    createBtn.textContent = 'Creating...';
+  // Disable create button during submission
+  const createBtn = document.getElementById("createPostBtn");
+  createBtn.disabled = true;
+  createBtn.textContent = "Creating...";
 
-    // Create post data
-    const postData = {
-        title: title,
-        text: text,
-        category: category,
-        type: type,
-        timestamp: new Date().toISOString()
-    };
+  // Create post data
+  const postData = {
+    title: title,
+    text: text,
+    category: category,
+    timestamp: new Date().toISOString(),
+  };
 
-    // Add post to page immediately (optimistic update)
-    addPostToPage(postData);
+  // Save to server
+  savePostToServer(postData)
+    .then((response) => {
+      console.log("Post created successfully:", response);
+      closeAddPostModal();
+      showSuccessNotification("Post created successfully!");
 
-    // Save to server (you'll implement this)
-    savePostToServer(postData)
-        .then(() => {
-            console.log('Post created successfully');
-            closeAddPostModal();
-            showSuccessNotification('Post created successfully!');
-        })
-        .catch((error) => {
-            console.error('Error creating post:', error);
-            showErrorNotification('Failed to create post. Please try again.');
-            // Remove the optimistically added post on error
-            removeLastAddedPost();
-        })
-        .finally(() => {
-            createBtn.disabled = false;
-            createBtn.textContent = 'Create Post';
-        });
+      // Reload the page after a short delay to show the new post
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
+    })
+    .catch((error) => {
+      console.error("Error creating post:", error);
+      showErrorNotification(
+        error.message || "Failed to create post. Please try again."
+      );
+      createBtn.disabled = false;
+      createBtn.textContent = "Create Post";
+    });
 }
 
 function addPostToPage(postData) {
-    console.log('Adding post to page:', postData);
+  console.log("Adding post to page:", postData);
 
-    // Use the real post ID from server
-    const postId = postData.postId || postData.serverData?.postId;
+  // Use the real post ID from server
+  const postId = postData.postId || postData.serverData?.postId;
 
-    if (!postId) {
-        console.error('No valid post ID received from server');
-        return;
-    }
+  if (!postId) {
+    console.error("No valid post ID received from server");
+    return;
+  }
 
-    // Get current user info from window.currentUser
-    const currentUsername = window.currentUser ? window.currentUser.username : '@CurrentUser';
-    const currentAvatar = window.currentUser?.avatar || getRandomAvatar();
-    const timeAgo = 'Just now';
+  // Get current user info from window.currentUser
+  const currentUsername = window.currentUser
+    ? window.currentUser.username
+    : "@CurrentUser";
+  const currentAvatar = window.currentUser?.avatar || getRandomAvatar();
+  const timeAgo = "Just now";
 
-    // Create post HTML
-    const postHTML = `
+  // Create post HTML
+  const postHTML = `
         <div class="discussion-post new-post" data-post-id="${postId}">
             <div class="post-meta">
                 <span class="user-info">
@@ -242,8 +311,9 @@ function addPostToPage(postData) {
             </div>
             
             <div class="post-meta-tags">
-                <span class="post-category ${postData.category}">${formatCategory(postData.category)}</span>
-                <span class="post-type ${postData.type}">${formatPostType(postData.type)}</span>
+                <span class="post-category ${
+                  postData.category
+                }">${formatCategory(postData.category)}</span>
             </div>
 
             <div class="post-actions">
@@ -253,150 +323,163 @@ function addPostToPage(postData) {
         </div>
     `;
 
-    // Add to top of discussion section
-    const discussionSection = document.querySelector('.discussion-post-section');
-    discussionSection.insertAdjacentHTML('afterbegin', postHTML);
+  // Add to top of discussion section
+  const discussionSection = document.querySelector(".discussion-post-section");
+  discussionSection.insertAdjacentHTML("afterbegin", postHTML);
 
-    // Re-initialize event listeners for new post
-    initializeAddPostFunctionality();
+  // Re-initialize event listeners for new post
+  initializeAddPostFunctionality();
 
-    // Add edit functionality if it exists
-    if (typeof initializeEditFunctionality === 'function') {
-        initializeEditFunctionality();
-    }
+  // Add edit functionality if it exists
+  if (typeof initializeEditFunctionality === "function") {
+    initializeEditFunctionality();
+  }
 
-    // Scroll to new post
-    const newPost = document.querySelector('.discussion-post.new-post');
-    newPost.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Scroll to new post
+  const newPost = document.querySelector(".discussion-post.new-post");
+  newPost.scrollIntoView({ behavior: "smooth", block: "center" });
 
-    // Remove new-post class after animation
-    setTimeout(() => {
-        newPost.classList.remove('new-post');
-    }, 3000);
+  // Remove new-post class after animation
+  setTimeout(() => {
+    newPost.classList.remove("new-post");
+  }, 3000);
 }
 
 function removeLastAddedPost() {
-    const lastPost = document.querySelector('.discussion-post.new-post');
-    if (lastPost) {
-        lastPost.remove();
-    }
+  const lastPost = document.querySelector(".discussion-post.new-post");
+  if (lastPost) {
+    lastPost.remove();
+  }
 }
 
 function closeAddPostModal() {
-    const modal = document.getElementById('addPostModal');
-    if (modal) {
-        modal.classList.add('closing');
-        setTimeout(() => {
-            modal.remove();
-        }, 300);
-    }
+  const modal = document.getElementById("addPostModal");
+  if (modal) {
+    modal.classList.add("closing");
+    setTimeout(() => {
+      modal.remove();
+    }, 300);
+  }
 }
 
 // Helper functions
 function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
 }
 
 function formatCategory(category) {
-    const categories = {
-        'general': 'General',
-        'skincare': 'Skincare',
-        'makeup': 'Makeup',
-        'haircare': 'Hair Care',
-        'bodycare': 'Body Care'
-    };
-    return categories[category] || category;
+  const categories = {
+    general: "General",
+    skincare: "Skincare",
+    makeup: "Makeup",
+    haircare: "Hair Care",
+    bodycare: "Body Care",
+  };
+  return categories[category] || category;
 }
 
 function formatPostType(type) {
-    const types = {
-        'question': 'Question',
-        'review': 'Review',
-        'tips': 'Tips & Tricks',
-        'discussion': 'Discussion'
-    };
-    return types[type] || type;
+  const types = {
+    question: "Question",
+    review: "Review",
+    tips: "Tips & Tricks",
+    discussion: "Discussion",
+  };
+  return types[type] || type;
 }
 
 function showValidationError(message) {
-    // Remove existing error
-    const existingError = document.querySelector('.validation-error');
-    if (existingError) {
-        existingError.remove();
-    }
+  // Remove existing error
+  const existingError = document.querySelector(".validation-error");
+  if (existingError) {
+    existingError.remove();
+  }
 
-    // Create error message
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'validation-error';
-    errorDiv.textContent = message;
+  // Create error message
+  const errorDiv = document.createElement("div");
+  errorDiv.className = "validation-error";
+  errorDiv.textContent = message;
 
-    // Add to modal body
-    const modalBody = document.querySelector('.modal-body');
-    modalBody.insertBefore(errorDiv, modalBody.firstChild);
+  // Add to modal body
+  const modalBody = document.querySelector(".modal-body");
+  modalBody.insertBefore(errorDiv, modalBody.firstChild);
 
-    // Remove after 5 seconds
-    setTimeout(() => {
-        errorDiv.remove();
-    }, 5000);
+  // Remove after 5 seconds
+  setTimeout(() => {
+    errorDiv.remove();
+  }, 5000);
 }
 
 function showSuccessNotification(message) {
-    createNotification(message, 'success');
+  createNotification(message, "success");
 }
 
 function showErrorNotification(message) {
-    createNotification(message, 'error');
+  createNotification(message, "error");
 }
 
 function createNotification(message, type) {
-    const notification = document.createElement('div');
-    notification.className = `notification ${type}`;
-    notification.textContent = message;
-    document.body.appendChild(notification);
+  const notification = document.createElement("div");
+  notification.className = `notification ${type}`;
+  notification.textContent = message;
+  document.body.appendChild(notification);
 
-    setTimeout(() => {
-        notification.classList.add('show');
-    }, 100);
+  setTimeout(() => {
+    notification.classList.add("show");
+  }, 100);
 
+  setTimeout(() => {
+    notification.classList.remove("show");
     setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            notification.remove();
-        }, 300);
-    }, 3000);
+      notification.remove();
+    }, 300);
+  }, 3000);
 }
 
 async function savePostToServer(postData) {
-    console.log('Saving post to server:', postData);
+  console.log("Saving post to server:", postData);
 
-    // Simulate API call (replace with actual endpoint)
+  try {
+    const response = await fetch("/api/posts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        title: postData.title,
+        body: postData.text,
+        category: postData.category,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(
+        errorData.error || `HTTP error! status: ${response.status}`
+      );
+    }
+
+    const result = await response.json();
+    console.log("✅ Post created successfully:", result);
+    return result;
+  } catch (error) {
+    console.error("❌ Error saving post:", error);
+    throw error;
+  }
+
+  // Old simulated API call:
+  /*
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            // Simulate 90% success rate
             if (Math.random() > 0.1) {
-                resolve({ success: true, postId: 'server_' + Date.now() });
+                resolve({ success: true, postId: "server_" + Date.now() });
             } else {
-                reject(new Error('Server error'));
+                reject(new Error("Server error"));
             }
         }, 1000);
     });
-
-    // Example real API call:
-    /*
-    try {
-        const response = await fetch('/api/discussion/posts', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(postData)
-        });
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
         
         return await response.json();
     } catch (error) {
@@ -412,66 +495,66 @@ window.createNewPost = createNewPost;
 
 // Fallback toggleContent function if forum.js hasn't loaded
 if (!window.toggleContent) {
-    window.toggleContent = function (button, postId) {
-        // Stop event propagation to prevent post redirect
-        if (event) {
-            event.stopPropagation();
-            event.preventDefault();
-        }
+  window.toggleContent = function (button, postId) {
+    // Stop event propagation to prevent post redirect
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
 
-        const post = document.querySelector(`[data-post-id="${postId}"]`);
-        if (!post) return;
+    const post = document.querySelector(`[data-post-id="${postId}"]`);
+    if (!post) return;
 
-        const excerpt = post.querySelector('.post-text');
-        const fullContent = post.querySelector('.post-text-full');
+    const excerpt = post.querySelector(".post-text");
+    const fullContent = post.querySelector(".post-text-full");
 
-        if (fullContent && fullContent.style.display === 'none') {
-            // Expand
-            if (excerpt) excerpt.style.display = 'none';
-            fullContent.style.display = 'block';
-            button.textContent = 'Show less';
-        } else if (fullContent) {
-            // Collapse
-            if (excerpt) excerpt.style.display = 'block';
-            fullContent.style.display = 'none';
-            button.textContent = 'Read more...';
-        }
-    };
+    if (fullContent && fullContent.style.display === "none") {
+      // Expand
+      if (excerpt) excerpt.style.display = "none";
+      fullContent.style.display = "block";
+      button.textContent = "Show less";
+    } else if (fullContent) {
+      // Collapse
+      if (excerpt) excerpt.style.display = "block";
+      fullContent.style.display = "none";
+      button.textContent = "Read more...";
+    }
+  };
 }
 
 // Initialize Add Post functionality
 function initializeAddPost() {
-    console.log('🚀 Initializing Add Post functionality...');
+  console.log("🚀 Initializing Add Post functionality...");
 
-    // Listen for the new Add New Post button in sidebar
-    const addNewPostBtn = document.getElementById('addNewPostBtn');
+  // Listen for the new Add New Post button in sidebar
+  const addNewPostBtn = document.getElementById("addNewPostBtn");
 
-    if (addNewPostBtn) {
-        addNewPostBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            checkAuthAndOpenModal();
-        });
-        console.log('✅ Add New Post button (sidebar) initialized');
-    }
-
-    // Keep support for old add buttons in posts (for backwards compatibility)
-    document.addEventListener('click', function (event) {
-        if (event.target.classList.contains('add-btn')) {
-            event.preventDefault();
-            checkAuthAndOpenModal();
-        }
+  if (addNewPostBtn) {
+    addNewPostBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      checkAuthAndOpenModal();
     });
+    console.log("✅ Add New Post button (sidebar) initialized");
+  }
 
-    console.log('✅ Add Post initialization complete');
+  // Keep support for old add buttons in posts (for backwards compatibility)
+  document.addEventListener("click", function (event) {
+    if (event.target.classList.contains("add-btn")) {
+      event.preventDefault();
+      checkAuthAndOpenModal();
+    }
+  });
+
+  console.log("✅ Add Post initialization complete");
 }
 
 function getRandomAvatar() {
-    const avatars = [
-        '/images/avatar1.png',
-        '/images/avatar2.png',
-        '/images/avatar3.png',
-        '/images/avatar4.png',
-        '/images/avatar5.png'
-    ];
-    return avatars[Math.floor(Math.random() * avatars.length)];
+  const avatars = [
+    "/images/avatar1.png",
+    "/images/avatar2.png",
+    "/images/avatar3.png",
+    "/images/avatar4.png",
+    "/images/avatar5.png",
+  ];
+  return avatars[Math.floor(Math.random() * avatars.length)];
 }
