@@ -1,7 +1,10 @@
 [
   {
-    "id": "DUNG",
+    "id": "s3938224",
     "name": "Thanh Dung Huynh",
+    "username": "DUNG",
+    "email": "dung@beautead.com",
+    "password": "$2b$12$7zB979HYEFP27SlERd.OxecwK8q.GBPfw7Aon1qaoqFE6u5gf5j/y",
     "category": "makeup",
     "icon": "💄",
     "description": "Won top award in makeup at 2 years old",
@@ -9,8 +12,11 @@
     "isAdmin": true
   },
   {
-    "id": "TU",
+    "id": "s4174911",
     "name": "Ngoc Thanh Tu Vo",
+    "username": "TU",
+    "email": "tu@beautead.com",
+    "password": "$2b$12$7zB979HYEFP27SlERd.OxecwK8q.GBPfw7Aon1qaoqFE6u5gf5j/y",
     "category": "skincare",
     "icon": "✨",
     "description": "20+ years of mastery in developing skincare products",
@@ -18,8 +24,11 @@
     "isAdmin": true
   },
   {
-    "id": "HANH",
+    "id": "s4028021",
     "name": "Thi Minh Hanh Ho",
+    "username": "HANH",
+    "email": "hanh@beautead.com",
+    "password": "$2b$12$7zB979HYEFP27SlERd.OxecwK8q.GBPfw7Aon1qaoqFE6u5gf5j/y",
     "category": "bodycare",
     "icon": "🧴",
     "description": "Bodycare research background. 20 years of experience",
@@ -27,8 +36,11 @@
     "isAdmin": true
   },
   {
-    "id": "ELLY",
+    "id": "s4162874",
     "name": "Elly Pham",
+    "username": "ELLY",
+    "email": "elly@beautead.com",
+    "password": "$2b$12$7zB979HYEFP27SlERd.OxecwK8q.GBPfw7Aon1qaoqFE6u5gf5j/y",
     "category": "haircare",
     "icon": "💇",
     "description": "It can help you transform your hair from dry to silky long hair",

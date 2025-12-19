@@ -368,7 +368,8 @@ exports.updatePost = async (req, res) => {
 
         const post = postsData[postIndex];
 
-        if (post.user_id !== req.session.user.userId) {
+        // Allow admins to edit any post, or users to edit their own
+        if (post.user_id !== req.session.user.userId && !req.session.user.isAdmin) {
             return res.status(403).json({
                 success: false,
                 error: 'You can only edit your own posts'
@@ -448,9 +449,11 @@ exports.deletePost = async (req, res) => {
         const post = postsData[postIndex];
         console.log('Post user_id:', post.user_id);
         console.log('Session user userId:', req.session.user.userId);
+        console.log('Session user isAdmin:', req.session.user.isAdmin);
 
-        if (post.user_id !== req.session.user.userId) {
-            console.log('❌ User does not own post');
+        // Allow admins to delete any post, or users to delete their own
+        if (post.user_id !== req.session.user.userId && !req.session.user.isAdmin) {
+            console.log('❌ User does not own post and is not admin');
             return res.status(403).json({
                 success: false,
                 error: 'You can only delete your own posts'

@@ -1,20 +1,13 @@
 [
   {
-    "postId": "BLOG001",
+    "postId": "BLOG003",
     "comments": [
       {
-        "commentId": "COM1765953570239",
-        "userId": "guest",
-        "userName": "Guest",
-        "text": "hihih",
-        "timestamp": "2025-12-17T06:39:30.239Z"
-      },
-      {
-        "commentId": "COM1765953576010",
-        "userId": "guest",
-        "userName": "Guest",
-        "text": "hrllo",
-        "timestamp": "2025-12-17T06:39:36.010Z"
+        "commentId": "COM1766121293418",
+        "userId": "DUNG",
+        "userName": "DUNG",
+        "text": "hoho",
+        "timestamp": "2025-12-19T05:14:53.418Z"
       }
     ]
   }
