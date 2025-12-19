@@ -1065,9 +1065,14 @@ exports.requireAdmin = (req, res, next) => {
         next();
     } else {
         console.warn(`⚠️ Admin access denied for user: ${req.session?.user?.username || 'Unknown'}`);
-        res.status(403).json({ 
-            error: 'Admin access required. You do not have permission to perform this action.' 
-        });
+        // For API requests, return JSON error; for page requests, redirect to login
+        if (req.path.startsWith('/api/')) {
+            res.status(403).json({ 
+                error: 'Admin access required. You do not have permission to perform this action.' 
+            });
+        } else {
+            res.redirect('/login');
+        }
     }
 };
 
