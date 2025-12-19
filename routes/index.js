@@ -11,6 +11,7 @@ const {
   updatePost,
   updateComment,
   deletePost,
+  deleteForumComment,
   apiPost,
   apiUser,
   requireAuth,
@@ -116,6 +117,13 @@ router.put(
 
 // // DELETE endpoint for deleting posts
 router.delete("/api/posts/:postId", requireAuth, deletePost);
+
+// DELETE endpoint for deleting forum comments
+router.delete(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  deleteForumComment
+);
 
 // Vote endpoints
 router.post("/api/vote", postVote);

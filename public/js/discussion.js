@@ -221,14 +221,25 @@ function addCommentToPage(commentData) {
   const commentHTML = `
     <div class="comment-thread" data-comment-id="${commentData.comment_id}">
       <div class="comment-header">
-        <img
-          src="${commentData.user.avatar}"
-          alt="${commentData.user.username} Avatar"
-          class="comment-avatar"
-        />
-        <span class="comment-username">${commentData.user.username}</span>
-        <span class="comment-time">${timeAgo}</span>
-        <span class="comment-date">• ${formattedDate}</span>
+        <div class="comment-header-left">
+          <img
+            src="${commentData.user.avatar}"
+            alt="${commentData.user.username} Avatar"
+            class="comment-avatar"
+          />
+          <span class="comment-username">${commentData.user.username}</span>
+          <span class="comment-time">${timeAgo}</span>
+          <span class="comment-date">• ${formattedDate}</span>
+        </div>
+        <div class="comment-header-right">
+          <button
+            class="action-btn edit-btn edit-comment"
+            data-comment-id="${commentData.comment_id}"
+            title="Edit Comment"
+          >
+            Edit
+          </button>
+        </div>
       </div>
       <div class="comment-body">
         <p>${escapeHtml(commentData.comment_text)}</p>
@@ -247,12 +258,6 @@ function addCommentToPage(commentData) {
           data-comment-id="${commentData.comment_id}"
         >
           💬 Reply
-        </button>
-        <button
-          class="share-btn edit-comment"
-          data-comment-id="${commentData.comment_id}"
-        >
-          ✏️ Edit
         </button>
       </div>
     </div>
@@ -356,6 +361,20 @@ function enterCommentEditMode(commentThread) {
 
   editButton.parentNode.insertBefore(cancelButton, editButton.nextSibling);
 
+  // Add delete button
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+  deleteButton.className = "action-btn delete-btn-edit delete-comment-btn";
+  deleteButton.style.backgroundColor = "#dc3545";
+  deleteButton.style.marginLeft = "10px";
+  deleteButton.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    deleteCommentFromEdit(commentThread);
+  });
+
+  cancelButton.parentNode.insertBefore(deleteButton, cancelButton.nextSibling);
+
   // Focus on textarea
   textTextarea.focus();
   textTextarea.select();
@@ -413,6 +432,7 @@ function cancelCommentEdit(commentThread) {
   const commentBody = commentThread.querySelector(".comment-body p");
   const editButton = commentThread.querySelector(".edit-comment");
   const cancelButton = commentThread.querySelector(".cancel-comment");
+  const deleteButton = commentThread.querySelector(".delete-comment-btn");
 
   // Show original element
   commentBody.style.display = "block";
@@ -424,8 +444,9 @@ function cancelCommentEdit(commentThread) {
   editButton.textContent = "Edit";
   editButton.classList.remove("save-comment");
 
-  // Remove cancel button
+  // Remove cancel and delete buttons
   if (cancelButton) cancelButton.remove();
+  if (deleteButton) deleteButton.remove();
 
   // Remove editing class
   commentThread.classList.remove("editing");
@@ -532,4 +553,66 @@ function showNotification(message, type = "info") {
     notification.style.transform = "translateX(100%)";
     setTimeout(() => notification.remove(), 300);
   }, 3000);
+}
+
+function deleteCommentFromEdit(commentThread) {
+  const commentId = commentThread.getAttribute("data-comment-id");
+  const postElement = document.querySelector(".discussion-post");
+  const postId = postElement ? postElement.getAttribute("data-post-id") : null;
+  const commentText =
+    commentThread.querySelector(".comment-body p").textContent;
+
+  if (!postId || !commentId) {
+    showNotification("Error: Could not identify comment", "error");
+    return;
+  }
+
+  const confirmMsg = `Are you sure you want to permanently delete this comment?\n\n"${commentText.substring(
+    0,
+    100
+  )}${commentText.length > 100 ? "..." : ""}"\n\nThis action cannot be undone.`;
+
+  if (confirm(confirmMsg)) {
+    // Show deleting state
+    commentThread.style.opacity = "0.5";
+    commentThread.style.pointerEvents = "none";
+
+    fetch(`/api/posts/${postId}/comments/${commentId}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          // Animate removal
+          commentThread.style.transition = "all 0.3s ease-out";
+          commentThread.style.height = "0";
+          commentThread.style.margin = "0";
+          commentThread.style.padding = "0";
+          commentThread.style.opacity = "0";
+          commentThread.style.transform = "translateX(-100%)";
+
+          setTimeout(() => {
+            commentThread.remove();
+            updateCommentCount();
+            showNotification("Comment deleted successfully", "success");
+          }, 300);
+        } else {
+          commentThread.style.opacity = "1";
+          commentThread.style.pointerEvents = "auto";
+          showNotification(data.error || "Failed to delete comment", "error");
+        }
+      })
+      .catch((error) => {
+        console.error("Error deleting comment:", error);
+        commentThread.style.opacity = "1";
+        commentThread.style.pointerEvents = "auto";
+        showNotification(
+          "An error occurred while deleting the comment",
+          "error"
+        );
+      });
+  }
 }

@@ -644,6 +644,96 @@ exports.deletePost = async (req, res) => {
   }
 };
 
+// Controller function to delete a forum comment
+exports.deleteForumComment = async (req, res) => {
+  console.log("🔍 DELETE FORUM COMMENT CONTROLLER CALLED");
+  console.log("Request params:", req.params);
+
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({
+        success: false,
+        error: "You must be logged in to delete a comment",
+      });
+    }
+
+    const postId = parseInt(req.params.postId);
+    const commentId = parseInt(req.params.commentId);
+
+    console.log(
+      `📝 Attempting to delete comment ${commentId} from post ${postId}`
+    );
+
+    const postIndex = postsData.findIndex((p) => p.post_id === postId);
+    if (postIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: "Post not found",
+      });
+    }
+
+    const post = postsData[postIndex];
+    if (!post.comments || !Array.isArray(post.comments)) {
+      return res.status(404).json({
+        success: false,
+        error: "No comments found for this post",
+      });
+    }
+
+    const commentIndex = post.comments.findIndex(
+      (c) => c.comment_id === commentId
+    );
+    if (commentIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: "Comment not found",
+      });
+    }
+
+    const comment = post.comments[commentIndex];
+
+    // Allow admins to delete any comment, or users to delete their own
+    if (
+      comment.user_id !== req.session.user.userId &&
+      !req.session.user.isAdmin
+    ) {
+      return res.status(403).json({
+        success: false,
+        error: "You can only delete your own comments",
+      });
+    }
+
+    // Remove the comment
+    post.comments.splice(commentIndex, 1);
+
+    const saved = savePostsData();
+
+    if (!saved) {
+      return res.status(500).json({
+        success: false,
+        error: "Failed to delete comment",
+      });
+    }
+
+    console.log(
+      `✅ Comment ${commentId} from post ${postId} deleted by user ${req.session.user.username}`
+    );
+
+    res.json({
+      success: true,
+      commentId: commentId,
+      message: "Comment deleted successfully",
+    });
+  } catch (error) {
+    console.error("❌ Delete comment error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Failed to delete comment",
+      details: error.message,
+    });
+  }
+};
+
 // Controller function to handle the '/discussion-page/:postId' route for a single post
 exports.postID = (req, res) => {
   try {
