@@ -1388,12 +1388,26 @@
 
 .comment-header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
   margin-bottom: 5px;
   font-size: 14px;
   color: #666;
   position: relative;
+}
+
+.comment-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.comment-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
 }
 
 .comment-avatar {
@@ -1429,10 +1443,85 @@
 }
 
 .comment-header .action-btn.edit-btn {
-  margin-left: auto;
-  font-size: 14px;
-  padding: 5px 12px;
+  background-color: var(--dark-pink);
+  color: var(--text-color);
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: "Avenir", sans-serif;
   min-width: 60px;
+}
+
+.comment-header .action-btn.edit-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Comment edit mode styling */
+.comment-thread.editing {
+  background: #f8f8f8;
+  border: 2px solid var(--dark-pink);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.edit-comment-input {
+  width: 100%;
+  font-size: 14px;
+  padding: 10px;
+  border: 2px solid var(--dark-pink);
+  border-radius: 5px;
+  margin: 5px 0 10px 0;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.edit-comment-input:focus {
+  outline: none;
+  border-color: #c66459;
+  box-shadow: 0 0 10px rgba(217, 117, 107, 0.3);
+}
+
+.comment-thread.editing .action-btn.save-comment {
+  background: #28a745;
+  color: white;
+  border: 2px solid #28a745;
+}
+
+.comment-thread.editing .action-btn.save-comment:hover {
+  background: #218838;
+  border-color: #1e7e34;
+}
+
+.comment-thread.editing .action-btn.cancel-comment {
+  background: #dc3545;
+  color: white;
+  border: 2px solid #dc3545;
+  margin-left: 10px;
+}
+
+.comment-thread.editing .action-btn.cancel-comment:hover {
+  background: #c82333;
+  border-color: #bd2130;
+}
+
+/* Visual feedback for just edited comments */
+.comment-thread.just-edited {
+  animation: editSuccess 2s ease-in-out;
+}
+
+@keyframes editSuccess {
+  0% {
+    background: #d4edda;
+  }
+  100% {
+    background: transparent;
+  }
 }
 
 .comment-reply {

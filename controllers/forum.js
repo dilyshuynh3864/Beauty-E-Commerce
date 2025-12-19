@@ -414,7 +414,7 @@ exports.updatePost = async (req, res) => {
 
     const post = postsData[postIndex];
 
-        // Allow admins to edit any post, or users to edit their own
+    // Allow admins to edit any post, or users to edit their own
     if (post.user_id !== req.session.user.userId && !req.session.user.isAdmin) {
       return res.status(403).json({
         success: false,
@@ -463,6 +463,109 @@ exports.updatePost = async (req, res) => {
   }
 };
 
+// Controller function to update a comment
+exports.updateComment = async (req, res) => {
+  try {
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({
+        success: false,
+        error: "You must be logged in to update a comment",
+      });
+    }
+
+    const postId = parseInt(req.params.postId);
+    const commentId = parseInt(req.params.commentId);
+    const { text } = req.body;
+
+    if (!text || text.trim().length === 0) {
+      return res.status(400).json({
+        success: false,
+        error: "Comment text is required",
+      });
+    }
+
+    if (text.trim().length < 3) {
+      return res.status(400).json({
+        success: false,
+        error: "Comment must be at least 3 characters long",
+      });
+    }
+
+    const postIndex = postsData.findIndex((p) => p.post_id === postId);
+    if (postIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: "Post not found",
+      });
+    }
+
+    const post = postsData[postIndex];
+    if (!post.comments || !Array.isArray(post.comments)) {
+      return res.status(404).json({
+        success: false,
+        error: "No comments found for this post",
+      });
+    }
+
+    const commentIndex = post.comments.findIndex(
+      (c) => c.comment_id === commentId
+    );
+    if (commentIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: "Comment not found",
+      });
+    }
+
+    const comment = post.comments[commentIndex];
+
+    // Allow admins to edit any comment, or users to edit their own
+    if (
+      comment.user_id !== req.session.user.userId &&
+      !req.session.user.isAdmin
+    ) {
+      return res.status(403).json({
+        success: false,
+        error: "You can only edit your own comments",
+      });
+    }
+
+    // Update the comment
+    comment.comment_text = text.trim();
+    comment.updated_date = new Date().toISOString();
+
+    const saved = savePostsData();
+
+    if (!saved) {
+      return res.status(500).json({
+        success: false,
+        error: "Failed to save comment updates",
+      });
+    }
+
+    console.log(
+      `✅ Comment ${commentId} in post ${postId} updated by user ${req.session.user.username}`
+    );
+
+    res.json({
+      success: true,
+      comment: {
+        commentId: comment.comment_id,
+        text: comment.comment_text,
+        updatedAt: comment.updated_date,
+      },
+      message: "Comment updated successfully",
+    });
+  } catch (error) {
+    console.error("❌ Update comment error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Failed to update comment",
+      details: error.message,
+    });
+  }
+};
+
 // Controller function to delete a post
 exports.deletePost = async (req, res) => {
   console.log("🔍 DELETE POST CONTROLLER CALLED");
@@ -496,9 +599,9 @@ exports.deletePost = async (req, res) => {
     const post = postsData[postIndex];
     console.log("Post user_id:", post.user_id);
     console.log("Session user userId:", req.session.user.userId);
-        console.log('Session user isAdmin:', req.session.user.isAdmin);
+    console.log("Session user isAdmin:", req.session.user.isAdmin);
 
-        // Allow admins to delete any post, or users to delete their own
+    // Allow admins to delete any post, or users to delete their own
     if (post.user_id !== req.session.user.userId && !req.session.user.isAdmin) {
       console.log("❌ User does not own post and is not admin");
       return res.status(403).json({

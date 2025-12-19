@@ -107,22 +107,26 @@ null} ] }) %>
       <div class="comment-thread" data-comment-id="<%= comment.comment_id %>">
         <!-- Comment Header -->
         <div class="comment-header">
-          <img
-            src="<%= comment.user && comment.user.avatar ? comment.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
-            alt="<%= comment.user.username %> Avatar"
-            class="comment-avatar"
-          />
-          <span class="comment-username"><%= comment.user.username %></span>
-          <span class="comment-time"><%= comment.timeAgo %></span>
-          <span class="comment-date">• <%= comment.formattedDate %></span>
+          <div class="comment-header-left">
+            <img
+              src="<%= comment.user && comment.user.avatar ? comment.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>"
+              alt="<%= comment.user.username %> Avatar"
+              class="comment-avatar"
+            />
+            <span class="comment-username"><%= comment.user.username %></span>
+            <span class="comment-time"><%= comment.timeAgo %></span>
+            <span class="comment-date">• <%= comment.formattedDate %></span>
+          </div>
           <% if (locals.user && locals.user.userId === comment.userId) { %>
-          <button
-            class="action-btn edit-btn edit-comment"
-            data-comment-id="<%= comment.comment_id %>"
-            title="Edit Comment"
-          >
-            Edit
-          </button>
+          <div class="comment-header-right">
+            <button
+              class="action-btn edit-btn edit-comment"
+              data-comment-id="<%= comment.comment_id %>"
+              title="Edit Comment"
+            >
+              Edit
+            </button>
+          </div>
           <% } %>
         </div>
 
