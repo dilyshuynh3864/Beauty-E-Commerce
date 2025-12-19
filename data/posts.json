@@ -7,7 +7,15 @@
     "category": "haircare",
     "created_date": "2025-12-15T02:38:54.666Z",
     "images": [],
-    "comments": []
+    "comments": [
+      {
+        "comment_id": 202,
+        "post_id": 22,
+        "user_id": "U2000",
+        "comment_text": "hfgsdfgsfdbshdfbshdfgbsdbfcdshzjfbsjz",
+        "timestamp": "2025-12-19T06:35:08.444Z"
+      }
+    ]
   },
   {
     "post_id": 1,

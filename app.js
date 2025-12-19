@@ -35,6 +35,36 @@ app.use(
 // Flash middleware - MUST BE AFTER SESSION
 app.use(flash());
 
+// Middleware to sync cart data from carts.json to session
+app.use((req, res, next) => {
+  if (req.session.user) {
+    const userId = req.session.user.userId || req.session.user.id;
+    
+    if (userId) {
+      try {
+        const cartsPath = './data/carts.json';
+        if (fs.existsSync(cartsPath)) {
+          const cartsData = JSON.parse(fs.readFileSync(cartsPath, 'utf8'));
+          const userCart = cartsData.find(c => c.userId === userId);
+          
+          if (userCart) {
+            // Update session cart with latest data from file
+            req.session.user.cart = userCart;
+            console.log(`🛒 Cart synced for user ${req.session.user.username}: ${userCart.items.length} items`);
+          } else {
+            // No cart found, initialize empty cart
+            req.session.user.cart = { items: [] };
+            console.log(`🛒 Empty cart initialized for user ${req.session.user.username}`);
+          }
+        }
+      } catch (error) {
+        console.error('Error syncing cart data:', error);
+      }
+    }
+  }
+  next();
+});
+
 // Global middleware to make session data available in templates
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;

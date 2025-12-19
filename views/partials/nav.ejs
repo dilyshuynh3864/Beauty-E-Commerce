@@ -17,6 +17,9 @@
       </div>
       <div class="cart-icon" onclick="window.location.href='/cart'">
         🛒
+        <% if (locals.user && locals.user.cart && locals.user.cart.items && locals.user.cart.items.length > 0) { %>
+          <span class="cart-count"><%= locals.user.cart.items.length %></span>
+        <% } %>
       </div>
       <div class="menu-icon" id="menuToggle">☰</div>
       <div class="menu-dropdown" id="menuDropdown">

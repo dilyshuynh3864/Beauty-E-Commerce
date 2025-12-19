@@ -13,6 +13,7 @@ const {
   apiPost,
   apiUser,
   requireAuth,
+  addForumComment,
 } = require("../controllers/forum");
 
 const {
@@ -39,6 +40,7 @@ const {
   cartUpdate,
   deleteCartItem,
   deleteSelectedCartItems,
+  addToCart,
 } = require("../controllers/cart");
 
 const {
@@ -109,7 +111,12 @@ router.delete("/api/posts/:postId", requireAuth, deletePost);
 // Vote endpoints
 router.post("/api/vote", postVote);
 router.get("/api/post/:postId/votes", exclusiveVote);
-router.get("/api/check-username", checkUsernameAvailability);
+
+// Comment endpoints
+router.post("/api/posts/:postId/comments", requireAuth, addForumComment);
+
+// Cart routes
+router.post("/api/cart/add", addToCart);
 router.post("/api/cart/update", cartUpdate);
 router.delete("/api/cart/item/:productId", deleteCartItem);
 router.delete("/api/cart/selected", deleteSelectedCartItems);
@@ -118,9 +125,6 @@ router.delete("/api/cart/selected", deleteSelectedCartItems);
 router.get("/api/check-username", checkUsernameAvailability);
 router.post("/api/verify-password", verifyCurrentPassword);
 router.post("/api/change-password", changePassword);
-
-// Discussion page route
-router.get("/discussion-page/:postId", postID);
 
 // Authentication routes
 router.get("/login", login);
@@ -139,7 +143,5 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
-
-//
 
 module.exports = router;

@@ -82,14 +82,54 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Quantity input change handlers
+    // Function to update price display and receipt for quantity change
+    function updateQuantityDisplay(inputElement) {
+        const productId = inputElement.dataset.productId;
+        const newQuantity = parseInt(inputElement.value) || 1;
+        const unitPrice = parseFloat(inputElement.dataset.unitPrice);
+        
+        // Update the displayed price for this cart item
+        const cartItem = inputElement.closest('.cart-item');
+        const priceDisplay = cartItem.querySelector('.item-price-value');
+        if (priceDisplay) {
+            priceDisplay.textContent = `$${(unitPrice * newQuantity).toFixed(2)}`;
+        }
+        
+        // Update receipt quantity and price immediately
+        const receiptRow = document.querySelector(`#receiptTableBody tr[data-product-id="${productId}"]`);
+        if (receiptRow) {
+            const quantityCell = receiptRow.querySelector('.receipt-quantity');
+            const priceCell = receiptRow.querySelector('.receipt-price');
+            
+            quantityCell.textContent = newQuantity;
+            priceCell.textContent = `$${(unitPrice * newQuantity).toFixed(2)}`;
+        }
+        
+        // Update receipt totals
+        updateReceipt();
+    }
+
+    // Update receipt in real-time as user types
+    document.addEventListener('input', function(e) {
+        if (e.target.classList.contains('quantity-input')) {
+            const newQuantity = parseInt(e.target.value) || 1;
+            
+            if (newQuantity >= 1) {
+                updateQuantityDisplay(e.target);
+            }
+        }
+    });
+
+    // Quantity input change handlers (persists to server)
     document.addEventListener('change', async function(e) {
         if (e.target.classList.contains('quantity-input')) {
             const productId = e.target.dataset.productId;
-            const newQuantity = parseInt(e.target.value) || 1;
+            let newQuantity = parseInt(e.target.value) || 1;
             
             if (newQuantity < 1) {
                 e.target.value = 1;
+                newQuantity = 1;
+                updateQuantityDisplay(e.target);
                 return;
             }
             
@@ -102,19 +142,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     body: JSON.stringify({ productId, quantity: newQuantity })
                 });
                 
-                if (response.ok) {
-                    // Update receipt quantity and price
-                    const receiptRow = document.querySelector(`#receiptTableBody tr[data-product-id="${productId}"]`);
-                    if (receiptRow) {
-                        const quantityCell = receiptRow.querySelector('.receipt-quantity');
-                        const priceCell = receiptRow.querySelector('.receipt-price');
-                        const unitPrice = parseFloat(e.target.closest('.cart-item').querySelector('.item-price-value').textContent.replace('$', ''));
-                        
-                        quantityCell.textContent = newQuantity;
-                        priceCell.textContent = `$${(unitPrice * newQuantity).toFixed(2)}`;
-                    }
-                    
-                    updateReceipt();
+                if (!response.ok) {
+                    alert('Error updating quantity. Please try again.');
                 }
             } catch (error) {
                 console.error('Error updating quantity:', error);
@@ -180,9 +209,9 @@ document.addEventListener('DOMContentLoaded', function() {
         cartItems.forEach((item) => {
             const checkbox = item.querySelector('.checkbox');
             const productId = item.dataset.productId;
-            const quantity = parseInt(item.querySelector('.quantity-input').value) || 0;
-            const priceText = item.querySelector('.item-price-value').textContent;
-            const unitPrice = parseFloat(priceText.replace('$', ''));
+            const quantityInput = item.querySelector('.quantity-input');
+            const quantity = parseInt(quantityInput.value) || 0;
+            const unitPrice = parseFloat(quantityInput.dataset.unitPrice);
             const itemTotal = quantity * unitPrice;
 
             const receiptRow = document.querySelector(`#receiptTableBody tr[data-product-id="${productId}"]`);

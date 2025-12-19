@@ -1,4 +1,5 @@
-<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<%- include ('partials/head') %> 
+<%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/review-page.css" />
 
 <!-- Product Page Breadcrumbs -->
@@ -37,8 +38,8 @@
           min="1"
           max="10"
         />
-        <button class="add-to-cart-btn">Add to cart</button>
-        <button class="add-to-cart-btn">Buy now</button>
+        <button class="add-to-cart-btn" id="add-to-cart-btn">Add to cart</button>
+        <button class="buy-now-btn" id="buy-now-btn">Buy now</button>
       </div>
       <!-- Product Description moved below image and buttons -->
     </div>
@@ -151,6 +152,111 @@
       div.innerHTML = `<span class="comment-user">User #${r.userId}</span><span class="comment-text">${r.reviewText}</span><span class="comment-date">${new Date(r.timestamp).toLocaleDateString()}</span><div class="comment-rating">${"⭐".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>`;
       commentsList.appendChild(div);
     });
+
+    // Add to cart functionality
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+    const buyNowBtn = document.getElementById('buy-now-btn');
+    const quantityInput = document.querySelector('.quantity-input');
+    
+    // Add to cart button
+    if (addToCartBtn) {
+      addToCartBtn.addEventListener('click', async function() {
+        const quantity = parseInt(quantityInput.value) || 1;
+        
+        console.log('Add to cart clicked. ProductId:', productId, 'Quantity:', quantity);
+        
+        try {
+          let lastResponse = null;
+          // Add items to cart based on quantity
+          for (let i = 0; i < quantity; i++) {
+            console.log(`Adding item ${i + 1} of ${quantity}`);
+            const response = await fetch('/api/cart/add', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ productId: productId })
+            });
+            
+            console.log('Response status:', response.status);
+            const data = await response.json();
+            console.log('Response data:', data);
+            
+            if (!data.success) {
+              if (response.status === 401) {
+                alert('Please login to add items to cart');
+                window.location.href = '/login';
+                return;
+              } else {
+                alert(data.error || 'Failed to add product to cart');
+                return;
+              }
+            }
+            
+            lastResponse = data;
+          }
+          
+          // Update cart count in navigation
+          if (lastResponse && lastResponse.cartItemCount) {
+            let cartCountElement = document.querySelector('.cart-count');
+            if (lastResponse.cartItemCount > 0) {
+              if (!cartCountElement) {
+                const cartIcon = document.querySelector('.cart-icon');
+                if (cartIcon) {
+                  cartCountElement = document.createElement('span');
+                  cartCountElement.className = 'cart-count';
+                  cartIcon.appendChild(cartCountElement);
+                }
+              }
+              if (cartCountElement) {
+                cartCountElement.textContent = lastResponse.cartItemCount;
+                cartCountElement.style.display = 'inline-block';
+              }
+            }
+          }
+          
+          // Show success message
+          const originalText = this.textContent;
+          this.textContent = '✓ Added to Cart!';
+          this.style.backgroundColor = '#4CAF50';
+          
+          // Reset button after 2 seconds
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.style.backgroundColor = '';
+          }, 2000);
+          
+        } catch (error) {
+          console.error('Detailed error adding to cart:', error);
+          alert('An error occurred: ' + error.message);
+        }
+      });
+    }
+      
+    // Buy now button (redirect to purchase page with specific product)
+    if (buyNowBtn) {
+      buyNowBtn.addEventListener('click', function() {
+        const quantity = parseInt(quantityInput.value) || 1;
+        
+        // Check if user is logged in first
+        fetch('/api/check-auth')
+          .then(res => res.json())
+          .then(data => {
+            if (!data.authenticated) {
+              alert('Please login to purchase items');
+              window.location.href = '/login';
+              return;
+            }
+            
+            // Redirect to purchase page with product and quantity as URL parameters
+            window.location.href = `/purchase?productId=${encodeURIComponent(productId)}&quantity=${quantity}&buyNow=true`;
+          })
+          .catch(error => {
+            console.error('Error checking authentication:', error);
+            alert('An error occurred. Please try again.');
+          });
+      });
+    }
   });
 </script>
 <%- include('partials/footer') %>
