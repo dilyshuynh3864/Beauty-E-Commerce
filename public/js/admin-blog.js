@@ -31,7 +31,10 @@ document.addEventListener('DOMContentLoaded', function() {
       const category = this.dataset.postCategory;
       const summary = this.dataset.postSummary;
       const image = this.dataset.postImage;
-      const body = this.dataset.postBody;
+      const bodyBase64 = this.dataset.postBody;
+      
+      // Decode base64 body
+      const body = atob(bodyBase64);
 
       document.getElementById('post-title').value = title;
       document.getElementById('post-category').value = category;

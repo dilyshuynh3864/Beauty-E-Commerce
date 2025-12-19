@@ -5,7 +5,8 @@
     "category": "makeup",
     "icon": "💄",
     "description": "Won top award in makeup at 2 years old",
-    "image": "/images/makeup.png"
+    "image": "/images/makeup.png",
+    "isAdmin": true
   },
   {
     "id": "TU",
@@ -13,7 +14,8 @@
     "category": "skincare",
     "icon": "✨",
     "description": "20+ years of mastery in developing skincare products",
-    "image": "/images/skincare.png"
+    "image": "/images/skincare.png",
+    "isAdmin": true
   },
   {
     "id": "HANH",
@@ -21,7 +23,8 @@
     "category": "bodycare",
     "icon": "🧴",
     "description": "Bodycare research background. 20 years of experience",
-    "image": "/images/bodycare.png"
+    "image": "/images/bodycare.png",
+    "isAdmin": true
   },
   {
     "id": "ELLY",
@@ -29,6 +32,7 @@
     "category": "haircare",
     "icon": "💇",
     "description": "It can help you transform your hair from dry to silky long hair",
-    "image": "/images/haircare.png"
+    "image": "/images/haircare.png",
+    "isAdmin": true
   }
 ]
