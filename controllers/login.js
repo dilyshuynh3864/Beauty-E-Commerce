@@ -496,7 +496,7 @@ exports.getAccount = (req, res) => {
     console.log(`📄 Rendering account page for user: ${user.username}`);
 
     res.render("account-page", {
-        user: user,
+        accountUser: user,  // Database user data for the account page form
         sessionUser: req.session.user,
         dobFormatted: dobFormatted,
         dobDay: dobDay,

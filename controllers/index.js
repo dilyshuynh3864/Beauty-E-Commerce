@@ -741,9 +741,29 @@ exports.getAccount = (req, res) => {
     return res.redirect("/login");
   }
 
+  // Format date of birth for display (if needed by account page)
+  const dobFormatted = user.dob ? new Date(user.dob).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }) : 'Not provided';
+
+  // Parse dob for form fields
+  let dobDay = '', dobMonth = '', dobYear = '';
+  if (user.dob) {
+    const dobDate = new Date(user.dob);
+    dobDay = dobDate.getDate();
+    dobMonth = dobDate.toLocaleDateString('en-US', { month: 'long' });
+    dobYear = dobDate.getFullYear();
+  }
+
   res.render("account-page", {
-    user: user,
+    accountUser: user,  // Database user data for the account page form
     sessionUser: req.session.user,
+    dobFormatted: dobFormatted,
+    dobDay: dobDay,
+    dobMonth: dobMonth,
+    dobYear: dobYear
   });
 };
 

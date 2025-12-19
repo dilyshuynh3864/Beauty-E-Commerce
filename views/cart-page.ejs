@@ -20,7 +20,7 @@
       <% cartItems.forEach((item, index) => { %>
       <div class="cart-item" data-product-id="<%= item.productId %>">
         <div class="cart-item-top">
-          <input type="checkbox" class="checkbox" checked>
+          <input type="checkbox" class="checkbox">
           <img src="<%= item.imageUrls && item.imageUrls[0] ? item.imageUrls[0] : '/images/placeholder.png' %>" alt="<%= item.name %>" class="receipt-item-image">
         </div>
         <div class="item-details">
@@ -31,11 +31,11 @@
           <div class="item-controls">
             <div class="item-quantity">
               <label>Quantity</label>
-              <input type="number" class="quantity-input" value="<%= item.quantity %>" min="1" data-product-id="<%= item.productId %>">
+              <input type="number" class="quantity-input" value="<%= item.quantity %>" min="1" data-product-id="<%= item.productId %>" data-unit-price="<%= item.price %>">
             </div>
             <div class="item-price">
               <label>Price</label>
-              <div class="item-price-value">$<%= item.price.toFixed(2) %></div>
+              <div class="item-price-value">$<%= (item.price * item.quantity).toFixed(2) %></div>
             </div>
             <span class="delete-label"></span>
             <button class="delete-btn" data-product-id="<%= item.productId %>">🗑</button>

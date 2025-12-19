@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let currentVoucherDiscount = 0;
 
     // TRONG purchase.js (Định nghĩa lại openPopup)
-function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback = closePopup) {
+function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback = null, buttonText = 'Choose') {
     console.log('🔔 openPopup called with:', { title, hasHtml: !!html, showAddNew, popupBoxExists: !!popupBox });
     
     if (!popupBox) {
@@ -39,11 +39,29 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     popupBox.style.display = 'block';
     popupOverlay.style.display = 'block';
     
+    // Set button text
+    if (savePopupBtn) {
+        savePopupBtn.textContent = buttonText;
+    }
+    
+    // Uncheck all radio buttons in the popup content after HTML is inserted
+    setTimeout(() => {
+        const popupRadios = popupContent.querySelectorAll('input[type="radio"]');
+        popupRadios.forEach(radio => {
+            radio.checked = false;
+        });
+    }, 0);
+    
     console.log('✅ Popup displayed:', popupBox.style.display, popupOverlay.style.display);
     
     if (savePopupBtn) {
-        savePopupBtn.removeEventListener('click', closePopup); 
-        savePopupBtn.onclick = saveCallback; 
+        savePopupBtn.removeEventListener('click', closePopup);
+        // Use custom callback if provided, otherwise use applySelectedCard for card selection
+        if (saveCallback) {
+            savePopupBtn.onclick = saveCallback;
+        } else {
+            savePopupBtn.onclick = applySelectedCard;
+        }
     }
 
     if (addNewAddressBtn) {
@@ -64,6 +82,52 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
 
     if (popupOverlay) popupOverlay.addEventListener('click', closePopup);
 
+    // Store selected card data temporarily
+    let selectedCardData = null;
+
+    // Event delegation for radio button selection in popup
+    if (popupContent) {
+        popupContent.addEventListener('change', function(e) {
+            if (e.target.classList.contains('card-radio')) {
+                // Store the selected card data without filling the form yet
+                selectedCardData = {
+                    cardHolder: e.target.dataset.cardHolder,
+                    cardNumber: e.target.dataset.cardNumber,
+                    expiry: e.target.dataset.expiry,
+                    cvv: e.target.dataset.cvv
+                };
+                console.log('💳 Card selected (not applied yet):', selectedCardData);
+            }
+        });
+    }
+
+    // Function to apply selected card to the form
+    function applySelectedCard() {
+        if (!selectedCardData) {
+            console.log('⚠️ No card selected');
+            return;
+        }
+
+        // Fill in the main form fields
+        const cardNameInput = document.getElementById('card-name');
+        const cardNumberInput = document.getElementById('card-number');
+        const expiryDateInput = document.getElementById('expiry-date');
+        const cvvInput = document.getElementById('cvv');
+
+        if (cardNameInput) cardNameInput.value = selectedCardData.cardHolder || '';
+        if (cardNumberInput) cardNumberInput.value = selectedCardData.cardNumber || '';
+        if (expiryDateInput) expiryDateInput.value = selectedCardData.expiry || '';
+        if (cvvInput) cvvInput.value = selectedCardData.cvv || '';
+
+        console.log('✅ Card information filled:', selectedCardData);
+        
+        // Clear the temporary storage
+        selectedCardData = null;
+        
+        // Close the popup
+        closePopup();
+    }
+
     function buildSavedCardsHTML(cards) {
         let cardHTML = '<div class="saved-cards">';
         cards.forEach((card, index) => {
@@ -75,14 +139,20 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
             
             cardHTML += `
                 <label class="card-option">
-                    <input type="radio" name="selectedCard" value="${card.cardNumber}" ${isDefault ? 'checked' : ''}>
+                    <input type="radio" 
+                           name="selectedCard" 
+                           value="${card.cardNumber}" 
+                           data-card-holder="${card.cardHolder || ''}" 
+                           data-card-number="${card.cardNumber || ''}" 
+                           data-expiry="${card.expiry || ''}" 
+                           data-cvv="${card.cvv || ''}" 
+                           class="card-radio">
                     <img src="/images/${imgType}.png" alt="${card.type}" class="mc-icon" onerror="this.style.display='none'">
                     <span class="card-details">
                         <strong>****${lastFour}</strong>
-                        <span class="card-expiry">(Exp: ${card.expiry || 'MM/YY'})</span>
-                        ${isDefault ? '<span class="default-badge">(Default)</span>' : ''}
                         <br>
-                        <small>${card.cardHolder || ''}</small>
+                        <span style="text-align: left; display: block; font-size: 0.95em;">${card.cardHolder || ''}</span>
+                        <span class="card-expiry">(Exp: ${card.expiry || 'MM/YY'})</span>
                     </span>
                 </label><br>
             `;
@@ -114,6 +184,75 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         `;
     }
 
+    // Function to save new card
+    function saveNewCard(cardType) {
+        const cardHolder = document.getElementById('popup-card-holder')?.value.trim();
+        const cardNumber = document.getElementById('popup-card-number')?.value.trim();
+        const expiry = document.getElementById('popup-expiry')?.value.trim();
+        const cvv = document.getElementById('popup-cvv')?.value.trim();
+        const expiryInput = document.getElementById('popup-expiry');
+
+        if (!cardHolder || !cardNumber || !expiry || !cvv) {
+            alert('Please fill in all card information');
+            return;
+        }
+
+        // Validate expiry date format and value
+        if (expiry.length !== 5 || !expiry.includes('/')) {
+            alert('Please enter expiry date in MM/YY format');
+            return;
+        }
+
+        const parts = expiry.split('/');
+        const month = parseInt(parts[0]);
+        const year = parseInt('20' + parts[1]);
+
+        if (month < 1 || month > 12) {
+            alert('Invalid month! Month must be between 01 and 12.');
+            return;
+        }
+
+        const currentDate = new Date();
+        const currentYear = currentDate.getFullYear();
+        const currentMonth = currentDate.getMonth() + 1;
+
+        if (year < currentYear || (year === currentYear && month < currentMonth)) {
+            alert(`Card expiry date (${parts[0]}/${parts[1]}) has already passed. Please enter a valid future date.`);
+            return;
+        }
+
+        // Create new card object
+        const newCard = {
+            cardHolder: cardHolder,
+            cardNumber: cardNumber,
+            expiry: expiry,
+            cvv: cvv,
+            type: cardType || 'Card'
+        };
+
+        // Add to window.userCards array
+        if (!Array.isArray(window.userCards)) {
+            window.userCards = [];
+        }
+        window.userCards.push(newCard);
+
+        console.log('✅ New card saved:', newCard);
+        alert(`${cardType || 'Card'} added successfully!`);
+
+        // Fill the main form with the new card data
+        const cardNameInput = document.getElementById('card-name');
+        const cardNumberInput = document.getElementById('card-number');
+        const expiryDateInput = document.getElementById('expiry-date');
+        const cvvInput = document.getElementById('cvv');
+
+        if (cardNameInput) cardNameInput.value = cardHolder;
+        if (cardNumberInput) cardNumberInput.value = cardNumber;
+        if (expiryDateInput) expiryDateInput.value = expiry;
+        if (cvvInput) cvvInput.value = cvv;
+
+        closePopup();
+    }
+
     const paymentButtons = document.querySelectorAll('.payment-btn');
     console.log('Found payment buttons:', paymentButtons.length);
     
@@ -131,7 +270,8 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
 
             if (!isAuthenticated) {
                 console.log('Opening new card form for guest');
-                openPopup('Enter Card Information', newCardFormHTML(), false);
+                const saveCardCallback = () => saveNewCard(titleName.charAt(0).toUpperCase() + titleName.slice(1));
+                openPopup('Enter Card Information', newCardFormHTML(), false, null, saveCardCallback, 'Save');
                 return;
             }
 
@@ -157,7 +297,9 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
 
             const addNewCardAction = () => {
                 console.log('🔵 Add new card action called');
-                openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
+                const cardTypeName = titleName.charAt(0).toUpperCase() + titleName.slice(1);
+                const saveCardCallback = () => saveNewCard(cardTypeName);
+                openPopup(`Add New ${cardTypeName} Card`, newCardFormHTML(), false, null, saveCardCallback, 'Save');
             };
             
             if (matchingCards.length > 0) {
@@ -172,7 +314,9 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
                     addNewAddressBtn.textContent = '+ Add New Card';
                 }
             } else {
-                openPopup(`Add New ${titleName.charAt(0).toUpperCase() + titleName.slice(1)} Card`, newCardFormHTML(), false);
+                const cardTypeName = titleName.charAt(0).toUpperCase() + titleName.slice(1);
+                const saveCardCallback = () => saveNewCard(cardTypeName);
+                openPopup(`Add New ${cardTypeName} Card`, newCardFormHTML(), false, null, saveCardCallback, 'Save');
             }
         });
     });
@@ -205,25 +349,25 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
             const voucherHTML = `
                 <div class="voucher-selection">
                     <label class="voucher-option">
-                        <input type="radio" name="voucher" value="FREESHIP" data-type="shipping" data-discount="5.99">
+                        <input type="radio" name="voucher" value="FREESHIP" data-type="shipping" data-discount="5.99" class="voucher-radio">
                         <span class="voucher-info">
                             <strong>FREESHIP</strong> - Free Standard Shipping<br>
                         </span>
                     </label><br>
                     <label class="voucher-option">
-                        <input type="radio" name="voucher" value="SAVE10" data-type="percent" data-discount="10">
+                        <input type="radio" name="voucher" value="SAVE10" data-type="percent" data-discount="10" class="voucher-radio">
                         <span class="voucher-info">
                             <strong>SAVE10</strong> - 10% off orders over $50<br>
                         </span>
                     </label><br>
                     <label class="voucher-option">
-                        <input type="radio" name="voucher" value="SAVE20" data-type="percent" data-discount="20">
+                        <input type="radio" name="voucher" value="SAVE20" data-type="percent" data-discount="20" class="voucher-radio">
                         <span class="voucher-info">
                             <strong>SAVE20</strong> - 20% off orders over $100<br>
                         </span>
                     </label><br>
                     <label class="voucher-option">
-                        <input type="radio" name="voucher" value="FIXED25" data-type="fixed" data-discount="25">
+                        <input type="radio" name="voucher" value="FIXED25" data-type="fixed" data-discount="25" class="voucher-radio">
                         <span class="voucher-info">
                             <strong>FIXED25</strong> - $25 off orders over $150<br>
                             <small>Fixed discount amount</small>
@@ -258,15 +402,20 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
 
         // Get base total (without any discounts) for calculation
         const baseTotal = baseTotalAmount + currentShippingCost;
-        const voucherDisplay = document.querySelector('.confirmation-row:nth-last-child(2) .value'); // Vouchers row
+        const voucherDisplay = document.getElementById('voucher-display');
 
         let discountAmount = 0;
         let voucherText = 'No vouchers applied';
 
         if (voucherType === 'shipping') {
-            // Free shipping voucher - discount the shipping cost
-            discountAmount = currentShippingCost;
-            voucherText = `${voucherCode} applied - Free Shipping (-$${discountAmount.toFixed(2)})`;
+            // Free shipping voucher - only applies to standard shipping ($5.99)
+            if (currentShippingCost === 5.99) {
+                discountAmount = currentShippingCost;
+                voucherText = `${voucherCode} applied - Free Shipping (-$${discountAmount.toFixed(2)})`;
+            } else {
+                alert('FREESHIP voucher only applies to Standard Shipping ($5.99)');
+                return;
+            }
         } else if (voucherType === 'percent') {
             // Percentage discount
             const minOrder = voucherCode === 'SAVE10' ? 50 : 100;
@@ -373,6 +522,117 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         }
     }
 
+    // Format card number input
+    function formatCardNumber(input) {
+        // Remove all non-digit characters
+        let value = input.value.replace(/\D/g, '');
+        
+        // Limit to 16 digits
+        value = value.substring(0, 16);
+        
+        // Add space every 4 digits
+        let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+        
+        input.value = formattedValue;
+    }
+
+    // Add event listeners for card number formatting
+    const mainCardNumberInput = document.getElementById('card-number');
+    if (mainCardNumberInput) {
+        mainCardNumberInput.addEventListener('input', function() {
+            formatCardNumber(this);
+        });
+    }
+
+    // Use event delegation for popup card number input (since it's dynamically created)
+    document.addEventListener('input', function(e) {
+        if (e.target.id === 'popup-card-number') {
+            formatCardNumber(e.target);
+        }
+    });
+
+    // Format expiry date (MM/YY) with validation
+    function formatExpiryDate(input) {
+        let value = input.value.replace(/\D/g, '');
+        
+        if (value.length >= 2) {
+            // Validate month (01-12)
+            let month = parseInt(value.substring(0, 2));
+            if (month > 12) {
+                alert('Invalid month! Month must be between 01 and 12.');
+                month = 12;
+                value = '12' + value.substring(2);
+            } else if (month === 0 && value.length >= 2) {
+                alert('Invalid month! Month cannot be 00.');
+                month = 1;
+                value = '01' + value.substring(2);
+            }
+            
+            value = value.substring(0, 2) + '/' + value.substring(2, 4);
+        }
+        
+        input.value = value;
+        
+        // Validate if complete (MM/YY format)
+        if (value.length === 5) {
+            const parts = value.split('/');
+            const month = parseInt(parts[0]);
+            const year = parseInt('20' + parts[1]); // Assume 20xx
+            
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear();
+            const currentMonth = currentDate.getMonth() + 1; // 0-indexed
+            
+            // Check if the expiry date is in the past
+            if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                alert(`Card expiry date (${parts[0]}/${parts[1]}) has already passed. Please enter a valid future date.`);
+                input.setCustomValidity('Card expiry date cannot be in the past');
+                input.style.borderColor = 'red';
+            } else {
+                input.setCustomValidity('');
+                input.style.borderColor = '';
+            }
+        }
+    }
+
+    // Add event listeners for expiry date formatting
+    const mainExpiryInput = document.getElementById('expiry-date');
+    if (mainExpiryInput) {
+        mainExpiryInput.addEventListener('input', function() {
+            // Clear previous validation state when user types
+            this.setCustomValidity('');
+            this.style.borderColor = '';
+            formatExpiryDate(this);
+        });
+    }
+
+    document.addEventListener('input', function(e) {
+        if (e.target.id === 'popup-expiry') {
+            // Clear previous validation state when user types
+            e.target.setCustomValidity('');
+            e.target.style.borderColor = '';
+            formatExpiryDate(e.target);
+        }
+    });
+
+    // Format CVV (3-4 digits only)
+    function formatCVV(input) {
+        let value = input.value.replace(/\D/g, '');
+        input.value = value.substring(0, 4);
+    }
+
+    const mainCVVInput = document.getElementById('cvv');
+    if (mainCVVInput) {
+        mainCVVInput.addEventListener('input', function() {
+            formatCVV(this);
+        });
+    }
+
+    document.addEventListener('input', function(e) {
+        if (e.target.id === 'popup-cvv') {
+            formatCVV(e.target);
+        }
+    });
     
     updateTotal(); 
 });
