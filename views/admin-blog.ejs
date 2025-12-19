@@ -98,7 +98,13 @@
                   <p class="post-item-summary"><%= post.summary %></p>
                 </div>
                 <div class="post-item-actions">
-                  <button class="action-btn edit-btn" data-post-id="<%= post.postId %>" data-post-title="<%= post.title %>" data-post-category="<%= post.category %>" data-post-summary="<%= post.summary %>" data-post-image="<%= post.featuredImage %>" data-post-body="<%= post.body.replace(/"/g, '&quot;') %>">
+                  <button class="action-btn edit-btn" 
+                    data-post-id="<%= post.postId %>" 
+                    data-post-title="<%= post.title.replace(/"/g, '&quot;') %>" 
+                    data-post-category="<%= post.category %>" 
+                    data-post-summary="<%= post.summary.replace(/"/g, '&quot;') %>" 
+                    data-post-image="<%= post.featuredImage.replace(/"/g, '&quot;') %>"
+                    data-post-body="<%= Buffer.from(post.body).toString('base64') %>">
                     <span class="action-icon">✏️</span>
                     Edit
                   </button>

@@ -1314,5 +1314,28 @@
         "cvv": "333"
       }
     ]
+  },
+  {
+    "userId": "U2051",
+    "id": "U2051",
+    "username": "HANH",
+    "fullname": "ho minh",
+    "email": "hanh.hothiminh186@gmail.com",
+    "phone": "0932697068",
+    "password": "$2b$12$xUY1O.DQbMvOKHjtiadLeuztaefDvW3jg4mUKXmtP/4W9vuen8taO",
+    "gender": "female",
+    "dob": "2005-06-03",
+    "dateOfBirth": {
+      "day": 3,
+      "month": 6,
+      "year": 2005
+    },
+    "avatar": "/images/user-ava-4.png",
+    "createdAt": "2025-12-19T03:43:49.681Z",
+    "lastLogin": "2025-12-19T03:44:04.820Z",
+    "isActive": true,
+    "status": "active",
+    "loginAttempts": 0,
+    "accountVerified": true
   }
 ]
