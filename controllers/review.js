@@ -27,6 +27,8 @@ function saveReviews(reviews) {
 exports.getReviewPage = (req, res) => {
   const productsPath = path.join(__dirname, "../data/products.json");
   const reviewsPath = path.join(__dirname, "../data/reviews.json");
+  const usersPath = path.join(__dirname, "../data/users.json");
+
   fs.readFile(productsPath, "utf8", (err, productsData) => {
     if (err) {
       console.log("Error loading products:", err);
@@ -51,10 +53,24 @@ exports.getReviewPage = (req, res) => {
         console.log("Error parsing reviews:", e);
         return res.status(500).render("error", { error: e });
       }
-      res.render("review-page", {
-        products,
-        reviews,
-        user: req.session?.user || null,
+      fs.readFile(usersPath, "utf8", (err, usersData) => {
+        if (err) {
+          console.log("Error loading users:", err);
+          return res.status(500).render("error", { error: err });
+        }
+        let users = [];
+        try {
+          users = JSON.parse(usersData);
+        } catch (e) {
+          console.log("Error parsing users:", e);
+          return res.status(500).render("error", { error: e });
+        }
+        res.render("review-page", {
+          products,
+          reviews,
+          users,
+          user: req.session?.user || null,
+        });
       });
     });
   });

@@ -127,6 +127,7 @@
   // Use server-passed products and reviews
   const allProducts = <%- JSON.stringify(products || []) %>;
   const allReviews = <%- JSON.stringify(reviews || []) %>;
+  const allUsers = <%- JSON.stringify(users || []) %>;
   window.addEventListener("DOMContentLoaded", function () {
     function getProductIdFromUrl() {
       const params = new URLSearchParams(window.location.search);
@@ -208,6 +209,10 @@
             div.setAttribute('data-timestamp', r.timestamp);
             div.setAttribute('data-rating', r.rating);
 
+            // Find username from users data
+            const reviewUser = allUsers.find(u => u.userId === r.userId);
+            const displayName = reviewUser ? reviewUser.username : `User #${r.userId}`;
+
             let actionsHtml = '';
             if (currentUser && (r.userId === currentUser.id || currentUser.isAdmin)) {
               actionsHtml = `
@@ -243,7 +248,7 @@
 
             div.innerHTML = `
               <div class="comment-header">
-                <span class="comment-user">User #${r.userId}</span>
+                <span class="comment-user">@${displayName}</span>
                 <span class="comment-date">${new Date(r.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                 ${actionsHtml}
               </div>
