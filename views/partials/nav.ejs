@@ -1,0 +1,38 @@
+<header>
+  <div class="container">
+    <div class="logo-section">
+      <div class="logo">
+        <img
+          src="/images/logo1.png"
+          alt="Beauté d'Amies Logo"
+          class="logo-image"
+        />
+      </div>
+    </div>
+    <h1 class="brand-title">Beauté d'Amies</h1>
+    <div class="header-controls">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search" />
+      </div>
+      <div class="cart-icon" onclick="window.location.href='/cart'">
+        🛒
+        <% if (locals.user && locals.user.cart && locals.user.cart.items && locals.user.cart.items.length > 0) { %>
+          <span class="cart-count"><%= locals.user.cart.items.length %></span>
+        <% } %>
+      </div>
+      <div class="menu-icon" id="menuToggle">☰</div>
+      <div class="menu-dropdown" id="menuDropdown">
+        <ul class="menu-list">
+          <li><a href="/"> Home</a></li>
+          <li><a href="/forum"> Discussion Forum</a></li>
+          <li><a href="/blog-profiles"> Blog</a></li>
+          <li><a href="/cart"> Cart</a></li>
+          <li><a href="/login"> Login / Signup</a></li>
+          <li><a href="/account"> My Account</a></li>
+          <li><a href="/sitemap"> Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

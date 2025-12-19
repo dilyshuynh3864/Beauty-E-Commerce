@@ -1,0 +1,595 @@
+/* ============================================
+   Hero Animation Styles
+   Beauté d'Amies - Homepage Hero Animation
+   ============================================ */
+
+/* ============================================
+   HERO SECTION - Mini Animation Preview
+   ============================================ */
+
+.hero-section {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8d4d4 0%, #ddc4c4 50%, #d4b4b4 100%);
+  background-size: 200% 200%;
+  animation: heroGradientShift 6s ease-in-out infinite;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      ellipse at 30% 50%,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 70% 50%,
+      rgba(217, 117, 107, 0.1) 0%,
+      transparent 50%
+    );
+  animation: heroOverlayPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(212, 165, 165, 0.3);
+}
+
+.hero-section::after {
+  content: "✨ Click to experience the magic";
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 12px;
+  color: rgba(51, 51, 51, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-section:hover::after {
+  opacity: 1;
+}
+
+/* Hero Content Styling */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-content h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  background: linear-gradient(
+    135deg,
+    #333 0%,
+    #555 40%,
+    #d9756b 70%,
+    #333 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroTextGradient 4s ease-in-out infinite;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Mini Sparkles for Hero Section */
+.hero-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #d9756b;
+  border-radius: 50%;
+  opacity: 0;
+  animation: heroSparkle 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-sparkle:nth-child(1) {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+.hero-sparkle:nth-child(2) {
+  top: 30%;
+  right: 20%;
+  animation-delay: 0.8s;
+}
+.hero-sparkle:nth-child(3) {
+  bottom: 25%;
+  left: 25%;
+  animation-delay: 1.6s;
+}
+.hero-sparkle:nth-child(4) {
+  top: 40%;
+  right: 15%;
+  animation-delay: 2.4s;
+}
+
+/* Mini Floating Petals for Hero Section */
+.hero-petal {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(217, 117, 107, 0.3);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(45deg);
+  animation: heroPetalFloat 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-petal:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.hero-petal:nth-child(2) {
+  left: 30%;
+  animation-delay: 2s;
+}
+.hero-petal:nth-child(3) {
+  left: 60%;
+  animation-delay: 4s;
+}
+.hero-petal:nth-child(4) {
+  left: 85%;
+  animation-delay: 6s;
+}
+
+/* ============================================
+   FULL SCREEN ANIMATION OVERLAY
+   ============================================ */
+
+.hero-animation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e8d4d4 0%, #d4a5a5 50%, #c99090 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.5s;
+}
+
+.hero-animation-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-animation-overlay.fade-out {
+  opacity: 0;
+}
+
+/* Animated Background */
+.hero-animation-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(217, 117, 107, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 50%
+    );
+  animation: overlayPulse 3s ease-in-out infinite;
+}
+
+/* Animation Text Container */
+.anim-text-container {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated Title */
+.anim-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    135deg,
+    #333 0%,
+    #555 40%,
+    #d9756b 70%,
+    #333 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+  text-align: center;
+}
+
+.hero-animation-overlay.active .anim-title {
+  animation: animTitleFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards,
+    animGradientShift 3s ease-in-out infinite 1.5s;
+}
+
+/* Animated Line */
+.anim-line {
+  width: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d9756b,
+    #c99090,
+    #d9756b,
+    transparent
+  );
+  margin: 30px auto;
+  opacity: 0;
+  border-radius: 2px;
+}
+
+.hero-animation-overlay.active .anim-line {
+  animation: animLineExpand 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+}
+
+/* Animated Subtitle */
+.anim-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  font-weight: 400;
+  color: #555;
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(20px);
+  max-width: 600px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hero-animation-overlay.active .anim-subtitle {
+  animation: animSubtitleFadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) 1.2s forwards;
+}
+
+/* Close Hint */
+.anim-close-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: rgba(51, 51, 51, 0.5);
+  opacity: 0;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.hero-animation-overlay.active .anim-close-hint {
+  animation: animHintFadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) 2s forwards;
+}
+
+/* ============================================
+   SPARKLES & DECORATIONS
+   ============================================ */
+
+.anim-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #d9756b;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hero-animation-overlay.active .anim-sparkle {
+  animation: animSparkle 2s ease-in-out infinite;
+}
+
+.anim-sparkle:nth-child(1) {
+  top: 15%;
+  left: 20%;
+  animation-delay: 0.2s;
+}
+.anim-sparkle:nth-child(2) {
+  top: 25%;
+  right: 15%;
+  animation-delay: 0.5s;
+}
+.anim-sparkle:nth-child(3) {
+  bottom: 30%;
+  left: 15%;
+  animation-delay: 0.8s;
+}
+.anim-sparkle:nth-child(4) {
+  top: 20%;
+  left: 50%;
+  animation-delay: 1.1s;
+}
+.anim-sparkle:nth-child(5) {
+  bottom: 25%;
+  right: 25%;
+  animation-delay: 1.4s;
+}
+.anim-sparkle:nth-child(6) {
+  top: 40%;
+  right: 10%;
+  animation-delay: 1.7s;
+}
+
+/* Floating Petals Container */
+.anim-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.anim-petal {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(217, 117, 107, 0.4);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(45deg);
+}
+
+.hero-animation-overlay.active .anim-petal {
+  animation: animPetalFloat 5s ease-in-out infinite;
+}
+
+.anim-petal:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.anim-petal:nth-child(2) {
+  left: 25%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 0.8s;
+}
+.anim-petal:nth-child(3) {
+  left: 40%;
+  animation-delay: 1.6s;
+}
+.anim-petal:nth-child(4) {
+  left: 55%;
+  width: 12px;
+  height: 12px;
+  animation-delay: 0.4s;
+}
+.anim-petal:nth-child(5) {
+  left: 70%;
+  animation-delay: 1.2s;
+}
+.anim-petal:nth-child(6) {
+  left: 85%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 2s;
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+/* Hero Section Animations */
+@keyframes heroGradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes heroOverlayPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroTextGradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes heroSparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroPetalFloat {
+  0% {
+    bottom: -10px;
+    opacity: 0;
+    transform: rotate(45deg) translateX(0);
+  }
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    bottom: 110%;
+    opacity: 0;
+    transform: rotate(45deg) translateX(15px);
+  }
+}
+
+/* Overlay Animation Keyframes */
+@keyframes overlayPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes animGradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes animTitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes animSubtitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes animHintFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes animLineExpand {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    width: min(450px, 70vw);
+    opacity: 1;
+  }
+}
+
+@keyframes animSparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes animPetalFloat {
+  0% {
+    bottom: -20px;
+    opacity: 0;
+    transform: rotate(45deg) translateX(0);
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    bottom: 110%;
+    opacity: 0;
+    transform: rotate(45deg) translateX(30px);
+  }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .hero-section::after {
+    bottom: 10px;
+    right: 10px;
+    font-size: 10px;
+  }
+
+  .anim-text-container {
+    padding: 20px;
+  }
+
+  .anim-close-hint {
+    bottom: 20px;
+    font-size: 12px;
+  }
+}

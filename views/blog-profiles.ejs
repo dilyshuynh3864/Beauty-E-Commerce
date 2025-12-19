@@ -1,0 +1,97 @@
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/blog-page.css" />
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
+<link rel="stylesheet" href="/css/style.css" />
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Blog', url: null }
+  ]
+}) %>
+
+<!-- Main Content -->
+<div class="container">
+  <div class="page-container">
+    <!-- Category Sidebar -->
+        <aside class="category-sidebar">
+          <% if (locals.user && locals.user.isAdmin) { %>
+          <a href="/admin/blog" class="category-btn admin-dashboard-link">
+            <span class="category-icon">⚙️</span>
+            Admin Dashboard
+          </a>
+          <% } %>
+          <button class="category-btn makeup-btn">
+          <span class="category-icon">💄</span>
+          Make-up
+        </button>
+        <button class="category-btn skincare-btn">
+          <span class="category-icon">✨</span>
+          Skin-care
+        </button>
+        <button class="category-btn bodycare-btn">
+          <span class="category-icon">🧴</span>
+          Body care
+        </button>
+        <button class="category-btn haircare-btn">
+          <span class="category-icon">💇</span>
+          Hair care
+        </button>
+      </aside>
+
+        <!-- Grid Content -->
+        <main class="grid-content">
+            <!-- Row 1 -->
+            <div class="grid-row">
+              <% authors.slice(0, 2).forEach(author => { %>
+                <!-- Profile Card -->
+                <div class="profile-link category-card <%= author.category %>-card" data-href="/blog-page/<%= author.id %>" role="link" tabindex="0">
+                    <span class="card-category-label">
+                        <span class="category-icon"><%= author.icon %></span>
+                        <%= author.category.charAt(0).toUpperCase() + author.category.slice(1) %>
+                    </span>
+                    <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
+                    <div class="card-info">
+                        <h4 class="card-title"><%= author.name.split(' ').pop() %></h4>
+                        <p class="card-description"><%= author.description %></p>
+                    </div>
+                    <!-- mobile-only view button (appears under the card) -->
+                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ').pop() %>'s Posts</a>
+                </div>
+              <% }); %>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid-row">
+              <% authors.slice(2, 4).forEach(author => { %>
+                <!-- Profile Card -->
+                <div class="profile-link category-card <%= author.category %>-card" data-href="/blog-page/<%= author.id %>" role="link" tabindex="0">
+                    <span class="card-category-label">
+                        <span class="category-icon"><%= author.icon %></span>
+                        <%= author.category.charAt(0).toUpperCase() + author.category.slice(1) %>
+                    </span>
+                    <img src="<%= author.image %>" alt="<%= author.name %>" class="card-image">
+                    <div class="card-info">
+                        <h4 class="card-title"><%= author.name.split(' ').pop() %></h4>
+                        <p class="card-description"><%= author.description %></p>
+                    </div>
+                    <!-- mobile-only view button (appears under the card) -->
+                    <a class="profile-view-btn" href="/blog-page/<%= author.id %>">View <%= author.name.split(' ').pop() %>'s Posts</a>
+                </div>
+              <% }); %>
+            </div>
+        </main>
+      </div>
+    </div>
+
+<!-- Header functions -->
+<script src="/js/header.js"></script>
+<%- include('partials/footer') %>
+
+<script src="/js/blog-profiles.js"></script>
+
+
+   
+
+

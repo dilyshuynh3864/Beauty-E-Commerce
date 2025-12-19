@@ -1,0 +1,175 @@
+var express = require("express");
+var router = express.Router();
+const fs = require("fs");
+const path = require("path");
+const {
+  getForum,
+  postID,
+  postVote,
+  exclusiveVote,
+  createPost,
+  updatePost,
+  updateComment,
+  deletePost,
+  deleteForumComment,
+  apiPost,
+  apiUser,
+  requireAuth,
+  addForumComment,
+} = require("../controllers/forum");
+
+const {
+  checkUsernameAvailability,
+  verifyCurrentPassword,
+  changePassword,
+  login,
+  authenticateLogin,
+  createAccount,
+  processRegistration,
+  logout,
+  getAccount,
+  forgotPassword,
+  processForgotPassword,
+  resetPassword,
+  processResetPassword,
+  authStatus,
+  requireAdmin,
+} = require("../controllers/login");
+
+const {
+  getCart,
+  getPurchase,
+  cartUpdate,
+  deleteCartItem,
+  deleteSelectedCartItems,
+  addToCart,
+} = require("../controllers/cart");
+
+const {
+  getBlogProfiles,
+  getBlogPage,
+  getBlogContent,
+  addComment,
+  editComment,
+  deleteComment,
+  getSiteMap,
+  getAdminDashboard,
+  createBlogPost,
+  updateBlogPost,
+  deleteBlogPost,
+  toggleLike,
+  getLikeStatus,
+} = require("../controllers/blog");
+
+const {
+  getHome,
+  getReviewPage,
+  addReview,
+  editReview,
+  deleteReview,
+} = require("../controllers/review");
+
+// Main routes
+router.get("/", getHome);
+router.get("/review", getReviewPage);
+router.get("/cart", getCart);
+router.get("/forum", getForum);
+router.get("/purchase", getPurchase);
+router.get("/discussion-page/:postId", postID);
+router.get("/sitemap", getSiteMap);
+
+// Blog routes
+router.get("/blog-profiles", getBlogProfiles);
+router.get("/blog-page/:authorId", getBlogPage);
+router.get("/blog-content/:postId", getBlogContent);
+router.post("/blog-content/:postId/comment", addComment);
+router.post("/blog-content/:postId/comment/:commentId/edit", editComment);
+router.post("/blog-content/:postId/comment/:commentId/delete", deleteComment);
+
+// Admin blog routes
+router.get("/admin/blog", requireAdmin, getAdminDashboard);
+router.post("/api/blog-posts", requireAdmin, createBlogPost);
+router.put("/api/blog-posts/:postId", requireAdmin, updateBlogPost);
+router.delete("/api/blog-posts/:postId", requireAdmin, deleteBlogPost);
+
+// Blog like routes
+router.post("/api/blog-posts/:postId/like", toggleLike);
+router.get("/api/blog-posts/:postId/like-status", getLikeStatus);
+
+// Review/Comment routes for review page
+router.post("/review-page/comment", addReview);
+router.post("/review-page/comment/:reviewId/edit", editReview);
+router.post("/review-page/comment/:reviewId/delete", deleteReview);
+
+// API routes
+
+// Authentication check endpoint
+router.get("/api/check-auth", authStatus);
+
+// API route to serve posts.json
+router.get("/api/posts", apiPost);
+
+// API route to get users for fuzzy search
+router.get("/api/users", apiUser);
+
+// POST endpoint for creating new posts
+router.post("/api/posts", requireAuth, createPost);
+
+// PUT endpoint for updating posts - MUST be before DELETE
+router.put("/api/posts/:postId", requireAuth, apiPost, updatePost);
+
+// PUT endpoint for updating comments
+router.put(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  apiPost,
+  updateComment
+);
+
+// // DELETE endpoint for deleting posts
+router.delete("/api/posts/:postId", requireAuth, deletePost);
+
+// DELETE endpoint for deleting forum comments
+router.delete(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  deleteForumComment
+);
+
+// Vote endpoints
+router.post("/api/vote", postVote);
+router.get("/api/post/:postId/votes", exclusiveVote);
+
+// Comment endpoints
+router.post("/api/posts/:postId/comments", requireAuth, addForumComment);
+
+// Cart routes
+router.post("/api/cart/add", addToCart);
+router.post("/api/cart/update", cartUpdate);
+router.delete("/api/cart/item/:productId", deleteCartItem);
+router.delete("/api/cart/selected", deleteSelectedCartItems);
+
+// Other API routes
+router.get("/api/check-username", checkUsernameAvailability);
+router.post("/api/verify-password", verifyCurrentPassword);
+router.post("/api/change-password", changePassword);
+
+// Authentication routes
+router.get("/login", login);
+router.post("/login", authenticateLogin);
+router.get("/create-account", createAccount);
+router.post("/create-account", processRegistration);
+router.post("/logout", logout);
+
+// Protected routes
+router.get("/account", getAccount);
+
+// Forgot Password routes
+router.get("/forgot-password", forgotPassword);
+router.post("/forgot-password", processForgotPassword);
+
+// Reset Password routes
+router.get("/reset-password", resetPassword);
+router.post("/reset-password", processResetPassword);
+
+module.exports = router;

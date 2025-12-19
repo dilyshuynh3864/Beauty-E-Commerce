@@ -1,0 +1,1341 @@
+[
+  {
+    "userId": "U2000",
+    "firstname": "Derek",
+    "lastname": "Sullivan",
+    "username": "dereksullivan",
+    "email": "e23085298@gmail.com",
+    "passwordHash": "34879cb24aaf027b94fbc0283f1d0736b8192c3051d298dec1872417f2ea6873",
+    "phone": "114-372-2833",
+    "gender": "male",
+    "dob": "2025-05-27",
+    "status": "active",
+    "wishlist": [
+      "P1001",
+      "P1035",
+      "P1040"
+    ],
+    "addresses": [
+      "USCGC Petty\nFPO AA 07847"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Derek Sullivan",
+        "cardNumber": "4539475211023845",
+        "expiry": "07/28",
+        "cvv": "492"
+      },
+      {
+        "type": "AMEX",
+        "cardHolder": "Derek Sullivan",
+        "cardNumber": "371449635398421",
+        "expiry": "03/29",
+        "cvv": "1834"
+      }
+    ],
+    "resetToken": null,
+    "resetExpiry": null,
+    "password": "$2b$12$u1ZrYofVPwMkC0rb0Pthp.72lcjUgmB58LaDurK0PKeBghEuHzVue",
+    "lastPasswordChange": "2025-12-13T06:42:53.776Z",
+    "lastLogin": "2025-12-19T09:37:17.232Z"
+  },
+  {
+    "userId": "U2001",
+    "firstname": "Janet",
+    "lastname": "Lee",
+    "username": "janetlee",
+    "email": "janet.lee@example.com",
+    "passwordHash": "a93c4fd12bfafadb2334aa97dd002fa34af9bf43d2234c6caa12365baaa923cc",
+    "phone": "312-555-0192",
+    "gender": "female",
+    "dob": "1994-09-22",
+    "wishlist": [
+      "P1021",
+      "P1044"
+    ],
+    "addresses": [
+      "123 Maple St, Chicago, IL"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2002",
+    "firstname": "Michael",
+    "lastname": "Park",
+    "username": "michaelpark",
+    "email": "michael.park@example.com",
+    "passwordHash": "9d123ca84faefb0021ffeab34f001198bb00ac48f34aa91c33dd8821bb2293fa",
+    "phone": "213-450-8891",
+    "gender": "male",
+    "dob": "1991-02-14",
+    "wishlist": [
+      "P1002"
+    ],
+    "addresses": [
+      "88 Sunset Blvd, Los Angeles, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Michael Park",
+        "cardNumber": "4556114029385527",
+        "expiry": "04/28",
+        "cvv": "234"
+      }
+    ]
+  },
+  {
+    "userId": "U2003",
+    "firstname": "Sarah",
+    "lastname": "Nguyen",
+    "username": "sarahng",
+    "email": "sarah.nguyen@example.com",
+    "passwordHash": "fa9123ab9cc24ad81239fafa223abf9023bbca442328a9afa45ef12a9bc34ff3",
+    "phone": "646-901-3341",
+    "gender": "female",
+    "dob": "1998-12-05",
+    "wishlist": [],
+    "addresses": [
+      "92 W 14th St, New York, NY"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Sarah Nguyen",
+        "cardNumber": "5469876543210987",
+        "expiry": "12/28",
+        "cvv": "789"
+      }
+    ]
+  },
+  {
+    "userId": "U2004",
+    "firstname": "Josh",
+    "lastname": "White",
+    "username": "josh_w",
+    "email": "josh.white@example.com",
+    "passwordHash": "ffd233aa123cddaa1aa123bc5511acdd234aacdd2234dac2344bd9932a1de9aa",
+    "phone": "701-202-2424",
+    "gender": "male",
+    "dob": "1988-03-01",
+    "wishlist": [
+      "P1010",
+      "P1011"
+    ],
+    "addresses": [
+      "21 Grand Ave, Fargo, ND"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2005",
+    "firstname": "Emily",
+    "lastname": "Clark",
+    "username": "emilyclark",
+    "email": "emily.clark@example.com",
+    "passwordHash": "ab1234cd932fffaa82373498bbabaccc2301fffa22aa89234bc3322ab39dc2f1",
+    "phone": "720-443-9472",
+    "gender": "female",
+    "dob": "1996-07-12",
+    "wishlist": [
+      "P1013"
+    ],
+    "addresses": [
+      "19 Hollow Rd, Denver, CO"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Emily Clark",
+        "cardNumber": "4485792337881230",
+        "expiry": "02/29",
+        "cvv": "552"
+      }
+    ]
+  },
+  {
+    "userId": "U2006",
+    "firstname": "Kevin",
+    "lastname": "Long",
+    "username": "kevinlong",
+    "email": "kevin.long@example.com",
+    "passwordHash": "91adaaa33bc33fa8aa233bb8800ccaa23ffdd113322aaff23897cb21ac990ffe",
+    "phone": "415-230-9911",
+    "gender": "male",
+    "dob": "1990-11-08",
+    "wishlist": [],
+    "addresses": [
+      "20 Market St, San Francisco, CA"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2007",
+    "firstname": "Julia",
+    "lastname": "Wu",
+    "username": "juliawu",
+    "email": "julia.wu@example.com",
+    "passwordHash": "bc22aa3312bdfa21fa9342afaa2af334bbddcce221aa98abbbd9932af1d29348",
+    "phone": "972-553-1944",
+    "gender": "female",
+    "dob": "1993-05-30",
+    "wishlist": [
+      "P1041"
+    ],
+    "addresses": [
+      "100 Garland Rd, Dallas, TX"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Julia Wu",
+        "cardNumber": "5105105105105100",
+        "expiry": "01/30",
+        "cvv": "783"
+      },
+      {
+        "type": "AMEX",
+        "cardHolder": "Julia Wu",
+        "cardNumber": "371449635398431",
+        "expiry": "03/29",
+        "cvv": "2345"
+      }
+    ]
+  },
+  {
+    "userId": "U2008",
+    "firstname": "Brandon",
+    "lastname": "Holt",
+    "username": "brandonh",
+    "email": "brandon.holt@example.com",
+    "passwordHash": "df8a33ccd91aa2934cbbbb21939adffeadbc234abcd9123aa2394ff442aa193",
+    "phone": "503-202-1992",
+    "gender": "male",
+    "dob": "1992-10-15",
+    "wishlist": [
+      "P1022"
+    ],
+    "addresses": [
+      "22 Pine St, Portland, OR"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2009",
+    "firstname": "Lisa",
+    "lastname": "Chen",
+    "username": "lisachen",
+    "email": "lisa.chen@example.com",
+    "passwordHash": "aa33dd22bb9988aaff33bd22334488ff44192abccc1122faaee23901adff33a2",
+    "phone": "808-221-4433",
+    "gender": "female",
+    "dob": "1997-04-09",
+    "wishlist": [
+      "P1012"
+    ],
+    "addresses": [
+      "91 Kapiolani St, Honolulu, HI"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Lisa Chen",
+        "cardNumber": "4111111111111111",
+        "expiry": "10/27",
+        "cvv": "321"
+      }
+    ]
+  },
+  {
+    "userId": "U2010",
+    "firstname": "Anthony",
+    "lastname": "Kim",
+    "username": "anthonykim",
+    "email": "anthony.kim@example.com",
+    "passwordHash": "aa22bb33cc44dd55ee66ff77aa88bb99cc11dd22aa33bb44cc55dd66aa77bb88",
+    "phone": "213-555-1010",
+    "gender": "male",
+    "dob": "1989-09-09",
+    "wishlist": [
+      "P1001",
+      "P1049"
+    ],
+    "addresses": [
+      "150 Broadway, Los Angeles, CA"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2011",
+    "firstname": "Nancy",
+    "lastname": "Lopez",
+    "username": "nancylopez",
+    "email": "nancy.lopez@example.com",
+    "passwordHash": "cc33dd44bb55aa66ff77bb88aa99cc00dd11ee22aa33bb44cc55dd66aa77ff88",
+    "phone": "305-555-2332",
+    "gender": "female",
+    "dob": "1992-02-20",
+    "wishlist": [
+      "P1005",
+      "P1033"
+    ],
+    "addresses": [
+      "88 Ocean Dr, Miami, FL"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2012",
+    "firstname": "Ryan",
+    "lastname": "Baker",
+    "username": "ryanbaker",
+    "email": "ryan.baker@example.com",
+    "passwordHash": "bb22cc33aa44dd55ee66ff77bb88aa99cc11dd22aa33bb44cc55dd66aa77bb88",
+    "phone": "702-555-9944",
+    "gender": "male",
+    "dob": "1995-12-10",
+    "wishlist": [
+      "P1047"
+    ],
+    "addresses": [
+      "50 Fremont St, Las Vegas, NV"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Ryan Baker",
+        "cardNumber": "5555555555554444",
+        "expiry": "12/28",
+        "cvv": "456"
+      }
+    ]
+  },
+  {
+    "userId": "U2013",
+    "firstname": "Olivia",
+    "lastname": "Smith",
+    "username": "oliviasmith",
+    "email": "olivia.smith@example.com",
+    "passwordHash": "dd33aa44bb55cc66ee77ff88aa99bb00cc11dd22aa33bb44cc55dd66aa77cc88",
+    "phone": "415-555-3311",
+    "gender": "female",
+    "dob": "1990-03-05",
+    "wishlist": [
+      "P1048"
+    ],
+    "addresses": [
+      "12 Castro St, San Francisco, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Olivia Smith",
+        "cardNumber": "4024007103939509",
+        "expiry": "05/29",
+        "cvv": "789"
+      }
+    ]
+  },
+  {
+    "userId": "U2014",
+    "firstname": "Daniel",
+    "lastname": "Cho",
+    "username": "danielcho",
+    "email": "daniel.cho@example.com",
+    "passwordHash": "ee44bb55cc66aa77ff88bb99cc00dd11aa22bb33cc44dd55ee66ff77aa88bb99",
+    "phone": "617-555-1212",
+    "gender": "male",
+    "dob": "1987-11-23",
+    "wishlist": [],
+    "addresses": [
+      "30 Beacon St, Boston, MA"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2015",
+    "firstname": "Karen",
+    "lastname": "Lo",
+    "username": "karenlo",
+    "email": "karen.lo@example.com",
+    "passwordHash": "ff55cc66aa77bb88cc99dd00ee11aa22bb33cc44dd55ee66ff77aa88bb99cc00",
+    "phone": "702-555-8801",
+    "gender": "female",
+    "dob": "1994-06-19",
+    "wishlist": [
+      "P1019",
+      "P1045"
+    ],
+    "addresses": [
+      "12 Desert Rd, Las Vegas, NV"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Karen Lo",
+        "cardNumber": "378282246310005",
+        "expiry": "07/30",
+        "cvv": "1234"
+      }
+    ]
+  },
+  {
+    "userId": "U2016",
+    "firstname": "Brian",
+    "lastname": "Nguyen",
+    "username": "briannguyen",
+    "email": "brian.nguyen@example.com",
+    "passwordHash": "aa66bb77cc88dd99ee00ff11aa22bb33cc44dd55ee66ff77aa88bb99cc00dd11",
+    "phone": "408-555-3344",
+    "gender": "male",
+    "dob": "1991-08-15",
+    "wishlist": [
+      "P1033"
+    ],
+    "addresses": [
+      "77 Tech St, San Jose, CA"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2017",
+    "firstname": "Sophia",
+    "lastname": "Tran",
+    "username": "sophiatran",
+    "email": "sophia.tran@example.com",
+    "passwordHash": "bb11aa22cc33dd44ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66",
+    "phone": "206-555-9001",
+    "gender": "female",
+    "dob": "1998-01-22",
+    "wishlist": [
+      "P1003"
+    ],
+    "addresses": [
+      "12 Pine Ave, Seattle, WA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Sophia Tran",
+        "cardNumber": "4111111111111234",
+        "expiry": "09/29",
+        "cvv": "521"
+      }
+    ]
+  },
+  {
+    "userId": "U2018",
+    "firstname": "Jacob",
+    "lastname": "Morris",
+    "username": "jacobmorris",
+    "email": "jacob.morris@example.com",
+    "passwordHash": "cc44bb55aa66ee77ff88bb99aa00cc11dd22ee33ff44aa55bb66cc77dd88ee00",
+    "phone": "504-555-3944",
+    "gender": "male",
+    "dob": "1985-10-11",
+    "wishlist": [],
+    "addresses": [
+      "88 Canal St, New Orleans, LA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Jacob Morris",
+        "cardNumber": "5454545454545454",
+        "expiry": "03/28",
+        "cvv": "734"
+      }
+    ]
+  },
+  {
+    "userId": "U2019",
+    "firstname": "Hannah",
+    "lastname": "Young",
+    "username": "hannyoung",
+    "email": "hannah.young@example.com",
+    "passwordHash": "aa22bb33dd44ee55ff66aa77bb88cc99dd00ee11aa22bb33cc44dd55ee66ff77",
+    "phone": "402-555-1299",
+    "gender": "female",
+    "dob": "1993-03-12",
+    "wishlist": [
+      "P1021",
+      "P1039"
+    ],
+    "addresses": [
+      "30 Lakeview Rd, Omaha, NE"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2020",
+    "firstname": "Justin",
+    "lastname": "Parker",
+    "username": "justinparker",
+    "email": "justin.parker@example.com",
+    "passwordHash": "ee11ff22aa33bb44cc55dd66ee77ff88aa99bb00cc11dd22ee33ff44aa55bb66",
+    "phone": "860-555-8821",
+    "gender": "male",
+    "dob": "1990-12-18",
+    "wishlist": [
+      "P1030"
+    ],
+    "addresses": [
+      "41 Hilltop Dr, Hartford, CT"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Justin Parker",
+        "cardNumber": "4539876234519000",
+        "expiry": "10/29",
+        "cvv": "221"
+      }
+    ]
+  },
+  {
+    "userId": "U2021",
+    "firstname": "Ella",
+    "lastname": "Foster",
+    "username": "ellafoster",
+    "email": "ella.foster@example.com",
+    "passwordHash": "dd33cc44bb55aa66ff77aa88bb99cc00dd11ee22aa33bb44cc55dd66aa77ee88",
+    "phone": "718-555-2811",
+    "gender": "female",
+    "dob": "1999-07-08",
+    "wishlist": [
+      "P1002"
+    ],
+    "addresses": [
+      "25 Ridge Rd, Brooklyn, NY"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Ella Foster",
+        "cardNumber": "371449635398500",
+        "expiry": "04/30",
+        "cvv": "3344"
+      }
+    ]
+  },
+  {
+    "userId": "U2022",
+    "firstname": "Zach",
+    "lastname": "Mitchell",
+    "username": "zachmitchell",
+    "email": "zach.mitchell@example.com",
+    "passwordHash": "aa77bb88cc99dd00ee11aa22bb33cc44dd55ee66ff77aa88bb99cc00dd11ee22",
+    "phone": "919-555-7441",
+    "gender": "male",
+    "dob": "1992-05-30",
+    "wishlist": [
+      "P1014",
+      "P1020"
+    ],
+    "addresses": [
+      "72 Willow St, Raleigh, NC"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Zach Mitchell",
+        "cardNumber": "4929111234567890",
+        "expiry": "06/28",
+        "cvv": "129"
+      }
+    ]
+  },
+  {
+    "userId": "U2023",
+    "firstname": "Chloe",
+    "lastname": "Adams",
+    "username": "chloeadams",
+    "email": "chloe.adams@example.com",
+    "passwordHash": "cc88dd99ee00ff11aa22bb33cc44dd55ee66ff77aa88bb99cc00dd11ee22ff33",
+    "phone": "215-555-4422",
+    "gender": "female",
+    "dob": "1996-04-17",
+    "wishlist": [],
+    "addresses": [
+      "99 Market St, Philadelphia, PA"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2024",
+    "firstname": "Eric",
+    "lastname": "Ross",
+    "username": "ericross",
+    "email": "eric.ross@example.com",
+    "passwordHash": "bb55cc66dd77ee88ff99aa00bb11cc22dd33ee44ff55aa66bb77cc88dd99ee00",
+    "phone": "312-555-8899",
+    "gender": "male",
+    "dob": "1988-01-01",
+    "wishlist": [
+      "P1010"
+    ],
+    "addresses": [
+      "11 Field St, Chicago, IL"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Eric Ross",
+        "cardNumber": "5555555555551001",
+        "expiry": "08/29",
+        "cvv": "411"
+      }
+    ]
+  },
+  {
+    "userId": "U2025",
+    "firstname": "Grace",
+    "lastname": "Peterson",
+    "username": "gracepeterson",
+    "email": "grace.peterson@example.com",
+    "passwordHash": "aa11cc22dd33ee44ff55aa66bb77cc88dd99ee00ff11aa22bb33cc44dd55ee66",
+    "phone": "480-555-1233",
+    "gender": "female",
+    "dob": "1997-11-03",
+    "wishlist": [
+      "P1042"
+    ],
+    "addresses": [
+      "55 Vista Rd, Phoenix, AZ"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Grace Peterson",
+        "cardNumber": "4485993322110044",
+        "expiry": "12/29",
+        "cvv": "665"
+      }
+    ]
+  },
+  {
+    "userId": "U2026",
+    "firstname": "Tyler",
+    "lastname": "Reed",
+    "username": "tylerreed",
+    "email": "tyler.reed@example.com",
+    "passwordHash": "ff33ee44dd55cc66bb77aa88cc99dd00ee11ff22aa33bb44cc55dd66ee77ff88",
+    "phone": "615-555-3324",
+    "gender": "male",
+    "dob": "1994-09-25",
+    "wishlist": [],
+    "addresses": [
+      "77 Franklin Rd, Nashville, TN"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2027",
+    "firstname": "Ava",
+    "lastname": "Gibson",
+    "username": "avagibson",
+    "email": "ava.gibson@example.com",
+    "passwordHash": "cc22bb33aa44dd55ee66ff77aa88bb99cc00dd11ee22ff33aa44bb55cc66dd77",
+    "phone": "801-555-8822",
+    "gender": "female",
+    "dob": "1995-06-14",
+    "wishlist": [
+      "P1028"
+    ],
+    "addresses": [
+      "12 North Temple, Salt Lake City, UT"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Ava Gibson",
+        "cardNumber": "4539370011225544",
+        "expiry": "01/30",
+        "cvv": "882"
+      }
+    ]
+  },
+  {
+    "userId": "U2028",
+    "firstname": "Owen",
+    "lastname": "Ford",
+    "username": "owenford",
+    "email": "owen.ford@example.com",
+    "passwordHash": "dd22cc33bb44aa55ee66ff77aa88cc99bb00aa11cc22dd33ee44ff55aa66bb77",
+    "phone": "208-555-7766",
+    "gender": "male",
+    "dob": "1993-02-02",
+    "wishlist": [
+      "P1005"
+    ],
+    "addresses": [
+      "100 Canyon Rd, Boise, ID"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2029",
+    "firstname": "Zoe",
+    "lastname": "Morgan",
+    "username": "zoemorgan",
+    "email": "zoe.morgan@example.com",
+    "passwordHash": "bb33cc44dd55ee66ff77aa88bb99cc00dd11aa22bb33cc44dd55ee66ff77aa88",
+    "phone": "313-555-5520",
+    "gender": "female",
+    "dob": "1996-08-31",
+    "wishlist": [
+      "P1041"
+    ],
+    "addresses": [
+      "56 Laurel Dr, Detroit, MI"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Zoe Morgan",
+        "cardNumber": "5499998877665544",
+        "expiry": "03/29",
+        "cvv": "337"
+      }
+    ]
+  },
+  {
+    "userId": "U2030",
+    "firstname": "Gavin",
+    "lastname": "Stephens",
+    "username": "gavstephens",
+    "email": "gavin.stephens@example.com",
+    "passwordHash": "cc11bb22aa33dd44ee55ff66aa77bb88cc99dd00ee11ff22aa33bb44cc55dd66",
+    "phone": "720-555-1102",
+    "gender": "male",
+    "dob": "1991-10-11",
+    "wishlist": [
+      "P1015"
+    ],
+    "addresses": [
+      "199 Oak St, Boulder, CO"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2031",
+    "firstname": "Hailey",
+    "lastname": "Wright",
+    "username": "haileywright",
+    "email": "hailey.wright@example.com",
+    "passwordHash": "ee22ff33aa44bb55cc66dd77ee88ff99aa00bb11cc22dd33ee44ff55aa66bb77",
+    "phone": "214-555-3490",
+    "gender": "female",
+    "dob": "1998-03-28",
+    "wishlist": [
+      "P1012",
+      "P1020"
+    ],
+    "addresses": [
+      "15 Bishop St, Dallas, TX"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Hailey Wright",
+        "cardNumber": "4929012345678901",
+        "expiry": "09/29",
+        "cvv": "208"
+      }
+    ]
+  },
+  {
+    "userId": "U2032",
+    "firstname": "Ethan",
+    "lastname": "Cole",
+    "username": "ethancole",
+    "email": "ethan.cole@example.com",
+    "passwordHash": "dd44cc55bb66aa77ee88ff99bb00aa11cc22dd33ee44ff55aa66bb77cc88dd99",
+    "phone": "623-555-7700",
+    "gender": "male",
+    "dob": "1990-04-22",
+    "wishlist": [
+      "P1019",
+      "P1005"
+    ],
+    "addresses": [
+      "443 Desert Ridge, Phoenix, AZ"
+    ],
+    "paymentMethods": []
+  },
+  {
+    "userId": "U2033",
+    "firstname": "Mia",
+    "lastname": "Kennedy",
+    "username": "miakennedy",
+    "email": "mia.kennedy@example.com",
+    "passwordHash": "cc55dd66ee77ff88aa99bb00cc11dd22ee33ff44aa55bb66cc77dd88ee99ff00",
+    "phone": "540-555-1188",
+    "gender": "female",
+    "dob": "1995-09-17",
+    "wishlist": [
+      "P1013",
+      "P1018"
+    ],
+    "addresses": [
+      "300 Valley St, Roanoke, VA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Mia Kennedy",
+        "cardNumber": "378734493671000",
+        "expiry": "07/30",
+        "cvv": "2011"
+      }
+    ]
+  },
+  {
+    "userId": "U2034",
+    "username": "laurabaker",
+    "firstname": "Laura",
+    "lastname": "Baker",
+    "email": "laura.baker@example.com",
+    "passwordHash": "hash2034",
+    "phone": "312-555-8890",
+    "gender": "female",
+    "dob": "1995-12-23",
+    "wishlist": [
+      "P1044",
+      "P1023"
+    ],
+    "addresses": [
+      "56 Michigan Ave, Chicago, IL"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Laura Baker",
+        "cardNumber": "5105105105105101",
+        "expiry": "07/29",
+        "cvv": "606"
+      },
+      {
+        "type": "Visa",
+        "cardHolder": "Laura Baker",
+        "cardNumber": "4111111111111133",
+        "expiry": "09/30",
+        "cvv": "707"
+      }
+    ]
+  },
+  {
+    "userId": "U2035",
+    "username": "josephhernandez",
+    "firstname": "Joseph",
+    "lastname": "Hernandez",
+    "email": "joseph.hernandez@example.com",
+    "passwordHash": "hash2035",
+    "phone": "213-555-2233",
+    "gender": "male",
+    "dob": "1990-11-18",
+    "wishlist": [
+      "P1027"
+    ],
+    "addresses": [
+      "78 Hollywood Blvd, Los Angeles, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Joseph Hernandez",
+        "cardNumber": "378282246310007",
+        "expiry": "08/29",
+        "cvv": "8080"
+      }
+    ]
+  },
+  {
+    "userId": "U2036",
+    "username": "emilyyoung",
+    "firstname": "Emily",
+    "lastname": "Young",
+    "email": "emily.young@example.com",
+    "passwordHash": "hash2036",
+    "phone": "415-555-4455",
+    "gender": "female",
+    "dob": "1992-02-14",
+    "wishlist": [
+      "P1028"
+    ],
+    "addresses": [
+      "12 Market St, San Francisco, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Emily Young",
+        "cardNumber": "4111111111111144",
+        "expiry": "11/28",
+        "cvv": "909"
+      },
+      {
+        "type": "Mastercard",
+        "cardHolder": "Emily Young",
+        "cardNumber": "5555555555554446",
+        "expiry": "01/30",
+        "cvv": "1010"
+      }
+    ]
+  },
+  {
+    "userId": "U2037",
+    "username": "danielhernandez",
+    "firstname": "Daniel",
+    "lastname": "Hernandez",
+    "email": "daniel.hernandez@example.com",
+    "passwordHash": "hash2037",
+    "phone": "702-555-6677",
+    "gender": "male",
+    "dob": "1989-05-12",
+    "wishlist": [
+      "P1039",
+      "P1040"
+    ],
+    "addresses": [
+      "50 Strip Ave, Las Vegas, NV"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Daniel Hernandez",
+        "cardNumber": "4024007103939511",
+        "expiry": "03/29",
+        "cvv": "111"
+      },
+      {
+        "type": "AMEX",
+        "cardHolder": "Daniel Hernandez",
+        "cardNumber": "371449635398433",
+        "expiry": "04/30",
+        "cvv": "1212"
+      }
+    ]
+  },
+  {
+    "userId": "U2038",
+    "username": "sophialee",
+    "firstname": "Sophia",
+    "lastname": "Lee",
+    "email": "sophia.lee@example.com",
+    "passwordHash": "hash2038",
+    "phone": "303-555-9988",
+    "gender": "female",
+    "dob": "1996-09-01",
+    "wishlist": [
+      "P1020",
+      "P1045"
+    ],
+    "addresses": [
+      "33 Colfax Ave, Denver, CO"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Sophia Lee",
+        "cardNumber": "5105105105105102",
+        "expiry": "12/28",
+        "cvv": "131"
+      },
+      {
+        "type": "Visa",
+        "cardHolder": "Sophia Lee",
+        "cardNumber": "4111111111111155",
+        "expiry": "02/30",
+        "cvv": "141"
+      }
+    ]
+  },
+  {
+    "userId": "U2039",
+    "username": "ethanwhite",
+    "firstname": "Ethan",
+    "lastname": "White",
+    "email": "ethan.white@example.com",
+    "passwordHash": "hash2039",
+    "phone": "214-555-1122",
+    "gender": "male",
+    "dob": "1993-08-15",
+    "wishlist": [
+      "P1033"
+    ],
+    "addresses": [
+      "22 Main St, Dallas, TX"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Ethan White",
+        "cardNumber": "4111111111111166",
+        "expiry": "05/30",
+        "cvv": "151"
+      }
+    ]
+  },
+  {
+    "userId": "U2040",
+    "username": "isabellasmith",
+    "firstname": "Isabella",
+    "lastname": "Smith",
+    "email": "isabella.smith@example.com",
+    "passwordHash": "hash2040",
+    "phone": "312-555-3344",
+    "gender": "female",
+    "dob": "1991-10-10",
+    "wishlist": [],
+    "addresses": [
+      "56 Michigan Ave, Chicago, IL"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Isabella Smith",
+        "cardNumber": "378282246310008",
+        "expiry": "07/30",
+        "cvv": "1616"
+      },
+      {
+        "type": "Visa",
+        "cardHolder": "Isabella Smith",
+        "cardNumber": "4111111111111177",
+        "expiry": "09/31",
+        "cvv": "171"
+      }
+    ]
+  },
+  {
+    "userId": "U2041",
+    "username": "williamjohnson",
+    "firstname": "William",
+    "lastname": "Johnson",
+    "email": "william.johnson@example.com",
+    "passwordHash": "hash2041",
+    "phone": "213-555-5566",
+    "gender": "male",
+    "dob": "1990-04-22",
+    "wishlist": [
+      "P1045",
+      "P1046"
+    ],
+    "addresses": [
+      "78 Hollywood Blvd, Los Angeles, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "William Johnson",
+        "cardNumber": "4024007103939512",
+        "expiry": "08/30",
+        "cvv": "181"
+      },
+      {
+        "type": "Mastercard",
+        "cardHolder": "William Johnson",
+        "cardNumber": "5555555555554447",
+        "expiry": "10/31",
+        "cvv": "191"
+      }
+    ]
+  },
+  {
+    "userId": "U2042",
+    "username": "oliviagarcia",
+    "firstname": "Olivia",
+    "lastname": "Garcia",
+    "email": "olivia.garcia@example.com",
+    "passwordHash": "hash2042",
+    "phone": "415-555-7788",
+    "gender": "female",
+    "dob": "1992-12-05",
+    "wishlist": [
+      "P1010"
+    ],
+    "addresses": [
+      "12 Market St, San Francisco, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Olivia Garcia",
+        "cardNumber": "371449635398434",
+        "expiry": "11/30",
+        "cvv": "2020"
+      }
+    ]
+  },
+  {
+    "userId": "U2043",
+    "username": "jamesmartin",
+    "firstname": "James",
+    "lastname": "Martin",
+    "email": "james.martin@example.com",
+    "passwordHash": "hash2043",
+    "phone": "702-555-9900",
+    "gender": "male",
+    "dob": "1988-06-17",
+    "wishlist": [
+      "P1037"
+    ],
+    "addresses": [
+      "50 Strip Ave, Las Vegas, NV"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "James Martin",
+        "cardNumber": "4111111111111188",
+        "expiry": "01/31",
+        "cvv": "212"
+      },
+      {
+        "type": "Mastercard",
+        "cardHolder": "James Martin",
+        "cardNumber": "5105105105105103",
+        "expiry": "03/32",
+        "cvv": "222"
+      }
+    ]
+  },
+  {
+    "userId": "U2044",
+    "username": "sophiaroberts",
+    "firstname": "Sophia",
+    "lastname": "Roberts",
+    "email": "sophia.roberts@example.com",
+    "passwordHash": "hash2044",
+    "phone": "303-555-1122",
+    "gender": "female",
+    "dob": "1995-03-19",
+    "wishlist": [
+      "P1022",
+      "P1033"
+    ],
+    "addresses": [
+      "33 Colfax Ave, Denver, CO"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Sophia Roberts",
+        "cardNumber": "4111111111111199",
+        "expiry": "02/30",
+        "cvv": "232"
+      }
+    ]
+  },
+  {
+    "userId": "U2045",
+    "username": "nicholaslee",
+    "firstname": "Nicholas",
+    "lastname": "Lee",
+    "email": "nicholas.lee@example.com",
+    "passwordHash": "hash2045",
+    "phone": "214-555-3344",
+    "gender": "male",
+    "dob": "1991-09-28",
+    "wishlist": [
+      "P1011",
+      "P1033"
+    ],
+    "addresses": [
+      "22 Main St, Dallas, TX"
+    ],
+    "paymentMethods": [
+      {
+        "type": "AMEX",
+        "cardHolder": "Nicholas Lee",
+        "cardNumber": "378282246310009",
+        "expiry": "03/31",
+        "cvv": "2424"
+      },
+      {
+        "type": "Visa",
+        "cardHolder": "Nicholas Lee",
+        "cardNumber": "4111111111111200",
+        "expiry": "04/32",
+        "cvv": "252"
+      }
+    ]
+  },
+  {
+    "userId": "U2046",
+    "username": "ameliawhite",
+    "firstname": "Amelia",
+    "lastname": "White",
+    "email": "amelia.white@example.com",
+    "passwordHash": "hash2046",
+    "phone": "312-555-5566",
+    "gender": "female",
+    "dob": "1993-11-11",
+    "wishlist": [
+      "P1044"
+    ],
+    "addresses": [
+      "56 Michigan Ave, Chicago, IL"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Amelia White",
+        "cardNumber": "5105105105105104",
+        "expiry": "05/31",
+        "cvv": "262"
+      }
+    ]
+  },
+  {
+    "userId": "U2047",
+    "username": "michaelbrown",
+    "firstname": "Michael",
+    "lastname": "Brown",
+    "email": "michael.brown@example.com",
+    "passwordHash": "hash2047",
+    "phone": "213-555-7788",
+    "gender": "male",
+    "dob": "1990-07-14",
+    "wishlist": [
+      "P1036"
+    ],
+    "addresses": [
+      "78 Hollywood Blvd, Los Angeles, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Michael Brown",
+        "cardNumber": "4111111111111211",
+        "expiry": "06/32",
+        "cvv": "272"
+      },
+      {
+        "type": "AMEX",
+        "cardHolder": "Michael Brown",
+        "cardNumber": "371449635398435",
+        "expiry": "07/33",
+        "cvv": "2828"
+      }
+    ]
+  },
+  {
+    "userId": "U2048",
+    "username": "graceking",
+    "firstname": "Grace",
+    "lastname": "King",
+    "email": "grace.king@example.com",
+    "passwordHash": "hash2048",
+    "phone": "415-555-9900",
+    "gender": "female",
+    "dob": "1994-02-20",
+    "wishlist": [
+      "P1025"
+    ],
+    "addresses": [
+      "90 Sunset Blvd, San Francisco, CA"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Grace King",
+        "cardNumber": "4111111111111222",
+        "expiry": "08/31",
+        "cvv": "292"
+      }
+    ]
+  },
+  {
+    "userId": "U2049",
+    "username": "danielhernandez2",
+    "firstname": "Daniel",
+    "lastname": "Hernandez",
+    "email": "daniel2.hernandez@example.com",
+    "passwordHash": "hash2049",
+    "phone": "702-555-1111",
+    "gender": "male",
+    "dob": "1992-06-18",
+    "wishlist": [
+      "P1049"
+    ],
+    "addresses": [
+      "44 Fremont St, Las Vegas, NV"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Mastercard",
+        "cardHolder": "Daniel Hernandez",
+        "cardNumber": "5105105105105105",
+        "expiry": "09/32",
+        "cvv": "303"
+      },
+      {
+        "type": "AMEX",
+        "cardHolder": "Daniel Hernandez",
+        "cardNumber": "378282246310010",
+        "expiry": "10/33",
+        "cvv": "3131"
+      }
+    ]
+  },
+  {
+    "userId": "U2050",
+    "username": "sarahbrown",
+    "firstname": "Sarah",
+    "lastname": "Brown",
+    "email": "sarah.brown@example.com",
+    "passwordHash": "hash2050",
+    "phone": "303-555-2222",
+    "gender": "female",
+    "dob": "1993-12-05",
+    "wishlist": [
+      "P1010",
+      "P1033"
+    ],
+    "addresses": [
+      "33 Cherry St, Denver, CO"
+    ],
+    "paymentMethods": [
+      {
+        "type": "Visa",
+        "cardHolder": "Sarah Brown",
+        "cardNumber": "4111111111111233",
+        "expiry": "11/32",
+        "cvv": "323"
+      },
+      {
+        "type": "Mastercard",
+        "cardHolder": "Sarah Brown",
+        "cardNumber": "5105105105105106",
+        "expiry": "12/33",
+        "cvv": "333"
+      }
+    ]
+  },
+  {
+    "userId": "U2051",
+    "id": "U2051",
+    "username": "HANH",
+    "fullname": "ho minh",
+    "email": "hanh.hothiminh186@gmail.com",
+    "phone": "0932697068",
+    "password": "$2b$12$xUY1O.DQbMvOKHjtiadLeuztaefDvW3jg4mUKXmtP/4W9vuen8taO",
+    "gender": "female",
+    "dob": "2005-06-03",
+    "dateOfBirth": {
+      "day": 3,
+      "month": 6,
+      "year": 2005
+    },
+    "avatar": "/images/user-ava-4.png",
+    "createdAt": "2025-12-19T03:43:49.681Z",
+    "lastLogin": "2025-12-19T03:44:04.820Z",
+    "isActive": true,
+    "status": "active",
+    "loginAttempts": 0,
+    "accountVerified": true
+  }
+]

@@ -1,0 +1,187 @@
+<%- include ('partials/head') %>
+<%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/discussion-page.css" />
+<link rel="stylesheet" href="/css/discussion_forum.css" />
+<link rel="stylesheet" href="/css/vote.css" />
+<link rel="stylesheet" href="/css/filter.css" />
+
+<!-- Breadcrumbs -->
+<%- include('partials/breadcrumbs', {
+  breadcrumbs: [
+    { text: 'Discussion Forum', url: null }
+  ]
+}) %>
+
+<main class="discussion-container two-column">
+  <!-- Filter Section with Integrated Search -->
+  <%- include('partials/filter-dropdown.ejs', {
+    filterConfig: {
+      categories: [
+        {
+          title: 'Sort by Date',
+          name: 'dateFilter',
+          type: 'radio',
+          options: [
+            { text: 'Newest', value: 'newest' },
+            { text: 'Oldest', value: 'oldest' },
+            { text: 'Most Popular', value: 'popular' }
+          ]
+        },
+        {
+          title: 'Sort by Category',
+          name: 'category',
+          type: 'checkbox',
+          options: [
+            { text: 'All Categories', value: 'all', checked: true },
+            { text: 'Skincare', value: 'skincare', checked: false },
+            { text: 'Makeup', value: 'makeup', checked: false },
+            { text: 'Hair Care', value: 'haircare', checked: false },
+            { text: 'Body Care', value: 'bodycare', checked: false }
+          ]
+        },
+        {
+          title: 'Sort by User',
+          name: 'userFilter',
+          type: 'user-search',
+          options: [
+            { text: 'All Users', value: 'all', checked: true },
+            { text: 'My Posts', value: 'me', checked: false, currentUser: user ? user.username : null }
+          ]
+        }
+      ]
+    }
+  }) %>
+
+  <!-- Dynamic Posts Section -->
+  <section class="discussion-post-section" id="postsContainer">
+    <% if (locals.error) { %>
+    <!-- Error State -->
+    <div class="error-state">
+      <div class="error-icon">⚠️</div>
+      <h3>Unable to Load Posts</h3>
+      <p><%= error %></p>
+      <button class="btn-primary" onclick="location.reload()">
+        🔄 Try Again
+      </button>
+    </div>
+    <% } else if (locals.posts && posts.length > 0) { %>
+    <!-- Posts Loop -->
+    <% posts.forEach((post, index) => { %>
+    <div class="discussion-post" data-post-id="<%= post.postId %>" data-category="<%= post.category && post.category.slug ? post.category.slug : 'general' %>" data-user-id="<%= post.userId %>" data-created-date="<%= post.createdAt %>">
+
+      <div class="post-meta" onclick="event.stopPropagation();">
+        <div class="post-header">
+          <span class="user-info">
+            <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
+            <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
+            <%= post.formattedDate || 'Unknown date' %>
+          </span>
+        </div>
+
+        <div class="post-meta-right">
+          <%
+            // Safely handle category with fallback
+            const category = post.category || { name: 'General', slug: 'general', icon: '💬', color: '#f5f5f5' };
+            const categorySlug = category.slug || 'general';
+            const categoryName = category.name || 'General';
+            const categoryIcon = category.icon || '💬';
+          %>
+          <span class="post-category <%= categorySlug %>">
+            <%= categoryIcon %> <%= categoryName %>
+          </span>
+
+          <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
+          <div class="discussion-actions">
+            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+          </div>
+          <% } %>
+        </div>
+      </div>
+
+      <h2 class="post-title" title="View full post"><%= post.title || 'Untitled Post' %></h2>
+
+      <div class="post-content" title="View full post">
+        <p class="post-text"><%= post.excerpt || post.body || 'No content available' %></p>
+        <% if (post.body && post.body.length > 150) { %>
+        <p class="post-text-full" style="display: none;"><%= post.body %></p>
+        <button class="read-more-btn" onclick="toggleContent(this, '<%= post.postId %>'); event.stopPropagation();">
+          Read more...
+        </button>
+        <% } %>
+      </div>
+
+      <div class="post-actions">
+        <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
+          🤍 <span class="vote-count">0</span>
+        </button>
+        <button class="comment-btn" onclick="viewPost('<%= post.postId %>')">
+          💬 <%= post.commentCount || 0 %>
+        </button>
+        <button class="share-btn" onclick="sharePost('<%= post.postId %>')">
+          Share
+        </button>
+      </div>
+    </div>
+    <% }); %>
+
+    <!-- Load More Section -->
+    <% if (posts.length >= 10) { %>
+    <div class="load-more-container">
+      <button id="loadMoreBtn" class="btn-load-more">
+        <span class="load-text">Load More Posts</span>
+        <span class="load-spinner" style="display: none;">🔄</span>
+      </button>
+      <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p>Loading more posts...</p>
+      </div>
+    </div>
+    <% } %>
+
+    <% } else { %>
+    <!-- Empty State -->
+    <div class="empty-state">
+      <div class="empty-icon">💭</div>
+      <h3>No Posts Found</h3>
+      <p>No discussions available at the moment.</p>
+      <button class="btn-primary" onclick="location.reload()">
+        🔄 Refresh
+      </button>
+    </div>
+    <% } %>
+  </section>
+</main>
+
+<!-- Header -->
+<script src="/js/header.js"></script>
+
+<!-- Auth status script - MUST load first -->
+<script src="/js/auth-status.js"></script>
+
+<!-- Post content toggle -->
+<script src="/js/post-content-toggle.js"></script>
+
+<!-- Filter -->
+<script src="/js/filter.js"></script>
+
+<!-- Vote (heart) -->
+<script src="/js/vote.js"></script>
+
+<!-- Edit post -->
+<script src="/js/edit-post.js"></script>
+
+<!-- Add new post -->
+<script src="/js/add-post.js"></script>
+
+<!-- Forum -->
+<script src="/js/forum.js"></script>
+
+<!-- Forum Search -->
+<script src="/js/forum-search.js"></script>
+
+<!-- Auth redirect handler -->
+<script src="/js/auth-redirect.js"></script>
+
+<%- include ('partials/footer') %>

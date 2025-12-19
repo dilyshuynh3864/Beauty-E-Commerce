@@ -1,0 +1,443 @@
+/* === DISCUSSION POST PAGE SPECIFIC LAYOUT === *
+
+/* Single column container styling - UPDATED for wider layout */
+.discussion-container.single-column {
+    display: block;
+    max-width: none; /* Remove max-width constraint */
+    width: 90%; /* Use 90% of screen width */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Post article styling for single page - USE SAME STYLING AS FORUM */
+.discussion-container.single-column .discussion-post {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 40px;
+    /* Increased padding */
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Comments section styling for single page - UPDATED */
+.discussion-container.single-column .comments-section-reddit {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 40px;
+    /* Increased padding */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Full Post Content - Post page only */
+.post-text-full {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+}
+
+/* Post page specific title styling */
+.discussion-post h1.post-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    line-height: 1.3;
+}
+
+/* Enhanced Post Actions - MATCH FORUM LAYOUT */
+.discussion-container.single-column .post-actions {
+    display: flex;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hd-color);
+    flex-wrap: wrap;
+}
+
+/* Better spacing for comments header */
+.discussion-container.single-column .comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--hd-color);
+}
+
+/* Enhanced comment styling for single page */
+.discussion-container.single-column .comment-thread {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--hd-color);
+}
+
+/* Full Post Content - Post page only */
+.post-text-full {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+}
+
+/* Post page specific title styling */
+.discussion-post h1.post-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+/* Post Images Gallery - Post page only */
+.post-images-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.post-image-full {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.post-image-full:hover {
+    transform: scale(1.05);
+}
+
+/* Detailed Post Stats - Post page only */
+.post-stats-detailed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    border: 1px solid #e3f2fd;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #666;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: var(--dark-pink);
+}
+
+/* Enhanced Post Actions - Post page only */
+.post-actions {
+    display: flex;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 2px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.back-btn {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+/* Comments Section - Post page specific */
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 20px 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--hd-color);
+}
+
+.comments-header h3 {
+    color: var(--text-color);
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Enhanced Comment Threading - Post page only */
+.comment-thread {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.comment-actions-reddit {
+    display: flex;
+    gap: 15px;
+    padding: 10px 0;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 10px;
+}
+
+.action-reddit {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 13px;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.action-reddit:hover {
+    background: #f0f0f0;
+    color: var(--dark-pink);
+}
+
+/* Discussion actions container */
+.discussion-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Action buttons - Edit only */
+.action-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: var(--hd-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* No Comments State - Post page only */
+.no-comments {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    border: 2px dashed #ddd;
+}
+
+.no-comments-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+.no-comments h4 {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.no-comments p {
+    color: #888;
+    margin-bottom: 20px;
+}
+
+/* Image Modal - Post page only */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    max-height: 80%;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Comment Form Modal - Post page only */
+.comment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.comment-modal .modal-content-comment {
+    background: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Light Pink Header for Comment Modal */
+.comment-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: #f8c2c8;
+    /* Light pink background */
+    color: #333;
+    /* Dark text for contrast */
+    border-radius: 15px 15px 0 0;
+    border-bottom: 3px solid #f0a0a8;
+}
+
+.comment-modal .modal-header h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.comment-modal .close-comment-modal {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #333;
+    cursor: pointer;
+    padding: 0;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.comment-modal .close-comment-modal:hover {
+    background: rgba(0, 0, 0, 0.1);
+    transform: rotate(90deg);
+}
+
+.comment-modal .modal-body {
+    padding: 25px;
+    background: #f8f9fa;
+}
+
+.comment-modal textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.comment-modal textarea:focus {
+    outline: none;
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 10px rgba(217, 117, 107, 0.2);
+}
+
+.comment-form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.comment-form-actions .btn-primary,
+.comment-form-actions .btn-secondary {
+    flex: 1;
+    justify-content: center;
+}
+
+/* Error Actions - Post page only */
+.error-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Post page mobile responsiveness */
+@media (max-width: 768px) {
+    .discussion-container.single-column {
+        padding: 15px 20px;
+    }
+
+    .discussion-container.single-column .discussion-post,
+    .discussion-container.single-column .comments-section-reddit {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .discussion-post h1.post-title {
+        font-size: 24px;
+    }
+}

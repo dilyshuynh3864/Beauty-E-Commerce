@@ -16,7 +16,7 @@ body {
 }
 
 /* Header Styles */
-
+/* 
 header {
     background-color: var(--hd-color);    
 
@@ -135,7 +135,7 @@ header {
 .menu-list a:hover {
     background: #e8d4d4;
     color: #c97070;
-}
+} */
 
 /* Payment Section Styles */
 
@@ -175,8 +175,8 @@ header {
 
 /* payment buttons */
 .payment-btn {
-    background: var(--hd-color);
-    border: 1px solid #ddd;
+    background: white;
+    border: 1px solid white;
     border-radius: 8px;
     padding: 12px 16px;
     cursor: pointer;
@@ -188,7 +188,7 @@ header {
 }
 
 .payment-btn:hover {
-    background: #f5f5f5;
+    background: var(--hd-color);
     transform: scale(1.02);
 }
 
@@ -196,6 +196,103 @@ header {
     width: 50px;
     height: 32px;
     object-fit: contain;
+}
+
+/* Saved Cards Section */
+.saved-cards-section {
+    margin: 24px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.saved-cards-section h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+.saved-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.saved-card-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.saved-card-option:hover {
+    border-color: var(--hd-color);
+    background-color: #fafafa;
+}
+
+.saved-card-option input[type="radio"] {
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.saved-card-option input[type="radio"]:checked ~ .saved-card-info {
+    color: #333;
+    font-weight: 500;
+}
+
+.saved-card-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    color: #666;
+}
+
+.saved-card-info .card-type {
+    font-weight: 600;
+    color: #444;
+    min-width: 80px;
+}
+
+.saved-card-info .card-number {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+}
+
+.saved-card-info .card-holder {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.saved-card-info .default-badge {
+    background-color: var(--hd-color);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.use-different-card-btn {
+    padding: 10px 20px;
+    background-color: white;
+    color: #666;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.use-different-card-btn:hover {
+    background-color: var(--hd-color);
+    color: white;
+    border-color: var(--hd-color);
 }
 
 .card-details {

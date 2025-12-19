@@ -1,3 +1,22 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  --bg-color: #f5f5f5;
+  /* Light gray background (used for post/comment background) */
+  --hd-color: #d4a5a5;
+  /* Header/Accent pink (used for borders/lines) */
+  --contentbg-color: #e8d4d4;
+  /* Main content background pink (used for sidebar) */
+  --text-color: #333;
+  /* Dark text color */
+  --dark-pink: #d9756b;
+  /* Darker pink for buttons/borders */
+  --sidebar-color: #f0c8c8;
+  /* Lighter sidebar pink to match image */
+}
+
 .button-row {
   display: flex;
   flex-direction: row;
@@ -5,12 +24,14 @@
   margin-top: 30px;
   justify-content: flex-end;
 }
+
 .button-row .create-btn,
 .button-row .back-btn {
   margin-top: 0;
   margin-left: 0;
   width: 200px;
 }
+
 .back-btn {
   display: inline-block;
   margin-top: 30px;
@@ -26,253 +47,182 @@
   transition: 0.2s;
   font-weight: bold;
 }
+
 .back-btn:hover {
   background: #d49a9a;
   color: #fff;
 }
-@media (max-width: 700px) {
-  .profile-container {
-    max-width: 100vw;
-    padding: 18px 4vw;
-    margin: 18px 0;
-    border-radius: 0;
-  }
-  .profile-container h2 {
-    font-size: 1.3rem;
-    margin-bottom: 18px;
-  }
-  .form-row {
-    flex-direction: column;
-    align-items: stretch;
-    margin-bottom: 14px;
-    font-size: 1rem;
-    gap: 4px;
-  }
-  .form-row label {
-    width: 100%;
-    margin-bottom: 2px;
-    font-size: 1rem;
-    text-align: left;
-  }
-  .form-row input[type="text"],
-  .form-row input[type="email"],
-  .form-row input[type="tel"],
-  .form-row select {
-    width: 100%;
-    font-size: 1rem;
-    padding: 8px 10px;
-  }
-  .gender-group {
-    gap: 10px;
-    flex-direction: row;
-    justify-content: flex-start;
-  }
-  .create-btn {
-    width: 100%;
-    margin-left: 0;
-    font-size: 1rem;
-    padding: 10px;
-  }
-  .about-section {
-    padding: 12px 2vw;
-    margin-top: 18px;
-  }
-  .about-section h2 {
-    font-size: 1.1rem;
-    margin-bottom: 10px;
-  }
-  .about-section p {
-    font-size: 0.95rem;
-    margin-bottom: 6px;
-  }
-}
-/* Header and navigation styles (copied from loginpage.css for consistency) */
-.container {
-  padding: 1px 40px;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
 
-.logo-section {
-  text-align: left;
-}
-
-.logo {
-  text-align: left;
-}
-
-.logo-image {
-  width: clamp(60px, 12vw, 150px);
-  height: clamp(60px, 12vw, 150px);
-  object-fit: contain;
-}
-
-.brand-title {
-  font-size: clamp(1.2rem, 6vw, 60px);
-  font-family: "Dancing Script", cursive;
-  color: #333;
-  flex: 1 1 0;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.header-controls {
+/* Date of Birth styling */
+.dob-group {
   display: flex;
   gap: 15px;
-  align-items: center;
-  margin-left: auto;
-}
-
-.search-box {
-  background: white;
-  border-radius: 25px;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: clamp(120px, 25vw, 220px);
-}
-
-.search-box input {
-  border: none;
-  outline: none;
-  background: transparent;
   width: 100%;
-  font-size: 14px;
 }
 
-.cart-icon,
-.menu-icon {
-  width: clamp(28px, 6vw, 45px);
-  height: clamp(28px, 6vw, 45px);
-  background: white;
+.dob-group select {
+  flex: 1;
+}
+
+/* Form validation styles */
+.error-message {
+  background: #fee;
+  border: 1px solid #fcc;
+  color: #c33;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  background: #efe;
+  border: 1px solid #cfc;
+  color: #3c3;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.error-text {
+  display: none;
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.form-row input.error,
+.form-row select.error {
+  border-color: #e74c3c;
+  background-color: #ffeaea;
+}
+
+/* Fix password input styling to match other inputs */
+.form-row input[type="password"] {
+  width: 100%;
+  padding: 10px 15px;
   border-radius: 8px;
+  border: none;
+  background: #d49a9a;
+  font-size: 16px;
+  color: #fff;
+}
+
+/* Fix password placeholder styling */
+.form-row input[type="password"]::placeholder {
+  color: #ffe7e7;
+}
+
+/* Position password requirements below the input field */
+.password-requirements {
+  margin-top: 8px;
+  margin-left: 200px;
+  /* Align with input field, not the label */
+  width: calc(100% - 200px);
+  /* Take up remaining space */
+}
+
+.password-requirements small {
+  color: #666;
+  font-size: 11px;
+  font-style: italic;
+  display: block;
+  line-height: 1.4;
+}
+
+/* Special styling for form rows with requirements */
+.form-row.password-row {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-row.password-row .input-wrapper {
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: clamp(16px, 3vw, 24px);
-  transition: background 0.3s;
+  width: 100%;
+  margin-bottom: 5px;
 }
 
-.cart-icon:hover,
-.menu-icon:hover {
-  background: #e8d4d4;
+.form-row.password-row .input-wrapper label {
+  width: 200px;
+  font-weight: bold;
 }
 
-.menu-dropdown {
-  display: none;
-  position: absolute;
-  top: 100px;
-  right: 150px;
-  background: white;
-  border: 2px solid #d4a5a5;
-  border-radius: 8px;
-  z-index: 1000;
-  min-width: 200px;
+.form-row.password-row .input-wrapper input {
+  width: 100%;
 }
 
-.menu-dropdown.active {
-  display: block;
+/* Error text positioning for password fields */
+.form-row.password-row .error-text {
+  margin-left: 200px;
+  width: calc(100% - 200px);
 }
 
-.menu-list {
-  list-style: none;
-  padding: 0;
+/* Email domain help styling */
+.email-help {
+  margin-top: 10px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 5px;
+  border-left: 3px solid #17a2b8;
+  font-size: 12px;
+}
+
+.email-help p {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #495057;
+}
+
+.email-help ul {
   margin: 0;
+  padding-left: 20px;
+  list-style-type: none;
 }
 
-.menu-list li {
-  border-bottom: 1px solid #d4a5a5;
+.email-help li {
+  margin: 3px 0;
+  color: #666;
 }
 
-@media (max-width: 900px) {
-  .container {
-    flex-direction: row;
-    align-items: center;
-    padding: 10px 2vw;
+.email-help li:before {
+  content: "✓ ";
+  color: #28a745;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+/* Enhanced error display for email */
+#email-error {
+  max-width: 100%;
+}
+
+/* Success message styling */
+.loading-text {
+  color: #17a2b8 !important;
+  font-style: italic;
+}
+
+/* Button loading states */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive improvements for date selection */
+@media (max-width: 768px) {
+  .dob-group {
+    flex-direction: column;
     gap: 10px;
   }
-  .logo-image {
-    width: 90px;
-    height: 90px;
-    margin: 0 auto;
-    display: block;
-  }
-  .brand-title {
-    font-size: 2rem;
-    text-align: center;
-    margin: 8px 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .header-controls {
-    flex-direction: row;
-    justify-content: center;
-    gap: 8px;
-    margin-left: 0;
-    width: 100%;
-  }
-  .search-box {
-    width: 100%;
-    min-width: 0;
-    padding: 8px 10px;
-    font-size: 0.95rem;
-  }
-  .cart-icon,
-  .menu-icon {
-    width: 38px;
-    height: 38px;
-    font-size: 20px;
-  }
-}
 
-@media (max-width: 600px) {
-  .container {
-    flex-direction: row;
-    align-items: center;
-    padding: 6px 1vw;
-    gap: 6px;
-  }
-  .logo-image {
-    width: 60px;
-    height: 60px;
-  }
-  .brand-title {
-    font-size: 1.2rem;
-    margin: 4px 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .header-controls {
+  .gender-group {
     flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    width: 100%;
-    margin-left: 0;
+    gap: 10px;
   }
-  .search-box {
-    width: 100%;
-    padding: 6px 6px;
-    font-size: 0.9rem;
+
+  .button-row {
+    flex-direction: column;
   }
-  .cart-icon,
-  .menu-icon {
-    width: 32px;
-    height: 32px;
-    font-size: 18px;
-  }
-}
-body {
-  font-family: "Avenir", sans-serif;
-  background-color: #f5f5f5;
 }
 
 .profile-container {

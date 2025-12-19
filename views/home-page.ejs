@@ -1,0 +1,528 @@
+<%- include ('partials/head') %> 
+<%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/home-page.css" />
+<link rel="stylesheet" href="/css/hero-animation.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Hero Animation Overlay (Hidden by default) -->
+<div class="hero-animation-overlay" id="hero-animation">
+  <!-- Sparkles -->
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+  <div class="anim-sparkle"></div>
+
+  <!-- Floating Petals -->
+  <div class="anim-particles">
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+    <div class="anim-petal"></div>
+  </div>
+  
+  <div class="anim-text-container">
+    <h1 class="anim-title">Nature's Touch, Your Beauty</h1>
+    <div class="anim-line"></div>
+    <p class="anim-subtitle">Discover our exquisite collection of natural skincare, bodycare, and hair and great make-up products crafted with love.</p>
+  </div>
+
+  <span class="anim-close-hint">Click anywhere to continue</span>
+</div>
+
+<style>
+  .product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .product-card .product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .product-card h3 {
+    min-height: 3em;
+    flex-grow: 1;
+  }
+  .product-card .product-rating {
+    margin: 8px 0;
+  }
+  .product-card .product-price {
+    margin: 8px 0;
+    display: block;
+  }
+  .product-card .cart-btn {
+    align-self: flex-end;
+    margin-top: 10px;
+    background-color: #d4a5a5;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+  }
+  .product-card .cart-btn:hover {
+    background-color: #a85555;
+  }
+  .product-card .cart-btn:active {
+    transform: scale(0.95);
+  }
+</style>
+
+<main class="home-container">
+  <section class="hero-section" id="hero-section">
+    <!-- Mini Sparkles -->
+    <div class="hero-sparkle"></div>
+    <div class="hero-sparkle"></div>
+    <div class="hero-sparkle"></div>
+    <div class="hero-sparkle"></div>
+    
+    <!-- Mini Floating Petals -->
+    <div class="hero-petal"></div>
+    <div class="hero-petal"></div>
+    <div class="hero-petal"></div>
+    <div class="hero-petal"></div>
+    
+    <div class="hero-content">
+      <h2>Nature's Touch, Your Beauty</h2>
+      <p>
+        Discover our exquisite collection of natural skincare, bodycare, and
+        hair and great make-up products crafted with love.
+      </p>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <h2 class="section-title">Explore Our Collections</h2>
+    <div class="category-grid">
+        <a href="/product?category=makeup" class="category-card">
+          <h3>💄 Make-Up</h3>
+          <p>Indulge in luxurious self-care.</p>
+        </a>
+        <a href="/product?category=skincare" class="category-card">
+          <h3>🧴 Skin-care</h3>
+          <p>Enhance your natural glow.</p>
+        </a>
+        <a href="/product?category=bodycare" class="category-card">
+          <h3>🛁 Body care</h3>
+          <p>Nourish and revitalize your skin.</p>
+        </a>
+        <a href="/product?category=haircare" class="category-card">
+          <h3>💇‍♀️ Hair care</h3>
+          <p>Healthy, vibrant hair for all.</p>
+        </a>
+      </div>
+    </div>
+    <div
+      id="sub-category-container"
+      class="sub-category-container"
+      style="display: none"
+    ></div>
+  </section>
+
+
+  <div class="main-flex-row">
+    <div class="sidebar-col">
+      <!-- Filter styles moved to /public/css/home-page.css -->
+      <div id="filterDropdown" class="filter-dropdown static-filter active">
+        <div class="filter-category">
+          <h4>Collections</h4>
+          <div class="filter-options">
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="collection-best-seller" name="collection" value="best-seller" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">Best Sellers</span>
+            </div>
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="collection-new-arrival" name="collection" value="new-arrival" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">New Arrivals</span>
+            </div>
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="collection-limited-edition" name="collection" value="limited-edition" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">Limited Edition</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-category">
+          <h4>Sort by Price</h4>
+          <div class="filter-options">
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="price-asc" name="priceSort" value="price_asc" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">Low to High</span>
+            </div>
+            <div class="filter-option">
+              <span class="input-container">
+                <input type="radio" id="price-desc" name="priceSort" value="price_desc" />
+                <span class="checkmark"></span>
+              </span>
+              <span class="option-text">High to Low</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="applyFilter" class="apply-filter-btn">Apply Filter</button>
+          <button id="clearFilter" class="clear-filter-btn">Clear</button>
+        </div>
+      </div>
+      <script>
+        // --- Inline Filter JS for Home Page Product Filtering ---
+        document.addEventListener('DOMContentLoaded', function () {
+          const filterDropdown = document.getElementById('filterDropdown');
+          const applyFilter = document.getElementById('applyFilter');
+          const clearFilter = document.getElementById('clearFilter');
+
+          // Helper to collect filter data from UI
+          function collectFilterData() {
+            const filters = {};
+            // Collect radio button values
+            const radioInputs = filterDropdown.querySelectorAll('input[type="radio"]:checked');
+            radioInputs.forEach(input => {
+              filters[input.name] = input.value;
+            });
+            // Collect checkbox values (not used here, but for extensibility)
+            const checkboxInputs = filterDropdown.querySelectorAll('input[type="checkbox"]:checked');
+            checkboxInputs.forEach(input => {
+              if (!filters[input.name]) filters[input.name] = [];
+              filters[input.name].push(input.value);
+            });
+            return filters;
+          }
+
+          // Filtering and sorting logic for products
+          function applyProductFilters(filters) {
+            let filtered = allProducts;
+            // Only filter by category if a specific category is selected
+            if (currentCategory && currentCategory !== 'all') {
+              filtered = filtered.filter(p => (p.category || '').toLowerCase() === currentCategory);
+              // Sub-category filter (only if category is selected)
+              if (currentSubCategories && currentSubCategories.length > 0) {
+                filtered = filtered.filter(p =>
+                  currentSubCategories.some(
+                    sc => (p.subCategory || '').toLowerCase().replace(/\s+/g, '') === sc.toLowerCase().replace(/\s+/g, '')
+                  )
+                );
+              }
+            }
+            // Collection filter (flags)
+            if (filters.collection) {
+              filtered = filtered.filter(p => Array.isArray(p.flags) && p.flags.includes(filters.collection));
+              if (filters.collection === 'best-seller') {
+                console.log('Best Seller filter:', filtered.length, filtered.map(p => p.name));
+              }
+            }
+            // Price sort
+            if (filters.priceSort) {
+              if (filters.priceSort === 'price_asc') {
+                filtered = filtered.slice().sort((a, b) => a.price - b.price);
+              } else if (filters.priceSort === 'price_desc') {
+                filtered = filtered.slice().sort((a, b) => b.price - a.price);
+              }
+            }
+            filteredProducts = filtered;
+            currentOffset = Math.min(initialBatch, filteredProducts.length);
+            renderProducts(filteredProducts, 0, currentOffset);
+            updateShowMoreBtn();
+          }
+
+          // Clear all filters and show all products
+          function clearAllFilters() {
+            // Reset radio buttons
+            filterDropdown.querySelectorAll('input[type="radio"]').forEach(input => {
+              input.checked = false;
+            });
+            // Uncheck ALL checkboxes
+            filterDropdown.querySelectorAll('input[type="checkbox"]').forEach(input => {
+              input.checked = false;
+            });
+            // Reset filters and show all products
+            currentCategory = 'all';
+            currentSubCategories = [];
+            filterByCategory('all');
+          }
+
+          // Attach event listeners
+          if (applyFilter) {
+            applyFilter.addEventListener('click', function (e) {
+              e.preventDefault();
+              const filters = collectFilterData();
+              applyProductFilters(filters);
+            });
+          }
+          if (clearFilter) {
+            clearFilter.addEventListener('click', function (e) {
+              e.preventDefault();
+              clearAllFilters();
+            });
+          }
+
+          // Expose for debugging
+          window.applyProductFilters = applyProductFilters;
+        });
+      </script>
+    </div>
+    <div class="products-col">
+      <section class="featured-products-section">
+        <h2 class="section-title">Beauté d'Amies's Recommendation</h2>
+        <div class="products-grid" id="products-grid"></div>
+        <button id="show-more-products" class="show-more-btn" style="display:none">Show More</button>
+        <script>
+          // --- Product Data and Initial State ---
+          const allProducts = JSON.parse('<%- JSON.stringify(products || []) %>');
+          const initialBatch = 8;
+          let filteredProducts = allProducts;
+          let currentOffset = 0;
+          let currentCategory = 'all';
+          let currentSubCategories = [];
+          const productsGrid = document.getElementById('products-grid');
+          const showMoreBtn = document.getElementById('show-more-products');
+          const subCategoryContainer = document.getElementById('sub-category-container');
+
+          // --- Sub-category definitions ---
+          const subCategories = {
+            'make-up': ['eyeliner', 'lipstick', 'foundation', 'blush', 'mascara'],
+            'skin-care': ['sunscreen', 'toner', 'moisturizer', 'serum', 'cleanser', 'mask'],
+            'body-care': ['body wash', 'cream', 'scrub', 'body lotion'],
+            'hair-care': ['shampoo', 'conditioner', 'hair mask', 'oil']
+          };
+
+          // --- Render Products Helper ---
+          function renderProducts(products, from, to, append = false) {
+            if (!append) productsGrid.innerHTML = '';
+            const batch = products.slice(from, to);
+            batch.forEach(function(product) {
+              const card = document.createElement('div');
+              card.className = 'product-card';
+              card.innerHTML = `
+                <img src="${product.imageUrls && product.imageUrls[0] ? product.imageUrls[0] : '/images/placeholder.png'}" alt="${product.name}" class="product-image" />
+                <h3>${product.name}</h3>
+                <div class="product-rating">
+                  ${'★'.repeat(Math.round(product.averageRating || 0))}${'☆'.repeat(5 - Math.round(product.averageRating || 0))}
+                </div>
+                <span class="product-price">$${product.price}</span>
+                <button class="cart-btn" data-product-id="${product.productId}">
+                  🛒
+                </button>
+              `;
+              card.style.cursor = 'pointer';
+              
+              // Add click handler for the entire card (open product details)
+              card.addEventListener('click', function(e) {
+                // Don't navigate if clicking the cart button
+                if (e.target.closest('.cart-btn')) return;
+                e.preventDefault();
+                const url = `/review?id=${encodeURIComponent(product.productId)}`;
+                window.open(url, '_blank'); // Open in new tab so URL is visible
+              });
+              
+              // Add click handler for the cart button
+              const cartBtn = card.querySelector('.cart-btn');
+              cartBtn.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent card click event
+                e.preventDefault();
+                addToCart(product);
+              });
+              
+              productsGrid.appendChild(card);
+            });
+          }
+          
+          // Add to cart function
+          async function addToCart(product) {
+            try {
+              console.log('Add to cart clicked. ProductId:', product.productId);
+              
+              const response = await fetch('/api/cart/add', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ productId: product.productId })
+              });
+              
+              console.log('Response status:', response.status);
+              const data = await response.json();
+              console.log('Response data:', data);
+              
+              if (!data.success) {
+                if (response.status === 401) {
+                  alert('Please login to add items to cart');
+                  window.location.href = '/login';
+                  return;
+                } else {
+                  alert(data.error || 'Failed to add product to cart');
+                  return;
+                }
+              }
+              
+              // Update cart count in navigation
+              if (data.cartItemCount) {
+                let cartCountElement = document.querySelector('.cart-count');
+                if (data.cartItemCount > 0) {
+                  if (!cartCountElement) {
+                    const cartIcon = document.querySelector('.cart-icon');
+                    if (cartIcon) {
+                      cartCountElement = document.createElement('span');
+                      cartCountElement.className = 'cart-count';
+                      cartIcon.appendChild(cartCountElement);
+                    }
+                  }
+                  if (cartCountElement) {
+                    cartCountElement.textContent = data.cartItemCount;
+                    cartCountElement.style.display = 'inline-block';
+                  }
+                }
+              }
+              
+              // Show success message with visual feedback
+              alert(`${product.name} added to cart!`);
+              
+            } catch (error) {
+              console.error('Detailed error adding to cart:', error);
+              alert('An error occurred: ' + error.message);
+            }
+          }
+
+          // --- Show More Button Handler ---
+          function updateShowMoreBtn() {
+            if (currentOffset < filteredProducts.length) {
+              showMoreBtn.style.display = 'block';
+            } else {
+              showMoreBtn.style.display = 'none';
+            }
+          }
+          if (showMoreBtn) {
+            showMoreBtn.addEventListener('click', function() {
+              renderProducts(filteredProducts, currentOffset, currentOffset + initialBatch, true);
+              currentOffset += initialBatch;
+              updateShowMoreBtn();
+            });
+          }
+
+          // --- Sub-category Filter UI ---
+          function renderSubCategoryCheckboxes(category) {
+            subCategoryContainer.innerHTML = '';
+            if (subCategories[category]) {
+              subCategoryContainer.style.display = 'block';
+              const label = document.createElement('div');
+              label.textContent = 'Filter by Subcategory:';
+              label.className = 'sub-category-label';
+              subCategoryContainer.appendChild(label);
+              subCategories[category].forEach(subCat => {
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = subCat;
+                checkbox.className = 'sub-category-checkbox';
+                checkbox.id = `subcat-${subCat.replace(/\s+/g, '-')}`;
+                // Keep checked if in currentSubCategories
+                if (currentSubCategories.includes(subCat)) {
+                  checkbox.checked = true;
+                }
+                const checkboxLabel = document.createElement('label');
+                checkboxLabel.htmlFor = checkbox.id;
+                checkboxLabel.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
+                // Highlight label if checked (background and border, not font weight)
+                if (currentSubCategories.includes(subCat)) {
+                  checkboxLabel.style.background = '#f8d7da';
+                  checkboxLabel.style.border = '1.5px solid #c96b6b';
+                  checkboxLabel.style.borderRadius = '6px';
+                  checkboxLabel.style.color = '#c96b6b';
+                } else {
+                  checkboxLabel.style.background = 'transparent';
+                  checkboxLabel.style.border = '1.5px solid transparent';
+                  checkboxLabel.style.color = '';
+                }
+                checkboxLabel.style.padding = '2px 8px';
+                checkboxLabel.style.minWidth = '80px';
+                checkbox.addEventListener('change', () => {
+                  const checked = Array.from(subCategoryContainer.querySelectorAll('input.sub-category-checkbox:checked')).map(cb => cb.value);
+                  currentSubCategories = checked;
+                  filterByCategory(currentCategory, currentSubCategories);
+                });
+                const wrapper = document.createElement('div');
+                wrapper.style.display = 'inline-block';
+                wrapper.style.marginRight = '12px';
+                wrapper.appendChild(checkbox);
+                wrapper.appendChild(checkboxLabel);
+                subCategoryContainer.appendChild(wrapper);
+              });
+            } else {
+              subCategoryContainer.style.display = 'none';
+            }
+          }
+
+          // --- Category and Sub-category Filtering ---
+          function filterByCategory(category, subCats = []) {
+            currentCategory = category;
+            currentSubCategories = subCats;
+            if (category === 'all') {
+              filteredProducts = allProducts;
+              subCategoryContainer.style.display = 'none';
+            } else {
+              filteredProducts = allProducts.filter(p => (p.category || '').toLowerCase() === category);
+              renderSubCategoryCheckboxes(category);
+              if (subCats.length > 0) {
+                filteredProducts = filteredProducts.filter(p =>
+                  subCats.some(
+                    sc => (p.subCategory || '').toLowerCase().replace(/\s+/g, '') === sc.toLowerCase().replace(/\s+/g, '')
+                  )
+                );
+              }
+            }
+            currentOffset = Math.min(initialBatch, filteredProducts.length);
+            renderProducts(filteredProducts, 0, currentOffset);
+            updateShowMoreBtn();
+          }
+
+          // --- Category Card Event Listeners ---
+          document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+              e.preventDefault();
+              // Remove active from all
+              document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+              this.classList.add('active');
+              // Determine category
+              let text = this.textContent.toLowerCase();
+              let category = 'all';
+              if (text.includes('make-up')) category = 'make-up';
+              else if (text.includes('skin-care')) category = 'skin-care';
+              else if (text.includes('body care')) category = 'body-care';
+              else if (text.includes('hair care')) category = 'hair-care';
+              filterByCategory(category, []);
+            });
+          });
+
+          // --- Initial Render ---
+          filterByCategory('all');
+        </script>
+      </section>
+    </div>
+  </div>
+</main>
+
+
+<%- include('partials/footer') %>
+<script src="/js/header.js"></script>
+<script src="/js/home-products.js"></script>
+<script src="/js/hero-animation.js"></script>

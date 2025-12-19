@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
+
+<nav class="breadcrumbs">
+  <div class="breadcrumbs-container">
+    <div class="breadcrumb-nav">
+      <!-- Always start with Home -->
+      <a href="/" class="breadcrumb-item">
+        <span class="breadcrumb-text">Home</span>
+      </a>
+
+      <% if (breadcrumbs && breadcrumbs.length > 0) { %>
+      <% breadcrumbs.forEach((crumb, index) => { %>
+      <span class="breadcrumb-separator">›</span>
+      <% if (index === breadcrumbs.length - 1) { %>
+      <!-- Last item is active (current page) -->
+      <span class="breadcrumb-item active">
+        <span class="breadcrumb-text"><%= crumb.text %></span>
+      </span>
+      <% } else { %>
+      <!-- Navigation links -->
+      <a href="<%= crumb.url %>" class="breadcrumb-item">
+        <span class="breadcrumb-text"><%= crumb.text %></span>
+      </a>
+      <% } %>
+      <% }); %>
+      <% } %>
+    </div>
+  </div>
+</nav>
