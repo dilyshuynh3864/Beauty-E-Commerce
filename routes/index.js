@@ -13,6 +13,7 @@ const {
   apiPost,
   apiUser,
   requireAuth,
+  addForumComment,
 } = require("../controllers/forum");
 
 const {
@@ -109,6 +110,10 @@ router.delete("/api/posts/:postId", requireAuth, deletePost);
 // Vote endpoints
 router.post("/api/vote", postVote);
 router.get("/api/post/:postId/votes", exclusiveVote);
+
+// Comment endpoints
+router.post("/api/posts/:postId/comments", requireAuth, addForumComment);
+
 router.get("/api/check-username", checkUsernameAvailability);
 router.post("/api/cart/add", addToCart);
 router.post("/api/cart/update", cartUpdate);
