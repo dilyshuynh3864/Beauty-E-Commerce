@@ -7,6 +7,8 @@ const nodemailer = require('nodemailer');
 
 // Load data
 let usersData = [];
+let cartsData = [];
+let ordersData = [];
 
 // Load users data
 try {
@@ -21,6 +23,36 @@ try {
 } catch (error) {
     console.error('❌ Error loading users.json:', error);
     usersData = [];
+}
+
+// Load carts data
+try {
+    const cartsPath = './data/carts.json';
+    if (fs.existsSync(cartsPath)) {
+        cartsData = JSON.parse(fs.readFileSync(cartsPath, 'utf8'));
+        console.log(`✅ Loaded carts data from carts.json`);
+    } else {
+        console.log('📝 No carts.json found, creating empty carts array');
+        cartsData = [];
+    }
+} catch (error) {
+    console.error('❌ Error loading carts.json:', error);
+    cartsData = [];
+}
+
+// Load orders data
+try {
+    const ordersPath = './data/orders.json';
+    if (fs.existsSync(ordersPath)) {
+        ordersData = JSON.parse(fs.readFileSync(ordersPath, 'utf8'));
+        console.log(`✅ Loaded orders data from orders.json`);
+    } else {
+        console.log('📝 No orders.json found, creating empty orders array');
+        ordersData = [];
+    }
+} catch (error) {
+    console.error('❌ Error loading orders.json:', error);
+    ordersData = [];
 }
 
 // Helper function to save users data
@@ -244,6 +276,11 @@ exports.authenticateLogin = async (req, res) => {
         // Update last login time
         user.lastLogin = new Date().toISOString();
         saveUsersData();
+
+        // Get user's cart and orders
+        const userId = user.userId || user.id;
+        const userCart = cartsData.find(c => c.userId === userId) || { items: [] };
+        const userOrders = ordersData.filter(o => o.userId === userId) || [];
 
         // Create session with user data, cart, and orders
         const sessionData = {
