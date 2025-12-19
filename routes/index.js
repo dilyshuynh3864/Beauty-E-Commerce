@@ -38,6 +38,7 @@ const {
   cartUpdate,
   deleteCartItem,
   deleteSelectedCartItems,
+  addToCart,
 } = require("../controllers/cart");
 
 const {
@@ -109,6 +110,7 @@ router.delete("/api/posts/:postId", requireAuth, deletePost);
 router.post("/api/vote", postVote);
 router.get("/api/post/:postId/votes", exclusiveVote);
 router.get("/api/check-username", checkUsernameAvailability);
+router.post("/api/cart/add", addToCart);
 router.post("/api/cart/update", cartUpdate);
 router.delete("/api/cart/item/:productId", deleteCartItem);
 router.delete("/api/cart/selected", deleteSelectedCartItems);

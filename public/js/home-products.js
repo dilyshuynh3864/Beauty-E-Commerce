@@ -92,6 +92,28 @@ window.addEventListener("DOMContentLoaded", () => {
   const productsGrid = document.querySelector(".products-grid");
   const showMoreBtn = document.getElementById("show-more-products");
   let offset = 0;
+
+  // Function to update cart count in navigation
+  function updateCartCount(count) {
+    let cartCountElement = document.querySelector('.cart-count');
+    if (count > 0) {
+      if (!cartCountElement) {
+        // Create cart count element if it doesn't exist
+        const cartIcon = document.querySelector('.cart-icon');
+        if (cartIcon) {
+          cartCountElement = document.createElement('span');
+          cartCountElement.className = 'cart-count';
+          cartIcon.appendChild(cartCountElement);
+        }
+      }
+      if (cartCountElement) {
+        cartCountElement.textContent = count;
+        cartCountElement.style.display = 'inline-block';
+      }
+    } else if (cartCountElement) {
+      cartCountElement.style.display = 'none';
+    }
+  }
   const rowCount = 2;
   const colCount = 4;
   const initialBatch = rowCount * colCount; // 2 rows of 4 = 8
@@ -143,8 +165,55 @@ window.addEventListener("DOMContentLoaded", () => {
           Math.round(product.averageRating || 0)
         )}${"☆".repeat(5 - Math.round(product.averageRating || 0))}</div>
         <span class="product-price">$${product.price}</span>
-        <button class="add-to-cart-btn">Add to Cart</button>
+        <button class="add-to-cart-btn" data-product-id="${product.productId}">Add to Cart</button>
       `;
+      
+      // Add event listener to Add to Cart button
+      const addToCartBtn = card.querySelector('.add-to-cart-btn');
+      addToCartBtn.addEventListener('click', async function(e) {
+        e.stopPropagation(); // Prevent card click event
+        const productId = this.getAttribute('data-product-id');
+        
+        try {
+          const response = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ productId })
+          });
+          
+          const data = await response.json();
+          
+          if (data.success) {
+            // Update cart count in navigation
+            updateCartCount(data.cartItemCount);
+            
+            // Show success message
+            const originalText = this.textContent;
+            this.textContent = '✓ Added!';
+            this.style.backgroundColor = '#4CAF50';
+            
+            // Reset button after 2 seconds
+            setTimeout(() => {
+              this.textContent = originalText;
+              this.style.backgroundColor = '';
+            }, 2000);
+          } else {
+            // Show error message
+            if (response.status === 401) {
+              alert('Please login to add items to cart');
+              window.location.href = '/login';
+            } else {
+              alert(data.error || 'Failed to add product to cart');
+            }
+          }
+        } catch (error) {
+          console.error('Error adding to cart:', error);
+          alert('An error occurred. Please try again.');
+        }
+      });
+      
       // Make the whole card clickable to go to /review
       card.style.cursor = "pointer";
       card.addEventListener("click", function (e) {
