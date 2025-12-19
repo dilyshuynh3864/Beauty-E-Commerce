@@ -16,7 +16,7 @@ body {
 }
 
 /* Header Styles */
-
+/* 
 header {
     background-color: var(--hd-color);    
 
@@ -135,7 +135,7 @@ header {
 .menu-list a:hover {
     background: #e8d4d4;
     color: #c97070;
-}
+} */
 
 /* Payment Section Styles */
 
