@@ -6,9 +6,8 @@ let postsData = [];
 let usersData = [];
 
 try {
-  const postsPath = "./data/posts.json";
+  const postsPath = "./db/post-data.js";
   postsData = JSON.parse(fs.readFileSync(postsPath, "utf8"));
-  console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
 } catch (error) {
   console.error("❌ Error loading posts.json:", error);
   postsData = [];

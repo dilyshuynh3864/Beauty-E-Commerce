@@ -6,7 +6,7 @@ const session = require("express-session");
 const flash = require("connect-flash");
 const { body } = require("express-validator");
 // const cookieParser = require('cookie-parser');
-// require('dotenv').config()
+require('dotenv').config()
 
 const app = express();
 
