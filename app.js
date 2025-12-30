@@ -7,10 +7,11 @@ const flash = require("connect-flash");
 const { body } = require("express-validator");
 // const cookieParser = require('cookie-parser');
 require('dotenv').config()
+const mongoose = require('mongoose');
 
 const app = express();
 
-// Middleware setup - CORRECT ORDER IS IMPORTANT
+// Middleware setup
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
