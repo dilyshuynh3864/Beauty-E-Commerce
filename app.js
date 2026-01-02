@@ -5,9 +5,23 @@ const fs = require("fs");
 const session = require("express-session");
 const flash = require("connect-flash");
 const { body } = require("express-validator");
-// const cookieParser = require('cookie-parser');
 require('dotenv').config()
 const mongoose = require('mongoose');
+
+// MongoDB connection
+const MONGODB_URI = process.env.MONGODB_URI;
+
+console.log('🔍 Attempting to connect to MongoDB...');
+console.log('MongoDB URI:', MONGODB_URI);
+
+mongoose.connect(MONGODB_URI)
+  .then(() => {
+    console.log('✅ Connected to MongoDB successfully');
+  })
+  .catch((error) => {
+    console.error('❌ MongoDB connection error:', error);
+    console.error('Make sure MongoDB is running and the connection string is correct');
+  });
 
 const app = express();
 
@@ -18,7 +32,6 @@ app.use(express.static("public"));
 // Serve data directory for AJAX fetches
 app.use("/data", express.static("data"));
 app.use(express.json());
-// app.use(cookieParser());
 
 // Session configuration - MUST BE BEFORE ROUTES
 app.use(
@@ -40,20 +53,18 @@ app.use(flash());
 app.use((req, res, next) => {
   if (req.session.user) {
     const userId = req.session.user.userId || req.session.user.id;
-    
+
     if (userId) {
       try {
         const cartsPath = './data/carts.json';
         if (fs.existsSync(cartsPath)) {
           const cartsData = JSON.parse(fs.readFileSync(cartsPath, 'utf8'));
           const userCart = cartsData.find(c => c.userId === userId);
-          
+
           if (userCart) {
-            // Update session cart with latest data from file
             req.session.user.cart = userCart;
             console.log(`🛒 Cart synced for user ${req.session.user.username}: ${userCart.items.length} items`);
           } else {
-            // No cart found, initialize empty cart
             req.session.user.cart = { items: [] };
             console.log(`🛒 Empty cart initialized for user ${req.session.user.username}`);
           }
@@ -76,11 +87,14 @@ app.use((req, res, next) => {
   next();
 });
 
-// Routes - MUST BE AFTER ALL MIDDLEWARE SETUP
+// Routes - MUST BE AFTER ALL MIDDLEWARE SETUP BUT BEFORE ERROR HANDLERS
 const indexRouter = require("./routes/index");
 app.use("/", indexRouter);
 
-// Error handling middleware
+const postsRoutes = require('./routes/post');
+app.use('/posts', postsRoutes);
+
+// Error handling middleware - MUST BE AFTER ALL ROUTES
 app.use((err, req, res, next) => {
   console.error("Server Error:", err);
   res.status(500).render("error", {
@@ -89,7 +103,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 404 handler
+// 404 handler - MUST BE LAST
 app.use((req, res) => {
   res.status(404).render("404", {
     error: "Page Not Found",
