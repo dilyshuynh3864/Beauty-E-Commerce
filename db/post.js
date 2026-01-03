@@ -1,33 +1,28 @@
 const { mongoose } = require('./mongoose');
 
+// Define the comment schema
+const commentSchema = new mongoose.Schema({
+  comment_id: Number,
+  post_id: Number,
+  user_id: String,
+  comment_text: String,
+  timestamp: { type: Date, default: Date.now },
+  parent_comment_id: Number
+});
+
 // Define the post schema
 const postSchema = new mongoose.Schema({
-  postId: Number,
-  userId: Number,
-  title: String,
-  content: String,
-  category: String,
-  createdAt: { type: Date, default: Date.now },
-  updatedAt: { type: Date, default: Date.now },
+  post_id: { type: Number, unique: true, required: true },
+  user_id: { type: String, required: true },
+  title: { type: String, required: true },
+  body: { type: String, required: true },
+  category: { type: String, default: 'general' },
+  created_date: { type: Date, default: Date.now },
+  updated_date: { type: Date, default: Date.now },
   images: [String],
-  comments: [
-    {
-      commentId: Number,
-      userId: Number,
-      content: String,
-      createdAt: { type: Date, default: Date.now }
-    }
-  ]
+  comments: [commentSchema]
 });
 
-// Define the post data schema
-const postDataSchema = new mongoose.Schema({
-  posts: {
-    type: [postSchema],
-    required: true,
-  }
-});
-
-// Create the post data model
-const Post = mongoose.model('post', postDataSchema);
+// Create the post model directly from individual posts
+const Post = mongoose.model('Post', postSchema);
 module.exports = Post;

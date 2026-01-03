@@ -116,25 +116,16 @@ router.get("/api/users", apiUser);
 router.post("/api/posts", requireAuth, createPost);
 
 // PUT endpoint for updating posts - MUST be before DELETE
-router.put("/api/posts/:postId", requireAuth, apiPost, updatePost);
+router.put("/api/posts/:postId", requireAuth, updatePost);
 
 // PUT endpoint for updating comments
-router.put(
-  "/api/posts/:postId/comments/:commentId",
-  requireAuth,
-  apiPost,
-  updateComment
-);
+router.put("/api/posts/:postId/comments/:commentId", requireAuth, updateComment);
 
-// // DELETE endpoint for deleting posts
+// DELETE endpoint for deleting posts
 router.delete("/api/posts/:postId", requireAuth, deletePost);
 
 // DELETE endpoint for deleting forum comments
-router.delete(
-  "/api/posts/:postId/comments/:commentId",
-  requireAuth,
-  deleteForumComment
-);
+router.delete("/api/posts/:postId/comments/:commentId", requireAuth, deleteForumComment);
 
 // Vote endpoints
 router.post("/api/vote", postVote);
@@ -171,5 +162,22 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
+
+// Temporary debug route - remove after fixing
+router.get('/debug/posts', async (req, res) => {
+  try {
+    const Post = require('../db/post');
+    const posts = await Post.find({}).limit(3);
+    const users = require('../data/users.json');
+
+    res.json({
+      posts: posts,
+      users: users.slice(0, 3),
+      message: 'Debug data - check user_id matching'
+    });
+  } catch (error) {
+    res.json({ error: error.message });
+  }
+});
 
 module.exports = router;

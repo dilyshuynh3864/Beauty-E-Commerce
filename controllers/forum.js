@@ -1,18 +1,9 @@
 const path = require("path");
 const fs = require("fs");
+const Post = require('../db/post'); // Import the Post model
 
-// Load data
-let postsData = [];
+// Load users data (keep this for user info)
 let usersData = [];
-
-// try {
-//   const postsPath = "./data/posts.json";
-//   postsData = JSON.parse(fs.readFileSync(postsPath, "utf8"));
-//   console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
-// } catch (error) {
-//   console.error("❌ Error loading posts.json:", error);
-//   postsData = [];
-// }
 
 try {
   const usersPath = "./data/users.json";
@@ -155,7 +146,8 @@ function getTimeAgo(dateString) {
 
 // Helper function to generate display username from user_id
 function generateDisplayUsername(userId) {
-  const user = usersData.find((u) => u.userId === userId);
+  // Handle both string and number user IDs
+  const user = usersData.find((u) => u.userId === userId || u.userId === String(userId));
 
   if (user && user.username) {
     return `@${user.username}`;
@@ -195,46 +187,50 @@ function getCategoryColor(categorySlug) {
 }
 
 // Controller function to handle the '/forum' route
-exports.getForum = (req, res) => {
+exports.getForum = async (req, res) => {
   try {
-    const sortedPosts = [...postsData]
-      .sort((a, b) => {
-        const dateA = new Date(a.created_date);
-        const dateB = new Date(b.created_date);
-        return dateB - dateA;
-      })
-      .slice(0, 20);
+    console.log('🔍 Fetching posts from database...');
 
-    console.log(
-      `📅 Posts sorted by date. First post date: ${
-        sortedPosts[0]?.created_date
-      }, Last post date: ${sortedPosts[sortedPosts.length - 1]?.created_date}`
-    );
+    // Fetch posts from database, sorted by creation date (newest first)
+    const postsData = await Post.find({})
+      .sort({ created_date: -1 })
+      .limit(20)
+      .exec();
 
-    const enrichedPosts = sortedPosts.map((post) => {
+    console.log(`📊 Found ${postsData.length} posts from database`);
+    console.log('Sample post structure:', postsData[0]); // Debug log
+
+    const enrichedPosts = postsData.map((post) => {
       const category = post.category
         ? {
-            name:
-              post.category.charAt(0).toUpperCase() +
-              post.category.slice(1).replace("-", " "),
-            slug: post.category,
-            icon: getCategoryIcon(post.category),
-            color: getCategoryColor(post.category),
-          }
+          name:
+            post.category.charAt(0).toUpperCase() +
+            post.category.slice(1).replace("-", " "),
+          slug: post.category,
+          icon: getCategoryIcon(post.category),
+          color: getCategoryColor(post.category),
+        }
         : getCategoryFromTitle(post.title);
 
-      const user = usersData.find((u) => u.userId === post.user_id);
-      const username =
-        user && user.username
-          ? `@${user.username}`
-          : generateDisplayUsername(post.user_id);
+      // Fix user matching - handle both string and number user IDs
+      const user = usersData.find((u) =>
+        u.userId === post.user_id ||
+        u.userId === String(post.user_id) ||
+        String(u.userId) === String(post.user_id)
+      );
+
+      console.log(`Post ${post.post_id} user_id: ${post.user_id}, found user:`, user ? user.username : 'NOT FOUND');
+
+      const username = user && user.username
+        ? `@${user.username}`
+        : generateDisplayUsername(post.user_id);
       const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
 
       return {
         postId: post.post_id,
         userId: post.user_id,
-        title: post.title,
-        body: post.body,
+        title: post.title || 'Untitled Post',
+        body: post.body || 'No content available',
         images: post.images || [],
         createdAt: post.created_date,
         comments: post.comments || [],
@@ -244,9 +240,9 @@ exports.getForum = (req, res) => {
           userId: post.user_id,
         },
         category: category,
-        timeAgo: getTimeAgo(post.created_date),
+        timeAgo: getTimeAgo(post.created_date || new Date()),
         commentCount: post.comments ? post.comments.length : 0,
-        formattedDate: new Date(post.created_date).toLocaleDateString("en-US", {
+        formattedDate: new Date(post.created_date || new Date()).toLocaleDateString("en-US", {
           year: "numeric",
           month: "short",
           day: "numeric",
@@ -254,17 +250,18 @@ exports.getForum = (req, res) => {
         excerpt:
           post.body && post.body.length > 150
             ? post.body.substring(0, 150) + "..."
-            : post.body,
+            : post.body || 'No content available',
       };
     });
 
-    console.log(
-      `🚀 Serving ${enrichedPosts.length} posts to forum (sorted by date, newest first)`
-    );
+    console.log('Enriched posts sample:', enrichedPosts[0]); // Debug log
+
+    // Get total count for pagination
+    const totalPosts = await Post.countDocuments({});
 
     res.render("discussion-forum-page", {
       posts: enrichedPosts,
-      totalPosts: postsData.length,
+      totalPosts: totalPosts,
       categories: Object.values(categoryMapping).filter(
         (v, i, a) => a.findIndex((t) => t.slug === v.slug) === i
       ),
@@ -315,33 +312,22 @@ exports.createPost = async (req, res) => {
       });
     }
 
-    const maxPostId =
-      postsData.length > 0
-        ? Math.max(...postsData.map((p) => p.post_id || 0))
-        : 0;
-    const newPostId = maxPostId + 1;
+    // Get the next post_id from database
+    const lastPost = await Post.findOne({}).sort({ post_id: -1 }).exec();
+    const newPostId = lastPost ? lastPost.post_id + 1 : 1;
 
-    const newPost = {
+    const newPost = new Post({
       post_id: newPostId,
       user_id: req.session.user.userId,
       title: title.trim(),
       body: body.trim(),
       category: category || "general",
-      created_date: new Date().toISOString(),
+      created_date: new Date(),
       images: [],
       comments: [],
-    };
+    });
 
-    postsData.unshift(newPost);
-
-    const saved = savePostsData();
-
-    if (!saved) {
-      return res.status(500).json({
-        success: false,
-        error: "Failed to save post",
-      });
-    }
+    await newPost.save();
 
     console.log(
       `✅ New post created: ID ${newPostId} by user ${req.session.user.username}`
@@ -404,15 +390,13 @@ exports.updatePost = async (req, res) => {
       });
     }
 
-    const postIndex = postsData.findIndex((p) => p.post_id === postId);
-    if (postIndex === -1) {
+    const post = await Post.findOne({ post_id: postId });
+    if (!post) {
       return res.status(404).json({
         success: false,
         error: "Post not found",
       });
     }
-
-    const post = postsData[postIndex];
 
     // Allow admins to edit any post, or users to edit their own
     if (post.user_id !== req.session.user.userId && !req.session.user.isAdmin) {
@@ -427,16 +411,9 @@ exports.updatePost = async (req, res) => {
     if (category) {
       post.category = category;
     }
-    post.updated_date = new Date().toISOString();
+    post.updated_date = new Date();
 
-    const saved = savePostsData();
-
-    if (!saved) {
-      return res.status(500).json({
-        success: false,
-        error: "Failed to save post updates",
-      });
-    }
+    await post.save();
 
     console.log(
       `✅ Post ${postId} updated by user ${req.session.user.username}`
@@ -585,21 +562,13 @@ exports.deletePost = async (req, res) => {
     const postId = parseInt(req.params.postId);
     console.log("📝 Attempting to delete post:", postId);
 
-    const postIndex = postsData.findIndex((p) => p.post_id === postId);
-    console.log("Post index found:", postIndex);
-
-    if (postIndex === -1) {
-      console.log("❌ Post not found");
+    const post = await Post.findOne({ post_id: postId });
+    if (!post) {
       return res.status(404).json({
         success: false,
         error: "Post not found",
       });
     }
-
-    const post = postsData[postIndex];
-    console.log("Post user_id:", post.user_id);
-    console.log("Session user userId:", req.session.user.userId);
-    console.log("Session user isAdmin:", req.session.user.isAdmin);
 
     // Allow admins to delete any post, or users to delete their own
     if (post.user_id !== req.session.user.userId && !req.session.user.isAdmin) {
@@ -612,18 +581,7 @@ exports.deletePost = async (req, res) => {
 
     const postTitle = post.title;
 
-    postsData.splice(postIndex, 1);
-    console.log("✅ Post removed from array");
-
-    const saved = savePostsData();
-
-    if (!saved) {
-      console.log("❌ Failed to save");
-      return res.status(500).json({
-        success: false,
-        error: "Failed to delete post",
-      });
-    }
+    await Post.deleteOne({ post_id: postId });
 
     console.log(
       `✅ Post ${postId} ("${postTitle}") deleted by user ${req.session.user.username}`
@@ -735,7 +693,7 @@ exports.deleteForumComment = async (req, res) => {
 };
 
 // Controller function to handle the '/discussion-page/:postId' route for a single post
-exports.postID = (req, res) => {
+exports.postID = async (req, res) => {
   try {
     const postId = parseInt(req.params.postId);
     if (isNaN(postId)) {
@@ -746,7 +704,8 @@ exports.postID = (req, res) => {
       });
     }
 
-    const post = postsData.find((p) => p.post_id === postId);
+    // Fetch post from database
+    const post = await Post.findOne({ post_id: postId }).exec();
     if (!post) {
       return res.status(404).render("discussion-page", {
         post: null,
@@ -755,24 +714,30 @@ exports.postID = (req, res) => {
       });
     }
 
+    console.log('Single post data:', post); // Debug log
+
     const category = post.category
       ? {
-          name:
-            post.category.charAt(0).toUpperCase() +
-            post.category.slice(1).replace("-", " "),
-          slug: post.category,
-          icon: getCategoryIcon(post.category),
-          color: getCategoryColor(post.category),
-        }
+        name:
+          post.category.charAt(0).toUpperCase() +
+          post.category.slice(1).replace("-", " "),
+        slug: post.category,
+        icon: getCategoryIcon(post.category),
+        color: getCategoryColor(post.category),
+      }
       : getCategoryFromTitle(post.title);
 
-    const postUser = usersData.find((u) => u.user_id === post.user_id);
-    const username =
-      postUser && postUser.username
-        ? `@${postUser.username}`
-        : generateDisplayUsername(post.user_id);
-    const avatar =
-      postUser && postUser.avatar ? postUser.avatar : getRandomAvatar();
+    // Fix user matching for single post view
+    const postUser = usersData.find((u) =>
+      u.userId === post.user_id ||
+      u.userId === String(post.user_id) ||
+      String(u.userId) === String(post.user_id)
+    );
+
+    const username = postUser && postUser.username
+      ? `@${postUser.username}`
+      : generateDisplayUsername(post.user_id);
+    const avatar = postUser && postUser.avatar ? postUser.avatar : getRandomAvatar();
 
     const rawCommentsSource = post.comments || [];
     const rawComments = Array.isArray(rawCommentsSource)
@@ -852,8 +817,8 @@ exports.postID = (req, res) => {
     const enrichedPost = {
       postId: post.post_id,
       userId: post.user_id,
-      title: post.title,
-      body: post.body,
+      title: post.title || 'Untitled Post',
+      body: post.body || 'No content available',
       images: post.images || [],
       createdAt: post.created_date,
       comments: topLevelComments,
@@ -863,8 +828,8 @@ exports.postID = (req, res) => {
         userId: post.user_id,
       },
       category,
-      timeAgo: getTimeAgo(post.created_date),
-      formattedDate: new Date(post.created_date).toLocaleDateString(),
+      timeAgo: getTimeAgo(post.created_date || new Date()),
+      formattedDate: new Date(post.created_date || new Date()).toLocaleDateString(),
       enrichedComments: topLevelComments,
       commentCount: topLevelCount,
       totalCommentCount: totalWithReplies,
@@ -1063,7 +1028,7 @@ exports.apiUser = (req, res) => {
 };
 
 // Controller function to add a comment to a post
-exports.addForumComment = (req, res) => {
+exports.addForumComment = async (req, res) => {
   try {
     const postId = parseInt(req.params.postId);
     const { commentText, parentCommentId } = req.body;
@@ -1078,8 +1043,8 @@ exports.addForumComment = (req, res) => {
       return res.status(400).json({ error: "Comment text is required" });
     }
 
-    // Find the post
-    const post = postsData.find((p) => p.post_id === postId);
+    // Find the post in database
+    const post = await Post.findOne({ post_id: postId });
     if (!post) {
       return res.status(404).json({ error: "Post not found" });
     }
@@ -1089,9 +1054,10 @@ exports.addForumComment = (req, res) => {
       post.comments = [];
     }
 
-    // Generate new comment ID (find max comment_id and add 1)
+    // Generate new comment ID
+    const allPosts = await Post.find({});
     let maxCommentId = 0;
-    postsData.forEach((p) => {
+    allPosts.forEach((p) => {
       if (p.comments && Array.isArray(p.comments)) {
         p.comments.forEach((c) => {
           if (c.comment_id > maxCommentId) {
@@ -1108,7 +1074,7 @@ exports.addForumComment = (req, res) => {
       post_id: postId,
       user_id: userId,
       comment_text: commentText.trim(),
-      timestamp: new Date().toISOString(),
+      timestamp: new Date(),
     };
 
     // Add parent_comment_id if this is a reply
@@ -1116,30 +1082,26 @@ exports.addForumComment = (req, res) => {
       newComment.parent_comment_id = parseInt(parentCommentId);
     }
 
-    // Add comment to post
+    // Add comment to post and save
     post.comments.push(newComment);
+    await post.save();
 
-    // Save to posts.json
-    if (savePostsData()) {
-      // Get user info for the response
-      const user = usersData.find((u) => u.userId === userId);
-      const userInfo = {
-        userId: userId,
-        username: user?.username || "Unknown",
-        avatar: user?.avatar || getRandomAvatar(),
-      };
+    // Get user info for the response
+    const user = usersData.find((u) => u.userId === userId);
+    const userInfo = {
+      userId: userId,
+      username: user?.username || "Unknown",
+      avatar: user?.avatar || getRandomAvatar(),
+    };
 
-      res.json({
-        success: true,
-        message: "Comment added successfully",
-        comment: {
-          ...newComment,
-          user: userInfo,
-        },
-      });
-    } else {
-      res.status(500).json({ error: "Failed to save comment" });
-    }
+    res.json({
+      success: true,
+      message: "Comment added successfully",
+      comment: {
+        ...newComment,
+        user: userInfo,
+      },
+    });
   } catch (error) {
     console.error("❌ Error adding comment:", error);
     res
