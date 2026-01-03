@@ -1076,3 +1076,146 @@ exports.addForumComment = async (req, res) => {
       .json({ error: "Internal server error", details: error.message });
   }
 };
+
+// Controller function to search posts
+exports.searchPosts = async (req, res) => {
+  try {
+    const { q, category, user, sort } = req.query;
+
+    console.log('🔍 Search request:', { q, category, user, sort });
+
+    if (!q || q.trim().length === 0) {
+      return res.json({
+        success: false,
+        error: "Search query is required"
+      });
+    }
+
+    const searchTerm = q.trim();
+
+    // Build search query
+    let searchQuery = {
+      $or: [
+        { title: { $regex: searchTerm, $options: 'i' } },
+        { body: { $regex: searchTerm, $options: 'i' } }
+      ]
+    };
+
+    // Add category filter if specified
+    if (category && category !== 'all') {
+      searchQuery.category = category;
+    }
+
+    // Add user filter if specified
+    if (user && user !== 'all') {
+      if (user === 'me' && req.session?.user?.userId) {
+        searchQuery.user_id = req.session.user.userId;
+      } else {
+        searchQuery.user_id = user;
+      }
+    }
+
+    // Determine sort order
+    let sortQuery = { created_date: -1 }; // default: newest first
+    if (sort === 'oldest') {
+      sortQuery = { created_date: 1 };
+    } else if (sort === 'popular') {
+      // For now, sort by comment count (you can enhance this with actual like counts)
+      sortQuery = { created_date: -1 }; // fallback to newest
+    }
+
+    console.log('📋 MongoDB query:', JSON.stringify(searchQuery, null, 2));
+
+    // Execute search
+    const posts = await Post.find(searchQuery)
+      .sort(sortQuery)
+      .limit(50)
+      .exec();
+
+    console.log(`📊 Found ${posts.length} matching posts`);
+
+    // Enrich posts with user info and formatting
+    const enrichedPosts = posts.map((post) => {
+      const category = post.category
+        ? {
+          name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace("-", " "),
+          slug: post.category,
+          icon: getCategoryIcon(post.category),
+          color: getCategoryColor(post.category),
+        }
+        : getCategoryFromTitle(post.title);
+
+      const user = usersData.find((u) =>
+        u.userId === post.user_id ||
+        u.userId === String(post.user_id) ||
+        String(u.userId) === String(post.user_id)
+      );
+
+      const username = user && user.username
+        ? `@${user.username}`
+        : generateDisplayUsername(post.user_id);
+      const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
+
+      // Highlight search term in title and excerpt
+      const highlightedTitle = post.title.replace(
+        new RegExp(`(${searchTerm})`, 'gi'),
+        '<mark>$1</mark>'
+      );
+
+      const excerpt = post.body && post.body.length > 150
+        ? post.body.substring(0, 150) + "..."
+        : post.body || 'No content available';
+
+      const highlightedExcerpt = excerpt.replace(
+        new RegExp(`(${searchTerm})`, 'gi'),
+        '<mark>$1</mark>'
+      );
+
+      return {
+        postId: post.post_id,
+        userId: post.user_id,
+        title: post.title,
+        highlightedTitle: highlightedTitle,
+        body: post.body,
+        excerpt: excerpt,
+        highlightedExcerpt: highlightedExcerpt,
+        images: post.images || [],
+        createdAt: post.created_date,
+        comments: post.comments || [],
+        user: {
+          username: username,
+          avatar: avatar,
+          userId: post.user_id,
+        },
+        category: category,
+        timeAgo: getTimeAgo(post.created_date || new Date()),
+        commentCount: post.comments ? post.comments.length : 0,
+        formattedDate: new Date(post.created_date || new Date()).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }),
+      };
+    });
+
+    res.json({
+      success: true,
+      query: searchTerm,
+      totalResults: posts.length,
+      posts: enrichedPosts,
+      filters: {
+        category: category || 'all',
+        user: user || 'all',
+        sort: sort || 'newest'
+      }
+    });
+
+  } catch (error) {
+    console.error("❌ Search error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Search failed",
+      details: error.message
+    });
+  }
+};

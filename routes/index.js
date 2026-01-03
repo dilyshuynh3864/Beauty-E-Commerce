@@ -16,6 +16,7 @@ const {
   apiUser,
   requireAuth,
   addForumComment,
+  searchPosts,
 } = require("../controllers/forum");
 
 const {
@@ -105,6 +106,9 @@ router.post("/review-page/comment/:reviewId/delete", deleteReview);
 
 // Authentication check endpoint
 router.get("/api/check-auth", authStatus);
+
+// API route to search posts
+router.get("/api/posts/search", searchPosts);
 
 // API route to serve posts.json
 router.get("/api/posts", apiPost);
