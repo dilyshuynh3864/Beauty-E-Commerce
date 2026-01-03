@@ -19,19 +19,6 @@ try {
   usersData = [];
 }
 
-// Helper function to save posts data
-function savePostsData() {
-  try {
-    const postsPath = "./data/posts.json";
-    fs.writeFileSync(postsPath, JSON.stringify(postsData, null, 2));
-    console.log("✅ Posts data saved successfully");
-    return true;
-  } catch (error) {
-    console.error("❌ Error saving posts data:", error);
-    return false;
-  }
-}
-
 // Helper function to get random avatar
 function getRandomAvatar() {
   const avatars = [
@@ -468,15 +455,15 @@ exports.updateComment = async (req, res) => {
       });
     }
 
-    const postIndex = postsData.findIndex((p) => p.post_id === postId);
-    if (postIndex === -1) {
+    // Find post in database
+    const post = await Post.findOne({ post_id: postId });
+    if (!post) {
       return res.status(404).json({
         success: false,
         error: "Post not found",
       });
     }
 
-    const post = postsData[postIndex];
     if (!post.comments || !Array.isArray(post.comments)) {
       return res.status(404).json({
         success: false,
@@ -484,17 +471,13 @@ exports.updateComment = async (req, res) => {
       });
     }
 
-    const commentIndex = post.comments.findIndex(
-      (c) => c.comment_id === commentId
-    );
-    if (commentIndex === -1) {
+    const comment = post.comments.find(c => c.comment_id === commentId);
+    if (!comment) {
       return res.status(404).json({
         success: false,
         error: "Comment not found",
       });
     }
-
-    const comment = post.comments[commentIndex];
 
     // Allow admins to edit any comment, or users to edit their own
     if (
@@ -509,16 +492,10 @@ exports.updateComment = async (req, res) => {
 
     // Update the comment
     comment.comment_text = text.trim();
-    comment.updated_date = new Date().toISOString();
+    comment.updated_date = new Date();
 
-    const saved = savePostsData();
-
-    if (!saved) {
-      return res.status(500).json({
-        success: false,
-        error: "Failed to save comment updates",
-      });
-    }
+    // Save to database
+    await post.save();
 
     console.log(
       `✅ Comment ${commentId} in post ${postId} updated by user ${req.session.user.username}`
@@ -622,15 +599,15 @@ exports.deleteForumComment = async (req, res) => {
       `📝 Attempting to delete comment ${commentId} from post ${postId}`
     );
 
-    const postIndex = postsData.findIndex((p) => p.post_id === postId);
-    if (postIndex === -1) {
+    // Find post in database
+    const post = await Post.findOne({ post_id: postId });
+    if (!post) {
       return res.status(404).json({
         success: false,
         error: "Post not found",
       });
     }
 
-    const post = postsData[postIndex];
     if (!post.comments || !Array.isArray(post.comments)) {
       return res.status(404).json({
         success: false,
@@ -661,17 +638,11 @@ exports.deleteForumComment = async (req, res) => {
       });
     }
 
-    // Remove the comment
+    // Remove the comment from the array
     post.comments.splice(commentIndex, 1);
 
-    const saved = savePostsData();
-
-    if (!saved) {
-      return res.status(500).json({
-        success: false,
-        error: "Failed to delete comment",
-      });
-    }
+    // Save to database
+    await post.save();
 
     console.log(
       `✅ Comment ${commentId} from post ${postId} deleted by user ${req.session.user.username}`
@@ -977,24 +948,20 @@ exports.exclusiveVote = (req, res) => {
 };
 
 // Controller function to serve posts data via API /api/posts
-exports.apiPost = (req, res) => {
+exports.apiPost = async (req, res) => {
   try {
-    const postsPath = path.join(__dirname, "..", "data", "posts.json");
-    console.log("📂 Reading posts from:", postsPath);
+    console.log("📂 Fetching posts from database via API...");
 
-    if (!fs.existsSync(postsPath)) {
-      console.error("❌ posts.json file not found at:", postsPath);
-      return res.status(404).json({ error: "Posts file not found" });
-    }
+    const posts = await Post.find({}).sort({ created_date: -1 });
+    console.log(`✅ Serving ${posts.length} posts via API from database`);
 
-    const postsData = JSON.parse(fs.readFileSync(postsPath, "utf8"));
-    console.log(`✅ Serving ${postsData.length} posts via API`);
-    res.json(postsData);
+    res.json(posts);
   } catch (error) {
-    console.error("❌ Error reading posts.json:", error);
-    res
-      .status(500)
-      .json({ error: "Failed to load posts data", details: error.message });
+    console.error("❌ Error fetching posts from database:", error);
+    res.status(500).json({
+      error: "Failed to load posts data",
+      details: error.message
+    });
   }
 };
 
