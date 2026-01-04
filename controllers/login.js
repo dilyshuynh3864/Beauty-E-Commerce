@@ -5,82 +5,56 @@ const { body, validationResult } = require("express-validator");
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 
-// Load data
-let usersData = [];
-let cartsData = [];
-let ordersData = [];
+// Import database models
+const User = require('../db/user');
+const Admin = require('../db/admin');
+const Cart = require('../db/cart');
+// const Order = require('../db/order');
+
+// Load admins data from database instead of JSON (keeping JSON as fallback)
 let adminsData = [];
-
-// Load users data
-try {
-  const usersPath = "./data/users.json";
-  if (fs.existsSync(usersPath)) {
-    usersData = JSON.parse(fs.readFileSync(usersPath, "utf8"));
-    console.log(`✅ Loaded ${usersData.length} users from users.json`);
-  } else {
-    console.log("📝 No users.json found, creating empty users array");
-    usersData = [];
-  }
-} catch (error) {
-  console.error("❌ Error loading users.json:", error);
-  usersData = [];
-}
-
-// Load carts data
-try {
-  const cartsPath = "./data/carts.json";
-  if (fs.existsSync(cartsPath)) {
-    cartsData = JSON.parse(fs.readFileSync(cartsPath, "utf8"));
-    console.log(`✅ Loaded carts data from carts.json`);
-  } else {
-    console.log("📝 No carts.json found, creating empty carts array");
-    cartsData = [];
-  }
-} catch (error) {
-  console.error("❌ Error loading carts.json:", error);
-  cartsData = [];
-}
-
-// Load orders data
-try {
-  const ordersPath = "./data/orders.json";
-  if (fs.existsSync(ordersPath)) {
-    ordersData = JSON.parse(fs.readFileSync(ordersPath, "utf8"));
-    console.log(`✅ Loaded orders data from orders.json`);
-  } else {
-    console.log("📝 No orders.json found, creating empty orders array");
-    ordersData = [];
-  }
-} catch (error) {
-  console.error("❌ Error loading orders.json:", error);
-  ordersData = [];
-}
-
-// Load admins data
-try {
-  const adminsPath = "./data/admins.json";
-  if (fs.existsSync(adminsPath)) {
-    adminsData = JSON.parse(fs.readFileSync(adminsPath, "utf8"));
-    console.log(`✅ Loaded ${adminsData.length} admins from admins.json`);
-  } else {
-    console.log("📝 No admins.json found");
-    adminsData = [];
-  }
-} catch (error) {
-  console.error("❌ Error loading admins.json:", error);
-  adminsData = [];
-}
-
-// Helper function to save users data
-function saveUsersData() {
+async function loadAdminsFromDatabase() {
   try {
-    const usersPath = "./data/users.json";
-    fs.writeFileSync(usersPath, JSON.stringify(usersData, null, 2));
-    console.log("✅ Users data saved successfully");
+    console.log('🔄 Loading admins from database...');
+    const admins = await Admin.find({ isActive: true });
+    adminsData = admins.map(admin => ({
+      id: admin.id,
+      username: admin.username,
+      name: admin.name,
+      email: admin.email,
+      password: admin.password,
+      image: admin.image || admin.avatar,
+      avatar: admin.avatar || admin.image,
+      role: admin.role,
+      permissions: admin.permissions,
+      lastLogin: admin.lastLogin,
+      loginCount: admin.loginCount
+    }));
+    console.log(`✅ Loaded ${adminsData.length} admins from database`);
+    return adminsData;
   } catch (error) {
-    console.error("❌ Error saving users data:", error);
+    console.error("❌ Error loading admins from database:", error);
+
+    // Fallback to JSON file
+    try {
+      const adminsPath = "./data/admins.json";
+      if (fs.existsSync(adminsPath)) {
+        adminsData = JSON.parse(fs.readFileSync(adminsPath, "utf8"));
+        console.log(`📝 Fallback: Loaded ${adminsData.length} admins from JSON file`);
+        return adminsData;
+      }
+    } catch (jsonError) {
+      console.error("❌ Error loading admins from JSON fallback:", jsonError);
+    }
+
+    return [];
   }
 }
+
+// Initialize admins data on startup
+(async () => {
+  adminsData = await loadAdminsFromDatabase();
+})();
 
 // Helper function to check if user is admin
 function isUserAdmin(username, email) {
@@ -129,10 +103,10 @@ const registrationValidation = [
     .matches(/^[a-zA-Z0-9_]+$/)
     .withMessage("Username can only contain letters, numbers, and underscores")
     .custom(async (username) => {
-      // Check against the loaded users data
-      const existingUser = usersData.find(
-        (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
-      );
+      // Check against the database
+      const existingUser = await User.findOne({
+        username: { $regex: `^${username}$`, $options: 'i' }
+      });
       if (existingUser) {
         throw new Error(
           `Username "${username}" is already taken. Please choose a different username.`
@@ -145,10 +119,10 @@ const registrationValidation = [
     .normalizeEmail()
     .withMessage("Please provide a valid email address")
     .custom(async (email) => {
-      // Check against the loaded users data
-      const existingUser = usersData.find(
-        (u) => u.email && u.email.toLowerCase() === email.toLowerCase()
-      );
+      // Check against the database
+      const existingUser = await User.findOne({
+        email: { $regex: `^${email}$`, $options: 'i' }
+      });
       if (existingUser) {
         throw new Error(
           `Email "${email}" is already registered. Please use a different email or try logging in.`
@@ -187,7 +161,7 @@ const registrationValidation = [
 ];
 
 // Add this new function for real-time username checking
-exports.checkUsernameAvailability = (req, res) => {
+exports.checkUsernameAvailability = async (req, res) => {
   try {
     const { username } = req.query;
 
@@ -209,10 +183,10 @@ exports.checkUsernameAvailability = (req, res) => {
       });
     }
 
-    // Check if username exists in the users data
-    const existingUser = usersData.find(
-      (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
-    );
+    // Check if username exists in the database
+    const existingUser = await User.findOne({
+      username: { $regex: `^${username}$`, $options: 'i' }
+    });
 
     if (existingUser) {
       return res.json({
@@ -251,12 +225,14 @@ exports.authenticateLogin = async (req, res) => {
 
     console.log(`🔐 Login attempt for: ${email}`);
 
-    // Check if it's an admin login first
-    const admin = adminsData.find(
-      (a) =>
-        a.email.toLowerCase() === email.toLowerCase() ||
-        (a.username && a.username.toLowerCase() === email.toLowerCase())
-    );
+    // Check if it's an admin login first (now using database)
+    const admin = await Admin.findOne({
+      $or: [
+        { email: { $regex: `^${email}$`, $options: 'i' } },
+        { username: { $regex: `^${email}$`, $options: 'i' } }
+      ],
+      isActive: true
+    });
 
     if (admin) {
       console.log(`👨‍💼 Admin account found: ${admin.username}`);
@@ -292,19 +268,35 @@ exports.authenticateLogin = async (req, res) => {
 
       console.log(`✅ Admin authentication successful for: ${admin.username}`);
 
-      // Create admin session
+      // Update admin login stats in database
+      await Admin.updateOne(
+        { _id: admin._id },
+        {
+          $set: { lastLogin: new Date() },
+          $inc: { loginCount: 1 }
+        }
+      );
+
+      // Create admin session with database data
       const sessionData = {
         id: admin.username, // Use username as ID to match authorId in blog posts
         userId: admin.id, // Store the actual ID for reference
+        adminId: admin.id, // Store admin ID separately
         username: admin.username,
         email: admin.email,
         name: admin.name,
-        avatar: admin.image || getRandomAvatar(),
+        avatar: admin.avatar || admin.image || getRandomAvatar(),
         loginTime: new Date().toISOString(),
         rememberMe: rememberMe === "on",
         isAdmin: true,
+        role: admin.role,
+        permissions: admin.permissions || [],
         cart: { items: [] },
         orders: [],
+        // Add additional admin-specific data
+        lastLogin: admin.lastLogin,
+        loginCount: admin.loginCount + 1,
+        createdAt: admin.createdAt
       };
 
       req.session.user = sessionData;
@@ -326,12 +318,13 @@ exports.authenticateLogin = async (req, res) => {
       return;
     }
 
-    // Find regular user by email or username
-    const user = usersData.find(
-      (u) =>
-        u.email.toLowerCase() === email.toLowerCase() ||
-        (u.username && u.username.toLowerCase() === email.toLowerCase())
-    );
+    // Find regular user by email or username in database
+    const user = await User.findOne({
+      $or: [
+        { email: { $regex: `^${email}$`, $options: 'i' } },
+        { username: { $regex: `^${email}$`, $options: 'i' } }
+      ]
+    });
 
     if (!user) {
       console.log(`❌ User not found: ${email}`);
@@ -381,16 +374,34 @@ exports.authenticateLogin = async (req, res) => {
       });
     }
 
-    // Update last login time
-    user.lastLogin = new Date().toISOString();
-    saveUsersData();
+    // Update last login time in database
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: { lastLogin: new Date() },
+        $inc: { loginCount: 1 }
+      }
+    );
 
-    // Get user's cart and orders
+    // Get user's cart and orders from database
     const userId = user.userId || user.id;
-    const userCart = cartsData.find((c) => c.userId === userId) || {
-      items: [],
-    };
-    const userOrders = ordersData.filter((o) => o.userId === userId) || [];
+
+    let userCart = { items: [] };
+    try {
+      const cartDoc = await Cart.findOne({ user_id: userId });
+      if (cartDoc && cartDoc.items && cartDoc.items.length > 0) {
+        userCart = cartDoc;
+      }
+    } catch (cartError) {
+      console.error('Error fetching user cart:', cartError);
+    }
+
+    let userOrders = [];
+    try {
+      userOrders = await Order.find({ user_id: userId }).sort({ created_date: -1 });
+    } catch (orderError) {
+      console.error('Error fetching user orders:', orderError);
+    }
 
     // Create session with user data, cart, and orders
     const sessionData = {
@@ -399,8 +410,8 @@ exports.authenticateLogin = async (req, res) => {
       username: user.username,
       email: user.email,
       fullname: user.fullname,
-      firstname: user.firstname,
-      lastname: user.lastname,
+      firstname: user.firstname || user.firstName,
+      lastname: user.lastname || user.lastName,
       phone: user.phone,
       avatar: user.avatar || getRandomAvatar(),
       loginTime: new Date().toISOString(),
@@ -423,7 +434,7 @@ exports.authenticateLogin = async (req, res) => {
     }
 
     console.log(
-      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.length} items, Orders: ${userOrders.length}`
+      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.items?.length || 0} items, Orders: ${userOrders.length}`
     );
 
     // Redirect to home page after successful login
@@ -528,21 +539,18 @@ exports.processRegistration = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, saltRounds);
 
     // Generate unique user ID
-    const maxUserId =
-      usersData.length > 0
-        ? Math.max(
-            ...usersData.map((u) => {
-              const id = u.userId || u.id;
-              return typeof id === "string"
-                ? parseInt(id.replace(/\D/g, ""))
-                : id;
-            })
-          )
-        : 2000;
-    const newUserId = `U${maxUserId + 1}`;
+    const lastUser = await User.findOne({}).sort({ userId: -1 });
+    let newUserIdNum = 2001; // Starting ID
+    if (lastUser && lastUser.userId) {
+      const lastIdNum = typeof lastUser.userId === 'string'
+        ? parseInt(lastUser.userId.replace(/\D/g, ""))
+        : lastUser.userId;
+      newUserIdNum = lastIdNum + 1;
+    }
+    const newUserId = `U${newUserIdNum}`;
 
     // Create user object
-    const newUser = {
+    const newUser = new User({
       userId: newUserId,
       id: newUserId,
       username: username.trim(),
@@ -561,20 +569,20 @@ exports.processRegistration = async (req, res) => {
         year: parseInt(year),
       },
       avatar: getRandomAvatar(),
-      createdAt: new Date().toISOString(),
+      createdAt: new Date(),
       lastLogin: null,
       isActive: true,
       status: "active",
       loginAttempts: 0,
+      loginCount: 0,
       accountVerified: true,
-    };
+    });
 
-    // Add to users array and save
-    usersData.push(newUser);
-    saveUsersData();
+    // Save to database
+    await newUser.save();
 
     console.log(
-      `✅ New user registered: ${newUser.username} (${newUser.email})`
+      `✅ New user registered: ${newUser.username} (${newUser.email}) with ID: ${newUserId}`
     );
 
     // Render login page with success message
@@ -586,6 +594,25 @@ exports.processRegistration = async (req, res) => {
     });
   } catch (error) {
     console.error("❌ Registration error:", error);
+
+    // Handle duplicate key errors
+    if (error.code === 11000) {
+      let duplicateField = 'field';
+      if (error.keyPattern?.email) {
+        duplicateField = 'email';
+      } else if (error.keyPattern?.username) {
+        duplicateField = 'username';
+      } else if (error.keyPattern?.userId) {
+        duplicateField = 'user ID';
+      }
+
+      return res.render("create-account", {
+        error: `This ${duplicateField} is already registered. Please use a different ${duplicateField}.`,
+        success: null,
+        formData: req.body,
+      });
+    }
+
     res.render("create-account", {
       error: "An error occurred during registration. Please try again.",
       success: null,
@@ -595,52 +622,105 @@ exports.processRegistration = async (req, res) => {
 };
 
 // Controller function to handle the '/account' route
-exports.getAccount = (req, res) => {
+exports.getAccount = async (req, res) => {
   // Check if user is authenticated
   if (!req.session || !req.session.user) {
     req.session.redirectTo = "/account";
     return res.redirect("/login");
   }
 
-  // Find full user data by userId (not id)
-  const user = usersData.find((u) => u.userId === req.session.user.userId);
+  try {
+    let accountUser = null;
+    let dobFormatted = "Not provided";
+    let dobDay = "", dobMonth = "", dobYear = "";
 
-  if (!user) {
-    // User not found in database, destroy session
-    req.session.destroy();
-    return res.redirect("/login");
+    // Check if user is admin
+    if (req.session.user.isAdmin) {
+      // Fetch admin data from database
+      accountUser = await Admin.findOne({ id: req.session.user.adminId });
+
+      if (!accountUser) {
+        // Admin not found in database, destroy session
+        req.session.destroy();
+        return res.redirect("/login");
+      }
+
+      // Format admin data for display
+      dobFormatted = "Admin Account";
+
+      console.log(`📄 Rendering account page for admin: ${accountUser.username}`);
+
+      res.render("account-page", {
+        accountUser: {
+          ...accountUser.toObject(),
+          // Map admin fields to account page expected fields
+          fullname: accountUser.name,
+          firstname: accountUser.name.split(' ')[0] || accountUser.name,
+          lastname: accountUser.name.split(' ').slice(1).join(' ') || '',
+          phone: accountUser.phone || 'Not provided',
+          gender: accountUser.gender || 'Not specified',
+          dob: dobFormatted,
+          // Admin-specific fields
+          role: accountUser.role,
+          permissions: accountUser.permissions,
+          loginCount: accountUser.loginCount,
+          isAdmin: true
+        },
+        sessionUser: req.session.user,
+        dobFormatted: dobFormatted,
+        dobDay: dobDay,
+        dobMonth: dobMonth,
+        dobYear: dobYear,
+        isAdmin: true
+      });
+    } else {
+      // Regular user - fetch from User database
+      accountUser = await User.findOne({ userId: req.session.user.userId });
+
+      if (!accountUser) {
+        // User not found in database, destroy session
+        req.session.destroy();
+        return res.redirect("/login");
+      }
+
+      // Format date of birth for display
+      dobFormatted = accountUser.dob
+        ? new Date(accountUser.dob).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+        : "Not provided";
+
+      // Parse dob for form fields
+      if (accountUser.dob) {
+        const dobDate = new Date(accountUser.dob);
+        dobDay = dobDate.getDate();
+        dobMonth = dobDate.toLocaleDateString("en-US", { month: "long" });
+        dobYear = dobDate.getFullYear();
+      }
+
+      console.log(`📄 Rendering account page for user: ${accountUser.username}`);
+
+      res.render("account-page", {
+        accountUser: accountUser, // Database user data for the account page form
+        sessionUser: req.session.user,
+        dobFormatted: dobFormatted,
+        dobDay: dobDay,
+        dobMonth: dobMonth,
+        dobYear: dobYear,
+        isAdmin: false
+      });
+    }
+  } catch (error) {
+    console.error("❌ Error fetching account data:", error);
+    res.render("account-page", {
+      error: "Unable to load account information. Please try again.",
+      accountUser: null,
+      sessionUser: req.session.user,
+      isAdmin: req.session.user?.isAdmin || false
+    });
   }
-
-  // Format date of birth for display
-  const dobFormatted = user.dob
-    ? new Date(user.dob).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "Not provided";
-
-  // Parse dob for form fields
-  let dobDay = "",
-    dobMonth = "",
-    dobYear = "";
-  if (user.dob) {
-    const dobDate = new Date(user.dob);
-    dobDay = dobDate.getDate();
-    dobMonth = dobDate.toLocaleDateString("en-US", { month: "long" });
-    dobYear = dobDate.getFullYear();
-  }
-
-  console.log(`📄 Rendering account page for user: ${user.username}`);
-
-  res.render("account-page", {
-    accountUser: user, // Database user data for the account page form
-    sessionUser: req.session.user,
-    dobFormatted: dobFormatted,
-    dobDay: dobDay,
-    dobMonth: dobMonth,
-    dobYear: dobYear,
-  });
 };
 
 // Helper function to check authentication (middleware)
@@ -655,10 +735,15 @@ exports.requireAuth = (req, res, next) => {
   }
 };
 
-// Function to get current user data
-exports.getCurrentUser = (req) => {
+// Function to get current user data from database
+exports.getCurrentUser = async (req) => {
   if (req.session && req.session.user) {
-    return usersData.find((u) => u.id === req.session.user.id);
+    try {
+      return await User.findOne({ userId: req.session.user.userId });
+    } catch (error) {
+      console.error("Error fetching current user:", error);
+      return null;
+    }
   }
   return null;
 };
@@ -693,10 +778,10 @@ exports.processForgotPassword = async (req, res) => {
       });
     }
 
-    // Find user by email
-    const user = usersData.find(
-      (u) => u.email.toLowerCase() === email.toLowerCase()
-    );
+    // Find user by email in database
+    const user = await User.findOne({
+      email: { $regex: `^${email}$`, $options: 'i' }
+    });
 
     if (!user) {
       // For security, don't reveal if email exists or not
@@ -712,10 +797,16 @@ exports.processForgotPassword = async (req, res) => {
     const resetToken = crypto.randomBytes(32).toString("hex");
     const resetTokenExpiry = Date.now() + 3600000; // 1 hour
 
-    // Store reset token in user data
-    user.resetToken = resetToken;
-    user.resetExpiry = resetTokenExpiry;
-    saveUsersData();
+    // Store reset token in user data in database
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: {
+          resetToken: resetToken,
+          resetExpiry: resetTokenExpiry
+        }
+      }
+    );
 
     // Create reset URL
     const resetUrl = `${req.protocol}://${req.get(
@@ -802,10 +893,11 @@ exports.resetPassword = async (req, res) => {
   }
 
   try {
-    // Find user with valid reset token
-    const user = usersData.find(
-      (u) => u.resetToken === token && u.resetExpiry > Date.now()
-    );
+    // Find user with valid reset token in database
+    const user = await User.findOne({
+      resetToken: token,
+      resetExpiry: { $gt: Date.now() }
+    });
 
     if (!user) {
       return res.render("reset-password", {
@@ -868,10 +960,11 @@ exports.processResetPassword = async (req, res) => {
       });
     }
 
-    // Find user with valid reset token
-    const user = usersData.find(
-      (u) => u.resetToken === token && u.resetExpiry > Date.now()
-    );
+    // Find user with valid reset token in database
+    const user = await User.findOne({
+      resetToken: token,
+      resetExpiry: { $gt: Date.now() }
+    });
 
     if (!user) {
       return res.render("reset-password", {
@@ -886,12 +979,20 @@ exports.processResetPassword = async (req, res) => {
     const saltRounds = 12;
     const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-    // Update user password and clear reset token
-    user.password = hashedPassword;
-    user.resetToken = null;
-    user.resetExpiry = null;
-    user.lastPasswordChange = new Date().toISOString();
-    saveUsersData();
+    // Update user password and clear reset token in database
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: {
+          password: hashedPassword,
+          lastPasswordChange: new Date()
+        },
+        $unset: {
+          resetToken: 1,
+          resetExpiry: 1
+        }
+      }
+    );
 
     console.log(`✅ Password reset successful for: ${user.email}`);
 
@@ -959,70 +1060,141 @@ exports.changePassword = async (req, res) => {
       });
     }
 
-    // Find user in database
-    const user = usersData.find((u) => u.userId === req.session.user.userId);
+    // Check if user is admin
+    if (req.session.user.isAdmin) {
+      // Handle admin password change
+      const admin = await Admin.findOne({ id: req.session.user.adminId });
 
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "User not found",
-      });
-    }
+      if (!admin) {
+        return res.status(404).json({
+          success: false,
+          message: "Admin not found",
+        });
+      }
 
-    // Get the stored password hash (check both password and passwordHash fields)
-    const storedHash = user.password || user.passwordHash;
-
-    if (!storedHash) {
-      console.error(`❌ No password hash found for user: ${user.email}`);
-      return res.status(500).json({
-        success: false,
-        message: "Password change failed. Please contact support.",
-      });
-    }
-
-    // Verify current password
-    const isCurrentPasswordValid = await bcrypt.compare(
-      currentPassword,
-      storedHash
-    );
-    if (!isCurrentPasswordValid) {
-      console.log(
-        `❌ Failed password change attempt for: ${user.email} - incorrect current password`
+      // Verify current password
+      const isCurrentPasswordValid = await bcrypt.compare(
+        currentPassword,
+        admin.password
       );
-      return res.status(401).json({
-        success: false,
-        message: "Current password is incorrect",
+      if (!isCurrentPasswordValid) {
+        console.log(
+          `❌ Failed password change attempt for admin: ${admin.email} - incorrect current password`
+        );
+        return res.status(401).json({
+          success: false,
+          message: "Current password is incorrect",
+        });
+      }
+
+      // Check if new password is same as current password
+      const isSamePassword = await bcrypt.compare(newPassword, admin.password);
+      if (isSamePassword) {
+        return res.status(400).json({
+          success: false,
+          message: "New password must be different from current password",
+        });
+      }
+
+      // Hash new password
+      const saltRounds = 12;
+      const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+      // Update admin password in database
+      await Admin.updateOne(
+        { _id: admin._id },
+        {
+          $set: {
+            password: hashedPassword,
+            lastPasswordChange: new Date()
+          }
+        }
+      );
+
+      console.log(`✅ Password changed successfully for admin: ${admin.email}`);
+
+      return res.json({
+        success: true,
+        message: "Admin password changed successfully!",
+        lastPasswordChange: new Date(),
+      });
+    } else {
+      // Handle regular user password change
+      const user = await User.findOne({ userId: req.session.user.userId });
+
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          message: "User not found",
+        });
+      }
+
+      // Get the stored password hash (check both password and passwordHash fields)
+      const storedHash = user.password || user.passwordHash;
+
+      if (!storedHash) {
+        console.error(`❌ No password hash found for user: ${user.email}`);
+        return res.status(500).json({
+          success: false,
+          message: "Password change failed. Please contact support.",
+        });
+      }
+
+      // Verify current password
+      const isCurrentPasswordValid = await bcrypt.compare(
+        currentPassword,
+        storedHash
+      );
+      if (!isCurrentPasswordValid) {
+        console.log(
+          `❌ Failed password change attempt for: ${user.email} - incorrect current password`
+        );
+        return res.status(401).json({
+          success: false,
+          message: "Current password is incorrect",
+        });
+      }
+
+      // Check if new password is same as current password
+      const isSamePassword = await bcrypt.compare(newPassword, storedHash);
+      if (isSamePassword) {
+        return res.status(400).json({
+          success: false,
+          message: "New password must be different from current password",
+        });
+      }
+
+      // Hash new password
+      const saltRounds = 12;
+      const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+      // Update user password in database (store in 'password' field and remove 'passwordHash' if it exists)
+      const updateData = {
+        password: hashedPassword,
+        lastPasswordChange: new Date()
+      };
+
+      const unsetData = {};
+      if (user.passwordHash) {
+        unsetData.passwordHash = 1;
+      }
+
+      await User.updateOne(
+        { _id: user._id },
+        {
+          $set: updateData,
+          ...(Object.keys(unsetData).length > 0 && { $unset: unsetData })
+        }
+      );
+
+      console.log(`✅ Password changed successfully for: ${user.email}`);
+
+      return res.json({
+        success: true,
+        message: "Password changed successfully!",
+        lastPasswordChange: updateData.lastPasswordChange,
       });
     }
-
-    // Check if new password is same as current password
-    const isSamePassword = await bcrypt.compare(newPassword, storedHash);
-    if (isSamePassword) {
-      return res.status(400).json({
-        success: false,
-        message: "New password must be different from current password",
-      });
-    }
-
-    // Hash new password
-    const saltRounds = 12;
-    const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
-
-    // Update user password (store in 'password' field and remove 'passwordHash' if it exists)
-    user.password = hashedPassword;
-    if (user.passwordHash) {
-      delete user.passwordHash;
-    }
-    user.lastPasswordChange = new Date().toISOString();
-    saveUsersData();
-
-    console.log(`✅ Password changed successfully for: ${user.email}`);
-
-    res.json({
-      success: true,
-      message: "Password changed successfully!",
-      lastPasswordChange: user.lastPasswordChange,
-    });
   } catch (error) {
     console.error("❌ Password change error:", error);
     res.status(500).json({
@@ -1054,46 +1226,78 @@ exports.verifyCurrentPassword = async (req, res) => {
       });
     }
 
-    // Find user in database
-    const user = usersData.find((u) => u.userId === req.session.user.userId);
+    // Check if user is admin
+    if (req.session.user.isAdmin) {
+      // Find admin in database
+      const admin = await Admin.findOne({ id: req.session.user.adminId });
 
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "User not found",
+      if (!admin) {
+        return res.status(404).json({
+          success: false,
+          message: "Admin not found",
+        });
+      }
+
+      // Verify admin password
+      const isCurrentPasswordValid = await bcrypt.compare(
+        currentPassword,
+        admin.password
+      );
+
+      if (!isCurrentPasswordValid) {
+        console.log(`❌ Password verification failed for admin: ${admin.email}`);
+        return res.status(401).json({
+          success: false,
+          message: "Current password is incorrect",
+        });
+      }
+
+      console.log(`✅ Password verified for admin: ${admin.email}`);
+      return res.json({
+        success: true,
+        message: "Password verified successfully",
+      });
+    } else {
+      // Find regular user in database
+      const user = await User.findOne({ userId: req.session.user.userId });
+
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          message: "User not found",
+        });
+      }
+
+      // Get the stored password hash (check both password and passwordHash fields)
+      const storedHash = user.password || user.passwordHash;
+
+      if (!storedHash) {
+        console.error(`❌ No password hash found for user: ${user.email}`);
+        return res.status(500).json({
+          success: false,
+          message: "Password verification failed. Please contact support.",
+        });
+      }
+
+      // Verify current password
+      const isCurrentPasswordValid = await bcrypt.compare(
+        currentPassword,
+        storedHash
+      );
+      if (!isCurrentPasswordValid) {
+        console.log(`❌ Password verification failed for: ${user.email}`);
+        return res.status(401).json({
+          success: false,
+          message: "Current password is incorrect",
+        });
+      }
+
+      console.log(`✅ Password verified for: ${user.email}`);
+      return res.json({
+        success: true,
+        message: "Password verified successfully",
       });
     }
-
-    // Get the stored password hash (check both password and passwordHash fields)
-    const storedHash = user.password || user.passwordHash;
-
-    if (!storedHash) {
-      console.error(`❌ No password hash found for user: ${user.email}`);
-      return res.status(500).json({
-        success: false,
-        message: "Password verification failed. Please contact support.",
-      });
-    }
-
-    // Verify current password
-    const isCurrentPasswordValid = await bcrypt.compare(
-      currentPassword,
-      storedHash
-    );
-    if (!isCurrentPasswordValid) {
-      console.log(`❌ Password verification failed for: ${user.email}`);
-      return res.status(401).json({
-        success: false,
-        message: "Current password is incorrect",
-      });
-    }
-
-    console.log(`✅ Password verified for: ${user.email}`);
-
-    res.json({
-      success: true,
-      message: "Password verified successfully",
-    });
   } catch (error) {
     console.error("❌ Password verification error:", error);
     res.status(500).json({
@@ -1128,8 +1332,7 @@ exports.requireAdmin = (req, res, next) => {
     next();
   } else {
     console.warn(
-      `⚠️ Admin access denied for user: ${
-        req.session?.user?.username || "Unknown"
+      `⚠️ Admin access denied for user: ${req.session?.user?.username || "Unknown"
       }`
     );
     // For API requests, return JSON error; for page requests, redirect to login
