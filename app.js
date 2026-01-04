@@ -49,28 +49,26 @@ app.use(
 // Flash middleware - MUST BE AFTER SESSION
 app.use(flash());
 
-// Middleware to sync cart data from carts.json to session
-app.use((req, res, next) => {
+// Middleware to sync cart data from database to session
+app.use(async (req, res, next) => {
   if (req.session.user) {
     const userId = req.session.user.userId || req.session.user.id;
 
     if (userId) {
       try {
-        const cartsPath = './data/carts.json';
-        if (fs.existsSync(cartsPath)) {
-          const cartsData = JSON.parse(fs.readFileSync(cartsPath, 'utf8'));
-          const userCart = cartsData.find(c => c.userId === userId);
+        const Cart = require('./db/cart');
+        const userCart = await Cart.findOne({ user_id: userId });
 
-          if (userCart) {
-            req.session.user.cart = userCart;
-            console.log(`🛒 Cart synced for user ${req.session.user.username}: ${userCart.items.length} items`);
-          } else {
-            req.session.user.cart = { items: [] };
-            console.log(`🛒 Empty cart initialized for user ${req.session.user.username}`);
-          }
+        if (userCart && userCart.items && userCart.items.length > 0) {
+          req.session.user.cart = userCart;
+          console.log(`🛒 Cart synced for user ${req.session.user.username}: ${userCart.items.length} items`);
+        } else {
+          req.session.user.cart = { items: [] };
+          console.log(`🛒 Empty cart initialized for user ${req.session.user.username}`);
         }
       } catch (error) {
-        console.error('Error syncing cart data:', error);
+        console.error('Error syncing cart data from database:', error);
+        req.session.user.cart = { items: [] };
       }
     }
   }
@@ -90,9 +88,6 @@ app.use((req, res, next) => {
 // Routes - MUST BE AFTER ALL MIDDLEWARE SETUP BUT BEFORE ERROR HANDLERS
 const indexRouter = require("./routes/index");
 app.use("/", indexRouter);
-
-const postsRoutes = require('./routes/post');
-app.use('/posts', postsRoutes);
 
 // Error handling middleware - MUST BE AFTER ALL ROUTES
 app.use((err, req, res, next) => {
