@@ -42,7 +42,9 @@ exports.getCart = async (req, res) => {
         const products = await Product.find({});
 
         const cartItems = (userCart.items || []).map(cartItem => {
-            const product = products.find(p => p._id === cartItem.product_id);
+            const product = products.find(p =>
+                p.productId === cartItem.product_id || (p._id && p._id.toString() === cartItem.product_id)
+            );
 
             if (product) {
                 const price = product.price || 0;
@@ -312,7 +314,9 @@ exports.getPurchase = async (req, res) => {
                         const products = await Product.find({});
 
                         purchaseItems = userCart.items.map(item => {
-                            const product = products.find(p => p._id === item.product_id);
+                            const product = products.find(p =>
+                                p.productId === item.product_id || (p._id && p._id.toString() === item.product_id)
+                            );
                             if (product) {
                                 return {
                                     ...product.toJSON(),
@@ -325,7 +329,9 @@ exports.getPurchase = async (req, res) => {
                         }).filter(item => item !== null);
 
                         subtotal = userCart.items.reduce((sum, item) => {
-                            const product = products.find(p => p._id === item.product_id);
+                            const product = products.find(p =>
+                                p.productId === item.product_id || (p._id && p._id.toString() === item.product_id)
+                            );
                             return sum + (item.quantity * (product ? product.price : 0));
                         }, 0);
                     }
