@@ -89,9 +89,6 @@ app.use((req, res, next) => {
 const indexRouter = require("./routes/index");
 app.use("/", indexRouter);
 
-const postsRoutes = require('./routes/post');
-app.use('/posts', postsRoutes);
-
 // Error handling middleware - MUST BE AFTER ALL ROUTES
 app.use((err, req, res, next) => {
   console.error("Server Error:", err);

@@ -62,6 +62,92 @@ async function loadUsersFromDatabase() {
   usersData = await loadUsersFromDatabase();
 })();
 
+// Helper function to find user by ID - moved from user controller
+async function findUserById(userId) {
+  try {
+    const user = await User.findOne({ userId: userId }).exec();
+    return user;
+  } catch (error) {
+    console.error('❌ Error finding user by ID:', error);
+    return null;
+  }
+}
+
+// Helper function to get user display info - moved from user controller
+async function getUserDisplayInfo(userId) {
+  try {
+    const user = await findUserById(userId);
+    if (user) {
+      return {
+        userId: user.userId,
+        username: user.username ? `@${user.username}` : `@User${userId}`,
+        avatar: user.avatar || '/images/user-ava-1.png',
+        firstName: user.firstName || user.firstname,
+        lastName: user.lastName || user.lastname
+      };
+    }
+    return {
+      userId: userId,
+      username: `@User${userId}`,
+      avatar: '/images/user-ava-1.png',
+      firstName: '',
+      lastName: ''
+    };
+  } catch (error) {
+    console.error('❌ Error getting user display info:', error);
+    return {
+      userId: userId,
+      username: `@User${userId}`,
+      avatar: '/images/user-ava-1.png',
+      firstName: '',
+      lastName: ''
+    };
+  }
+}
+
+// Helper function to search users - moved from user controller
+async function searchUsersInDatabase(query) {
+  try {
+    console.log('🔍 Searching users in database for:', query);
+
+    if (!query || query.trim().length < 2) {
+      return {
+        success: false,
+        error: 'Search query must be at least 2 characters long'
+      };
+    }
+
+    // Search for users with username containing the query (case-insensitive)
+    const users = await User.find({
+      username: { $regex: query.trim(), $options: 'i' }
+    })
+      .select('userId username avatar status')
+      .limit(10)
+      .exec();
+
+    console.log(`📊 Found ${users.length} users matching "${query}" in database`);
+
+    return {
+      success: true,
+      users: users.map(user => ({
+        userId: user.userId,
+        username: user.username,
+        avatar: user.avatar || '/images/user-ava-1.png',
+        status: user.status || 'active'
+      })),
+      query: query,
+      total: users.length
+    };
+  } catch (err) {
+    console.error('❌ Error searching users in database:', err);
+    return {
+      success: false,
+      error: 'Failed to search users',
+      details: err.message
+    };
+  }
+}
+
 // Helper function to get random avatar
 function getRandomAvatar() {
   const avatars = [
@@ -176,27 +262,14 @@ function getTimeAgo(dateString) {
 
 // Helper function to generate display username from user_id - updated to work with database
 async function generateDisplayUsername(userId) {
-  // Ensure users are loaded
-  const users = await loadUsersFromDatabase();
-
-  // Handle both string and number user IDs
-  const user = users.find((u) => u.userId === userId || u.userId === String(userId));
+  // Use the imported findUserById function instead of local users cache
+  const user = await findUserById(userId);
 
   if (user && user.username) {
     return `@${user.username}`;
   }
 
   return `@User${userId}`;
-}
-
-// Helper function to find user by ID - updated to work with database
-async function findUserById(userId) {
-  const users = await loadUsersFromDatabase();
-  return users.find((u) =>
-    u.userId === userId ||
-    u.userId === String(userId) ||
-    String(u.userId) === String(userId)
-  );
 }
 
 // Helper function to get category icon from slug
@@ -257,7 +330,7 @@ exports.getForum = async (req, res) => {
         }
         : getCategoryFromTitle(post.title);
 
-      // Find user using database query
+      // Use imported findUserById function
       const user = await findUserById(post.user_id);
 
       console.log(`Post ${post.post_id} user_id: ${post.user_id}, found user:`, user ? user.username : 'NOT FOUND');
@@ -316,6 +389,30 @@ exports.getForum = async (req, res) => {
       categories: [],
       error: "Unable to load forum posts",
       user: req.session && req.session.user ? req.session.user : null,
+    });
+  }
+};
+
+// Controller function to serve users data via API /api/users/forum - updated to use database
+exports.apiUser = async (req, res) => {
+  try {
+    console.log("📂 Fetching users from database via forum API...");
+
+    const users = await loadUsersFromDatabase();
+
+    // Return only necessary user data (username, userId) for forum search purposes
+    const usersForSearch = users.map((user) => ({
+      userId: user.userId,
+      username: user.username,
+    }));
+
+    console.log(`✅ Serving ${usersForSearch.length} users for forum search from database`);
+    res.json(usersForSearch);
+  } catch (error) {
+    console.error("❌ Error serving users data:", error);
+    res.status(500).json({
+      error: "Failed to load users data",
+      details: error.message
     });
   }
 };
@@ -1000,48 +1097,6 @@ exports.exclusiveVote = (req, res) => {
   }
 };
 
-// Controller function to serve posts data via API /api/posts
-exports.apiPost = async (req, res) => {
-  try {
-    console.log("📂 Fetching posts from database via API...");
-
-    const posts = await Post.find({}).sort({ created_date: -1 });
-    console.log(`✅ Serving ${posts.length} posts via API from database`);
-
-    res.json(posts);
-  } catch (error) {
-    console.error("❌ Error fetching posts from database:", error);
-    res.status(500).json({
-      error: "Failed to load posts data",
-      details: error.message
-    });
-  }
-};
-
-// Controller function to serve users data via API /api/users - updated to use database
-exports.apiUser = async (req, res) => {
-  try {
-    console.log("📂 Fetching users from database via API...");
-
-    const users = await loadUsersFromDatabase();
-
-    // Return only necessary user data (username, userId) for search purposes
-    const usersForSearch = users.map((user) => ({
-      userId: user.userId,
-      username: user.username,
-    }));
-
-    console.log(`✅ Serving ${usersForSearch.length} users for search from database`);
-    res.json(usersForSearch);
-  } catch (error) {
-    console.error("❌ Error serving users data:", error);
-    res.status(500).json({
-      error: "Failed to load users data",
-      details: error.message
-    });
-  }
-};
-
 // Controller function to add a comment to a post - updated to use database users
 exports.addForumComment = async (req, res) => {
   try {
@@ -1125,13 +1180,102 @@ exports.addForumComment = async (req, res) => {
   }
 };
 
-// Controller function to search posts - updated to use database users
+// Controller function to search posts - updated to handle wildcard user searches
 exports.searchPosts = async (req, res) => {
   try {
     const { q, category, user, sort } = req.query;
 
     console.log('🔍 Search request:', { q, category, user, sort });
 
+    // Handle wildcard search for user posts
+    if (q === '*' && user && user !== 'all') {
+      // This is a search for all posts by a specific user
+      let searchQuery = { user_id: user };
+
+      // Add category filter if specified
+      if (category && category !== 'all') {
+        searchQuery.category = category;
+      }
+
+      console.log('📋 MongoDB user query:', JSON.stringify(searchQuery, null, 2));
+
+      // Determine sort order
+      let sortQuery = { created_date: -1 }; // default: newest first
+      if (sort === 'oldest') {
+        sortQuery = { created_date: 1 };
+      }
+
+      // Execute search
+      const posts = await Post.find(searchQuery)
+        .sort(sortQuery)
+        .limit(50)
+        .exec();
+
+      console.log(`📊 Found ${posts.length} posts by user ${user}`);
+
+      // Enrich posts with user info from database
+      const enrichedPosts = await Promise.all(posts.map(async (post) => {
+        const category = post.category
+          ? {
+            name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace("-", " "),
+            slug: post.category,
+            icon: getCategoryIcon(post.category),
+            color: getCategoryColor(post.category),
+          }
+          : getCategoryFromTitle(post.title);
+
+        const user = await findUserById(post.user_id);
+
+        const username = user && user.username
+          ? `@${user.username}`
+          : await generateDisplayUsername(post.user_id);
+        const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
+
+        const excerpt = post.body && post.body.length > 150
+          ? post.body.substring(0, 150) + "..."
+          : post.body || 'No content available';
+
+        return {
+          postId: post.post_id,
+          userId: post.user_id,
+          title: post.title,
+          highlightedTitle: post.title, // No highlighting for user search
+          body: post.body,
+          excerpt: excerpt,
+          highlightedExcerpt: excerpt, // No highlighting for user search
+          images: post.images || [],
+          createdAt: post.created_date,
+          comments: post.comments || [],
+          user: {
+            username: username,
+            avatar: avatar,
+            userId: post.user_id,
+          },
+          category: category,
+          timeAgo: getTimeAgo(post.created_date || new Date()),
+          commentCount: post.comments ? post.comments.length : 0,
+          formattedDate: new Date(post.created_date || new Date()).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          }),
+        };
+      }));
+
+      return res.json({
+        success: true,
+        query: `Posts by user ${user}`,
+        totalResults: posts.length,
+        posts: enrichedPosts,
+        filters: {
+          category: category || 'all',
+          user: user,
+          sort: sort || 'newest'
+        }
+      });
+    }
+
+    // Regular search functionality
     if (!q || q.trim().length === 0) {
       return res.json({
         success: false,
@@ -1262,6 +1406,24 @@ exports.searchPosts = async (req, res) => {
     res.status(500).json({
       success: false,
       error: "Search failed",
+      details: error.message
+    });
+  }
+};
+
+// Controller function to serve posts data via API /api/posts
+exports.apiPost = async (req, res) => {
+  try {
+    console.log("📂 Fetching posts from database via API...");
+
+    const posts = await Post.find({}).sort({ created_date: -1 });
+    console.log(`✅ Serving ${posts.length} posts via API from database`);
+
+    res.json(posts);
+  } catch (error) {
+    console.error("❌ Error fetching posts from database:", error);
+    res.status(500).json({
+      error: "Failed to load posts data",
       details: error.message
     });
   }

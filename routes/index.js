@@ -2,6 +2,8 @@ var express = require("express");
 var router = express.Router();
 const fs = require("fs");
 const path = require("path");
+
+// Import forum controllers (now contains everything)
 const {
   getForum,
   postID,
@@ -19,6 +21,7 @@ const {
   searchPosts,
 } = require("../controllers/forum");
 
+// Import login controllers
 const {
   checkUsernameAvailability,
   verifyCurrentPassword,
@@ -37,6 +40,7 @@ const {
   requireAdmin,
 } = require("../controllers/login");
 
+// Import other controllers
 const {
   getCart,
   getPurchase,
@@ -80,9 +84,6 @@ router.get("/purchase", getPurchase);
 router.get("/discussion-page/:postId", postID);
 router.get("/sitemap", getSiteMap);
 
-// User routes
-router.use("/api/users", require("./user"));
-
 // Blog routes
 router.get("/blog-profiles", getBlogProfiles);
 router.get("/blog-page/:authorId", getBlogPage);
@@ -109,19 +110,63 @@ router.post("/review-page/comment", addReview);
 router.post("/review-page/comment/:reviewId/edit", editReview);
 router.post("/review-page/comment/:reviewId/delete", deleteReview);
 
-// API routes
-
+// ===== FORUM & API ROUTES =====
 // Authentication check endpoint
 router.get("/api/check-auth", authStatus);
 
 // API route to search posts
 router.get("/api/posts/search", searchPosts);
 
-// API route to serve posts.json
+// API route to serve posts
 router.get("/api/posts", apiPost);
 
-// API route to get users for fuzzy search
+// API route to get users for search
 router.get("/api/users", apiUser);
+
+// API route for user search - now handled by a separate function in forum controller
+router.get("/api/users/search/:query", async (req, res) => {
+  try {
+    const query = req.params.query;
+    console.log('🔍 Searching users in database for:', query);
+
+    if (!query || query.trim().length < 2) {
+      return res.json({
+        success: false,
+        error: 'Search query must be at least 2 characters long'
+      });
+    }
+
+    const User = require('../db/user');
+    // Search for users with username containing the query (case-insensitive)
+    const users = await User.find({
+      username: { $regex: query.trim(), $options: 'i' }
+    })
+      .select('userId username avatar status')
+      .limit(10)
+      .exec();
+
+    console.log(`📊 Found ${users.length} users matching "${query}" in database`);
+
+    res.json({
+      success: true,
+      users: users.map(user => ({
+        userId: user.userId,
+        username: user.username,
+        avatar: user.avatar || '/images/user-ava-1.png',
+        status: user.status || 'active'
+      })),
+      query: query,
+      total: users.length
+    });
+  } catch (err) {
+    console.error('❌ Error searching users in database:', err);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to search users',
+      details: err.message
+    });
+  }
+});
 
 // POST endpoint for creating new posts
 router.post("/api/posts", requireAuth, createPost);
@@ -173,22 +218,5 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
-
-// Temporary debug route - remove after fixing
-router.get('/debug/posts', async (req, res) => {
-  try {
-    const Post = require('../db/post');
-    const posts = await Post.find({}).limit(3);
-    const users = require('../data/users.json');
-
-    res.json({
-      posts: posts,
-      users: users.slice(0, 3),
-      message: 'Debug data - check user_id matching'
-    });
-  } catch (error) {
-    res.json({ error: error.message });
-  }
-});
 
 module.exports = router;
