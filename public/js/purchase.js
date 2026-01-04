@@ -1,4 +1,3 @@
-
 // Purchase page functionality
 document.addEventListener('DOMContentLoaded', function () {
     console.log('🚀 Purchase.js loaded - DOMContentLoaded fired');
@@ -10,6 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const savePopupBtn = document.querySelector('.save-popup');
     const addNewAddressBtn = document.querySelector('.add-new-address-btn');
     const totalAmountDisplay = document.getElementById('total-amount-display');
+    const addressModal = document.getElementById('addressModal');
+    const addressList = document.getElementById('addressList');
+    const addNewAddressForm = document.getElementById('addNewAddressForm');
+    const selectedAddressSpan = document.getElementById('selectedAddress');
     
     console.log('🔍 Elements found:', {
         popupOverlay: !!popupOverlay,
@@ -18,7 +21,11 @@ document.addEventListener('DOMContentLoaded', function () {
         popupContent: !!popupContent,
         savePopupBtn: !!savePopupBtn,
         addNewAddressBtn: !!addNewAddressBtn,
-        totalAmountDisplay: !!totalAmountDisplay
+        totalAmountDisplay: !!totalAmountDisplay,
+        addressModal: !!addressModal,
+        addressList: !!addressList,
+        addNewAddressForm: !!addNewAddressForm,
+        selectedAddressSpan: !!selectedAddressSpan
     });
 
     let baseTotalAmount = parseFloat(window.baseTotal || 0); 
@@ -94,9 +101,10 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
                     cardHolder: e.target.dataset.cardHolder,
                     cardNumber: e.target.dataset.cardNumber,
                     expiry: e.target.dataset.expiry,
-                    cvv: e.target.dataset.cvv
+                    cvv: e.target.dataset.cvv,
+                    type: e.target.dataset.type
                 };
-                console.log('💳 Card selected (not applied yet):', selectedCardData);
+                console.log('💳 Card selected:', selectedCardData);
             }
         });
     }
@@ -105,6 +113,7 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     function applySelectedCard() {
         if (!selectedCardData) {
             console.log('⚠️ No card selected');
+            alert('Please select a card');
             return;
         }
 
@@ -119,12 +128,21 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         if (expiryDateInput) expiryDateInput.value = selectedCardData.expiry || '';
         if (cvvInput) cvvInput.value = selectedCardData.cvv || '';
 
+        // Update the payment method in confirmation section
+        const confirmationPayment = document.querySelector('.confirmation-row:nth-child(6) .value');
+        if (confirmationPayment) {
+            const cardType = selectedCardData.type || 'Credit Card';
+            const lastFour = String(selectedCardData.cardNumber || '0000').slice(-4);
+            const cardTypeFormatted = (cardType || '').toLowerCase().replace(/\s+/g, '');
+            confirmationPayment.innerHTML = `<img src="/images/${cardTypeFormatted}.png" alt="${cardType}" class="mc-icon"> ****${lastFour}`;
+        }
+
         console.log('✅ Card information filled:', selectedCardData);
         
         // Clear the temporary storage
         selectedCardData = null;
         
-        // Close the popup
+        // Close the popup immediately
         closePopup();
     }
 
@@ -145,7 +163,8 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
                            data-card-holder="${card.cardHolder || ''}" 
                            data-card-number="${card.cardNumber || ''}" 
                            data-expiry="${card.expiry || ''}" 
-                           data-cvv="${card.cvv || ''}" 
+                           data-cvv="${card.cvv || ''}"
+                           data-type="${card.type || 'Card'}" 
                            class="card-radio">
                     <img src="/images/${imgType}.png" alt="${card.type}" class="mc-icon" onerror="this.style.display='none'">
                     <span class="card-details">
@@ -324,21 +343,62 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     const addAddressBtn = document.querySelector('.add-address-btn');
     if (addAddressBtn) {
         addAddressBtn.addEventListener('click', () => {
+            const addressFormHTML = `
+                <div class="address-form">
+                    <div class="form-group">
+                        <label for="address-street">Street Address</label>
+                        <input type="text" id="address-street" placeholder="Enter street address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address-city">City</label>
+                        <input type="text" id="address-city" placeholder="Enter city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address-state">State/Province</label>
+                        <input type="text" id="address-state" placeholder="Enter state or province" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address-zip">Postal Code</label>
+                        <input type="text" id="address-zip" placeholder="Enter postal code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address-country">Country</label>
+                        <input type="text" id="address-country" placeholder="Enter country" required>
+                    </div>
+                </div>
+            `;
             
-            const addNewAddressAction = () => {
-                openPopup("Add New Address", '<h3>(New Address Form Here)</h3>', false); 
+            const saveAddressCallback = () => {
+                const street = document.getElementById('address-street').value.trim();
+                const city = document.getElementById('address-city').value.trim();
+                const state = document.getElementById('address-state').value.trim();
+                const zip = document.getElementById('address-zip').value.trim();
+                const country = document.getElementById('address-country').value.trim();
+
+                if (!street || !city || !state || !zip || !country) {
+                    alert('Please fill in all address fields');
+                    return;
+                }
+
+                const newAddress = `${street}, ${city}, ${state}, ${zip}, ${country}`;
+                
+                // Update the shipping address in the address list (Default address)
+                const defaultAddressText = document.querySelector('.address-text');
+                if (defaultAddressText) {
+                    defaultAddressText.textContent = newAddress;
+                }
+                
+                // Update the confirmation section
+                const confirmationAddress = document.querySelector('.confirmation-row:nth-child(4) .value');
+                if (confirmationAddress) {
+                    confirmationAddress.textContent = newAddress;
+                }
+                
+                // Close the popup immediately after updating
+                closePopup();
             };
             
-            openPopup(
-                "My address", 
-                `<label><input type="checkbox"> 702 Nguyen Van Linh Street, Tan Thuan Ward, HCM City</label> <br>`,
-                true, 
-                addNewAddressAction 
-            );
-            
-            if (addNewAddressBtn) {
-                addNewAddressBtn.textContent = "+ Add New Address";
-            }
+            openPopup("Add New Address", addressFormHTML, false, null, saveAddressCallback, 'Choose');
         });
     }
 
@@ -441,7 +501,7 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
         // Update global voucher discount state
         currentVoucherDiscount = discountAmount;
 
-        // Update voucher display
+        // Update voucher display in confirmation section
         if (voucherDisplay) {
             voucherDisplay.textContent = voucherText;
         }
@@ -635,4 +695,38 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     });
     
     updateTotal(); 
+
+    function showAddressForm() {
+        addressModal.style.display = 'block';
+        addressList.style.display = 'none';
+        addNewAddressForm.style.display = 'block';
+    }
+
+    function saveAndSelectAddress() {
+        const street = document.getElementById('newStreet').value.trim();
+        const city = document.getElementById('newCity').value.trim();
+        const state = document.getElementById('newState').value.trim();
+        const postal = document.getElementById('newPostal').value.trim();
+        const country = document.getElementById('newCountry').value.trim();
+
+        if (!street || !city || !state || !postal || !country) {
+            alert('Please fill in all address fields');
+            return;
+        }
+
+        const newAddress = `${street}, ${city}, ${state}, ${postal}, ${country}`;
+        selectedAddressSpan.textContent = newAddress;
+        addressModal.style.display = 'none';
+        
+        // Clear form
+        document.getElementById('newStreet').value = '';
+        document.getElementById('newCity').value = '';
+        document.getElementById('newState').value = '';
+        document.getElementById('newPostal').value = '';
+        document.getElementById('newCountry').value = '';
+    }
+
+    addNewAddressBtn.addEventListener('click', showAddressForm);
+
+    document.getElementById('addressChooseBtn').addEventListener('click', saveAndSelectAddress);
 });

@@ -84,9 +84,6 @@
                     <label class="address-option">
                         <div class="address-content">
                             <input type="radio" name="shippingAddress" value="<%= index %>" <%= index === 0 ? 'checked' : '' %>>
-                            <% if (index === 0) { %>
-                                <span class="address-label">(Default)</span>
-                            <% } %>
                             <span class="address-text"><%= address.replace(/\\n/g, ', ') %></span>
                         </div>
                     </label>
@@ -157,7 +154,7 @@
             </div>
             <div class="confirmation-row">
                 <span class="label">Vouchers</span>
-                <span class="value">No vouchers applied</span>
+                <span class="value" id="voucher-display">No vouchers applied</span>
             </div>
             <div class="confirmation-row total-amount">
                 <span class="label">Total Amount</span>
