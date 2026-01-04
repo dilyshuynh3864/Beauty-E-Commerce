@@ -1146,7 +1146,15 @@ exports.exclusiveVote = (req, res) => {
 // Controller function to handle the '/' route for home page
 exports.getHome = async (req, res) => {
   try {
+    console.log("🏠 Loading home page...");
     const products = await Product.find({});
+    console.log(`📦 Found ${products.length} products from database`);
+    if (products.length > 0) {
+      console.log(
+        "📝 Sample products:",
+        products.map((p) => ({ id: p.productId, name: p.name })).slice(0, 3)
+      );
+    }
     res.render("home-page", {
       products,
       user: req.session?.user || null,
@@ -1678,8 +1686,11 @@ exports.getAddProduct = (req, res) => {
 // Controller function to handle adding a new product
 exports.addProduct = async (req, res) => {
   try {
+    console.log("🔍 addProduct called with body:", req.body);
+
     // Check if user is authenticated and is an admin
     if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+      console.log("❌ Admin check failed. User:", req.session?.user);
       return res.status(403).json({
         success: false,
         message: "Access denied. Admin privileges required.",
@@ -1695,6 +1706,12 @@ exports.addProduct = async (req, res) => {
       !productData.category ||
       productData.price === undefined
     ) {
+      console.log("❌ Missing required fields:", {
+        productId: productData.productId,
+        name: productData.name,
+        category: productData.category,
+        price: productData.price,
+      });
       return res.status(400).json({
         success: false,
         message:
@@ -1702,17 +1719,23 @@ exports.addProduct = async (req, res) => {
       });
     }
 
+    console.log(
+      "🔍 Checking if product ID already exists:",
+      productData.productId
+    );
     // Check if product ID already exists
     const existingProduct = await Product.findOne({
       productId: productData.productId,
     });
     if (existingProduct) {
+      console.log("❌ Product ID already exists");
       return res.status(400).json({
         success: false,
         message: "Product ID already exists. Please use a unique product ID.",
       });
     }
 
+    console.log("✅ Creating new product object...");
     // Create new product
     const newProduct = new Product({
       productId: productData.productId,
@@ -1735,20 +1758,31 @@ exports.addProduct = async (req, res) => {
       updatedAt: new Date(),
     });
 
+    console.log("💾 Saving product to database...");
     // Save to database
-    await newProduct.save();
-
+    const savedProduct = await newProduct.save();
     console.log(
-      `✅ New product added: ${newProduct.productId} - ${newProduct.name}`
+      `✅ New product added: ${savedProduct.productId} - ${savedProduct.name}`
     );
+
+    // Verify product was saved by querying it back
+    const verifyProduct = await Product.findOne({
+      productId: productData.productId,
+    });
+    if (verifyProduct) {
+      console.log("✅ Product verified in database!");
+    } else {
+      console.log("⚠️ Warning: Product not found after save!");
+    }
 
     res.json({
       success: true,
       message: "Product added successfully",
-      product: newProduct,
+      product: savedProduct,
     });
   } catch (error) {
     console.error("❌ Error adding product:", error);
+    console.error("Error stack:", error.stack);
     res.status(500).json({
       success: false,
       message: "Error adding product: " + error.message,

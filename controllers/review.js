@@ -2,14 +2,38 @@ const path = require("path");
 const fs = require("fs");
 const { Product } = require("../db/product");
 const { Review } = require("../db/review");
-const { User } = require("../db/user");
+const User = require("../db/user");
 
 // Controller function to handle the '/review' route
 exports.getReviewPage = async (req, res) => {
   try {
+    const productId = req.query?.id;
+
+    // Load all products and reviews from MongoDB
+    console.log("🔍 getReviewPage: Loading products...");
     const products = await Product.find({});
-    const reviews = await Review.find({});
+    console.log(`📦 getReviewPage: Found ${products.length} products`);
+
+    console.log("🔍 getReviewPage: Loading reviews...");
+    const allReviews = await Review.find({});
+    console.log(`📝 getReviewPage: Found ${allReviews.length} reviews`);
+
+    console.log(
+      "🔍 getReviewPage: User model type:",
+      typeof User,
+      "User:",
+      User ? "exists" : "undefined"
+    );
+    console.log("🔍 getReviewPage: User.find type:", typeof User?.find);
+
     const users = await User.find({});
+    console.log(`👥 getReviewPage: Found ${users.length} users`);
+
+    // If a specific product is requested, filter reviews for that product
+    let reviews = allReviews;
+    if (productId) {
+      reviews = allReviews.filter((r) => r.productId === productId);
+    }
 
     res.render("review-page", {
       products,
@@ -19,6 +43,7 @@ exports.getReviewPage = async (req, res) => {
     });
   } catch (error) {
     console.error("Error loading review page:", error);
+    console.error("Error stack:", error.stack);
     res.status(500).render("error", { error: error.message });
   }
 };
