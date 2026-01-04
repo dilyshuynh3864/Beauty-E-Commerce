@@ -60,6 +60,7 @@ const {
   deleteBlogPost,
   toggleLike,
   getLikeStatus,
+  searchBlogPosts,
 } = require("../controllers/blog");
 
 const {
@@ -89,6 +90,9 @@ router.get("/blog-content/:postId", getBlogContent);
 router.post("/blog-content/:postId/comment", addComment);
 router.post("/blog-content/:postId/comment/:commentId/edit", editComment);
 router.post("/blog-content/:postId/comment/:commentId/delete", deleteComment);
+
+// Blog search API route (filtering and sorting)
+router.get("/api/blog-posts/search", searchBlogPosts);
 
 // Admin blog routes
 router.get("/admin/blog", requireAdmin, getAdminDashboard);

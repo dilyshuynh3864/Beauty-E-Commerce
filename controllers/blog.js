@@ -1,193 +1,243 @@
-const path = require('path');
-const fs = require("fs");
+/**
+ * Blog Controller - MongoDB Implementation
+ * 
+ * Database Relationships:
+ * - One-to-Many: Admin → BlogPosts (one admin can have many blog posts)
+ * - One-to-Many: BlogPost → BlogComments (one post can have many comments)
+ * - One-to-One: BlogPost → BlogLikes (one post has one likes document)
+ */
 
-// Load blog posts data
-let blogPostsData = [];
-let blogCommentsData = [];
-let postLikesData = {}; // In-memory storage for likes: { postId: [userId1, userId2, ...] }
+const Admin = require('../db/admin');
+const BlogPost = require('../db/blog-post');
+const BlogComment = require('../db/blog-comment');
+const BlogLike = require('../db/blog-like');
 
-// Load likes data from file
-function loadLikesData() {
-    try {
-        const likesPath = './data/blogLikes.json';
-        const likesContent = fs.readFileSync(likesPath, 'utf8');
-        postLikesData = JSON.parse(likesContent);
-        console.log(`✅ Loaded blog likes data from blogLikes.json`);
-    } catch (error) {
-        console.log('ℹ️ No existing blogLikes.json, will create on first like');
-        postLikesData = {};
-    }
-}
-
-try {
-    const blogPostsPath = './data/blogPosts.json';
-    blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
-    console.log(`✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`);
-} catch (error) {
-    console.error('❌ Error loading blogPosts.json:', error);
-    blogPostsData = [];
-}
-
-// Load blog comments data
-try {
-    const blogCommentsPath = './data/blogComments.json';
-    blogCommentsData = JSON.parse(fs.readFileSync(blogCommentsPath, 'utf8'));
-    console.log(`✅ Loaded blog comments from blogComments.json`);
-} catch (error) {
-    console.error('❌ Error loading blogComments.json:', error);
-    blogCommentsData = [];
-}
-
-// Load admins data
-let adminsData = [];
-try {
-    const adminsPath = './data/admins.json';
-    adminsData = JSON.parse(fs.readFileSync(adminsPath, 'utf8'));
-    console.log(`✅ Loaded ${adminsData.length} admins from admins.json`);
-} catch (error) {
-    console.error('❌ Error loading admins.json:', error);
-    adminsData = [];
-}
-
-// Load users data
-let usersData = [];
-try {
-    const usersPath = './data/users.json';
-    usersData = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
-    console.log(`✅ Loaded ${usersData.length} users from users.json`);
-} catch (error) {
-    console.error('❌ Error loading users.json:', error);
-    usersData = [];
-}
-
-// Load likes data after other data is loaded
-loadLikesData();
-
-// Helper function to save blog posts data
-function saveBlogPostsData() {
-    try {
-        const blogPostsPath = './data/blogPosts.json';
-        fs.writeFileSync(blogPostsPath, JSON.stringify(blogPostsData, null, 2));
-        console.log('✅ Blog posts data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog posts data:', error);
-    }
-}
-
-// Helper function to save blog comments data
-function saveBlogCommentsData() {
-    try {
-        const blogCommentsPath = './data/blogComments.json';
-        fs.writeFileSync(blogCommentsPath, JSON.stringify(blogCommentsData, null, 2));
-        console.log('✅ Blog comments data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog comments data:', error);
-    }
-}
-
-// Helper function to save likes data
-function saveLikesData() {
-    try {
-        const likesPath = './data/blogLikes.json';
-        fs.writeFileSync(likesPath, JSON.stringify(postLikesData, null, 2));
-        console.log('✅ Blog likes data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog likes data:', error);
-    }
-}
-
-// helpers to load admins and users data
-
-function enrichCommentWithUserData(comment) {
-    // Check both 'id' and 'userId' fields for backwards compatibility
-    const user = usersData.find(u => u.userId === comment.userId || u.id === comment.userId);
+// Helper function to get user data for comments
+async function enrichCommentWithUserData(comment) {
+    // For now, use the userName stored in the comment
     return {
-        ...comment,
-        userName: user ? user.username : "Anonymous"
+        ...comment.toObject ? comment.toObject() : comment,
+        userName: comment.userName || "Anonymous"
     };
 }
 
-// Helper function to enrich a post with author details
-function enrichPostWithAuthorData(post) {
-    const author = adminsData.find(admin => admin.id === post.authorId || admin.username === post.authorId);
+/**
+ * Helper function to enrich a post with author details and related data
+ * Demonstrates One-to-Many relationship (Admin → Posts) and (Post → Comments)
+ */
+async function enrichPostWithAuthorData(post) {
+    // One-to-Many: Find the admin/author for this post
+    const author = await Admin.findOne({
+        $or: [
+            { id: post.authorId },
+            { username: post.authorId }
+        ]
+    });
 
-    // Find comments for this post from the separate comments file
-    const postComments = blogCommentsData.find(entry => entry.postId === post.postId);
+    // One-to-Many: Find comments for this post from BlogComment collection
+    const postComments = await BlogComment.findOne({ postId: post.postId });
     const comments = postComments ? postComments.comments : [];
-    
-    // Get likes for this post
-    const likeCount = postLikesData[post.postId] ? postLikesData[post.postId].length : 0;
 
-    // Enrich the post with author name and comments
-    const enrichedPost = {
-        ...post,
+    // One-to-One: Get likes document for this post
+    const likesDoc = await BlogLike.findOne({ postId: post.postId });
+    const likeCount = likesDoc ? likesDoc.likes.length : 0;
+
+    // Enrich comments with user data
+    const enrichedComments = await Promise.all(
+        comments.map(comment => enrichCommentWithUserData(comment))
+    );
+
+    return {
+        ...post.toObject ? post.toObject() : post,
         authorName: author ? author.name : "Unknown Author",
-        comments: comments.map(enrichCommentWithUserData),
+        comments: enrichedComments,
         likeCount: likeCount
     };
-
-    return enrichedPost;
 }
 
-
-// Blog controller: Get blog profiles page
-exports.getBlogProfiles = (req, res) => {
-    res.render("blog-profiles", { authors: adminsData });;
-};
-
-// Blog controller: Get blog posts by author
-exports.getBlogPage = (req, res) => {
-    const { authorId } = req.params;
-
-    // Find author by id or username (authorId in URL can be either)
-    const author = adminsData.find(admin => admin.id === authorId || admin.username === authorId);
-    
-    if (!author) {
-        return res.status(404).render("error", { message: "Author not found" });
+/**
+ * GET /blog-profiles
+ * Retrieves all admins/authors from database
+ * Demonstrates: Raw data retrieval from MongoDB
+ */
+exports.getBlogProfiles = async (req, res) => {
+    try {
+        // Query: Retrieve all admin documents
+        const authors = await Admin.find({});
+        
+        console.log(`✅ Retrieved ${authors.length} blog authors from MongoDB`);
+        res.render("blog-profiles", { authors });
+    } catch (error) {
+        console.error('❌ Error fetching blog profiles:', error);
+        res.status(500).render("error", { message: "Error loading blog profiles" });
     }
-
-    // Get posts for this author - match by username (which is used as authorId in posts)
-    let authorPosts = blogPostsData.filter(post => 
-        post.authorId === author.username || post.authorId === author.id
-    );
-    
-    // Enrich all posts with author and comment data
-    authorPosts = authorPosts.map(enrichPostWithAuthorData);
-
-    res.render("blog-page", {
-        posts: authorPosts,
-        author,
-        authorId
-    });
 };
 
-// Blog controller: Get single blog post
-exports.getBlogContent = (req, res) => {
-    const { postId } = req.params;
+/**
+ * GET /blog-page/:authorId
+ * Retrieves posts by a specific author with filtering and sorting
+ * Demonstrates: One-to-Many relationship, filtering, and sorting
+ * 
+ * Query Parameters:
+ * - sort: 'newest' | 'oldest' | 'title' (sorting)
+ * - search: string (filtering by title)
+ * - category: string (filtering by category)
+ */
+exports.getBlogPage = async (req, res) => {
+    try {
+        const { authorId } = req.params;
+        const { sort = 'newest', search, category } = req.query;
 
-    // Find the post
-    let post = blogPostsData.find(p => p.postId === postId);
+        // One-to-Many: Find author by id or username
+        const author = await Admin.findOne({
+            $or: [
+                { id: authorId },
+                { username: authorId }
+            ]
+        });
 
-    if (!post) {
-        return res.status(404).render("error", { message: "Blog post not found" });
+        if (!author) {
+            return res.status(404).render("error", { message: "Author not found" });
+        }
+
+        // Build query for filtering posts
+        let query = {
+            $or: [
+                { authorId: author.username },
+                { authorId: author.id }
+            ]
+        };
+
+        // Filter by search term (title contains search string)
+        if (search && search.trim()) {
+            query.title = { $regex: search.trim(), $options: 'i' };
+        }
+
+        // Filter by category
+        if (category && category.trim()) {
+            query.category = category.trim().toLowerCase();
+        }
+
+        // Build sort options
+        let sortOptions = {};
+        switch (sort) {
+            case 'oldest':
+                sortOptions = { createdAt: 1 };
+                break;
+            case 'title':
+                sortOptions = { title: 1 };
+                break;
+            case 'newest':
+            default:
+                sortOptions = { createdAt: -1 };
+                break;
+        }
+
+        // Query with filtering and sorting
+        const authorPosts = await BlogPost.find(query).sort(sortOptions);
+
+        console.log(`✅ Retrieved ${authorPosts.length} posts for author ${author.username} (sort: ${sort})`);
+
+        // Enrich all posts with author and comment data
+        const enrichedPosts = await Promise.all(
+            authorPosts.map(post => enrichPostWithAuthorData(post))
+        );
+
+        res.render("blog-page", {
+            posts: enrichedPosts,
+            author,
+            authorId,
+            currentSort: sort,
+            currentSearch: search || '',
+            currentCategory: category || ''
+        });
+    } catch (error) {
+        console.error('❌ Error fetching blog page:', error);
+        res.status(500).render("error", { message: "Error loading blog posts" });
     }
-
-    // Enrich post with author and comment user data
-    post = enrichPostWithAuthorData(post);
-
-    res.render("blog-content", { 
-        post,
-        user: req.session?.user || null
-    });
 };
 
-// Blog controller: Add a comment to a blog post
-exports.addComment = (req, res) => {
+/**
+ * GET /blog-content/:postId
+ * Retrieves a single blog post with all related data
+ * Demonstrates: One-to-One (likes) and One-to-Many (comments) relationships
+ * 
+ * Query Parameters for comments:
+ * - commentSort: 'newest' | 'oldest' (sorting comments)
+ */
+exports.getBlogContent = async (req, res) => {
+    try {
+        const { postId } = req.params;
+        const { commentSort = 'newest' } = req.query;
+
+        // Find the post
+        const post = await BlogPost.findOne({ postId });
+
+        if (!post) {
+            return res.status(404).render("error", { message: "Blog post not found" });
+        }
+
+        // One-to-Many: Find the author
+        const author = await Admin.findOne({
+            $or: [
+                { id: post.authorId },
+                { username: post.authorId }
+            ]
+        });
+
+        // One-to-Many: Find comments for this post
+        const postCommentsDoc = await BlogComment.findOne({ postId });
+        let comments = postCommentsDoc ? postCommentsDoc.comments : [];
+
+        // Sort comments based on user preference
+        if (comments.length > 0) {
+            comments = [...comments].sort((a, b) => {
+                const dateA = new Date(a.timestamp);
+                const dateB = new Date(b.timestamp);
+                return commentSort === 'oldest' ? dateA - dateB : dateB - dateA;
+            });
+        }
+
+        // One-to-One: Get likes for this post
+        const likesDoc = await BlogLike.findOne({ postId });
+        const likeCount = likesDoc ? likesDoc.likes.length : 0;
+
+        // Enrich comments with user data
+        const enrichedComments = await Promise.all(
+            comments.map(comment => enrichCommentWithUserData(comment))
+        );
+
+        const enrichedPost = {
+            ...post.toObject(),
+            authorName: author ? author.name : "Unknown Author",
+            comments: enrichedComments,
+            likeCount
+        };
+
+        console.log(`✅ Retrieved blog post ${postId} with ${enrichedComments.length} comments`);
+
+        res.render("blog-content", {
+            post: enrichedPost,
+            user: req.session?.user || null,
+            currentCommentSort: commentSort
+        });
+    } catch (error) {
+        console.error('❌ Error fetching blog content:', error);
+        res.status(500).render("error", { message: "Error loading blog post" });
+    }
+};
+
+/**
+ * POST /blog-content/:postId/comment
+ * Adds a comment to a blog post
+ * Demonstrates: Creating data in One-to-Many relationship
+ */
+exports.addComment = async (req, res) => {
     try {
         const { postId } = req.params;
         const { commentText } = req.body;
 
-        // REQUIRE LOGIN to comment
+        // Require login to comment
         if (!req.session || !req.session.user) {
             return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
         }
@@ -198,234 +248,243 @@ exports.addComment = (req, res) => {
         }
 
         // Check if the blog post exists
-        const post = blogPostsData.find(p => p.postId === postId);
-
+        const post = await BlogPost.findOne({ postId });
         if (!post) {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        // Get logged-in user info
         const userId = req.session.user.id;
         const userName = req.session.user.username;
 
-        // Create new comment object
+        // Create new comment
         const newComment = {
             commentId: `COM${Date.now()}`,
             userId,
             userName,
             text: commentText.trim(),
-            timestamp: new Date().toISOString()
+            timestamp: new Date()
         };
 
-        // Find or create the post's comment entry in blogComments
-        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
-        
-        if (!postCommentsEntry) {
-            // Create new entry if it doesn't exist
-            postCommentsEntry = {
+        // Find or create the post's comment document (One-to-Many)
+        let postCommentsDoc = await BlogComment.findOne({ postId });
+
+        if (!postCommentsDoc) {
+            postCommentsDoc = new BlogComment({
                 postId,
-                comments: []
-            };
-            blogCommentsData.push(postCommentsEntry);
+                comments: [newComment]
+            });
+        } else {
+            postCommentsDoc.comments.push(newComment);
         }
 
-        // Add comment to the post's comments
-        postCommentsEntry.comments.push(newComment);
-
-        // Save the updated blog comments data
-        saveBlogCommentsData();
+        await postCommentsDoc.save();
 
         console.log(`✅ Comment added to post ${postId} by user ${userName}`);
-
-        // Redirect back to the blog post
         res.redirect(`/blog-content/${postId}`);
 
     } catch (error) {
         console.error('❌ Error adding comment:', error);
-        res.status(500).render("error", { 
-            message: "An error occurred while posting your comment. Please try again.",
+        res.status(500).render("error", {
+            message: "An error occurred while posting your comment.",
             error: error.message
         });
     }
 };
 
-// Blog controller: Edit a comment
-exports.editComment = (req, res) => {
+/**
+ * POST /blog-content/:postId/comment/:commentId/edit
+ * Edits an existing comment
+ */
+exports.editComment = async (req, res) => {
     try {
         const { postId, commentId } = req.params;
         const { commentText } = req.body;
 
-        // REQUIRE LOGIN to edit comment
         if (!req.session || !req.session.user) {
             return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
         }
 
-        // Validate comment text
         if (!commentText || commentText.trim().length === 0) {
             return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
         }
 
-        // Check if the blog post exists
-        const post = blogPostsData.find(p => p.postId === postId);
+        const post = await BlogPost.findOne({ postId });
         if (!post) {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        // Find the post's comments
-        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
-        if (!postCommentsEntry) {
+        const postCommentsDoc = await BlogComment.findOne({ postId });
+        if (!postCommentsDoc) {
             return res.status(404).render("error", { message: "Comments not found" });
         }
 
-        // Find the comment
-        const comment = postCommentsEntry.comments.find(c => c.commentId === commentId);
+        const comment = postCommentsDoc.comments.find(c => c.commentId === commentId);
         if (!comment) {
             return res.status(404).render("error", { message: "Comment not found" });
         }
 
-        // Check authorization: admin can edit any comment, users can only edit their own
+        // Authorization check
         const currentUserId = req.session.user.id;
         if (comment.userId !== currentUserId && !req.session.user.isAdmin) {
             return res.status(403).render("error", { message: "You can only edit your own comments" });
         }
 
-        // Update comment
-        comment.text = commentText.trim();
-        comment.timestamp = new Date().toISOString();
+        // Update comment using MongoDB update
+        await BlogComment.updateOne(
+            { postId, "comments.commentId": commentId },
+            {
+                $set: {
+                    "comments.$.text": commentText.trim(),
+                    "comments.$.timestamp": new Date()
+                }
+            }
+        );
 
-        // Save the updated blog comments data
-        saveBlogCommentsData();
-
-        console.log(`✅ Comment ${commentId} edited by user ${comment.userName}`);
-
-        // Redirect back to the blog post
+        console.log(`✅ Comment ${commentId} edited`);
         res.redirect(`/blog-content/${postId}`);
 
     } catch (error) {
         console.error('❌ Error editing comment:', error);
-        res.status(500).render("error", { 
-            message: "An error occurred while editing your comment. Please try again.",
+        res.status(500).render("error", {
+            message: "An error occurred while editing your comment.",
             error: error.message
         });
     }
 };
 
-// Blog controller: Delete a comment
-exports.deleteComment = (req, res) => {
+/**
+ * POST /blog-content/:postId/comment/:commentId/delete
+ * Deletes a comment
+ */
+exports.deleteComment = async (req, res) => {
     try {
         const { postId, commentId } = req.params;
 
-        // REQUIRE LOGIN to delete comment
         if (!req.session || !req.session.user) {
             return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
         }
 
-        // Check if the blog post exists
-        const post = blogPostsData.find(p => p.postId === postId);
+        const post = await BlogPost.findOne({ postId });
         if (!post) {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        // Find the post's comments
-        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
-        if (!postCommentsEntry) {
+        const postCommentsDoc = await BlogComment.findOne({ postId });
+        if (!postCommentsDoc) {
             return res.status(404).render("error", { message: "Comments not found" });
         }
 
-        // Find the comment index
-        const commentIndex = postCommentsEntry.comments.findIndex(c => c.commentId === commentId);
-        if (commentIndex === -1) {
+        const comment = postCommentsDoc.comments.find(c => c.commentId === commentId);
+        if (!comment) {
             return res.status(404).render("error", { message: "Comment not found" });
         }
 
-        const comment = postCommentsEntry.comments[commentIndex];
-
-        // Check authorization: admin can delete any comment, users can only delete their own
+        // Authorization check
         const currentUserId = req.session.user.id;
         if (comment.userId !== currentUserId && !req.session.user.isAdmin) {
             return res.status(403).render("error", { message: "You can only delete your own comments" });
         }
 
-        // Remove the comment
-        postCommentsEntry.comments.splice(commentIndex, 1);
+        // Remove comment using MongoDB $pull operator
+        await BlogComment.updateOne(
+            { postId },
+            { $pull: { comments: { commentId } } }
+        );
 
-        // Save the updated blog comments data
-        saveBlogCommentsData();
-
-        console.log(`✅ Comment ${commentId} deleted by user ${comment.userName}`);
-
-        // Redirect back to the blog post
+        console.log(`✅ Comment ${commentId} deleted`);
         res.redirect(`/blog-content/${postId}`);
 
     } catch (error) {
         console.error('❌ Error deleting comment:', error);
-        res.status(500).render("error", { 
-            message: "An error occurred while deleting your comment. Please try again.",
+        res.status(500).render("error", {
+            message: "An error occurred while deleting your comment.",
             error: error.message
         });
     }
 };
 
-// Admin: Check if user is an admin
+// Helper: Check if user is admin
 function isAdmin(req) {
     return req.session && req.session.user && req.session.user.isAdmin === true;
 }
 
-// Admin: Get admin dashboard to view/create/edit posts
-exports.getAdminDashboard = (req, res) => {
-    // Check if user is logged in as admin
-    if (!isAdmin(req)) {
-        return res.status(403).redirect('/login');
-    }
+/**
+ * GET /admin/blog
+ * Admin dashboard for managing blog posts
+ * Demonstrates: Filtering posts by admin (One-to-Many relationship)
+ */
+exports.getAdminDashboard = async (req, res) => {
+    try {
+        if (!isAdmin(req)) {
+            return res.status(403).redirect('/login');
+        }
 
-    // Get admin ID (username) and actual ID from session
-    const adminId = req.session?.user?.id;  // This is the username (e.g., "DUNG")
-    const adminUserId = req.session?.user?.userId;  // This is the actual ID (e.g., "s3938224")
-    
-    // Verify admin exists in admins.json
-    const admin = adminsData.find(a => a.id === adminUserId || a.username === adminId);
-    if (!admin) {
-        return res.status(403).render("error", { message: "Admin profile not found" });
-    }
-    
-    const adminPosts = blogPostsData.filter(post => post.authorId === adminId);
-    
-    // Enrich posts with author data for display
-    const enrichedPosts = adminPosts.map(enrichPostWithAuthorData);
+        const adminId = req.session?.user?.id;
+        const adminUserId = req.session?.user?.userId;
 
-    res.render("admin-blog", {
-        posts: enrichedPosts,
-        admin,
-        adminId,
-        adminName: admin.name,
-        user: req.session?.user || null
-    });
+        // Find admin in database
+        const admin = await Admin.findOne({
+            $or: [
+                { id: adminUserId },
+                { username: adminId }
+            ]
+        });
+
+        if (!admin) {
+            return res.status(403).render("error", { message: "Admin profile not found" });
+        }
+
+        // Get all posts by this admin with sorting (newest first)
+        const adminPosts = await BlogPost.find({
+            $or: [
+                { authorId: adminId },
+                { authorId: admin.username }
+            ]
+        }).sort({ createdAt: -1 });
+
+        // Enrich posts with author data
+        const enrichedPosts = await Promise.all(
+            adminPosts.map(post => enrichPostWithAuthorData(post))
+        );
+
+        console.log(`✅ Admin dashboard loaded with ${enrichedPosts.length} posts`);
+
+        res.render("admin-blog", {
+            posts: enrichedPosts,
+            admin,
+            adminId,
+            adminName: admin.name,
+            user: req.session?.user || null
+        });
+    } catch (error) {
+        console.error('❌ Error loading admin dashboard:', error);
+        res.status(500).render("error", { message: "Error loading admin dashboard" });
+    }
 };
 
-// Admin: Create new blog post
-exports.createBlogPost = (req, res) => {
+/**
+ * POST /api/blog-posts
+ * Creates a new blog post
+ * Demonstrates: Creating data with relationship to Admin
+ */
+exports.createBlogPost = async (req, res) => {
     try {
-        // Check if user is admin
         if (!isAdmin(req)) {
             return res.status(403).json({ error: "Only admins can create blog posts" });
         }
 
         const { title, body, category, featuredImage, summary } = req.body;
 
-        // Validate required fields
         if (!title || !body || !category) {
             return res.status(400).json({ error: "Title, body, and category are required" });
         }
 
-        const adminId = req.session?.user?.id;  // Username from session
-        
-        // Validate adminId exists and is not empty
+        const adminId = req.session?.user?.id;
         if (!adminId) {
-            console.error(`❌ Admin ID not found in session`);
             return res.status(403).json({ error: "Admin session not found. Please log in again." });
         }
 
-        const newPost = {
+        const newPost = new BlogPost({
             postId: `BLOG${Date.now()}`,
             authorId: adminId,
             category,
@@ -433,17 +492,16 @@ exports.createBlogPost = (req, res) => {
             summary: summary ? summary.trim() : title.trim(),
             body: body.trim(),
             featuredImage: featuredImage || '/images/default-blog.png',
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString()
-        };
+            createdAt: new Date(),
+            updatedAt: new Date()
+        });
 
-        blogPostsData.push(newPost);
-        saveBlogPostsData();
+        await newPost.save();
 
         console.log(`✅ Blog post ${newPost.postId} created by admin ${adminId}`);
-        
-        res.status(201).json({ 
-            success: true, 
+
+        res.status(201).json({
+            success: true,
             message: "Blog post created successfully",
             postId: newPost.postId
         });
@@ -454,55 +512,56 @@ exports.createBlogPost = (req, res) => {
     }
 };
 
-// Admin: Update blog post
-exports.updateBlogPost = (req, res) => {
+/**
+ * PUT /api/blog-posts/:postId
+ * Updates an existing blog post
+ */
+exports.updateBlogPost = async (req, res) => {
     try {
         const { postId } = req.params;
         const { title, body, category, featuredImage, summary } = req.body;
 
-        // Check if user is admin
         if (!isAdmin(req)) {
             return res.status(403).json({ error: "Only admins can edit blog posts" });
         }
 
-        // Get admin ID from session
         const adminId = req.session?.user?.id;
         if (!adminId) {
             return res.status(403).json({ error: "Admin session not found. Please log in again." });
         }
 
-        // Find the post
-        const post = blogPostsData.find(p => p.postId === postId);
+        const post = await BlogPost.findOne({ postId });
         if (!post) {
             return res.status(404).json({ error: "Blog post not found" });
         }
-        
-        // Verify that the admin owns this post (only admins can edit their own posts)
+
         if (post.authorId !== adminId) {
-            console.error(`❌ Admin ${adminId} tried to edit post by ${post.authorId}`);
             return res.status(403).json({ error: "You can only edit your own blog posts" });
         }
 
-        // Validate required fields
         if (!title || !body || !category) {
             return res.status(400).json({ error: "Title, body, and category are required" });
         }
 
-        // Update post
-        const adminUsername = req.session?.user?.username || 'Admin';
-        post.title = title.trim();
-        post.body = body.trim();
-        post.category = category;
-        post.summary = summary ? summary.trim() : title.trim();
-        if (featuredImage) post.featuredImage = featuredImage;
-        post.updatedAt = new Date().toISOString();
+        // Update using MongoDB updateOne
+        await BlogPost.updateOne(
+            { postId },
+            {
+                $set: {
+                    title: title.trim(),
+                    body: body.trim(),
+                    category,
+                    summary: summary ? summary.trim() : title.trim(),
+                    featuredImage: featuredImage || post.featuredImage,
+                    updatedAt: new Date()
+                }
+            }
+        );
 
-        saveBlogPostsData();
+        console.log(`✅ Blog post ${postId} updated by admin ${adminId}`);
 
-        console.log(`✅ Blog post ${postId} updated by admin ${adminUsername} (${adminId})`);
-        
-        res.json({ 
-            success: true, 
+        res.json({
+            success: true,
             message: "Blog post updated successfully"
         });
 
@@ -512,53 +571,46 @@ exports.updateBlogPost = (req, res) => {
     }
 };
 
-// Admin: Delete blog post
-exports.deleteBlogPost = (req, res) => {
+/**
+ * DELETE /api/blog-posts/:postId
+ * Deletes a blog post and its associated comments and likes
+ * Demonstrates: Cascading delete across related collections
+ */
+exports.deleteBlogPost = async (req, res) => {
     try {
         const { postId } = req.params;
 
-        // Check if user is admin
         if (!isAdmin(req)) {
             return res.status(403).json({ error: "Only admins can delete blog posts" });
         }
 
-        // Get admin ID from session
         const adminId = req.session?.user?.id;
-        const adminUsername = req.session?.user?.username || 'Admin';
         if (!adminId) {
             return res.status(403).json({ error: "Admin session not found. Please log in again." });
         }
 
-        // Find the post
-        const postIndex = blogPostsData.findIndex(p => p.postId === postId);
-        if (postIndex === -1) {
+        const post = await BlogPost.findOne({ postId });
+        if (!post) {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
-        const post = blogPostsData[postIndex];
-        
-        // Verify that the admin owns this post (only admins can delete their own posts)
         if (post.authorId !== adminId) {
-            console.error(`❌ Admin ${adminId} tried to delete post by ${post.authorId}`);
             return res.status(403).json({ error: "You can only delete your own blog posts" });
         }
 
-        // Remove post from array
-        blogPostsData.splice(postIndex, 1);
+        // Delete the post
+        await BlogPost.deleteOne({ postId });
 
-        // Remove associated comments
-        const commentIndex = blogCommentsData.findIndex(entry => entry.postId === postId);
-        if (commentIndex !== -1) {
-            blogCommentsData.splice(commentIndex, 1);
-        }
+        // Delete associated comments (One-to-Many cascade)
+        await BlogComment.deleteOne({ postId });
 
-        saveBlogPostsData();
-        saveBlogCommentsData();
+        // Delete associated likes (One-to-One cascade)
+        await BlogLike.deleteOne({ postId });
 
-        console.log(`✅ Blog post ${postId} deleted by admin ${adminUsername} (${adminId})`);
-        
-        res.json({ 
-            success: true, 
+        console.log(`✅ Blog post ${postId} and related data deleted by admin ${adminId}`);
+
+        res.json({
+            success: true,
             message: "Blog post deleted successfully"
         });
 
@@ -568,47 +620,56 @@ exports.deleteBlogPost = (req, res) => {
     }
 };
 
-// Blog: Toggle like on a post
-exports.toggleLike = (req, res) => {
+/**
+ * POST /api/blog-posts/:postId/like
+ * Toggles like on a post
+ * Demonstrates: One-to-One relationship (BlogPost → BlogLike)
+ */
+exports.toggleLike = async (req, res) => {
     try {
         const { postId } = req.params;
 
-        // Check if the blog post exists
-        const post = blogPostsData.find(p => p.postId === postId);
+        const post = await BlogPost.findOne({ postId });
         if (!post) {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
-        // Initialize likes array for this post if it doesn't exist
-        if (!postLikesData[postId]) {
-            postLikesData[postId] = [];
-        }
-
-        // Get current user ID (use "anonymous" if not logged in)
+        // Get user ID (anonymous if not logged in)
         const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
 
-        const likesArray = postLikesData[postId];
-        const likeIndex = likesArray.indexOf(userId);
+        // Find or create likes document (One-to-One relationship)
+        let likesDoc = await BlogLike.findOne({ postId });
+
+        if (!likesDoc) {
+            likesDoc = new BlogLike({
+                postId,
+                likes: []
+            });
+        }
+
+        const likeIndex = likesDoc.likes.indexOf(userId);
 
         if (likeIndex > -1) {
-            // User already liked, so remove the like
-            likesArray.splice(likeIndex, 1);
-            saveLikesData();
+            // Remove like using $pull
+            likesDoc.likes.splice(likeIndex, 1);
+            await likesDoc.save();
+            
             console.log(`✅ Like removed from post ${postId} by user ${userId}`);
-            return res.json({ 
-                success: true, 
+            return res.json({
+                success: true,
                 liked: false,
-                likeCount: likesArray.length
+                likeCount: likesDoc.likes.length
             });
         } else {
-            // Add like
-            likesArray.push(userId);
-            saveLikesData();
+            // Add like using $push
+            likesDoc.likes.push(userId);
+            await likesDoc.save();
+            
             console.log(`✅ Like added to post ${postId} by user ${userId}`);
-            return res.json({ 
-                success: true, 
+            return res.json({
+                success: true,
                 liked: true,
-                likeCount: likesArray.length
+                likeCount: likesDoc.likes.length
             });
         }
 
@@ -618,18 +679,22 @@ exports.toggleLike = (req, res) => {
     }
 };
 
-// Blog: Get like count and status for a post
-exports.getLikeStatus = (req, res) => {
+/**
+ * GET /api/blog-posts/:postId/like-status
+ * Gets like status for a post
+ */
+exports.getLikeStatus = async (req, res) => {
     try {
         const { postId } = req.params;
 
-        // Check if the blog post exists
-        const post = blogPostsData.find(p => p.postId === postId);
+        const post = await BlogPost.findOne({ postId });
         if (!post) {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
-        const likesArray = postLikesData[postId] || [];
+        const likesDoc = await BlogLike.findOne({ postId });
+        const likesArray = likesDoc ? likesDoc.likes : [];
+        
         const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
         const isLiked = likesArray.includes(userId);
 
@@ -645,7 +710,76 @@ exports.getLikeStatus = (req, res) => {
     }
 };
 
-// Controller function to handle the '/sitemap' route
+/**
+ * GET /sitemap
+ * Renders the sitemap page
+ */
 exports.getSiteMap = (req, res) => {
     res.render("sitemap");
+};
+
+/**
+ * API: Search blog posts
+ * GET /api/blog-posts/search?q=searchterm&category=makeup&sort=newest
+ * Demonstrates: Complex filtering and sorting query
+ */
+exports.searchBlogPosts = async (req, res) => {
+    try {
+        const { q, category, sort = 'newest', authorId } = req.query;
+
+        let query = {};
+
+        // Filter by search term
+        if (q && q.trim()) {
+            query.$or = [
+                { title: { $regex: q.trim(), $options: 'i' } },
+                { summary: { $regex: q.trim(), $options: 'i' } },
+                { body: { $regex: q.trim(), $options: 'i' } }
+            ];
+        }
+
+        // Filter by category
+        if (category && category.trim()) {
+            query.category = category.trim().toLowerCase();
+        }
+
+        // Filter by author
+        if (authorId && authorId.trim()) {
+            query.authorId = authorId.trim();
+        }
+
+        // Build sort options
+        let sortOptions = {};
+        switch (sort) {
+            case 'oldest':
+                sortOptions = { createdAt: 1 };
+                break;
+            case 'title':
+                sortOptions = { title: 1 };
+                break;
+            case 'newest':
+            default:
+                sortOptions = { createdAt: -1 };
+                break;
+        }
+
+        const posts = await BlogPost.find(query).sort(sortOptions);
+
+        // Enrich with author data
+        const enrichedPosts = await Promise.all(
+            posts.map(post => enrichPostWithAuthorData(post))
+        );
+
+        console.log(`✅ Search returned ${enrichedPosts.length} posts`);
+
+        res.json({
+            success: true,
+            count: enrichedPosts.length,
+            posts: enrichedPosts
+        });
+
+    } catch (error) {
+        console.error('❌ Error searching blog posts:', error);
+        res.status(500).json({ error: "Failed to search blog posts" });
+    }
 };
