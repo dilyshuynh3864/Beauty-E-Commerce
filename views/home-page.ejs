@@ -433,6 +433,12 @@
                 body: JSON.stringify({ productId: product.productId })
               });
               
+              if (!response.ok) {
+                const data = await response.json();
+                alert(data.message || 'Failed to delete product');
+                return;
+              }
+              
               const data = await response.json();
               
               if (!data.success) {
@@ -448,7 +454,16 @@
               
               // Re-render the products
               currentOffset = 0;
-              showProductsByCategory(currentCategory);
+              
+              // Clear and reload products
+              const productsGrid = document.getElementById('products-grid');
+              if (productsGrid) {
+                productsGrid.innerHTML = '';
+              }
+              
+              renderProducts(filteredProducts, 0, initialBatch, false);
+              currentOffset = initialBatch;
+              updateShowMoreBtn();
               
             } catch (error) {
               console.error('Error deleting product:', error);
