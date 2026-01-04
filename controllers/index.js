@@ -129,6 +129,7 @@ const path = require("path");
 const fs = require("fs");
 const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
+const { Product } = require("../db/product");
 
 // Load posts data
 let postsData = [];
@@ -169,8 +170,6 @@ try {
   console.error("❌ Error loading users.json:", error);
   usersData = [];
 }
-
-
 
 // Helper function to save users data
 function saveUsersData() {
@@ -742,28 +741,32 @@ exports.getAccount = (req, res) => {
   }
 
   // Format date of birth for display (if needed by account page)
-  const dobFormatted = user.dob ? new Date(user.dob).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }) : 'Not provided';
+  const dobFormatted = user.dob
+    ? new Date(user.dob).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "Not provided";
 
   // Parse dob for form fields
-  let dobDay = '', dobMonth = '', dobYear = '';
+  let dobDay = "",
+    dobMonth = "",
+    dobYear = "";
   if (user.dob) {
     const dobDate = new Date(user.dob);
     dobDay = dobDate.getDate();
-    dobMonth = dobDate.toLocaleDateString('en-US', { month: 'long' });
+    dobMonth = dobDate.toLocaleDateString("en-US", { month: "long" });
     dobYear = dobDate.getFullYear();
   }
 
   res.render("account-page", {
-    accountUser: user,  // Database user data for the account page form
+    accountUser: user, // Database user data for the account page form
     sessionUser: req.session.user,
     dobFormatted: dobFormatted,
     dobDay: dobDay,
     dobMonth: dobMonth,
-    dobYear: dobYear
+    dobYear: dobYear,
   });
 };
 
@@ -1174,8 +1177,17 @@ exports.exclusiveVote = (req, res) => {
 };
 
 // Controller function to handle the '/' route for home page
-exports.getHome = (req, res) => {
-  res.render("home-page", { products: productsData });
+exports.getHome = async (req, res) => {
+  try {
+    const products = await Product.find({});
+    res.render("home-page", {
+      products,
+      user: req.session?.user || null,
+    });
+  } catch (error) {
+    console.error("Error loading products:", error);
+    res.status(500).render("error", { error: error.message });
+  }
 };
 
 // Load blog posts data
@@ -1183,138 +1195,150 @@ let blogPostsData = [];
 let blogCommentsData = [];
 
 try {
-    const blogPostsPath = './data/blogPosts.json';
-    blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, 'utf8'));
-    console.log(`✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`);
+  const blogPostsPath = "./data/blogPosts.json";
+  blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, "utf8"));
+  console.log(
+    `✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`
+  );
 } catch (error) {
-    console.error('❌ Error loading blogPosts.json:', error);
-    blogPostsData = [];
+  console.error("❌ Error loading blogPosts.json:", error);
+  blogPostsData = [];
 }
 
 try {
-    const blogCommentsPath = './data/blogComments.json';
-    blogCommentsData = JSON.parse(fs.readFileSync(blogCommentsPath, 'utf8'));
-    console.log(`✅ Loaded blog comments from blogComments.json`);
+  const blogCommentsPath = "./data/blogComments.json";
+  blogCommentsData = JSON.parse(fs.readFileSync(blogCommentsPath, "utf8"));
+  console.log(`✅ Loaded blog comments from blogComments.json`);
 } catch (error) {
-    console.error('❌ Error loading blogComments.json:', error);
-    blogCommentsData = [];
+  console.error("❌ Error loading blogComments.json:", error);
+  blogCommentsData = [];
 }
 
 // Helper function to save blog posts data
 function saveBlogPostsData() {
-    try {
-        const blogPostsPath = './data/blogPosts.json';
-        fs.writeFileSync(blogPostsPath, JSON.stringify(blogPostsData, null, 2));
-        console.log('✅ Blog posts data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog posts data:', error);
-    }
+  try {
+    const blogPostsPath = "./data/blogPosts.json";
+    fs.writeFileSync(blogPostsPath, JSON.stringify(blogPostsData, null, 2));
+    console.log("✅ Blog posts data saved successfully");
+  } catch (error) {
+    console.error("❌ Error saving blog posts data:", error);
+  }
 }
 
 // Helper function to save blog comments data
 function saveBlogCommentsData() {
-    try {
-        const blogCommentsPath = './data/blogComments.json';
-        fs.writeFileSync(blogCommentsPath, JSON.stringify(blogCommentsData, null, 2));
-        console.log('✅ Blog comments data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog comments data:', error);
-    }
+  try {
+    const blogCommentsPath = "./data/blogComments.json";
+    fs.writeFileSync(
+      blogCommentsPath,
+      JSON.stringify(blogCommentsData, null, 2)
+    );
+    console.log("✅ Blog comments data saved successfully");
+  } catch (error) {
+    console.error("❌ Error saving blog comments data:", error);
+  }
 }
 
 // helpers to load admins and users data
 
 function enrichCommentWithUserData(comment) {
-    const user = usersData.find(u => u.id === comment.userId);
-    return {
-        ...comment,
-        userName: user ? user.username : "Anonymous"
-    };
+  const user = usersData.find((u) => u.id === comment.userId);
+  return {
+    ...comment,
+    userName: user ? user.username : "Anonymous",
+  };
 }
 
 // Helper function to enrich a post with author details
 function enrichPostWithAuthorData(post) {
-    const author = adminsData.find(admin => admin.id === post.authorId || admin.username === post.authorId);
+  const author = adminsData.find(
+    (admin) => admin.id === post.authorId || admin.username === post.authorId
+  );
 
-    // Find comments for this post from the separate comments file
-    const postComments = blogCommentsData.find(entry => entry.postId === post.postId);
-    const comments = postComments ? postComments.comments : [];
+  // Find comments for this post from the separate comments file
+  const postComments = blogCommentsData.find(
+    (entry) => entry.postId === post.postId
+  );
+  const comments = postComments ? postComments.comments : [];
 
-    // Enrich the post with author name and comments
-    const enrichedPost = {
-        ...post,
-        authorName: author ? author.name : "Unknown Author",
-        comments: comments.map(enrichCommentWithUserData)
-    };
+  // Enrich the post with author name and comments
+  const enrichedPost = {
+    ...post,
+    authorName: author ? author.name : "Unknown Author",
+    comments: comments.map(enrichCommentWithUserData),
+  };
 
-    return enrichedPost;
+  return enrichedPost;
 }
-
 
 // Blog controller: Get blog profiles page
 exports.getBlogProfiles = (req, res) => {
-    res.render("blog-profiles", { authors: adminsData });;
+  res.render("blog-profiles", { authors: adminsData });
 };
 
 // Blog controller: Get blog posts by author
 exports.getBlogPage = (req, res) => {
-    const { authorId } = req.params;
+  const { authorId } = req.params;
 
-    // Get posts for this author
-    let authorPosts = blogPostsData.filter(post => post.authorId === authorId);
-    
-    // Enrich all posts with author and comment data
-    authorPosts = authorPosts.map(enrichPostWithAuthorData);
+  // Get posts for this author
+  let authorPosts = blogPostsData.filter((post) => post.authorId === authorId);
 
-    // Find author details
-    const author = adminsData.find(admin => admin.id === authorId);
+  // Enrich all posts with author and comment data
+  authorPosts = authorPosts.map(enrichPostWithAuthorData);
 
-    res.render("blog-page", {
-        posts: authorPosts,
-        author,
-        authorId
-    });
+  // Find author details
+  const author = adminsData.find((admin) => admin.id === authorId);
+
+  res.render("blog-page", {
+    posts: authorPosts,
+    author,
+    authorId,
+  });
 };
 
 // Blog controller: Get single blog post
 exports.getBlogContent = (req, res) => {
-    const { postId } = req.params;
+  const { postId } = req.params;
 
-    // Find the post
-    let post = blogPostsData.find(p => p.postId === postId);
+  // Find the post
+  let post = blogPostsData.find((p) => p.postId === postId);
 
-    if (!post) {
-        return res.status(404).render("error", { message: "Blog post not found" });
-    }
+  if (!post) {
+    return res.status(404).render("error", { message: "Blog post not found" });
+  }
 
-    // Enrich post with author and comment user data
-    post = enrichPostWithAuthorData(post);
+  // Enrich post with author and comment user data
+  post = enrichPostWithAuthorData(post);
 
-    res.render("blog-content", { post });
+  res.render("blog-content", { post });
 };
 
 // Blog controller: Add a comment to a blog post
 exports.addComment = (req, res) => {
-    try {
-        const { postId } = req.params;
-        const { commentText } = req.body;
+  try {
+    const { postId } = req.params;
+    const { commentText } = req.body;
 
-        // Validate comment text
-        if (!commentText || commentText.trim().length === 0) {
-            return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
-        }
+    // Validate comment text
+    if (!commentText || commentText.trim().length === 0) {
+      return res.redirect(
+        `/blog-content/${postId}?error=Comment+cannot+be+empty`
+      );
+    }
 
-        // Check if the blog post exists
-        const post = blogPostsData.find(p => p.postId === postId);
+    // Check if the blog post exists
+    const post = blogPostsData.find((p) => p.postId === postId);
 
-        if (!post) {
-            return res.status(404).render("error", { message: "Blog post not found" });
-        }
+    if (!post) {
+      return res
+        .status(404)
+        .render("error", { message: "Blog post not found" });
+    }
 
-        // Use guest user if not logged in
-        let userId = "guest";
-        let userName = "Guest";
-        /*
+    // Use guest user if not logged in
+    let userId = "guest";
+    let userName = "Guest";
+    /*
         // Uncomment this block to require login for commenting
         if (!req.session || !req.session.user) {
             return res.status(401).redirect('/login');
@@ -1322,50 +1346,52 @@ exports.addComment = (req, res) => {
         userId = req.session.user.id;
         userName = req.session.user.username;
         */
-        if (req.session && req.session.user) {
-            userId = req.session.user.id;
-            userName = req.session.user.username;
-        }
-
-        // Create new comment object
-        const newComment = {
-            commentId: `COM${Date.now()}`,
-            userId,
-            userName,
-            text: commentText.trim(),
-            timestamp: new Date().toISOString()
-        };
-
-        // Find or create the post's comment entry in blogComments
-        let postCommentsEntry = blogCommentsData.find(entry => entry.postId === postId);
-        
-        if (!postCommentsEntry) {
-            // Create new entry if it doesn't exist
-            postCommentsEntry = {
-                postId,
-                comments: []
-            };
-            blogCommentsData.push(postCommentsEntry);
-        }
-
-        // Add comment to the post's comments
-        postCommentsEntry.comments.push(newComment);
-
-        // Save the updated blog comments data
-        saveBlogCommentsData();
-
-        console.log(`✅ Comment added to post ${postId} by user ${userName}`);
-
-        // Redirect back to the blog post
-        res.redirect(`/blog-content/${postId}`);
-
-    } catch (error) {
-        console.error('❌ Error adding comment:', error);
-        res.status(500).render("error", { 
-            message: "An error occurred while posting your comment. Please try again.",
-            error: error.message
-        });
+    if (req.session && req.session.user) {
+      userId = req.session.user.id;
+      userName = req.session.user.username;
     }
+
+    // Create new comment object
+    const newComment = {
+      commentId: `COM${Date.now()}`,
+      userId,
+      userName,
+      text: commentText.trim(),
+      timestamp: new Date().toISOString(),
+    };
+
+    // Find or create the post's comment entry in blogComments
+    let postCommentsEntry = blogCommentsData.find(
+      (entry) => entry.postId === postId
+    );
+
+    if (!postCommentsEntry) {
+      // Create new entry if it doesn't exist
+      postCommentsEntry = {
+        postId,
+        comments: [],
+      };
+      blogCommentsData.push(postCommentsEntry);
+    }
+
+    // Add comment to the post's comments
+    postCommentsEntry.comments.push(newComment);
+
+    // Save the updated blog comments data
+    saveBlogCommentsData();
+
+    console.log(`✅ Comment added to post ${postId} by user ${userName}`);
+
+    // Redirect back to the blog post
+    res.redirect(`/blog-content/${postId}`);
+  } catch (error) {
+    console.error("❌ Error adding comment:", error);
+    res.status(500).render("error", {
+      message:
+        "An error occurred while posting your comment. Please try again.",
+      error: error.message,
+    });
+  }
 };
 
 /////////////////////////
@@ -1375,195 +1401,223 @@ exports.addComment = (req, res) => {
 
 // Controller function to handle the '/cart' route
 const findOrCreateUserCart = (userId) => {
-    let userCart = cartsData.find(c => c.userId === userId);
-    
-    if (!userCart) {
-        userCart = { userId, items: [] };
-        cartsData.push(userCart);
-    }
-    return userCart;
+  let userCart = cartsData.find((c) => c.userId === userId);
+
+  if (!userCart) {
+    userCart = { userId, items: [] };
+    cartsData.push(userCart);
+  }
+  return userCart;
 };
 
 exports.getCart = (req, res) => {
-    const user = req.session.user; 
-    if (!user) {
-        return res.render("cart-page", { cartItems: [], isAuthenticated: false });
-    }
+  const user = req.session.user;
+  if (!user) {
+    return res.render("cart-page", { cartItems: [], isAuthenticated: false });
+  }
 
-    const userCart = cartsData.find(c => c.userId === user.id) || { items: [] };
+  const userCart = cartsData.find((c) => c.userId === user.id) || { items: [] };
 
-    let subtotal = 0;
-    const shippingCost = 5.99;
-    
-    const cartItems = (userCart.items || []).map(cartItem => {
-        const product = productsData.find(p => p.productId === cartItem.productId);
-        
-        if (product) {
-            const price = product.price || 0;
-            const itemSubtotal = price * cartItem.quantity;
-            subtotal += itemSubtotal;
-            
-            return {
-                ...product,
-                quantity: cartItem.quantity,
-                unitPrice: price.toFixed(2),
-                totalPrice: itemSubtotal.toFixed(2),
-            };
-        }
-        return null; 
-    }).filter(item => item);
-    
-    const totalAmount = subtotal + shippingCost;
-    
-    res.render("cart-page", { 
-        cartItems: cartItems,
-        isAuthenticated: true,
-        users: user,
-        subtotal: subtotal.toFixed(2),
-        shippingCost: shippingCost.toFixed(2),
-        totalAmount: totalAmount.toFixed(2)
-    }); 
+  let subtotal = 0;
+  const shippingCost = 5.99;
+
+  const cartItems = (userCart.items || [])
+    .map((cartItem) => {
+      const product = productsData.find(
+        (p) => p.productId === cartItem.productId
+      );
+
+      if (product) {
+        const price = product.price || 0;
+        const itemSubtotal = price * cartItem.quantity;
+        subtotal += itemSubtotal;
+
+        return {
+          ...product,
+          quantity: cartItem.quantity,
+          unitPrice: price.toFixed(2),
+          totalPrice: itemSubtotal.toFixed(2),
+        };
+      }
+      return null;
+    })
+    .filter((item) => item);
+
+  const totalAmount = subtotal + shippingCost;
+
+  res.render("cart-page", {
+    cartItems: cartItems,
+    isAuthenticated: true,
+    users: user,
+    subtotal: subtotal.toFixed(2),
+    shippingCost: shippingCost.toFixed(2),
+    totalAmount: totalAmount.toFixed(2),
+  });
 };
 
 // API routes for cart operations /api/cart/update
 exports.cartUpdate = (req, res) => {
-    const user = req.session.user;
-    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+  const user = req.session.user;
+  if (!user)
+    return res.status(401).json({ success: false, error: "Unauthorized" });
 
-    const { productId, quantity } = req.body;
-    
-    let userCart = cartsData.find(c => c.userId === user.id);
-    
-    if (!userCart) {
-        userCart = { userId: user.id, items: [] };
-        cartsData.push(userCart);
+  const { productId, quantity } = req.body;
+
+  let userCart = cartsData.find((c) => c.userId === user.id);
+
+  if (!userCart) {
+    userCart = { userId: user.id, items: [] };
+    cartsData.push(userCart);
+  }
+
+  const cartItems = userCart.items;
+  const cartItemIndex = cartItems.findIndex(
+    (item) => item.productId === productId
+  );
+
+  if (cartItemIndex !== -1) {
+    if (quantity > 0) {
+      cartItems[cartItemIndex].quantity = quantity;
+    } else {
+      cartItems.splice(cartItemIndex, 1); // Xóa nếu quantity = 0
     }
+  } else if (quantity > 0) {
+    cartItems.push({ productId, quantity });
+  }
 
-    const cartItems = userCart.items;
-    const cartItemIndex = cartItems.findIndex(item => item.productId === productId);
+  saveCartsData();
 
-    if (cartItemIndex !== -1) {
-        if (quantity > 0) {
-            cartItems[cartItemIndex].quantity = quantity;
-        } else {
-            cartItems.splice(cartItemIndex, 1); // Xóa nếu quantity = 0
-        }
-    } else if (quantity > 0) {
-        cartItems.push({ productId, quantity });
-    }
-    
-    saveCartsData(); 
-    
-    res.json({ success: true, totalItems: cartItems.length });
+  res.json({ success: true, totalItems: cartItems.length });
 };
 
 // API route to remove a single item from cart /api/cart/item/:productId
 exports.deleteCartItem = (req, res) => {
-    const user = req.session.user;
-    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+  const user = req.session.user;
+  if (!user)
+    return res.status(401).json({ success: false, error: "Unauthorized" });
 
-    const { productId } = req.params;
-    
-    const userCart = findOrCreateUserCart(user.id);
-    
-    const initialLength = userCart.items.length;
-    userCart.items = userCart.items.filter(item => item.productId !== productId);
+  const { productId } = req.params;
 
-    if (userCart.items.length < initialLength) {
-        saveCartsData();
-        return res.json({ success: true, message: "Item removed" });
-    }
-    
-    res.status(404).json({ success: false, error: "Item not found in cart." });
+  const userCart = findOrCreateUserCart(user.id);
+
+  const initialLength = userCart.items.length;
+  userCart.items = userCart.items.filter(
+    (item) => item.productId !== productId
+  );
+
+  if (userCart.items.length < initialLength) {
+    saveCartsData();
+    return res.json({ success: true, message: "Item removed" });
+  }
+
+  res.status(404).json({ success: false, error: "Item not found in cart." });
 };
 
 // API route to remove selected items from cart /api/cart/selected
 exports.deleteSelectedCartItems = (req, res) => {
-    const user = req.session.user;
-    if (!user) return res.status(401).json({ success: false, error: "Unauthorized" });
+  const user = req.session.user;
+  if (!user)
+    return res.status(401).json({ success: false, error: "Unauthorized" });
 
-    const { productIds } = req.body; 
-    
-    if (!Array.isArray(productIds)) {
-        return res.status(400).json({ success: false, error: "productIds must be an array." });
-    }
+  const { productIds } = req.body;
 
-    const userCart = findOrCreateUserCart(user.id);
-    const initialLength = userCart.items.length;
-    
-    userCart.items = userCart.items.filter(item => !productIds.includes(item.productId));
-    
-    if (userCart.items.length < initialLength) {
-        saveCartsData();
-        return res.json({ success: true, message: "Selected items removed." });
-    }
-    
-    res.status(404).json({ success: false, error: "No items were removed." });
+  if (!Array.isArray(productIds)) {
+    return res
+      .status(400)
+      .json({ success: false, error: "productIds must be an array." });
+  }
+
+  const userCart = findOrCreateUserCart(user.id);
+  const initialLength = userCart.items.length;
+
+  userCart.items = userCart.items.filter(
+    (item) => !productIds.includes(item.productId)
+  );
+
+  if (userCart.items.length < initialLength) {
+    saveCartsData();
+    return res.json({ success: true, message: "Selected items removed." });
+  }
+
+  res.status(404).json({ success: false, error: "No items were removed." });
 };
 
-// Controller function to handle the '/purchase' route 
+// Controller function to handle the '/purchase' route
 exports.getPurchase = (req, res) => {
-    const isAuthenticated = req.session && req.session.user;
-    
-    const currentUser = isAuthenticated ? req.session.user : null; 
-    
-    let totalAmount = 0;
-    let subtotal = 0;
-    let shippingCost = 5.99;
-    let userPaymentMethods = [];
-    let fullUserData = null;
-    
-    if (isAuthenticated && currentUser) {
-        
-        fullUserData = usersData.find(u => 
-            u.userId === currentUser.id || 
-            u.id === currentUser.id ||
-            u.username === currentUser.username ||
-            u.email === currentUser.email
+  const isAuthenticated = req.session && req.session.user;
+
+  const currentUser = isAuthenticated ? req.session.user : null;
+
+  let totalAmount = 0;
+  let subtotal = 0;
+  let shippingCost = 5.99;
+  let userPaymentMethods = [];
+  let fullUserData = null;
+
+  if (isAuthenticated && currentUser) {
+    fullUserData = usersData.find(
+      (u) =>
+        u.userId === currentUser.id ||
+        u.id === currentUser.id ||
+        u.username === currentUser.username ||
+        u.email === currentUser.email
+    );
+
+    console.log(
+      "🔍 Found full user data:",
+      fullUserData ? fullUserData.username : "not found"
+    );
+
+    if (fullUserData) {
+      console.log(
+        "🔍 Full user object:",
+        JSON.stringify({
+          userId: fullUserData.userId,
+          username: fullUserData.username,
+          hasPaymentMethods: !!fullUserData.paymentMethods,
+          paymentMethodsCount: fullUserData.paymentMethods
+            ? fullUserData.paymentMethods.length
+            : 0,
+        })
+      );
+
+      if (
+        fullUserData.paymentMethods &&
+        Array.isArray(fullUserData.paymentMethods)
+      ) {
+        userPaymentMethods = fullUserData.paymentMethods;
+        console.log("✅ Loaded payment methods:", userPaymentMethods.length);
+      } else {
+        console.log("⚠️ No paymentMethods array found on user object");
+      }
+
+      const userId = fullUserData.userId || fullUserData.id;
+      const userCart = findOrCreateUserCart(userId);
+
+      subtotal = userCart.items.reduce((sum, item) => {
+        const product = productsData.find(
+          (p) => p.productId === item.productId
         );
-        
-        console.log('🔍 Found full user data:', fullUserData ? fullUserData.username : 'not found');
-        
-        if (fullUserData) {
-            console.log('🔍 Full user object:', JSON.stringify({
-                userId: fullUserData.userId,
-                username: fullUserData.username,
-                hasPaymentMethods: !!fullUserData.paymentMethods,
-                paymentMethodsCount: fullUserData.paymentMethods ? fullUserData.paymentMethods.length : 0
-            }));
-            
-            if (fullUserData.paymentMethods && Array.isArray(fullUserData.paymentMethods)) {
-                userPaymentMethods = fullUserData.paymentMethods;
-                console.log('✅ Loaded payment methods:', userPaymentMethods.length);
-            } else {
-                console.log('⚠️ No paymentMethods array found on user object');
-            }
-            
-            const userId = fullUserData.userId || fullUserData.id;
-            const userCart = findOrCreateUserCart(userId);
-            
-            subtotal = userCart.items.reduce((sum, item) => {
-                const product = productsData.find(p => p.productId === item.productId);
-                return sum + (item.quantity * (product ? product.price : 0));
-            }, 0);
-            
-            totalAmount = subtotal + shippingCost;
-        }
+        return sum + item.quantity * (product ? product.price : 0);
+      }, 0);
+
+      totalAmount = subtotal + shippingCost;
     }
-    
-    console.log('User payment methods:', userPaymentMethods.length);
-    
-    res.render("purchase-page", {
-        isAuthenticated: isAuthenticated,
-        users: fullUserData || currentUser,
-        totalAmount: totalAmount || 0,
-        subtotal: subtotal,
-        shippingCost: shippingCost,
-        userPaymentData: userPaymentMethods,
-        safeBaseTotal: subtotal,
-        defaultShippingPrice: shippingCost
-    });
-}; 
+  }
+
+  console.log("User payment methods:", userPaymentMethods.length);
+
+  res.render("purchase-page", {
+    isAuthenticated: isAuthenticated,
+    users: fullUserData || currentUser,
+    totalAmount: totalAmount || 0,
+    subtotal: subtotal,
+    shippingCost: shippingCost,
+    userPaymentData: userPaymentMethods,
+    safeBaseTotal: subtotal,
+    defaultShippingPrice: shippingCost,
+  });
+};
 
 /////////////////////////
 // ELLY's controllers //
@@ -1572,6 +1626,46 @@ exports.getPurchase = (req, res) => {
 
 exports.getReview = (req, res) => {
   res.render("review-page");
+};
+
+// API endpoint to delete a product (admin only)
+exports.deleteProduct = async (req, res) => {
+  try {
+    const { productId } = req.body;
+
+    // Check if user is admin
+    if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+      return res.status(403).json({
+        success: false,
+        message: "Only admins can delete products",
+      });
+    }
+
+    // Delete product from MongoDB
+    const result = await Product.findOneAndDelete({ productId: productId });
+
+    if (!result) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    console.log(
+      `✅ Product ${productId} deleted by admin ${req.session.user.id}`
+    );
+
+    res.json({
+      success: true,
+      message: "Product deleted successfully",
+    });
+  } catch (error) {
+    console.error("❌ Error deleting product:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error deleting product",
+    });
+  }
 };
 
 // API endpoint for paginated products
