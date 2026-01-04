@@ -79,6 +79,9 @@ router.get("/purchase", getPurchase);
 router.get("/discussion-page/:postId", postID);
 router.get("/sitemap", getSiteMap);
 
+// User routes
+router.use("/api/users", require("./user"));
+
 // Blog routes
 router.get("/blog-profiles", getBlogProfiles);
 router.get("/blog-page/:authorId", getBlogPage);
