@@ -1,19 +1,20 @@
-// Seed data for posts
-const users = require('../data/users.json');
+// Seed data for users
+const usersArray = require('../data/users.json');
 const User = require('./user');
 
-// Delete the collection if it exists
-User.collection
-    .drop()
+// Delete all existing users
+User.deleteMany({})
     .then(() => {
         console.log('Current users are removed!');
-
-        // Then insert data
-        User.insertMany(users)
-            .then(() => {
-                console.log('New users are saved!');
-                process.exit();
-            })
-            .catch((error) => console.log(error.message));
+        return User.insertMany(usersArray);
     })
-    .catch(() => console.log('Collection does not exist!'));
+    .then(() => {
+        console.log('New users are saved!');
+        console.log(`✅ Successfully saved ${usersArray.length} users to database`);
+        process.exit();
+    })
+    .catch((error) => {
+        console.log('Error:', error.message);
+        console.error('Full error:', error);
+        process.exit(1);
+    });

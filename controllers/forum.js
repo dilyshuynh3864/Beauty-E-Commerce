@@ -1,23 +1,66 @@
 const path = require("path");
 const fs = require("fs");
 const Post = require('../db/post'); // Import the Post model
+const User = require('../db/user'); // Import the User model
 
-// Load users data (keep this for user info)
+// Cache for users data - will be loaded from database
 let usersData = [];
+let usersLastLoaded = 0;
+const USERS_CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
-try {
-  const usersPath = "./data/users.json";
-  if (fs.existsSync(usersPath)) {
-    usersData = JSON.parse(fs.readFileSync(usersPath, "utf8"));
-    console.log(`✅ Loaded ${usersData.length} users from users.json`);
-  } else {
-    console.log("📝 No users.json found, creating empty users array");
-    usersData = [];
+// Function to load users from database with caching
+async function loadUsersFromDatabase() {
+  try {
+    const now = Date.now();
+
+    // Check if we need to refresh the cache
+    if (usersData.length === 0 || (now - usersLastLoaded) > USERS_CACHE_DURATION) {
+      console.log('🔄 Loading users from database...');
+
+      const users = await User.find({})
+        .select('userId username email avatar role status firstName lastName isAdmin')
+        .exec();
+
+      usersData = users.map(user => ({
+        userId: user.userId,
+        username: user.username,
+        email: user.email,
+        avatar: user.avatar,
+        role: user.role,
+        status: user.status,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        isAdmin: user.isAdmin || false
+      }));
+
+      usersLastLoaded = now;
+      console.log(`✅ Loaded ${usersData.length} users from database`);
+    }
+
+    return usersData;
+  } catch (error) {
+    console.error("❌ Error loading users from database:", error);
+
+    // Fallback to JSON file if database fails
+    try {
+      const usersPath = "./data/users.json";
+      if (fs.existsSync(usersPath)) {
+        const jsonUsers = JSON.parse(fs.readFileSync(usersPath, "utf8"));
+        console.log(`📝 Fallback: Loaded ${jsonUsers.length} users from JSON file`);
+        return jsonUsers;
+      }
+    } catch (jsonError) {
+      console.error("❌ Error loading users from JSON fallback:", jsonError);
+    }
+
+    return [];
   }
-} catch (error) {
-  console.error("❌ Error loading users.json:", error);
-  usersData = [];
 }
+
+// Initialize users data on startup
+(async () => {
+  usersData = await loadUsersFromDatabase();
+})();
 
 // Helper function to get random avatar
 function getRandomAvatar() {
@@ -131,16 +174,29 @@ function getTimeAgo(dateString) {
   }
 }
 
-// Helper function to generate display username from user_id
-function generateDisplayUsername(userId) {
+// Helper function to generate display username from user_id - updated to work with database
+async function generateDisplayUsername(userId) {
+  // Ensure users are loaded
+  const users = await loadUsersFromDatabase();
+
   // Handle both string and number user IDs
-  const user = usersData.find((u) => u.userId === userId || u.userId === String(userId));
+  const user = users.find((u) => u.userId === userId || u.userId === String(userId));
 
   if (user && user.username) {
     return `@${user.username}`;
   }
 
   return `@User${userId}`;
+}
+
+// Helper function to find user by ID - updated to work with database
+async function findUserById(userId) {
+  const users = await loadUsersFromDatabase();
+  return users.find((u) =>
+    u.userId === userId ||
+    u.userId === String(userId) ||
+    String(u.userId) === String(userId)
+  );
 }
 
 // Helper function to get category icon from slug
@@ -173,10 +229,13 @@ function getCategoryColor(categorySlug) {
   return colorMap[categorySlug] || "#6c757d";
 }
 
-// Controller function to handle the '/forum' route
+// Controller function to handle the '/forum' route - updated to use database users
 exports.getForum = async (req, res) => {
   try {
     console.log('🔍 Fetching posts from database...');
+
+    // Load users from database first
+    const users = await loadUsersFromDatabase();
 
     // Fetch posts from database, sorted by creation date (newest first)
     const postsData = await Post.find({})
@@ -185,9 +244,8 @@ exports.getForum = async (req, res) => {
       .exec();
 
     console.log(`📊 Found ${postsData.length} posts from database`);
-    console.log('Sample post structure:', postsData[0]); // Debug log
 
-    const enrichedPosts = postsData.map((post) => {
+    const enrichedPosts = await Promise.all(postsData.map(async (post) => {
       const category = post.category
         ? {
           name:
@@ -199,18 +257,14 @@ exports.getForum = async (req, res) => {
         }
         : getCategoryFromTitle(post.title);
 
-      // Fix user matching - handle both string and number user IDs
-      const user = usersData.find((u) =>
-        u.userId === post.user_id ||
-        u.userId === String(post.user_id) ||
-        String(u.userId) === String(post.user_id)
-      );
+      // Find user using database query
+      const user = await findUserById(post.user_id);
 
       console.log(`Post ${post.post_id} user_id: ${post.user_id}, found user:`, user ? user.username : 'NOT FOUND');
 
       const username = user && user.username
         ? `@${user.username}`
-        : generateDisplayUsername(post.user_id);
+        : await generateDisplayUsername(post.user_id);
       const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
 
       return {
@@ -239,7 +293,7 @@ exports.getForum = async (req, res) => {
             ? post.body.substring(0, 150) + "..."
             : post.body || 'No content available',
       };
-    });
+    }));
 
     console.log('Enriched posts sample:', enrichedPosts[0]); // Debug log
 
@@ -663,7 +717,7 @@ exports.deleteForumComment = async (req, res) => {
   }
 };
 
-// Controller function to handle the '/discussion-page/:postId' route for a single post
+// Controller function to handle the '/discussion-page/:postId' route for a single post - updated
 exports.postID = async (req, res) => {
   try {
     const postId = parseInt(req.params.postId);
@@ -674,6 +728,9 @@ exports.postID = async (req, res) => {
         user: req.session && req.session.user ? req.session.user : null,
       });
     }
+
+    // Load users from database
+    const users = await loadUsersFromDatabase();
 
     // Fetch post from database
     const post = await Post.findOne({ post_id: postId }).exec();
@@ -698,16 +755,12 @@ exports.postID = async (req, res) => {
       }
       : getCategoryFromTitle(post.title);
 
-    // Fix user matching for single post view
-    const postUser = usersData.find((u) =>
-      u.userId === post.user_id ||
-      u.userId === String(post.user_id) ||
-      String(u.userId) === String(post.user_id)
-    );
+    // Fix user matching for single post view using database users
+    const postUser = await findUserById(post.user_id);
 
     const username = postUser && postUser.username
       ? `@${postUser.username}`
-      : generateDisplayUsername(post.user_id);
+      : await generateDisplayUsername(post.user_id);
     const avatar = postUser && postUser.avatar ? postUser.avatar : getRandomAvatar();
 
     const rawCommentsSource = post.comments || [];
@@ -717,16 +770,16 @@ exports.postID = async (req, res) => {
 
     console.log("Raw comments for post", postId, ":", rawComments);
 
-    const enrichedComments = rawComments.map((comment) => {
+    const enrichedComments = await Promise.all(rawComments.map(async (comment) => {
       const timestamp =
         comment.timestamp || comment.created_date || new Date().toISOString();
       const userId = comment.user_id || comment.userId || "U2000";
 
-      const commentUser = usersData.find((u) => u.userId === userId);
+      const commentUser = await findUserById(userId);
       const commentUsername =
         commentUser && commentUser.username
           ? `@${commentUser.username}`
-          : generateDisplayUsername(userId);
+          : await generateDisplayUsername(userId);
       const commentAvatar =
         commentUser && commentUser.avatar
           ? commentUser.avatar
@@ -753,7 +806,7 @@ exports.postID = async (req, res) => {
         formattedDate: new Date(timestamp).toLocaleDateString(),
         replies: [],
       };
-    });
+    }));
 
     // Build nested comment structure
     const commentMap = {};
@@ -965,36 +1018,31 @@ exports.apiPost = async (req, res) => {
   }
 };
 
-// Controller function to serve users data via API /api/users
-exports.apiUser = (req, res) => {
+// Controller function to serve users data via API /api/users - updated to use database
+exports.apiUser = async (req, res) => {
   try {
-    const usersPath = path.join(__dirname, "..", "data", "users.json");
-    console.log("📂 Reading users from:", usersPath);
+    console.log("📂 Fetching users from database via API...");
 
-    if (!fs.existsSync(usersPath)) {
-      console.error("❌ users.json file not found at:", usersPath);
-      return res.status(404).json({ error: "Users file not found" });
-    }
-
-    const usersData = JSON.parse(fs.readFileSync(usersPath, "utf8"));
+    const users = await loadUsersFromDatabase();
 
     // Return only necessary user data (username, userId) for search purposes
-    const usersForSearch = usersData.map((user) => ({
+    const usersForSearch = users.map((user) => ({
       userId: user.userId,
       username: user.username,
     }));
 
-    console.log(`✅ Serving ${usersForSearch.length} users for search`);
+    console.log(`✅ Serving ${usersForSearch.length} users for search from database`);
     res.json(usersForSearch);
   } catch (error) {
     console.error("❌ Error serving users data:", error);
-    res
-      .status(500)
-      .json({ error: "Failed to load users data", details: error.message });
+    res.status(500).json({
+      error: "Failed to load users data",
+      details: error.message
+    });
   }
 };
 
-// Controller function to add a comment to a post
+// Controller function to add a comment to a post - updated to use database users
 exports.addForumComment = async (req, res) => {
   try {
     const postId = parseInt(req.params.postId);
@@ -1053,8 +1101,8 @@ exports.addForumComment = async (req, res) => {
     post.comments.push(newComment);
     await post.save();
 
-    // Get user info for the response
-    const user = usersData.find((u) => u.userId === userId);
+    // Get user info from database for the response
+    const user = await findUserById(userId);
     const userInfo = {
       userId: userId,
       username: user?.username || "Unknown",
@@ -1077,7 +1125,7 @@ exports.addForumComment = async (req, res) => {
   }
 };
 
-// Controller function to search posts
+// Controller function to search posts - updated to use database users
 exports.searchPosts = async (req, res) => {
   try {
     const { q, category, user, sort } = req.query;
@@ -1090,6 +1138,9 @@ exports.searchPosts = async (req, res) => {
         error: "Search query is required"
       });
     }
+
+    // Load users from database
+    const users = await loadUsersFromDatabase();
 
     const searchTerm = q.trim();
 
@@ -1134,8 +1185,8 @@ exports.searchPosts = async (req, res) => {
 
     console.log(`📊 Found ${posts.length} matching posts`);
 
-    // Enrich posts with user info and formatting
-    const enrichedPosts = posts.map((post) => {
+    // Enrich posts with user info from database
+    const enrichedPosts = await Promise.all(posts.map(async (post) => {
       const category = post.category
         ? {
           name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace("-", " "),
@@ -1145,15 +1196,11 @@ exports.searchPosts = async (req, res) => {
         }
         : getCategoryFromTitle(post.title);
 
-      const user = usersData.find((u) =>
-        u.userId === post.user_id ||
-        u.userId === String(post.user_id) ||
-        String(u.userId) === String(post.user_id)
-      );
+      const user = await findUserById(post.user_id);
 
       const username = user && user.username
         ? `@${user.username}`
-        : generateDisplayUsername(post.user_id);
+        : await generateDisplayUsername(post.user_id);
       const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
 
       // Highlight search term in title and excerpt
@@ -1196,7 +1243,7 @@ exports.searchPosts = async (req, res) => {
           day: "numeric",
         }),
       };
-    });
+    }));
 
     res.json({
       success: true,
