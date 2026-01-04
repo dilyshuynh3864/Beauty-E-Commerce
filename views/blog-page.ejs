@@ -24,25 +24,36 @@
             Admin Dashboard
           </a>
           <% } %>
-          <input type="text" id="search-input" class="sidebar-search-input" placeholder="Search posts...">
-          <button class="sidebar-btn search-btn" id="search-btn">
-            <span class="btn-icon">🔍</span>
-            Search
-          </button>
-          <div id="filter-options" class="filter-options-container">
-            <label class="filter-option-label">
-              <input type="radio" name="sort" value="newest" checked> Newest First
-            </label>
-            <label class="filter-option-label">
-              <input type="radio" name="sort" value="oldest"> Oldest First
-            </label>
-            <label class="filter-option-label">
-              <input type="radio" name="sort" value="title"> Alphabetical
-            </label>
+          
+          <!-- Search Section -->
+          <div class="sidebar-section">
+            <label class="sidebar-label" for="search-input">Search Posts</label>
+            <div class="search-wrapper">
+              <input type="text" id="search-input" class="sidebar-search-input" placeholder="Type to search...">
+              <button class="search-icon-btn" id="search-btn" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
           </div>
-          <button class="sidebar-btn filter-btn" id="filter-btn">
-            <span class="btn-icon"><i class="fa-solid fa-filter"></i></span>
-            Filtered By:
+
+          <!-- Sort Section -->
+          <div class="sidebar-section">
+            <label class="sidebar-label" for="sort-select">Sort By</label>
+            <div class="select-wrapper">
+              <select id="sort-select" class="sidebar-select">
+                <option value="newest" selected>📅 Newest First</option>
+                <option value="oldest">📅 Oldest First</option>
+                <option value="title">🔤 Alphabetical (A-Z)</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+
+          <!-- Reset Filters -->
+          <button class="sidebar-btn reset-btn" id="reset-filters-btn">
+            <span class="btn-icon"><i class="fa-solid fa-rotate-left"></i></span>
+            Reset Filters
           </button>
         </aside>
 
@@ -51,16 +62,26 @@
         <% if (posts && posts.length > 0) { %>
           <% posts.forEach(post => { %>
             <!-- Blog Post Card -->
-            <a href="/blog-content/<%= post.postId %>" class="blog-post-link" data-title="<%= post.title %>" data-date="<%= post.createdAt %>">
+            <a href="/blog-content/<%= post.postId %>" class="blog-post-link" data-title="<%= post.title %>" data-date="<%= post.createdAt %>" data-category="<%= post.category ? post.category.toLowerCase() : '' %>">
               <article class="blog-card">
-                <img src="<%= post.featuredImage %>" alt="<%= post.title %>" class="blog-image" />
+                <div class="blog-card-image-wrapper">
+                  <img src="<%= post.featuredImage %>" alt="<%= post.title %>" class="blog-image" />
+                  <% if (post.category) { %>
+                    <span class="blog-category-badge"><%= post.category.charAt(0).toUpperCase() + post.category.slice(1) %></span>
+                  <% } %>
+                </div>
                 <div class="blog-info">
                   <h3 class="blog-title"><%= post.title %></h3>
                   <div class="blog-meta">
                     <span class="blog-icon">📅</span>
                     <span class="blog-date"><%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
                   </div>
-                  <p class="blog-summary">By <%= post.authorName %></p>
+                  <% if (post.summary) { %>
+                    <p class="blog-summary"><%= post.summary %></p>
+                  <% } else { %>
+                    <p class="blog-summary">By <%= post.authorName %></p>
+                  <% } %>
+                  <span class="read-more-link">Read more <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
               </article>
             </a>
@@ -77,79 +98,102 @@
 
 <!-- Blog Search and Filter functionality -->
 <script>
-  const filterBtn = document.getElementById('filter-btn');
-  const filterOptions = document.getElementById('filter-options');
+  const sortSelect = document.getElementById('sort-select');
   const searchBtn = document.getElementById('search-btn');
   const searchInput = document.getElementById('search-input');
   const blogPostsContainer = document.getElementById('blog-posts-container');
-  const noPostsMessage = document.getElementById('no-posts-message');
-
-  // Toggle filter options
-  filterBtn.addEventListener('click', function() {
-    filterOptions.style.display = filterOptions.style.display === 'none' ? 'block' : 'none';
-  });
+  const resetBtn = document.getElementById('reset-filters-btn');
 
   // Search functionality
-  searchBtn.addEventListener('click', performSearch);
-  searchInput.addEventListener('keyup', function(e) {
-    if (e.key === 'Enter') {
-      performSearch();
-    }
-  });
+  if (searchBtn) {
+    searchBtn.addEventListener('click', applyFilters);
+  }
+  
+  if (searchInput) {
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        applyFilters();
+      }
+    });
+    
+    // Live search on typing (with debounce)
+    let searchTimeout;
+    searchInput.addEventListener('input', function() {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(applyFilters, 300);
+    });
+  }
 
-  function performSearch() {
-    const searchTerm = searchInput.value.toLowerCase();
-    const posts = document.querySelectorAll('.blog-post-link');
+  // Sort functionality
+  if (sortSelect) {
+    sortSelect.addEventListener('change', applyFilters);
+  }
+
+  // Reset filters
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      if (searchInput) searchInput.value = '';
+      if (sortSelect) sortSelect.value = 'newest';
+      applyFilters();
+    });
+  }
+
+  function applyFilters() {
+    const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+    const sortType = sortSelect ? sortSelect.value : 'newest';
+    const posts = Array.from(document.querySelectorAll('.blog-post-link'));
     let visibleCount = 0;
 
+    // Filter posts by search term
     posts.forEach(post => {
-      const title = post.dataset.title.toLowerCase();
-      if (title.includes(searchTerm) || searchTerm === '') {
-        post.style.display = 'block';
+      const title = post.dataset.title ? post.dataset.title.toLowerCase() : '';
+      const matchesSearch = title.includes(searchTerm) || searchTerm === '';
+      
+      if (matchesSearch) {
+        post.style.display = '';
         visibleCount++;
       } else {
         post.style.display = 'none';
       }
     });
 
+    // Sort visible posts
+    const visiblePosts = posts.filter(post => post.style.display !== 'none');
+    visiblePosts.sort((a, b) => {
+      const titleA = a.dataset.title || '';
+      const titleB = b.dataset.title || '';
+      const dateA = new Date(a.dataset.date);
+      const dateB = new Date(b.dataset.date);
+
+      if (sortType === 'newest') {
+        return dateB - dateA;
+      } else if (sortType === 'oldest') {
+        return dateA - dateB;
+      } else if (sortType === 'title') {
+        return titleA.localeCompare(titleB);
+      }
+      return 0;
+    });
+
+    // Re-render sorted posts
+    visiblePosts.forEach(post => {
+      blogPostsContainer.appendChild(post);
+    });
+
     // Show/hide "no posts" message
-    if (visibleCount === 0) {
-      noPostsMessage.style.display = 'block';
-    } else {
-      noPostsMessage.style.display = 'none';
+    let noPostsMessage = document.getElementById('no-posts-message');
+    if (!noPostsMessage && visibleCount === 0) {
+      noPostsMessage = document.createElement('p');
+      noPostsMessage.id = 'no-posts-message';
+      noPostsMessage.textContent = 'No posts found matching your search.';
+      blogPostsContainer.appendChild(noPostsMessage);
+    } else if (noPostsMessage) {
+      noPostsMessage.style.display = visibleCount === 0 ? 'block' : 'none';
     }
   }
 
-  // Sort functionality
-  document.querySelectorAll('input[name="sort"]').forEach(radio => {
-    radio.addEventListener('change', function() {
-      const sortType = this.value;
-      const posts = Array.from(document.querySelectorAll('.blog-post-link'));
-      
-      posts.sort((a, b) => {
-        const titleA = a.dataset.title;
-        const titleB = b.dataset.title;
-        const dateA = new Date(a.dataset.date);
-        const dateB = new Date(b.dataset.date);
-
-        if (sortType === 'newest') {
-          return dateB - dateA;
-        } else if (sortType === 'oldest') {
-          return dateA - dateB;
-        } else if (sortType === 'title') {
-          return titleA.localeCompare(titleB);
-        }
-      });
-
-      // Re-render sorted posts
-      const container = blogPostsContainer;
-      posts.forEach(post => {
-        if (post.style.display !== 'none') {
-          container.appendChild(post);
-        }
-      });
-    });
-  });
+  // Initial sort on page load
+  document.addEventListener('DOMContentLoaded', applyFilters);
 </script>
 
 <!-- Header functions -->

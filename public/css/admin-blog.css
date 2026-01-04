@@ -284,6 +284,47 @@
   font-size: 14px;
 }
 
+/* Formatting Guide for Post Content */
+.formatting-guide {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid #dee2e6;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.formatting-guide .guide-title {
+  font-weight: 600;
+  color: var(--color-primary-darker);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.formatting-guide .guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 6px 16px;
+}
+
+.formatting-guide .guide-list li {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.formatting-guide .guide-list li strong {
+  font-family: "Courier New", monospace;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--color-primary-darker);
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -307,8 +348,9 @@
 
 .form-group textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 200px;
   font-family: "Courier New", monospace;
+  line-height: 1.6;
 }
 
 .form-actions {

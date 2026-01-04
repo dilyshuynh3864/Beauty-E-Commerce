@@ -54,17 +54,37 @@
   flex-direction: column;
   gap: var(--spacing-md);
   position: relative;
-  transition: all var(--transition-base);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  border: 2px solid transparent;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   min-height: 420px;
+  overflow: hidden;
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent, #e8a0a0)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .category-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.category-card:hover::before {
+  opacity: 1;
 }
 
 .makeup-card {
@@ -92,14 +112,18 @@
 }
 
 .card-category-label {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--color-text-primary);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 6px 12px;
+  border-radius: 20px;
+  width: fit-content;
 }
 
 .card-image {
@@ -107,31 +131,35 @@
   height: 280px;
   object-fit: cover;
   border-radius: var(--radius-md);
-  transition: var(--transition-base);
-  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid rgba(255, 255, 255, 0.8);
 }
 
 .category-card:hover .card-image {
-  transform: scale(1.05);
-  box-shadow: var(--shadow-md);
+  transform: scale(1.03);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .card-info {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
+  padding-top: var(--spacing-xs);
 }
 
 .card-title {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--color-text-primary);
+  letter-spacing: -0.5px;
 }
 
 .card-description {
   font-size: 14px;
   color: var(--color-text-secondary);
-  line-height: 1.6;
+  line-height: 1.7;
+  opacity: 0.85;
 }
 
 /* Responsive - Profiles */

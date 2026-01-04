@@ -76,7 +76,35 @@
 
               <div class="form-group">
                 <label for="post-body">Post Content *</label>
-                <textarea id="post-body" name="body" required placeholder="Write your post content here..." rows="10"></textarea>
+                <div class="formatting-guide">
+                  <p class="guide-title"><i class="fa-solid fa-lightbulb"></i> Formatting Tips:</p>
+                  <ul class="guide-list">
+                    <li><strong>## Heading</strong> - Creates a section heading</li>
+                    <li><strong>### Subheading</strong> - Creates a subheading</li>
+                    <li><strong>- Item</strong> - Creates a bullet point</li>
+                    <li><strong>1. Item</strong> - Creates a numbered list</li>
+                    <li><strong>**bold**</strong> - Makes text bold</li>
+                    <li><strong>*italic*</strong> - Makes text italic</li>
+                  </ul>
+                </div>
+                <textarea id="post-body" name="body" required placeholder="Write your post content here...
+
+Example format:
+## Introduction
+Start with a hook to engage your readers.
+
+## Main Points
+- First key point
+- Second key point
+- Third key point
+
+## Step-by-Step Guide
+1. First step explanation
+2. Second step explanation
+3. Third step explanation
+
+## Conclusion
+Summarize and include a call to action." rows="15"></textarea>
               </div>
 
               <div class="form-actions">

@@ -22,20 +22,143 @@
 
         <!-- Post Content -->
         <article class="post-content-card">
-          <img
-            src="<%= post.featuredImage %>"
-            alt="<%= post.title %>"
-            class="post-featured-image"
-          />
-          <div class="post-text">
-            <h2 class="post-title"><%= post.title %></h2>
-            <p class="post-byline">By <%= post.authorName %> • <%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
-            <button class="like-btn" aria-label="Like this post">❤️</button>
+          
+          <!-- Post Header - Billboard Style -->
+          <header class="post-header">
+            <!-- Category Badge and Date -->
+            <div class="post-meta-row">
+              <% if (post.category) { %>
+                <span class="post-category-badge"><%= post.category.charAt(0).toUpperCase() + post.category.slice(1) %></span>
+              <% } %>
+              <span class="post-date-top">
+                <%= new Date(post.createdAt).toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' }).replace(/\//g, '/') %>
+              </span>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="post-title"><%= post.title %></h1>
+            
+            <!-- Summary/Subtitle -->
+            <% if (post.summary) { %>
+              <p class="post-summary"><%= post.summary %></p>
+            <% } %>
+            
+            <!-- Author Byline -->
+            <div class="author-info">
+              <span class="author-byline-prefix">By</span>
+              <span class="author-name"><%= post.authorName %></span>
+            </div>
+          </header>
+
+          <!-- Social Share Buttons - Fixed Right Side -->
+          <div class="post-actions">
+            <div class="share-buttons">
+              <button class="share-btn" onclick="sharePost('facebook')" aria-label="Share on Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </button>
+              <button class="share-btn" onclick="sharePost('twitter')" aria-label="Share on Twitter">
+                <i class="fa-brands fa-x-twitter"></i>
+              </button>
+              <button class="share-btn" onclick="sharePost('google')" aria-label="Share on Google">
+                <i class="fa-brands fa-google"></i>
+              </button>
+              <button class="share-btn" onclick="sharePost('flipboard')" aria-label="Share on Flipboard">
+                <i class="fa-brands fa-flipboard"></i>
+              </button>
+              <button class="share-btn" onclick="sharePost('pinterest')" aria-label="Share on Pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </button>
+              <button class="share-btn" onclick="copyLink()" aria-label="Copy link">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
           </div>
 
-          <div class="post-article-body">
-            <%-  post.body.split('\n').map(p => `<p>${p}</p>`).join('') %>
+          <!-- Hero Image - Below Header -->
+          <div class="post-hero">
+            <img
+              src="<%= post.featuredImage %>"
+              alt="<%= post.title %>"
+              class="post-featured-image"
+            />
           </div>
+
+          <!-- Table of Contents (generated from headings) -->
+          <nav class="table-of-contents" id="toc">
+            <h3 class="toc-title">
+              <i class="fa-solid fa-list"></i>
+              Table of Contents
+            </h3>
+            <ul class="toc-list" id="toc-list">
+              <!-- Populated by JavaScript -->
+            </ul>
+          </nav>
+
+          <!-- Post Body with Formatted Content -->
+          <div class="post-article-body" id="post-body">
+            <%- 
+              // Parse the markdown-style content into proper HTML
+              post.body
+                .split('\n')
+                .map(line => {
+                  // Handle headings
+                  if (line.startsWith('## ')) {
+                    const text = line.slice(3).trim();
+                    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                    return `<h2 class="section-heading" id="${id}">${text}</h2>`;
+                  }
+                  if (line.startsWith('### ')) {
+                    const text = line.slice(4).trim();
+                    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                    return `<h3 class="subsection-heading" id="${id}">${text}</h3>`;
+                  }
+                  // Handle bullet points
+                  if (line.trim().startsWith('- ')) {
+                    return `<li class="bullet-point">${line.trim().slice(2)}</li>`;
+                  }
+                  // Handle numbered lists
+                  if (/^\d+\.\s/.test(line.trim())) {
+                    return `<li class="numbered-point">${line.trim().replace(/^\d+\.\s/, '')}</li>`;
+                  }
+                  // Handle bold text within paragraphs
+                  let processedLine = line
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+                  // Handle regular paragraphs (non-empty lines)
+                  if (processedLine.trim()) {
+                    return `<p>${processedLine}</p>`;
+                  }
+                  return '';
+                })
+                .join('')
+                // Wrap consecutive list items in ul/ol tags
+                .replace(/(<li class="bullet-point">.*?<\/li>)+/g, '<ul class="content-list">$&</ul>')
+                .replace(/(<li class="numbered-point">.*?<\/li>)+/g, '<ol class="content-list numbered">$&</ol>')
+            %>
+          </div>
+
+          <!-- Reading Progress Indicator -->
+          <div class="reading-progress" id="reading-progress"></div>
+
+          <!-- Post Footer -->
+          <footer class="post-footer">
+            <div class="post-tags">
+              <% if (post.category) { %>
+                <span class="tag"><i class="fa-solid fa-tag"></i> <%= post.category %></span>
+              <% } %>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="post-cta">
+              <p>Enjoyed this article? Share it with others who might find it helpful!</p>
+              <div class="cta-buttons">
+                <a href="/blog-page/<%= post.authorId %>" class="cta-btn secondary">
+                  <i class="fa-solid fa-arrow-left"></i>
+                  More from <%= post.authorName %>
+                </a>
+              </div>
+            </div>
+          </footer>
         </article>
 
         <!-- filter before comments -->
@@ -117,13 +240,119 @@
 <!-- Header functions -->
 <script src="/js/header.js"></script>
 
-<!-- Comment Edit/Delete functionality -->
+<!-- Blog Post Functionality -->
 <script>
   const postId = '<%= post.postId %>';
-  const likeBtn = document.querySelector('.like-btn');
   const filterBtn = document.getElementById('comment-filter-btn');
   const filterOptions = document.getElementById('filter-options');
   const commentsContainer = document.getElementById('comments-container');
+
+  // ============================================
+  // TABLE OF CONTENTS GENERATION
+  // ============================================
+  function generateTableOfContents() {
+    const postBody = document.getElementById('post-body');
+    const tocList = document.getElementById('toc-list');
+    const toc = document.getElementById('toc');
+    const headings = postBody.querySelectorAll('h2, h3');
+    
+    if (headings.length === 0) {
+      toc.style.display = 'none';
+      return;
+    }
+    
+    headings.forEach((heading, index) => {
+      const li = document.createElement('li');
+      li.className = heading.tagName === 'H3' ? 'toc-item toc-subitem' : 'toc-item';
+      
+      const link = document.createElement('a');
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent;
+      link.className = 'toc-link';
+      
+      // Smooth scroll on click
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Update URL hash
+        history.pushState(null, null, `#${heading.id}`);
+      });
+      
+      li.appendChild(link);
+      tocList.appendChild(li);
+    });
+  }
+
+  // ============================================
+  // READING PROGRESS INDICATOR
+  // ============================================
+  function updateReadingProgress() {
+    const postBody = document.getElementById('post-body');
+    const progressBar = document.getElementById('reading-progress');
+    
+    if (!postBody || !progressBar) return;
+    
+    const postRect = postBody.getBoundingClientRect();
+    const postTop = postBody.offsetTop;
+    const postHeight = postBody.offsetHeight;
+    const windowHeight = window.innerHeight;
+    const scrollTop = window.scrollY;
+    
+    const progress = Math.min(
+      Math.max((scrollTop - postTop + windowHeight / 2) / postHeight * 100, 0),
+      100
+    );
+    
+    progressBar.style.width = `${progress}%`;
+  }
+
+  // ============================================
+  // SOCIAL SHARING
+  // ============================================
+  function sharePost(platform) {
+    const url = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent('<%= post.title %>');
+    
+    let shareUrl;
+    switch (platform) {
+      case 'twitter':
+        shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
+        break;
+      case 'facebook':
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+        break;
+      case 'linkedin':
+        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+        break;
+    }
+    
+    if (shareUrl) {
+      window.open(shareUrl, '_blank', 'width=600,height=400');
+    }
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      // Show feedback
+      const btn = event.target.closest('.share-btn');
+      const originalIcon = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = originalIcon;
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    generateTableOfContents();
+    updateReadingProgress();
+  });
+
+  // Update progress on scroll
+  window.addEventListener('scroll', updateReadingProgress);
 
   // Toggle filter options
   filterBtn.addEventListener('click', () => {
@@ -161,53 +390,6 @@
       commentsContainer.appendChild(item);
     });
   }
-
-  // Load initial like status
-  async function loadLikeStatus() {
-    try {
-      const response = await fetch(`/api/blog-posts/${postId}/like-status`);
-      const data = await response.json();
-      
-      if (data.isLiked) {
-        likeBtn.classList.add('liked');
-      }
-      updateLikeCount(data.likeCount);
-    } catch (error) {
-      console.error('Error loading like status:', error);
-    }
-  }
-
-  // Toggle like
-  likeBtn.addEventListener('click', async () => {
-    try {
-      const response = await fetch(`/api/blog-posts/${postId}/like`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-      
-      const data = await response.json();
-      
-      if (data.success) {
-        if (data.liked) {
-          likeBtn.classList.add('liked');
-        } else {
-          likeBtn.classList.remove('liked');
-        }
-        updateLikeCount(data.likeCount);
-      }
-    } catch (error) {
-      console.error('Error toggling like:', error);
-    }
-  });
-
-  function updateLikeCount(count) {
-    likeBtn.setAttribute('aria-label', `Like this post (${count} likes)`);
-  }
-
-  // Load like status on page load
-  loadLikeStatus();
 
   // Toggle edit form
   document.querySelectorAll('.comment-edit-btn').forEach(btn => {

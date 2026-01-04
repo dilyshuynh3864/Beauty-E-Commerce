@@ -3,14 +3,11 @@
  * 
  * Database Relationships:
  * - One-to-Many: Admin → BlogPosts (one admin can have many blog posts)
- * - One-to-Many: BlogPost → BlogComments (one post can have many comments)
- * - One-to-One: BlogPost → BlogLikes (one post has one likes document)
+ * - Embedded: BlogPost contains comments and likes arrays
  */
 
 const Admin = require('../db/admin');
 const BlogPost = require('../db/blog-post');
-const BlogComment = require('../db/blog-comment');
-const BlogLike = require('../db/blog-like');
 
 // Helper function to get user data for comments
 async function enrichCommentWithUserData(comment) {
@@ -23,7 +20,7 @@ async function enrichCommentWithUserData(comment) {
 
 /**
  * Helper function to enrich a post with author details and related data
- * Demonstrates One-to-Many relationship (Admin → Posts) and (Post → Comments)
+ * Demonstrates One-to-Many relationship (Admin → Posts)
  */
 async function enrichPostWithAuthorData(post) {
     // One-to-Many: Find the admin/author for this post
@@ -34,13 +31,9 @@ async function enrichPostWithAuthorData(post) {
         ]
     });
 
-    // One-to-Many: Find comments for this post from BlogComment collection
-    const postComments = await BlogComment.findOne({ postId: post.postId });
-    const comments = postComments ? postComments.comments : [];
-
-    // One-to-One: Get likes document for this post
-    const likesDoc = await BlogLike.findOne({ postId: post.postId });
-    const likeCount = likesDoc ? likesDoc.likes.length : 0;
+    // Get embedded comments and likes from the post
+    const comments = post.comments || [];
+    const likeCount = post.likes ? post.likes.length : 0;
 
     // Enrich comments with user data
     const enrichedComments = await Promise.all(
@@ -185,9 +178,8 @@ exports.getBlogContent = async (req, res) => {
             ]
         });
 
-        // One-to-Many: Find comments for this post
-        const postCommentsDoc = await BlogComment.findOne({ postId });
-        let comments = postCommentsDoc ? postCommentsDoc.comments : [];
+        // Get embedded comments from the post
+        let comments = post.comments || [];
 
         // Sort comments based on user preference
         if (comments.length > 0) {
@@ -198,9 +190,8 @@ exports.getBlogContent = async (req, res) => {
             });
         }
 
-        // One-to-One: Get likes for this post
-        const likesDoc = await BlogLike.findOne({ postId });
-        const likeCount = likesDoc ? likesDoc.likes.length : 0;
+        // Get embedded likes count
+        const likeCount = post.likes ? post.likes.length : 0;
 
         // Enrich comments with user data
         const enrichedComments = await Promise.all(
@@ -258,26 +249,23 @@ exports.addComment = async (req, res) => {
 
         // Create new comment
         const newComment = {
-            commentId: `COM${Date.now()}`,
+            commentId: `COM${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
             userId,
             userName,
             text: commentText.trim(),
             timestamp: new Date()
         };
 
-        // Find or create the post's comment document (One-to-Many)
-        let postCommentsDoc = await BlogComment.findOne({ postId });
+        // Add comment using atomic $push operation for reliable database save
+        const result = await BlogPost.updateOne(
+            { postId },
+            { $push: { comments: newComment } }
+        );
 
-        if (!postCommentsDoc) {
-            postCommentsDoc = new BlogComment({
-                postId,
-                comments: [newComment]
-            });
-        } else {
-            postCommentsDoc.comments.push(newComment);
+        if (result.modifiedCount === 0) {
+            console.error(`❌ Failed to add comment to post ${postId}`);
+            return res.status(500).render("error", { message: "Failed to save comment" });
         }
-
-        await postCommentsDoc.save();
 
         console.log(`✅ Comment added to post ${postId} by user ${userName}`);
         res.redirect(`/blog-content/${postId}`);
@@ -313,12 +301,7 @@ exports.editComment = async (req, res) => {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        const postCommentsDoc = await BlogComment.findOne({ postId });
-        if (!postCommentsDoc) {
-            return res.status(404).render("error", { message: "Comments not found" });
-        }
-
-        const comment = postCommentsDoc.comments.find(c => c.commentId === commentId);
+        const comment = post.comments.find(c => c.commentId === commentId);
         if (!comment) {
             return res.status(404).render("error", { message: "Comment not found" });
         }
@@ -330,7 +313,7 @@ exports.editComment = async (req, res) => {
         }
 
         // Update comment using MongoDB update
-        await BlogComment.updateOne(
+        await BlogPost.updateOne(
             { postId, "comments.commentId": commentId },
             {
                 $set: {
@@ -369,12 +352,7 @@ exports.deleteComment = async (req, res) => {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        const postCommentsDoc = await BlogComment.findOne({ postId });
-        if (!postCommentsDoc) {
-            return res.status(404).render("error", { message: "Comments not found" });
-        }
-
-        const comment = postCommentsDoc.comments.find(c => c.commentId === commentId);
+        const comment = post.comments.find(c => c.commentId === commentId);
         if (!comment) {
             return res.status(404).render("error", { message: "Comment not found" });
         }
@@ -386,7 +364,7 @@ exports.deleteComment = async (req, res) => {
         }
 
         // Remove comment using MongoDB $pull operator
-        await BlogComment.updateOne(
+        await BlogPost.updateOne(
             { postId },
             { $pull: { comments: { commentId } } }
         );
@@ -598,14 +576,8 @@ exports.deleteBlogPost = async (req, res) => {
             return res.status(403).json({ error: "You can only delete your own blog posts" });
         }
 
-        // Delete the post
+        // Delete the post (comments and likes are embedded, so they're deleted with the post)
         await BlogPost.deleteOne({ postId });
-
-        // Delete associated comments (One-to-Many cascade)
-        await BlogComment.deleteOne({ postId });
-
-        // Delete associated likes (One-to-One cascade)
-        await BlogLike.deleteOne({ postId });
 
         console.log(`✅ Blog post ${postId} and related data deleted by admin ${adminId}`);
 
@@ -623,53 +595,59 @@ exports.deleteBlogPost = async (req, res) => {
 /**
  * POST /api/blog-posts/:postId/like
  * Toggles like on a post
- * Demonstrates: One-to-One relationship (BlogPost → BlogLike)
+ * Demonstrates: Embedded likes array in BlogPost
  */
 exports.toggleLike = async (req, res) => {
     try {
         const { postId } = req.params;
 
-        const post = await BlogPost.findOne({ postId });
-        if (!post) {
+        // Check if post exists first
+        const postExists = await BlogPost.findOne({ postId });
+        if (!postExists) {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
         // Get user ID (anonymous if not logged in)
         const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
 
-        // Find or create likes document (One-to-One relationship)
-        let likesDoc = await BlogLike.findOne({ postId });
+        // Check if user already liked this post
+        const alreadyLiked = postExists.likes && postExists.likes.includes(userId);
 
-        if (!likesDoc) {
-            likesDoc = new BlogLike({
-                postId,
-                likes: []
-            });
-        }
-
-        const likeIndex = likesDoc.likes.indexOf(userId);
-
-        if (likeIndex > -1) {
-            // Remove like using $pull
-            likesDoc.likes.splice(likeIndex, 1);
-            await likesDoc.save();
+        if (alreadyLiked) {
+            // Remove like using atomic $pull operation
+            const result = await BlogPost.findOneAndUpdate(
+                { postId },
+                { $pull: { likes: userId } },
+                { new: true } // Return updated document
+            );
+            
+            if (!result) {
+                return res.status(500).json({ error: "Failed to remove like" });
+            }
             
             console.log(`✅ Like removed from post ${postId} by user ${userId}`);
             return res.json({
                 success: true,
                 liked: false,
-                likeCount: likesDoc.likes.length
+                likeCount: result.likes ? result.likes.length : 0
             });
         } else {
-            // Add like using $push
-            likesDoc.likes.push(userId);
-            await likesDoc.save();
+            // Add like using atomic $addToSet operation (prevents duplicates)
+            const result = await BlogPost.findOneAndUpdate(
+                { postId },
+                { $addToSet: { likes: userId } },
+                { new: true } // Return updated document
+            );
+            
+            if (!result) {
+                return res.status(500).json({ error: "Failed to add like" });
+            }
             
             console.log(`✅ Like added to post ${postId} by user ${userId}`);
             return res.json({
                 success: true,
                 liked: true,
-                likeCount: likesDoc.likes.length
+                likeCount: result.likes ? result.likes.length : 0
             });
         }
 
@@ -692,8 +670,7 @@ exports.getLikeStatus = async (req, res) => {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
-        const likesDoc = await BlogLike.findOne({ postId });
-        const likesArray = likesDoc ? likesDoc.likes : [];
+        const likesArray = post.likes || [];
         
         const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
         const isLiked = likesArray.includes(userId);

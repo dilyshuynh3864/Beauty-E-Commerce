@@ -1178,9 +1178,8 @@ exports.getHome = (req, res) => {
   res.render("home-page", { products: productsData });
 };
 
-// Load blog posts data
+// Load blog posts data (for legacy JSON fallback - MongoDB is primary)
 let blogPostsData = [];
-let blogCommentsData = [];
 
 try {
     const blogPostsPath = './data/blogPosts.json';
@@ -1191,14 +1190,7 @@ try {
     blogPostsData = [];
 }
 
-try {
-    const blogCommentsPath = './data/blogComments.json';
-    blogCommentsData = JSON.parse(fs.readFileSync(blogCommentsPath, 'utf8'));
-    console.log(`✅ Loaded blog comments from blogComments.json`);
-} catch (error) {
-    console.error('❌ Error loading blogComments.json:', error);
-    blogCommentsData = [];
-}
+// Note: Blog comments are now embedded in blog posts (MongoDB) - no separate file needed
 
 // Helper function to save blog posts data
 function saveBlogPostsData() {
@@ -1208,17 +1200,6 @@ function saveBlogPostsData() {
         console.log('✅ Blog posts data saved successfully');
     } catch (error) {
         console.error('❌ Error saving blog posts data:', error);
-    }
-}
-
-// Helper function to save blog comments data
-function saveBlogCommentsData() {
-    try {
-        const blogCommentsPath = './data/blogComments.json';
-        fs.writeFileSync(blogCommentsPath, JSON.stringify(blogCommentsData, null, 2));
-        console.log('✅ Blog comments data saved successfully');
-    } catch (error) {
-        console.error('❌ Error saving blog comments data:', error);
     }
 }
 

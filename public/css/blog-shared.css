@@ -205,86 +205,6 @@ body {
   background: var(--color-secondary-light);
 }
 
-/* Category Sidebar */
-.category-sidebar {
-  width: 180px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-  flex-shrink: 0;
-}
-
-.category-btn {
-  border: 2px solid transparent;
-  border-radius: var(--radius-md);
-  padding: var(--spacing-md);
-  font-size: 15px;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-xs);
-  font-weight: 600;
-  transition: all var(--transition-base);
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
-}
-
-.category-btn::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: currentColor;
-  transform: scaleX(0);
-  transition: transform var(--transition-base);
-}
-
-.category-btn:hover::before,
-.category-btn.active::before {
-  transform: scaleX(1);
-}
-
-.makeup-btn {
-  background: var(--color-secondary);
-}
-
-.skincare-btn {
-  background: var(--color-secondary-light);
-}
-
-.bodycare-btn {
-  background: var(--color-secondary);
-}
-
-.haircare-btn {
-  background: var(--color-secondary);
-}
-
-.category-btn:hover {
-  transform: translateX(8px) scale(1.03);
-  box-shadow: var(--shadow-md);
-}
-
-.category-btn.active {
-  transform: translateX(8px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-primary-dark);
-}
-
-.category-icon {
-  font-size: 28px;
-  transition: var(--transition-base);
-}
-
-.category-btn:hover .category-icon {
-  transform: scale(1.2) rotate(-10deg);
-}
-
 /* Loading States */
 .loading {
   opacity: 0.6;
@@ -385,23 +305,157 @@ body {
   color: #333;
 }
 
-/* Sidebar Search Input */
-.sidebar-search-input {
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+/* =============================================
+   SIDEBAR REDESIGN - Modern UX
+   ============================================= */
+
+/* Sidebar Section Grouping */
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
 }
 
-/* Filter Options Container */
+/* Sidebar Labels */
+.sidebar-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+  padding-left: 4px;
+}
+
+/* Search Wrapper */
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-wrapper:focus-within {
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px rgba(232, 180, 184, 0.3);
+}
+
+/* Sidebar Search Input */
+.sidebar-search-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: transparent;
+}
+
+.sidebar-search-input::placeholder {
+  color: var(--color-text-light);
+}
+
+/* Search Icon Button */
+.search-icon-btn {
+  background: var(--color-primary);
+  border: none;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: all var(--transition-base);
+}
+
+.search-icon-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.search-icon-btn i {
+  font-size: 14px;
+}
+
+/* Select Wrapper */
+.select-wrapper {
+  position: relative;
+}
+
+/* Custom Select Dropdown */
+.sidebar-select {
+  width: 100%;
+  padding: 12px 36px 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: white;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-select:hover {
+  border-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar-select:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px rgba(232, 180, 184, 0.3);
+}
+
+.sidebar-select option {
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Custom Select Arrow */
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  transition: transform var(--transition-base);
+}
+
+.sidebar-select:focus + .select-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Reset Button */
+.reset-btn {
+  margin-top: var(--spacing-xs);
+  background: transparent;
+  border: 2px dashed var(--color-text-light);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-sm);
+  flex-direction: row;
+  justify-content: center;
+}
+
+.reset-btn:hover {
+  background: var(--color-secondary);
+  border-style: solid;
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.reset-btn .btn-icon {
+  font-size: 16px;
+}
+
+/* Filter Options Container - Legacy (hidden) */
 .filter-options-container {
   display: none;
-  margin-top: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 10px;
-  background: white;
 }
 
 .filter-option-label {
@@ -420,7 +474,16 @@ body {
     padding: 0 var(--spacing-md);
   }
 
-  .sidebar,
+  .sidebar {
+    width: 100%;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .sidebar-section {
+    width: 100%;
+  }
+
   .category-sidebar {
     width: 100%;
     flex-direction: row;
@@ -437,6 +500,18 @@ body {
   .category-sidebar::-webkit-scrollbar-thumb {
     background: var(--color-primary);
     border-radius: 3px;
+  }
+
+  .sidebar-select {
+    padding: 10px 32px 10px 12px;
+  }
+
+  .sidebar-search-input {
+    padding: 10px 12px;
+  }
+
+  .search-icon-btn {
+    padding: 10px 12px;
   }
 }
 
@@ -464,5 +539,18 @@ body {
     width: 100%;
     padding: 10px 12px;
     justify-content: flex-start;
+  }
+
+  .sidebar-label {
+    font-size: 11px;
+  }
+
+  .sidebar-select {
+    font-size: 13px;
+  }
+
+  .reset-btn {
+    padding: 10px;
+    font-size: 13px;
   }
 }
