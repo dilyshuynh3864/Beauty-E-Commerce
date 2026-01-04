@@ -145,7 +145,9 @@ let productsData = [];
 
 // Helper function to save users data (deprecated - use MongoDB)
 function saveUsersData() {
-  console.warn("⚠️ saveUsersData is deprecated - data should be saved to MongoDB");
+  console.warn(
+    "⚠️ saveUsersData is deprecated - data should be saved to MongoDB"
+  );
 }
 
 // Validation middleware for login
@@ -1162,12 +1164,16 @@ let blogCommentsData = [];
 
 // Helper function to save blog posts data (deprecated - use MongoDB)
 function saveBlogPostsData() {
-  console.warn("⚠️ saveBlogPostsData is deprecated - data should be saved to MongoDB");
+  console.warn(
+    "⚠️ saveBlogPostsData is deprecated - data should be saved to MongoDB"
+  );
 }
 
-// Helper function to save blog comments data (deprecated - use MongoDB)  
+// Helper function to save blog comments data (deprecated - use MongoDB)
 function saveBlogCommentsData() {
-  console.warn("⚠️ saveBlogCommentsData is deprecated - data should be saved to MongoDB");
+  console.warn(
+    "⚠️ saveBlogCommentsData is deprecated - data should be saved to MongoDB"
+  );
 }
 
 // helpers to load admins and users data
@@ -1183,7 +1189,7 @@ async function enrichCommentWithUserData(comment) {
 // Helper function to enrich a post with author details
 async function enrichPostWithAuthorData(post) {
   const author = await Admin.findOne({
-    $or: [{ id: post.authorId }, { username: post.authorId }]
+    $or: [{ id: post.authorId }, { username: post.authorId }],
   });
 
   // Find comments for this post from MongoDB
@@ -1194,7 +1200,7 @@ async function enrichPostWithAuthorData(post) {
 
   // Enrich the post with author name and comments
   const enrichedPost = {
-    ...post.toObject ? post.toObject() : post,
+    ...(post.toObject ? post.toObject() : post),
     authorName: author ? author.name : "Unknown Author",
     comments: comments,
   };
@@ -1249,7 +1255,9 @@ exports.getBlogContent = async (req, res) => {
     const post = await BlogPost.findOne({ postId });
 
     if (!post) {
-      return res.status(404).render("error", { message: "Blog post not found" });
+      return res
+        .status(404)
+        .render("error", { message: "Blog post not found" });
     }
 
     // Enrich post with author and comment user data
