@@ -163,36 +163,64 @@
 
         <!-- filter before comments -->
 
-        <div id="filter-options" class="filter-options-container">
-          <label class="filter-option-label">
-            <input type="radio" name="sort-comments" value="newest" checked> Newest First
-          </label>
-          <label class="filter-option-label">
-            <input type="radio" name="sort-comments" value="oldest"> Oldest First
-          </label>
-          <label class="filter-option-label">
-            <input type="radio" name="sort-comments" value="most-liked"> Most Liked
-          </label>
-        </div>
-
-        <button class="sidebar-btn filter-btn" id="comment-filter-btn">
-            <span class="btn-icon"><i class="fa-solid fa-filter"></i></span>
-          Filter Comments
-        </button>
-
             <!-- Comments Section -->
-            <section class="comments-section">
-                <h3 class="comments-title">Comments (<%= post.comments.length %>)</h3>
+            <section class="comments-section-modern">
+                <div class="comments-header-modern">
+                  <div class="comments-header-left">
+                    <h3 class="comments-title-modern">ALL COMMENTS (<%= post.comments.length %>)</h3>
+                  </div>
+                  <div class="comments-header-right">
+                    <div class="sort-dropdown">
+                      <button class="sort-btn" id="sortCommentsBtn">
+                        NEWEST <span class="dropdown-arrow">▼</span>
+                      </button>
+                      <div class="sort-options" id="sortOptions">
+                        <input type="radio" name="sort-comments" value="newest" id="sort-newest" checked>
+                        <label for="sort-newest">Newest First</label>
+                        <input type="radio" name="sort-comments" value="oldest" id="sort-oldest">
+                        <label for="sort-oldest">Oldest First</label>
+                        <input type="radio" name="sort-comments" value="most-liked" id="sort-most-liked">
+                        <label for="sort-most-liked">Most Liked</label>
+                      </div>
+                    </div>
+                    <button class="notification-btn" title="Get notified of new comments">
+                      🔔
+                    </button>
+                  </div>
+                </div>
                 
-                <div id="comments-container">
+                <div id="comments-container" class="comments-list-modern">
                 <% if (post.comments && post.comments.length > 0) { %>
-                  <% post.comments.forEach(comment => { %>
-                    <div class="comment-item" data-timestamp="<%= comment.timestamp %>">
-                        <div class="comment-header">
-                            <span class="comment-user"><%= comment.userName %></span>
-                            <span class="comment-date"><%= new Date(comment.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                  <% post.comments.forEach((comment, index) => { 
+                    const username = comment.userName || 'Anonymous';
+                    const initials = username.substring(0, 2).toUpperCase();
+                    const colors = ['#5BCEFA', '#F5A9B8', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
+                    const bgColor = colors[index % colors.length];
+                    const timeAgo = (() => {
+                      const now = new Date();
+                      const commentDate = new Date(comment.timestamp);
+                      const diffMs = now - commentDate;
+                      const diffMins = Math.floor(diffMs / 60000);
+                      const diffHours = Math.floor(diffMs / 3600000);
+                      const diffDays = Math.floor(diffMs / 86400000);
+                      if (diffMins < 1) return 'just now';
+                      if (diffMins < 60) return diffMins + ' min ago';
+                      if (diffHours < 24) return diffHours + ' hr ago';
+                      if (diffDays < 7) return diffDays + ' day' + (diffDays > 1 ? 's' : '') + ' ago';
+                      return commentDate.toLocaleDateString();
+                    })();
+                  %>
+                    <div class="comment-item-modern" data-timestamp="<%= comment.timestamp %>" data-comment-id="<%= comment.commentId %>">
+                        <div class="comment-header-modern">
+                            <div class="comment-avatar-modern" style="background-color: <%= bgColor %>">
+                              <%= initials %>
+                            </div>
+                            <div class="comment-meta">
+                              <span class="comment-username-modern"><%= username %></span>
+                              <span class="comment-time-modern">• <%= timeAgo %></span>
+                            </div>
                             <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
-                              <div class="comment-actions">
+                              <div class="comment-edit-controls">
                                 <button class="comment-edit-btn" data-comment-id="<%= comment.commentId %>">Edit</button>
                                 <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/delete" class="comment-delete-form">
                                   <button type="submit" class="comment-delete-btn" onclick="return confirm('Are you sure you want to delete this comment?');">Delete</button>
@@ -200,8 +228,17 @@
                               </div>
                             <% } %>
                         </div>
-                        <div class="comment-body">
+                        <div class="comment-body-modern">
                             <p class="comment-text" id="comment-text-<%= comment.commentId %>"><%= comment.text %></p>
+                        </div>
+                        <div class="comment-actions-modern">
+                          <button class="reply-btn-modern">REPLY</button>
+                          <button class="vote-btn-modern upvote" data-comment-id="<%= comment.commentId %>" data-vote-type="up">
+                            👍 <span class="vote-count">0</span>
+                          </button>
+                          <button class="vote-btn-modern downvote" data-comment-id="<%= comment.commentId %>" data-vote-type="down">
+                            👎 <span class="vote-count">0</span>
+                          </button>
                         </div>
                         <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
                           <div class="comment-edit-form" id="edit-form-<%= comment.commentId %>">
@@ -217,7 +254,7 @@
                     </div>
                   <% }); %>
                 <% } else { %>
-                  <p>No comments yet. Be the first to comment!</p>
+                  <p class="no-comments-text">No comments yet. Be the first to comment!</p>
                 <% } %>
                 </div>
 
@@ -243,9 +280,8 @@
 <!-- Blog Post Functionality -->
 <script>
   const postId = '<%= post.postId %>';
-  const filterBtn = document.getElementById('comment-filter-btn');
-  const filterOptions = document.getElementById('filter-options');
   const commentsContainer = document.getElementById('comments-container');
+  const sortBtn = document.getElementById('sortCommentsBtn');
 
   // ============================================
   // TABLE OF CONTENTS GENERATION
@@ -354,21 +390,18 @@
   // Update progress on scroll
   window.addEventListener('scroll', updateReadingProgress);
 
-  // Toggle filter options
-  filterBtn.addEventListener('click', () => {
-    filterOptions.style.display = filterOptions.style.display === 'none' ? 'block' : 'none';
-  });
-
-  // Sort comments
+  // Sort comments - update button text on selection
   document.querySelectorAll('input[name="sort-comments"]').forEach(radio => {
     radio.addEventListener('change', (e) => {
       const sortType = e.target.value;
+      const labels = { 'newest': 'NEWEST', 'oldest': 'OLDEST', 'most-liked': 'MOST LIKED' };
+      sortBtn.innerHTML = labels[sortType] + ' <span class="dropdown-arrow">▼</span>';
       sortComments(sortType);
     });
   });
 
   function sortComments(sortType) {
-    const commentItems = Array.from(document.querySelectorAll('.comment-item'));
+    const commentItems = Array.from(document.querySelectorAll('.comment-item-modern'));
     
     commentItems.sort((a, b) => {
       const timeA = new Date(a.dataset.timestamp).getTime();

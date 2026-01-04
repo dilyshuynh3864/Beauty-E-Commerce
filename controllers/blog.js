@@ -228,11 +228,6 @@ exports.addComment = async (req, res) => {
         const { postId } = req.params;
         const { commentText } = req.body;
 
-        // Require login to comment
-        if (!req.session || !req.session.user) {
-            return res.status(401).redirect(`/login?redirect=/blog-content/${postId}`);
-        }
-
         // Validate comment text
         if (!commentText || commentText.trim().length === 0) {
             return res.redirect(`/blog-content/${postId}?error=Comment+cannot+be+empty`);
@@ -244,8 +239,13 @@ exports.addComment = async (req, res) => {
             return res.status(404).render("error", { message: "Blog post not found" });
         }
 
-        const userId = req.session.user.id;
-        const userName = req.session.user.username;
+        // Use guest user if not logged in, otherwise use session user
+        let userId = "guest";
+        let userName = "Guest";
+        if (req.session && req.session.user) {
+            userId = req.session.user.id;
+            userName = req.session.user.username;
+        }
 
         // Create new comment
         const newComment = {
