@@ -1125,13 +1125,102 @@ exports.addForumComment = async (req, res) => {
   }
 };
 
-// Controller function to search posts - updated to use database users
+// Controller function to search posts - updated to handle wildcard user searches
 exports.searchPosts = async (req, res) => {
   try {
     const { q, category, user, sort } = req.query;
 
     console.log('🔍 Search request:', { q, category, user, sort });
 
+    // Handle wildcard search for user posts
+    if (q === '*' && user && user !== 'all') {
+      // This is a search for all posts by a specific user
+      let searchQuery = { user_id: user };
+
+      // Add category filter if specified
+      if (category && category !== 'all') {
+        searchQuery.category = category;
+      }
+
+      console.log('📋 MongoDB user query:', JSON.stringify(searchQuery, null, 2));
+
+      // Determine sort order
+      let sortQuery = { created_date: -1 }; // default: newest first
+      if (sort === 'oldest') {
+        sortQuery = { created_date: 1 };
+      }
+
+      // Execute search
+      const posts = await Post.find(searchQuery)
+        .sort(sortQuery)
+        .limit(50)
+        .exec();
+
+      console.log(`📊 Found ${posts.length} posts by user ${user}`);
+
+      // Enrich posts with user info from database
+      const enrichedPosts = await Promise.all(posts.map(async (post) => {
+        const category = post.category
+          ? {
+            name: post.category.charAt(0).toUpperCase() + post.category.slice(1).replace("-", " "),
+            slug: post.category,
+            icon: getCategoryIcon(post.category),
+            color: getCategoryColor(post.category),
+          }
+          : getCategoryFromTitle(post.title);
+
+        const user = await findUserById(post.user_id);
+
+        const username = user && user.username
+          ? `@${user.username}`
+          : await generateDisplayUsername(post.user_id);
+        const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
+
+        const excerpt = post.body && post.body.length > 150
+          ? post.body.substring(0, 150) + "..."
+          : post.body || 'No content available';
+
+        return {
+          postId: post.post_id,
+          userId: post.user_id,
+          title: post.title,
+          highlightedTitle: post.title, // No highlighting for user search
+          body: post.body,
+          excerpt: excerpt,
+          highlightedExcerpt: excerpt, // No highlighting for user search
+          images: post.images || [],
+          createdAt: post.created_date,
+          comments: post.comments || [],
+          user: {
+            username: username,
+            avatar: avatar,
+            userId: post.user_id,
+          },
+          category: category,
+          timeAgo: getTimeAgo(post.created_date || new Date()),
+          commentCount: post.comments ? post.comments.length : 0,
+          formattedDate: new Date(post.created_date || new Date()).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          }),
+        };
+      }));
+
+      return res.json({
+        success: true,
+        query: `Posts by user ${user}`,
+        totalResults: posts.length,
+        posts: enrichedPosts,
+        filters: {
+          category: category || 'all',
+          user: user,
+          sort: sort || 'newest'
+        }
+      });
+    }
+
+    // Regular search functionality
     if (!q || q.trim().length === 0) {
       return res.json({
         success: false,
