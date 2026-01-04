@@ -1,0 +1,269 @@
+/* User Search Container */
+.user-search-container {
+    position: relative;
+    margin: 10px 0;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.user-search-input {
+    width: 100%;
+    padding: 10px 40px 10px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.user-search-input:focus {
+    outline: none;
+    border-color: var(--dark-pink, #d9756b);
+    box-shadow: 0 0 0 2px rgba(217, 117, 107, 0.2);
+}
+
+.user-search-btn {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 5px;
+    transition: all 0.2s ease;
+}
+
+.user-search-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.user-search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+    padding: 5px;
+    display: none;
+    transition: all 0.2s ease;
+}
+
+.user-search-clear:hover {
+    color: #dc3545;
+    transform: translateY(-50%) scale(1.2);
+}
+
+/* User Suggestions Dropdown */
+.user-suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: none;
+}
+
+.suggestions-header {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.user-suggestion-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-suggestion-item:hover {
+    background: #f8f9fa;
+    border-left: 3px solid var(--dark-pink, #d9756b);
+}
+
+.user-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-username {
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+}
+
+.suggestion-user-id {
+    font-size: 12px;
+    color: #666;
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* User Search Results Display */
+.user-search-results {
+    background: #e8f5e8;
+    border: 1px solid #28a745;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-top: 10px;
+    display: none;
+    animation: slideDown 0.3s ease;
+}
+
+.user-search-text {
+    color: #155724;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.clear-user-filter-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clear-user-filter-btn:hover {
+    background: #1e7e34;
+    transform: translateY(-1px);
+}
+
+/* No Users Found State */
+.no-users-found {
+    padding: 20px 15px;
+    text-align: center;
+    color: #666;
+}
+
+.no-users-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+    opacity: 0.6;
+}
+
+.no-users-text {
+    font-weight: 500;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.no-users-suggestion {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Highlighted search terms in suggestions */
+.user-suggestion-item mark {
+    background: #ffeb3b;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+/* Animation for dropdown */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .user-search-container {
+        padding: 12px;
+        margin: 8px 0;
+    }
+
+    .user-search-input {
+        padding: 8px 35px 8px 10px;
+        font-size: 13px;
+    }
+
+    .user-search-btn {
+        right: 30px;
+        font-size: 13px;
+    }
+
+    .user-search-clear {
+        right: 8px;
+        font-size: 14px;
+    }
+
+    .user-suggestion-item {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .suggestion-user-id {
+        align-self: flex-end;
+    }
+
+    .user-search-results {
+        padding: 10px 12px;
+    }
+}
+
+/* Loading state for user search */
+.user-search-loading {
+    padding: 15px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.user-search-loading::before {
+    content: "🔍";
+    animation: pulse 1.5s infinite;
+    margin-right: 8px;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
