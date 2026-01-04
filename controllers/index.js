@@ -134,7 +134,6 @@ const { Review } = require("../db/review");
 const { Post } = require("../db/post");
 const { User } = require("../db/user");
 const { BlogPost } = require("../db/blog-post");
-const { BlogComment } = require("../db/blog-comment");
 const Admin = require("../db/admin");
 
 // Note: All data now loaded from MongoDB, not JSON files
@@ -1191,15 +1190,15 @@ async function enrichPostWithAuthorData(post) {
     $or: [{ id: post.authorId }, { username: post.authorId }],
   });
 
-  // Find comments for this post from MongoDB
-  const commentDocs = await BlogComment.find({ postId: post.postId });
+  // Get embedded comments from post and enrich with user data
+  const postObj = post.toObject ? post.toObject() : post;
   const comments = await Promise.all(
-    commentDocs.map(async (comment) => await enrichCommentWithUserData(comment))
+    (postObj.comments || []).map(async (comment) => await enrichCommentWithUserData(comment))
   );
 
   // Enrich the post with author name and comments
   const enrichedPost = {
-    ...(post.toObject ? post.toObject() : post),
+    ...postObj,
     authorName: author ? author.name : "Unknown Author",
     comments: comments,
   };
@@ -1307,18 +1306,20 @@ exports.addComment = async (req, res) => {
       userName = req.session.user.username;
     }
 
-    // Create new comment in MongoDB
-    const newComment = new BlogComment({
+    // Create new comment object for embedded array
+    const newComment = {
       commentId: `COM${Date.now()}`,
-      postId,
       userId,
       userName,
       text: commentText.trim(),
       timestamp: new Date(),
-    });
+    };
 
-    // Save the comment
-    await newComment.save();
+    // Add comment to the post's embedded comments array
+    await BlogPost.updateOne(
+      { postId },
+      { $push: { comments: newComment } }
+    );
 
     console.log(`✅ Comment added to post ${postId} by user ${userName}`);
 
