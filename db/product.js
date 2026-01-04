@@ -7,6 +7,7 @@ mongoose
   .catch((error) => console.log(error.message));
 
 const productSchema = new mongoose.Schema({
+  _id: { type: String, required: true }, // Use string ID to match cart product_id
   productId: { type: String, unique: true, required: true },
   name: { type: String, required: true },
   category: { type: String, required: true },
@@ -36,3 +37,4 @@ const productSchema = new mongoose.Schema({
 
 const Product = mongoose.model("Product", productSchema);
 module.exports = { Product };
+

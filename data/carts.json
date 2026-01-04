@@ -703,5 +703,17 @@
         "price": 78.61
       }
     ]
+  },
+  {
+    "cartId": "C8050",
+    "userId": "U2000",
+    "dateAdded": "2026-01-04 05:55:49",
+    "items": [
+      {
+        "productId": "P1000",
+        "quantity": 1,
+        "price": 6.22
+      }
+    ]
   }
 ]
