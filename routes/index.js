@@ -75,6 +75,8 @@ const {
   deleteReview,
 } = require("../controllers/review");
 
+// Import paginated products API from main controllers
+const { getPaginatedProducts } = require("../controllers/index");
 // Main routes
 router.get("/", getHome);
 router.get("/review", getReviewPage);
@@ -119,6 +121,9 @@ router.get("/api/posts/search", searchPosts);
 
 // API route to serve posts
 router.get("/api/posts", apiPost);
+
+// API route to serve paginated products (used by frontend product listing and search)
+router.get("/api/products", getPaginatedProducts);
 
 // API route to get users for search
 router.get("/api/users", apiUser);
