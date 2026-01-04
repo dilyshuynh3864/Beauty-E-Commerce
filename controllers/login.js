@@ -315,7 +315,9 @@ exports.authenticateLogin = async (req, res) => {
       console.log(
         `✅ Successful admin login: ${admin.username} (${admin.email})`
       );
-      res.redirect("/admin/blog");
+
+      // Redirect to admin user management page instead of blog admin
+      res.redirect("/admin");
       return;
     }
 
@@ -438,8 +440,7 @@ exports.authenticateLogin = async (req, res) => {
     }
 
     console.log(
-      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${
-        userCart.items?.length || 0
+      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.items?.length || 0
       } items, Orders: ${userOrders.length}`
     );
 
@@ -697,10 +698,10 @@ exports.getAccount = async (req, res) => {
       // Format date of birth for display
       dobFormatted = accountUser.dob
         ? new Date(accountUser.dob).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
         : "Not provided";
 
       // Parse dob for form fields
@@ -1347,8 +1348,7 @@ exports.requireAdmin = (req, res, next) => {
     next();
   } else {
     console.warn(
-      `⚠️ Admin access denied for user: ${
-        req.session?.user?.username || "Unknown"
+      `⚠️ Admin access denied for user: ${req.session?.user?.username || "Unknown"
       }`
     );
     // For API requests, return JSON error; for page requests, redirect to login

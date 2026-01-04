@@ -42,7 +42,42 @@ exports.getAdminDashboard = async (req, res) => {
         const limitNum = parseInt(limit) || 10;
         const skip = (pageNum - 1) * limitNum;
 
-        // Fetch users from database
+        console.log('📊 Fetching database statistics...');
+
+        // Get comprehensive platform statistics from both collections
+        const [
+            totalUsers,
+            activeUsers,
+            bannedUsers,
+            suspendedUsers,
+            totalAdmins,
+            activeAdmins,
+            totalPosts,
+            recentUsers
+        ] = await Promise.all([
+            User.countDocuments({}),
+            User.countDocuments({ $or: [{ status: 'active' }, { status: { $exists: false } }] }),
+            User.countDocuments({ status: 'banned' }),
+            User.countDocuments({ status: 'suspended' }),
+            Admin.countDocuments({}),
+            Admin.countDocuments({ $or: [{ isActive: true }, { isActive: { $exists: false } }] }),
+            Post.countDocuments({}),
+            User.countDocuments({
+                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+            })
+        ]);
+
+        console.log(`📈 Database Statistics:`);
+        console.log(`   Total Users: ${totalUsers}`);
+        console.log(`   Active Users: ${activeUsers}`);
+        console.log(`   Banned Users: ${bannedUsers}`);
+        console.log(`   Suspended Users: ${suspendedUsers}`);
+        console.log(`   Total Admins: ${totalAdmins}`);
+        console.log(`   Active Admins: ${activeAdmins}`);
+        console.log(`   Total Posts: ${totalPosts}`);
+        console.log(`   Recent Users (7 days): ${recentUsers}`);
+
+        // Fetch filtered users from database
         const users = await User.find(searchQuery)
             .select('userId username email status createdAt lastLogin loginCount isActive')
             .sort({ createdAt: -1 })
@@ -50,28 +85,32 @@ exports.getAdminDashboard = async (req, res) => {
             .limit(limitNum)
             .exec();
 
-        // Get total count for pagination
-        const totalUsers = await User.countDocuments(searchQuery);
-        const totalPages = Math.ceil(totalUsers / limitNum);
+        // Get total count for pagination (based on search query)
+        const filteredUserCount = await User.countDocuments(searchQuery);
+        const totalPages = Math.ceil(filteredUserCount / limitNum);
 
-        // Fetch admins separately
-        const admins = await Admin.find({ isActive: true })
-            .select('id username email role createdAt lastLogin loginCount')
+        // Fetch admins separately for display
+        const admins = await Admin.find({ $or: [{ isActive: true }, { isActive: { $exists: false } }] })
+            .select('id username email role createdAt lastLogin loginCount isActive')
             .sort({ createdAt: -1 })
             .limit(5) // Limit admin display
             .exec();
 
-        // Get platform statistics
+        // Create comprehensive statistics object
         const stats = {
-            totalUsers: await User.countDocuments({}),
-            activeUsers: await User.countDocuments({ status: 'active' }),
-            bannedUsers: await User.countDocuments({ status: 'banned' }),
-            suspendedUsers: await User.countDocuments({ status: 'suspended' }),
-            totalAdmins: await Admin.countDocuments({ isActive: true }),
-            totalPosts: await Post.countDocuments({}),
-            recentUsers: await User.countDocuments({
-                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
-            })
+            totalUsers: totalUsers,
+            activeUsers: activeUsers,
+            bannedUsers: bannedUsers,
+            suspendedUsers: suspendedUsers,
+            inactiveUsers: totalUsers - activeUsers, // Calculate inactive users
+            totalAdmins: totalAdmins,
+            activeAdmins: activeAdmins,
+            totalPosts: totalPosts,
+            recentUsers: recentUsers,
+            totalAccounts: totalUsers + totalAdmins, // Combined total
+            // Additional statistics
+            userGrowthRate: recentUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
+            banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0
         };
 
         // Format users data for display
@@ -87,7 +126,7 @@ exports.getAdminDashboard = async (req, res) => {
             isActive: user.isActive !== false
         }));
 
-        // Format admins data
+        // Format admins data for display
         const formattedAdmins = admins.map(admin => ({
             userId: admin.id,
             username: admin.username,
@@ -97,10 +136,11 @@ exports.getAdminDashboard = async (req, res) => {
             joinDate: admin.createdAt ? admin.createdAt.toLocaleDateString('en-US') : 'Unknown',
             lastLogin: admin.lastLogin ? admin.lastLogin.toLocaleDateString('en-US') : 'Never',
             loginCount: admin.loginCount || 0,
-            isActive: true
+            isActive: admin.isActive !== false
         }));
 
-        console.log(`📊 Admin dashboard: Found ${users.length} users, ${admins.length} admins`);
+        console.log(`📊 Admin dashboard loaded: ${formattedUsers.length} users displayed, ${formattedAdmins.length} admins shown`);
+        console.log(`📄 Pagination: Page ${pageNum} of ${totalPages} (${filteredUserCount} total filtered results)`);
 
         res.render('admin', {
             users: formattedUsers,
@@ -125,6 +165,9 @@ exports.getAdminDashboard = async (req, res) => {
 
     } catch (error) {
         console.error('❌ Error loading admin dashboard:', error);
+        console.error('Error details:', error.message);
+
+        // Provide fallback empty data structure
         res.render('admin', {
             users: [],
             admins: [],
@@ -133,9 +176,14 @@ exports.getAdminDashboard = async (req, res) => {
                 activeUsers: 0,
                 bannedUsers: 0,
                 suspendedUsers: 0,
+                inactiveUsers: 0,
                 totalAdmins: 0,
+                activeAdmins: 0,
                 totalPosts: 0,
-                recentUsers: 0
+                recentUsers: 0,
+                totalAccounts: 0,
+                userGrowthRate: 0,
+                banRate: 0
             },
             pagination: {
                 current: 1,
@@ -148,7 +196,7 @@ exports.getAdminDashboard = async (req, res) => {
                 role: 'all',
                 status: 'all'
             },
-            error: 'Unable to load admin dashboard',
+            error: 'Unable to load admin dashboard. Please try again.',
             user: req.session.user,
             sessionUser: req.session.user
         });
@@ -390,6 +438,76 @@ exports.getUserDetails = async (req, res) => {
         res.status(500).json({
             success: false,
             error: 'Failed to fetch user details',
+            details: error.message
+        });
+    }
+};
+
+// API endpoint to get real-time statistics
+exports.getStatistics = async (req, res) => {
+    try {
+        if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+            return res.status(403).json({ error: 'Admin access required' });
+        }
+
+        console.log('📊 Fetching real-time statistics...');
+
+        // Get comprehensive platform statistics from both collections
+        const [
+            totalUsers,
+            activeUsers,
+            bannedUsers,
+            suspendedUsers,
+            totalAdmins,
+            activeAdmins,
+            totalPosts,
+            recentUsers,
+            recentPosts
+        ] = await Promise.all([
+            User.countDocuments({}),
+            User.countDocuments({ $or: [{ status: 'active' }, { status: { $exists: false } }] }),
+            User.countDocuments({ status: 'banned' }),
+            User.countDocuments({ status: 'suspended' }),
+            Admin.countDocuments({}),
+            Admin.countDocuments({ $or: [{ isActive: true }, { isActive: { $exists: false } }] }),
+            Post.countDocuments({}),
+            User.countDocuments({
+                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+            }),
+            Post.countDocuments({
+                created_date: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+            })
+        ]);
+
+        const stats = {
+            totalUsers,
+            activeUsers,
+            bannedUsers,
+            suspendedUsers,
+            inactiveUsers: totalUsers - activeUsers,
+            totalAdmins,
+            activeAdmins,
+            totalPosts,
+            recentUsers,
+            recentPosts,
+            totalAccounts: totalUsers + totalAdmins,
+            userGrowthRate: totalUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
+            banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
+            lastUpdated: new Date().toISOString()
+        };
+
+        console.log('📈 Real-time statistics generated:', stats);
+
+        res.json({
+            success: true,
+            stats: stats
+        });
+
+    } catch (error) {
+        console.error('❌ Error fetching statistics:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to fetch statistics',
             details: error.message
         });
     }

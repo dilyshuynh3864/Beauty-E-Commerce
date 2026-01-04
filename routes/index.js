@@ -47,6 +47,7 @@ const {
   updateUserStatus,
   deleteUser,
   getUserDetails,
+  getStatistics,
 } = require("../controllers/admin");
 
 // Import other controllers
@@ -101,6 +102,9 @@ router.get("/sitemap", getSiteMap);
 // ===== ADMIN ROUTES =====
 // Admin user management dashboard
 router.get("/admin", requireAdmin, getAdminUserDashboard);
+
+// Admin statistics API endpoint
+router.get("/api/admin/statistics", requireAdmin, getStatistics);
 
 // Admin user management API routes
 router.get("/api/admin/users/search", requireAdmin, searchUsers);
