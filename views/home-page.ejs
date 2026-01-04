@@ -448,19 +448,22 @@
               
               alert(`${product.name} has been deleted successfully!`);
               
-              // Remove the product from the page
-              allProducts = allProducts.filter(p => p.productId !== product.productId);
-              filteredProducts = filteredProducts.filter(p => p.productId !== product.productId);
-              
-              // Re-render the products
-              currentOffset = 0;
-              
-              // Clear and reload products
-              const productsGrid = document.getElementById('products-grid');
-              if (productsGrid) {
-                productsGrid.innerHTML = '';
+              // Remove from arrays
+              const productIndex = allProducts.findIndex(p => p.productId === product.productId);
+              if (productIndex > -1) {
+                allProducts.splice(productIndex, 1);
               }
               
+              const filteredIndex = filteredProducts.findIndex(p => p.productId === product.productId);
+              if (filteredIndex > -1) {
+                filteredProducts.splice(filteredIndex, 1);
+              }
+              
+              // Clear the grid completely
+              productsGrid.innerHTML = '';
+              
+              // Reset offset and re-render
+              currentOffset = 0;
               renderProducts(filteredProducts, 0, initialBatch, false);
               currentOffset = initialBatch;
               updateShowMoreBtn();
