@@ -40,6 +40,16 @@ const {
   requireAdmin,
 } = require("../controllers/login");
 
+// Import admin controllers
+const {
+  getAdminDashboard: getAdminUserDashboard,
+  searchUsers,
+  updateUserStatus,
+  deleteUser,
+  getUserDetails,
+  getStatistics,
+} = require("../controllers/admin");
+
 // Import other controllers
 const {
   getCart,
@@ -58,7 +68,7 @@ const {
   editComment,
   deleteComment,
   getSiteMap,
-  getAdminDashboard,
+  getAdminDashboard: getBlogAdminDashboard,
   createBlogPost,
   updateBlogPost,
   deleteBlogPost,
@@ -87,6 +97,19 @@ router.get("/purchase", getPurchase);
 router.get("/discussion-page/:postId", postID);
 router.get("/sitemap", getSiteMap);
 
+// ===== ADMIN ROUTES =====
+// Admin user management dashboard
+router.get("/admin", requireAdmin, getAdminUserDashboard);
+
+// Admin statistics API endpoint
+router.get("/api/admin/statistics", requireAdmin, getStatistics);
+
+// Admin user management API routes
+router.get("/api/admin/users/search", requireAdmin, searchUsers);
+router.get("/api/admin/users/:userId", requireAdmin, getUserDetails);
+router.put("/api/admin/users/:userId/status", requireAdmin, updateUserStatus);
+router.delete("/api/admin/users/:userId", requireAdmin, deleteUser);
+
 // User routes
 router.use("/api/users", require("./user"));
 
@@ -101,8 +124,8 @@ router.post("/blog-content/:postId/comment/:commentId/delete", deleteComment);
 // Blog search API route (filtering and sorting)
 router.get("/api/blog-posts/search", searchBlogPosts);
 
-// Admin blog routes
-router.get("/admin/blog", requireAdmin, getAdminDashboard);
+// Admin blog routes (separate from user management)
+router.get("/admin/blog", requireAdmin, getBlogAdminDashboard);
 router.post("/api/blog-posts", requireAdmin, createBlogPost);
 router.put("/api/blog-posts/:postId", requireAdmin, updateBlogPost);
 router.delete("/api/blog-posts/:postId", requireAdmin, deleteBlogPost);
