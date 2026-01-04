@@ -282,6 +282,30 @@
   background: #d9756b;
   transform: translateY(-2px);
 }
+
+/* Add Product Button Styles */
+.add-product-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #d4a5a5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.1s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-product-btn:hover {
+  background: #d9756b;
+  transform: translateY(-2px);
+}
+
 /* Extra margin for first row of product cards */
 .products-grid > .product-card:nth-child(-n + 4) {
   /* Removed margin-bottom to ensure consistent row gap */

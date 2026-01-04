@@ -133,7 +133,7 @@ const { Product } = require("../db/product");
 const { Review } = require("../db/review");
 const { Post } = require("../db/post");
 const { User } = require("../db/user");
-const { BlogPost } = require("../db/blog-post");
+const BlogPost = require("../db/blog-post");
 const Admin = require("../db/admin");
 
 // Note: All data now loaded from MongoDB, not JSON files
@@ -1159,6 +1159,7 @@ exports.getHome = async (req, res) => {
 
 // Note: Blog data now loaded from MongoDB, not JSON files
 let blogPostsData = [];
+let blogCommentsData = [];
 
 // Helper function to save blog posts data (deprecated - use MongoDB)
 function saveBlogPostsData() {
@@ -1190,17 +1191,17 @@ async function enrichPostWithAuthorData(post) {
     $or: [{ id: post.authorId }, { username: post.authorId }],
   });
 
-  // Get embedded comments from post and enrich with user data
-  const postObj = post.toObject ? post.toObject() : post;
-  const comments = await Promise.all(
-    (postObj.comments || []).map(async (comment) => await enrichCommentWithUserData(comment))
+  // Get embedded comments from the post
+  const comments = post.comments || [];
+  const enrichedComments = await Promise.all(
+    comments.map(async (comment) => await enrichCommentWithUserData(comment))
   );
 
   // Enrich the post with author name and comments
   const enrichedPost = {
-    ...postObj,
+    ...(post.toObject ? post.toObject() : post),
     authorName: author ? author.name : "Unknown Author",
-    comments: comments,
+    comments: enrichedComments,
   };
 
   return enrichedPost;
@@ -1306,7 +1307,7 @@ exports.addComment = async (req, res) => {
       userName = req.session.user.username;
     }
 
-    // Create new comment object for embedded array
+    // Create new comment object
     const newComment = {
       commentId: `COM${Date.now()}`,
       userId,
@@ -1315,11 +1316,9 @@ exports.addComment = async (req, res) => {
       timestamp: new Date(),
     };
 
-    // Add comment to the post's embedded comments array
-    await BlogPost.updateOne(
-      { postId },
-      { $push: { comments: newComment } }
-    );
+    // Add comment to the post's comments array
+    post.comments.push(newComment);
+    await post.save();
 
     console.log(`✅ Comment added to post ${postId} by user ${userName}`);
 
@@ -1654,4 +1653,105 @@ exports.getPaginatedProducts = (req, res) => {
       hasMore: offset + limit < products.length,
     });
   });
+};
+
+// Controller function to render add product page
+exports.getAddProduct = (req, res) => {
+  // Check if user is authenticated and is an admin
+  if (!req.session || !req.session.user) {
+    req.session.redirectTo = "/add-product";
+    return res.redirect("/login");
+  }
+
+  // Check if user is admin
+  if (!req.session.user.isAdmin) {
+    return res.status(403).render("error", {
+      error: "Access denied. Admin privileges required.",
+    });
+  }
+
+  res.render("add-product", {
+    user: req.session.user,
+  });
+};
+
+// Controller function to handle adding a new product
+exports.addProduct = async (req, res) => {
+  try {
+    // Check if user is authenticated and is an admin
+    if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied. Admin privileges required.",
+      });
+    }
+
+    const productData = req.body;
+
+    // Validate required fields
+    if (
+      !productData.productId ||
+      !productData.name ||
+      !productData.category ||
+      productData.price === undefined
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Missing required fields: productId, name, category, and price are required.",
+      });
+    }
+
+    // Check if product ID already exists
+    const existingProduct = await Product.findOne({
+      productId: productData.productId,
+    });
+    if (existingProduct) {
+      return res.status(400).json({
+        success: false,
+        message: "Product ID already exists. Please use a unique product ID.",
+      });
+    }
+
+    // Create new product
+    const newProduct = new Product({
+      productId: productData.productId,
+      name: productData.name,
+      category: productData.category,
+      subCategory: productData.subCategory || "",
+      description: productData.description || "",
+      ingredients: productData.ingredients || [],
+      skinTypes: productData.skinTypes || [],
+      usage: productData.usage || "",
+      imageUrls: productData.imageUrls || [],
+      price: productData.price,
+      discountPrice: productData.discountPrice || null,
+      stockQuantity: productData.stockQuantity || 0,
+      averageRating: 0,
+      numberOfReviews: 0,
+      flags: productData.flags || [],
+      variants: [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    // Save to database
+    await newProduct.save();
+
+    console.log(
+      `✅ New product added: ${newProduct.productId} - ${newProduct.name}`
+    );
+
+    res.json({
+      success: true,
+      message: "Product added successfully",
+      product: newProduct,
+    });
+  } catch (error) {
+    console.error("❌ Error adding product:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error adding product: " + error.message,
+    });
+  }
 };

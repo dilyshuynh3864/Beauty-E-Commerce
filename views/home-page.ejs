@@ -284,7 +284,14 @@
     </div>
     <div class="products-col">
       <section class="featured-products-section">
-        <h2 class="section-title">Beauté d'Amies's Recommendation</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2 class="section-title" style="margin: 0;">Beauté d'Amies's Recommendation</h2>
+          <% if (user && user.isAdmin) { %>
+          <a href="/add-product" class="add-product-btn" title="Add New Product">
+            <span style="font-size: 20px; font-weight: bold;">+</span> Add Product
+          </a>
+          <% } %>
+        </div>
         <div class="products-grid" id="products-grid"></div>
         <button id="show-more-products" class="show-more-btn" style="display:none">Show More</button>
         <script>
