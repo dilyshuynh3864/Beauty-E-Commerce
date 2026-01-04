@@ -130,6 +130,7 @@ const fs = require("fs");
 const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
 const { Product } = require("../db/product");
+const { Review } = require("../db/review");
 
 // Load posts data
 let postsData = [];
@@ -1651,13 +1652,16 @@ exports.deleteProduct = async (req, res) => {
       });
     }
 
+    // Also delete all reviews for this product
+    await Review.deleteMany({ productId: productId });
+
     console.log(
-      `✅ Product ${productId} deleted by admin ${req.session.user.id}`
+      `✅ Product ${productId} and all its reviews deleted by admin ${req.session.user.id}`
     );
 
     res.json({
       success: true,
-      message: "Product deleted successfully",
+      message: "Product and its reviews deleted successfully",
     });
   } catch (error) {
     console.error("❌ Error deleting product:", error);
