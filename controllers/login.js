@@ -233,7 +233,6 @@ exports.authenticateLogin = async (req, res) => {
         { email: { $regex: `^${email}$`, $options: "i" } },
         { username: { $regex: `^${email}$`, $options: "i" } },
       ],
-      isActive: true,
     });
 
     if (admin) {
