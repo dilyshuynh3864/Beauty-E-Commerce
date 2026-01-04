@@ -13,7 +13,8 @@
     <div class="header-controls">
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" placeholder="Search" />
+        <input id="globalSearchInput" type="text" placeholder="Search products" autocomplete="off" />
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
       </div>
       <div class="cart-icon" onclick="window.location.href='/cart'">
         🛒

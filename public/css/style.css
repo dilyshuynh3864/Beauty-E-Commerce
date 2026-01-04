@@ -127,6 +127,38 @@ header {
   min-width: 200px;
 }
 
+/* Search results dropdown */
+.search-results {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  display: none;
+  max-height: 360px;
+  overflow: auto;
+}
+.search-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+.search-item {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  align-items: center;
+  cursor: pointer;
+}
+.search-item:hover { background: #f6f6f6; }
+.search-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; }
+.search-meta { font-size: 13px; }
+.search-sub { color: #666; font-size: 12px; }
+.search-no-results { padding: 10px 12px; color: #777; }
+
 .menu-dropdown.active {
   display: block;
 }
