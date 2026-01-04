@@ -131,56 +131,21 @@ const bcrypt = require("bcrypt");
 const { body, validationResult } = require("express-validator");
 const { Product } = require("../db/product");
 const { Review } = require("../db/review");
+const { Post } = require("../db/post");
+const { User } = require("../db/user");
+const { BlogPost } = require("../db/blog-post");
+const { BlogComment } = require("../db/blog-comment");
+const Admin = require("../db/admin");
 
-// Load posts data
+// Note: All data now loaded from MongoDB, not JSON files
+// These variables kept for backwards compatibility but should be replaced with async DB calls
 let postsData = [];
 let usersData = [];
-
-// Load products data (for home page and other uses)
 let productsData = [];
-try {
-  const productsPath = "./data/products.json";
-  productsData = JSON.parse(fs.readFileSync(productsPath, "utf8"));
-  console.log(`✅ Loaded ${productsData.length} products from products.json`);
-} catch (error) {
-  console.error("❌ Error loading products.json:", error);
-  productsData = [];
-}
 
-try {
-  // Load posts data
-  const postsPath = "./data/posts.json";
-  postsData = JSON.parse(fs.readFileSync(postsPath, "utf8"));
-  console.log(`✅ Loaded ${postsData.length} posts from posts.json`);
-} catch (error) {
-  console.error("❌ Error loading posts.json:", error);
-  postsData = [];
-}
-
-// Load users data
-try {
-  const usersPath = "./data/users.json";
-  if (fs.existsSync(usersPath)) {
-    usersData = JSON.parse(fs.readFileSync(usersPath, "utf8"));
-    console.log(`✅ Loaded ${usersData.length} users from users.json`);
-  } else {
-    console.log("📝 No users.json found, creating empty users array");
-    usersData = [];
-  }
-} catch (error) {
-  console.error("❌ Error loading users.json:", error);
-  usersData = [];
-}
-
-// Helper function to save users data
+// Helper function to save users data (deprecated - use MongoDB)
 function saveUsersData() {
-  try {
-    const usersPath = "./data/users.json";
-    fs.writeFileSync(usersPath, JSON.stringify(usersData, null, 2));
-    console.log("✅ Users data saved successfully");
-  } catch (error) {
-    console.error("❌ Error saving users data:", error);
-  }
+  console.warn("⚠️ saveUsersData is deprecated - data should be saved to MongoDB");
 }
 
 // Validation middleware for login
@@ -1191,59 +1156,24 @@ exports.getHome = async (req, res) => {
   }
 };
 
-// Load blog posts data
+// Note: Blog data now loaded from MongoDB, not JSON files
 let blogPostsData = [];
 let blogCommentsData = [];
 
-try {
-  const blogPostsPath = "./data/blogPosts.json";
-  blogPostsData = JSON.parse(fs.readFileSync(blogPostsPath, "utf8"));
-  console.log(
-    `✅ Loaded ${blogPostsData.length} blog posts from blogPosts.json`
-  );
-} catch (error) {
-  console.error("❌ Error loading blogPosts.json:", error);
-  blogPostsData = [];
-}
-
-try {
-  const blogCommentsPath = "./data/blogComments.json";
-  blogCommentsData = JSON.parse(fs.readFileSync(blogCommentsPath, "utf8"));
-  console.log(`✅ Loaded blog comments from blogComments.json`);
-} catch (error) {
-  console.error("❌ Error loading blogComments.json:", error);
-  blogCommentsData = [];
-}
-
-// Helper function to save blog posts data
+// Helper function to save blog posts data (deprecated - use MongoDB)
 function saveBlogPostsData() {
-  try {
-    const blogPostsPath = "./data/blogPosts.json";
-    fs.writeFileSync(blogPostsPath, JSON.stringify(blogPostsData, null, 2));
-    console.log("✅ Blog posts data saved successfully");
-  } catch (error) {
-    console.error("❌ Error saving blog posts data:", error);
-  }
+  console.warn("⚠️ saveBlogPostsData is deprecated - data should be saved to MongoDB");
 }
 
-// Helper function to save blog comments data
+// Helper function to save blog comments data (deprecated - use MongoDB)  
 function saveBlogCommentsData() {
-  try {
-    const blogCommentsPath = "./data/blogComments.json";
-    fs.writeFileSync(
-      blogCommentsPath,
-      JSON.stringify(blogCommentsData, null, 2)
-    );
-    console.log("✅ Blog comments data saved successfully");
-  } catch (error) {
-    console.error("❌ Error saving blog comments data:", error);
-  }
+  console.warn("⚠️ saveBlogCommentsData is deprecated - data should be saved to MongoDB");
 }
 
 // helpers to load admins and users data
 
-function enrichCommentWithUserData(comment) {
-  const user = usersData.find((u) => u.id === comment.userId);
+async function enrichCommentWithUserData(comment) {
+  const user = await User.findOne({ id: comment.userId });
   return {
     ...comment,
     userName: user ? user.username : "Anonymous",
@@ -1251,71 +1181,89 @@ function enrichCommentWithUserData(comment) {
 }
 
 // Helper function to enrich a post with author details
-function enrichPostWithAuthorData(post) {
-  const author = adminsData.find(
-    (admin) => admin.id === post.authorId || admin.username === post.authorId
-  );
+async function enrichPostWithAuthorData(post) {
+  const author = await Admin.findOne({
+    $or: [{ id: post.authorId }, { username: post.authorId }]
+  });
 
-  // Find comments for this post from the separate comments file
-  const postComments = blogCommentsData.find(
-    (entry) => entry.postId === post.postId
+  // Find comments for this post from MongoDB
+  const commentDocs = await BlogComment.find({ postId: post.postId });
+  const comments = await Promise.all(
+    commentDocs.map(async (comment) => await enrichCommentWithUserData(comment))
   );
-  const comments = postComments ? postComments.comments : [];
 
   // Enrich the post with author name and comments
   const enrichedPost = {
-    ...post,
+    ...post.toObject ? post.toObject() : post,
     authorName: author ? author.name : "Unknown Author",
-    comments: comments.map(enrichCommentWithUserData),
+    comments: comments,
   };
 
   return enrichedPost;
 }
 
 // Blog controller: Get blog profiles page
-exports.getBlogProfiles = (req, res) => {
-  res.render("blog-profiles", { authors: adminsData });
+exports.getBlogProfiles = async (req, res) => {
+  try {
+    const authors = await Admin.find({});
+    res.render("blog-profiles", { authors });
+  } catch (error) {
+    console.error("Error loading authors:", error);
+    res.status(500).render("error", { error: error.message });
+  }
 };
 
 // Blog controller: Get blog posts by author
-exports.getBlogPage = (req, res) => {
-  const { authorId } = req.params;
+exports.getBlogPage = async (req, res) => {
+  try {
+    const { authorId } = req.params;
 
-  // Get posts for this author
-  let authorPosts = blogPostsData.filter((post) => post.authorId === authorId);
+    // Get posts for this author
+    const authorPosts = await BlogPost.find({ authorId });
 
-  // Enrich all posts with author and comment data
-  authorPosts = authorPosts.map(enrichPostWithAuthorData);
+    // Enrich all posts with author and comment data
+    const enrichedPosts = await Promise.all(
+      authorPosts.map(async (post) => await enrichPostWithAuthorData(post))
+    );
 
-  // Find author details
-  const author = adminsData.find((admin) => admin.id === authorId);
+    // Find author details
+    const author = await Admin.findOne({ id: authorId });
 
-  res.render("blog-page", {
-    posts: authorPosts,
-    author,
-    authorId,
-  });
+    res.render("blog-page", {
+      posts: enrichedPosts,
+      author,
+      authorId,
+    });
+  } catch (error) {
+    console.error("Error loading blog page:", error);
+    res.status(500).render("error", { error: error.message });
+  }
 };
 
 // Blog controller: Get single blog post
-exports.getBlogContent = (req, res) => {
-  const { postId } = req.params;
+exports.getBlogContent = async (req, res) => {
+  try {
+    const { postId } = req.params;
 
-  // Find the post
-  let post = blogPostsData.find((p) => p.postId === postId);
+    // Find the post
+    const post = await BlogPost.findOne({ postId });
 
-  if (!post) {
-    return res.status(404).render("error", { message: "Blog post not found" });
+    if (!post) {
+      return res.status(404).render("error", { message: "Blog post not found" });
+    }
+
+    // Enrich post with author and comment user data
+    const enrichedPost = await enrichPostWithAuthorData(post);
+
+    res.render("blog-content", { post: enrichedPost });
+  } catch (error) {
+    console.error("Error loading blog content:", error);
+    res.status(500).render("error", { error: error.message });
   }
-
-  // Enrich post with author and comment user data
-  post = enrichPostWithAuthorData(post);
-
-  res.render("blog-content", { post });
 };
 
 // Blog controller: Add a comment to a blog post
-exports.addComment = (req, res) => {
+exports.addComment = async (req, res) => {
   try {
     const { postId } = req.params;
     const { commentText } = req.body;
@@ -1328,7 +1276,7 @@ exports.addComment = (req, res) => {
     }
 
     // Check if the blog post exists
-    const post = blogPostsData.find((p) => p.postId === postId);
+    const post = await BlogPost.findOne({ postId });
 
     if (!post) {
       return res
@@ -1352,34 +1300,18 @@ exports.addComment = (req, res) => {
       userName = req.session.user.username;
     }
 
-    // Create new comment object
-    const newComment = {
+    // Create new comment in MongoDB
+    const newComment = new BlogComment({
       commentId: `COM${Date.now()}`,
+      postId,
       userId,
       userName,
       text: commentText.trim(),
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date(),
+    });
 
-    // Find or create the post's comment entry in blogComments
-    let postCommentsEntry = blogCommentsData.find(
-      (entry) => entry.postId === postId
-    );
-
-    if (!postCommentsEntry) {
-      // Create new entry if it doesn't exist
-      postCommentsEntry = {
-        postId,
-        comments: [],
-      };
-      blogCommentsData.push(postCommentsEntry);
-    }
-
-    // Add comment to the post's comments
-    postCommentsEntry.comments.push(newComment);
-
-    // Save the updated blog comments data
-    saveBlogCommentsData();
+    // Save the comment
+    await newComment.save();
 
     console.log(`✅ Comment added to post ${postId} by user ${userName}`);
 
