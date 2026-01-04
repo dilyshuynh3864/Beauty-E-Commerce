@@ -34,7 +34,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!items || items.length === 0) {
       const el = document.createElement('div');
       el.className = 'search-no-results';
-      el.textContent = `No products starting with "${q}"`;
+      el.textContent = `No products found for "${q}"`;
       resultsBox.appendChild(el);
       resultsBox.style.display = 'block';
       return;
@@ -47,9 +47,13 @@ window.addEventListener('DOMContentLoaded', () => {
       const p = items[i];
       const li = document.createElement('li');
       li.className = 'search-item';
+      // Highlight matched text in product name
+      const name = p.name || '';
+      const regex = new RegExp(`(${q})`, 'gi');
+      const highlightedName = name.replace(regex, '<mark>$1</mark>');
       li.innerHTML = `
-        <img src="${(p.imageUrls && p.imageUrls[0]) || '/images/placeholder.png'}" alt="${p.name}" class="search-thumb" />
-        <div class="search-meta"><strong>${p.name}</strong><div class="search-sub">${p.productId}</div></div>
+        <img src="${(p.imageUrls && p.imageUrls[0]) || '/images/placeholder.png'}" alt="${name}" class="search-thumb" />
+        <div class="search-meta"><strong>${highlightedName}</strong><div class="search-sub">${p.productId}</div></div>
       `;
       li.addEventListener('click', () => {
         window.location.href = `/review?id=${encodeURIComponent(p.productId)}`;
@@ -67,13 +71,12 @@ window.addEventListener('DOMContentLoaded', () => {
     lastQuery = q;
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(async () => {
-      if (!q) return clearResults();
+      if (!q || q.length < 2) return clearResults();
       const products = await fetchProductsOnce();
-      // prefix match on name OR productId
+      // match products by name containing the query
       const matched = products.filter(p => {
         const name = (p.name || '').toLowerCase();
-        const id = (p.productId || '').toLowerCase();
-        return name.startsWith(q) || id.startsWith(q);
+        return name.includes(q);
       });
       renderResults(matched, q);
     }, 180);
