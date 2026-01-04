@@ -674,8 +674,7 @@ const transporter = nodemailer.createTransport({
 
 // Controller function to handle GET '/forgot-password' route
 exports.forgotPassword = (req, res) => {
-  res.render("reset-password", {
-    token: null,
+  res.render("forgot-password", {
     error: null,
     success: null,
   });
@@ -687,10 +686,10 @@ exports.processForgotPassword = async (req, res) => {
     const { email } = req.body;
 
     if (!email) {
-      return res.render("reset-password", {
-        token: null,
+      return res.render("forgot-password", {
         error: "Email address is required",
         success: null,
+        email: email,
       });
     }
 
@@ -701,11 +700,11 @@ exports.processForgotPassword = async (req, res) => {
 
     if (!user) {
       // For security, don't reveal if email exists or not
-      return res.render("reset-password", {
-        token: null,
+      return res.render("forgot-password", {
         success:
           "If an account with that email exists, we've sent you a password reset link.",
         error: null,
+        email: "",
       });
     }
 
@@ -762,11 +761,11 @@ exports.processForgotPassword = async (req, res) => {
       console.log(`📧 Password reset email sent to: ${user.email}`);
       console.log(`🔗 Reset link: ${resetUrl}`); // For development testing
 
-      res.render("reset-password", {
-        token: null,
+      res.render("forgot-password", {
         success:
-          "Password reset link has been sent to your email. Please check your inbox.",
+          "If an account with that email exists, we've sent you a password reset link. Please check your email.",
         error: null,
+        email: "",
       });
     } catch (emailError) {
       console.error("❌ Email sending error:", emailError);
@@ -774,18 +773,18 @@ exports.processForgotPassword = async (req, res) => {
       // Still log the reset link for development
       console.log(`🔗 Reset link (email failed): ${resetUrl}`);
 
-      res.render("reset-password", {
-        token: null,
-        error: "Unable to send email. Please try again later.",
+      res.render("forgot-password", {
+        error: "An error occurred. Please try again.",
         success: null,
+        email: req.body.email || "",
       });
     }
   } catch (error) {
     console.error("❌ Forgot password error:", error);
-    res.render("reset-password", {
-      token: null,
+    res.render("forgot-password", {
       error: "An error occurred. Please try again.",
       success: null,
+      email: req.body.email || "",
     });
   }
 };
