@@ -66,15 +66,18 @@ const {
 } = require("../controllers/blog");
 
 const {
-  getHome,
   getReviewPage,
   addReview,
   editReview,
   deleteReview,
 } = require("../controllers/review");
 
-// Import paginated products API from main controllers
-const { getPaginatedProducts } = require("../controllers/index");
+const {
+  getHome,
+  deleteProduct,
+  getPaginatedProducts,
+} = require("../controllers/index");
+
 // Main routes
 router.get("/", getHome);
 router.get("/review", getReviewPage);
@@ -83,6 +86,9 @@ router.get("/forum", getForum);
 router.get("/purchase", getPurchase);
 router.get("/discussion-page/:postId", postID);
 router.get("/sitemap", getSiteMap);
+
+// User routes
+router.use("/api/users", require("./user"));
 
 // Blog routes
 router.get("/blog-profiles", getBlogProfiles);
@@ -126,43 +132,45 @@ router.get("/api/users", apiUser);
 router.get("/api/users/search/:query", async (req, res) => {
   try {
     const query = req.params.query;
-    console.log('🔍 Searching users in database for:', query);
+    console.log("🔍 Searching users in database for:", query);
 
     if (!query || query.trim().length < 2) {
       return res.json({
         success: false,
-        error: 'Search query must be at least 2 characters long'
+        error: "Search query must be at least 2 characters long",
       });
     }
 
-    const User = require('../db/user');
+    const User = require("../db/user");
     // Search for users with username containing the query (case-insensitive)
     const users = await User.find({
-      username: { $regex: query.trim(), $options: 'i' }
+      username: { $regex: query.trim(), $options: "i" },
     })
-      .select('userId username avatar status')
+      .select("userId username avatar status")
       .limit(10)
       .exec();
 
-    console.log(`📊 Found ${users.length} users matching "${query}" in database`);
+    console.log(
+      `📊 Found ${users.length} users matching "${query}" in database`
+    );
 
     res.json({
       success: true,
-      users: users.map(user => ({
+      users: users.map((user) => ({
         userId: user.userId,
         username: user.username,
-        avatar: user.avatar || '/images/user-ava-1.png',
-        status: user.status || 'active'
+        avatar: user.avatar || "/images/user-ava-1.png",
+        status: user.status || "active",
       })),
       query: query,
-      total: users.length
+      total: users.length,
     });
   } catch (err) {
-    console.error('❌ Error searching users in database:', err);
+    console.error("❌ Error searching users in database:", err);
     res.status(500).json({
       success: false,
-      error: 'Failed to search users',
-      details: err.message
+      error: "Failed to search users",
+      details: err.message,
     });
   }
 });
@@ -174,13 +182,21 @@ router.post("/api/posts", requireAuth, createPost);
 router.put("/api/posts/:postId", requireAuth, updatePost);
 
 // PUT endpoint for updating comments
-router.put("/api/posts/:postId/comments/:commentId", requireAuth, updateComment);
+router.put(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  updateComment
+);
 
 // DELETE endpoint for deleting posts
 router.delete("/api/posts/:postId", requireAuth, deletePost);
 
 // DELETE endpoint for deleting forum comments
-router.delete("/api/posts/:postId/comments/:commentId", requireAuth, deleteForumComment);
+router.delete(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  deleteForumComment
+);
 
 // Vote endpoints
 router.post("/api/vote", postVote);
@@ -194,6 +210,9 @@ router.post("/api/cart/add", addToCart);
 router.post("/api/cart/update", cartUpdate);
 router.delete("/api/cart/item/:productId", deleteCartItem);
 router.delete("/api/cart/selected", deleteSelectedCartItems);
+
+// Product routes
+router.post("/api/product/delete", deleteProduct);
 
 // Other API routes
 router.get("/api/check-username", checkUsernameAvailability);
@@ -217,5 +236,22 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
+
+// Temporary debug route - remove after fixing
+router.get("/debug/posts", async (req, res) => {
+  try {
+    const Post = require("../db/post");
+    const posts = await Post.find({}).limit(3);
+    const users = require("../data/users.json");
+
+    res.json({
+      posts: posts,
+      users: users.slice(0, 3),
+      message: "Debug data - check user_id matching",
+    });
+  } catch (error) {
+    res.json({ error: error.message });
+  }
+});
 
 module.exports = router;

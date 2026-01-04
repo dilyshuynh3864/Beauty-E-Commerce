@@ -290,6 +290,7 @@
         <script>
           // --- Product Data and Initial State ---
           const allProducts = JSON.parse('<%- JSON.stringify(products || []) %>');
+          const currentUser = <%- JSON.stringify(user || null) %>;
           const initialBatch = 8;
           let filteredProducts = allProducts;
           let currentOffset = 0;
@@ -315,15 +316,18 @@
               const card = document.createElement('div');
               card.className = 'product-card';
               card.innerHTML = `
+                ${currentUser && currentUser.isAdmin ? `<button class="delete-btn" data-product-id="${product.productId}">✕</button>` : ''}
                 <img src="${product.imageUrls && product.imageUrls[0] ? product.imageUrls[0] : '/images/placeholder.png'}" alt="${product.name}" class="product-image" />
                 <h3>${product.name}</h3>
                 <div class="product-rating">
                   ${'★'.repeat(Math.round(product.averageRating || 0))}${'☆'.repeat(5 - Math.round(product.averageRating || 0))}
                 </div>
                 <span class="product-price">$${product.price}</span>
-                <button class="cart-btn" data-product-id="${product.productId}">
-                  🛒
-                </button>
+                <div class="product-buttons">
+                  <button class="cart-btn" data-product-id="${product.productId}">
+                    🛒
+                  </button>
+                </div>
               `;
               card.style.cursor = 'pointer';
               
@@ -343,6 +347,16 @@
                 e.preventDefault();
                 addToCart(product);
               });
+              
+              // Add click handler for the delete button (admin only)
+              const deleteBtn = card.querySelector('.delete-btn');
+              if (deleteBtn) {
+                deleteBtn.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  deleteProduct(product);
+                });
+              }
               
               productsGrid.appendChild(card);
             });
@@ -401,6 +415,62 @@
             } catch (error) {
               console.error('Detailed error adding to cart:', error);
               alert('An error occurred: ' + error.message);
+            }
+          }
+          
+          // Delete product function (admin only)
+          async function deleteProduct(product) {
+            if (!confirm(`Are you sure you want to delete "${product.name}"? This action cannot be undone.`)) {
+              return;
+            }
+            
+            try {
+              const response = await fetch('/api/product/delete', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ productId: product.productId })
+              });
+              
+              if (!response.ok) {
+                const data = await response.json();
+                alert(data.message || 'Failed to delete product');
+                return;
+              }
+              
+              const data = await response.json();
+              
+              if (!data.success) {
+                alert(data.message || 'Failed to delete product');
+                return;
+              }
+              
+              alert(`${product.name} has been deleted successfully!`);
+              
+              // Remove from arrays
+              const productIndex = allProducts.findIndex(p => p.productId === product.productId);
+              if (productIndex > -1) {
+                allProducts.splice(productIndex, 1);
+              }
+              
+              const filteredIndex = filteredProducts.findIndex(p => p.productId === product.productId);
+              if (filteredIndex > -1) {
+                filteredProducts.splice(filteredIndex, 1);
+              }
+              
+              // Clear the grid completely
+              productsGrid.innerHTML = '';
+              
+              // Reset offset and re-render
+              currentOffset = 0;
+              renderProducts(filteredProducts, 0, initialBatch, false);
+              currentOffset = initialBatch;
+              updateShowMoreBtn();
+              
+            } catch (error) {
+              console.error('Error deleting product:', error);
+              alert('An error occurred while deleting the product');
             }
           }
 
