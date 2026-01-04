@@ -75,8 +75,8 @@ const {
   deleteReview,
 } = require("../controllers/review");
 
-// Import paginated products API from main controllers
-const { getPaginatedProducts } = require("../controllers/index");
+const { deleteProduct } = require("../controllers/index");
+
 // Main routes
 router.get("/", getHome);
 router.get("/review", getReviewPage);
@@ -85,6 +85,9 @@ router.get("/forum", getForum);
 router.get("/purchase", getPurchase);
 router.get("/discussion-page/:postId", postID);
 router.get("/sitemap", getSiteMap);
+
+// User routes
+router.use("/api/users", require("./user"));
 
 // Blog routes
 router.get("/blog-profiles", getBlogProfiles);
@@ -180,13 +183,21 @@ router.post("/api/posts", requireAuth, createPost);
 router.put("/api/posts/:postId", requireAuth, updatePost);
 
 // PUT endpoint for updating comments
-router.put("/api/posts/:postId/comments/:commentId", requireAuth, updateComment);
+router.put(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  updateComment
+);
 
 // DELETE endpoint for deleting posts
 router.delete("/api/posts/:postId", requireAuth, deletePost);
 
 // DELETE endpoint for deleting forum comments
-router.delete("/api/posts/:postId/comments/:commentId", requireAuth, deleteForumComment);
+router.delete(
+  "/api/posts/:postId/comments/:commentId",
+  requireAuth,
+  deleteForumComment
+);
 
 // Vote endpoints
 router.post("/api/vote", postVote);
@@ -200,6 +211,9 @@ router.post("/api/cart/add", addToCart);
 router.post("/api/cart/update", cartUpdate);
 router.delete("/api/cart/item/:productId", deleteCartItem);
 router.delete("/api/cart/selected", deleteSelectedCartItems);
+
+// Product routes
+router.post("/api/product/delete", deleteProduct);
 
 // Other API routes
 router.get("/api/check-username", checkUsernameAvailability);
@@ -223,5 +237,22 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
+
+// Temporary debug route - remove after fixing
+router.get("/debug/posts", async (req, res) => {
+  try {
+    const Post = require("../db/post");
+    const posts = await Post.find({}).limit(3);
+    const users = require("../data/users.json");
+
+    res.json({
+      posts: posts,
+      users: users.slice(0, 3),
+      message: "Debug data - check user_id matching",
+    });
+  } catch (error) {
+    res.json({ error: error.message });
+  }
+});
 
 module.exports = router;

@@ -9,7 +9,6 @@ Product.deleteMany({})
 
     // Transform the JSON array into individual product documents
     const transformedProducts = productsArray.map((product) => ({
-      _id: product.productId, // Use productId as the _id to match cart product_id
       productId: product.productId,
       name: product.name,
       category: product.category,

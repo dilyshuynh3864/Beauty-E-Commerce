@@ -148,6 +148,11 @@ async function searchUsersInDatabase(query) {
   }
 }
 
+// Initialize users data on startup
+(async () => {
+  usersData = await loadUsersFromDatabase();
+})();
+
 // Helper function to get random avatar
 function getRandomAvatar() {
   const avatars = [
@@ -270,6 +275,16 @@ async function generateDisplayUsername(userId) {
   }
 
   return `@User${userId}`;
+}
+
+// Helper function to find user by ID - updated to work with database
+async function findUserById(userId) {
+  const users = await loadUsersFromDatabase();
+  return users.find((u) =>
+    u.userId === userId ||
+    u.userId === String(userId) ||
+    String(u.userId) === String(userId)
+  );
 }
 
 // Helper function to get category icon from slug

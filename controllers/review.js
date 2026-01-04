@@ -1,83 +1,30 @@
 const path = require("path");
 const fs = require("fs");
-
-// Helper functions to load and save reviews
-function loadReviews() {
-  const reviewsPath = path.join(__dirname, "../data/reviews.json");
-  try {
-    const data = fs.readFileSync(reviewsPath, "utf8");
-    return JSON.parse(data);
-  } catch (error) {
-    console.error("Error loading reviews:", error);
-    return [];
-  }
-}
-
-function saveReviews(reviews) {
-  const reviewsPath = path.join(__dirname, "../data/reviews.json");
-  try {
-    fs.writeFileSync(reviewsPath, JSON.stringify(reviews, null, 2));
-    console.log("✅ Reviews saved successfully");
-  } catch (error) {
-    console.error("❌ Error saving reviews:", error);
-  }
-}
+const { Product } = require("../db/product");
+const { Review } = require("../db/review");
+const { User } = require("../db/user");
 
 // Controller function to handle the '/review' route
-exports.getReviewPage = (req, res) => {
-  const productsPath = path.join(__dirname, "../data/products.json");
-  const reviewsPath = path.join(__dirname, "../data/reviews.json");
-  const usersPath = path.join(__dirname, "../data/users.json");
+exports.getReviewPage = async (req, res) => {
+  try {
+    const products = await Product.find({});
+    const reviews = await Review.find({});
+    const users = await User.find({});
 
-  fs.readFile(productsPath, "utf8", (err, productsData) => {
-    if (err) {
-      console.log("Error loading products:", err);
-      return res.status(500).render("error", { error: err });
-    }
-    let products = [];
-    try {
-      products = JSON.parse(productsData);
-    } catch (e) {
-      console.log("Error parsing products:", e);
-      return res.status(500).render("error", { error: e });
-    }
-    fs.readFile(reviewsPath, "utf8", (err, reviewsData) => {
-      if (err) {
-        console.log("Error loading reviews:", err);
-        return res.status(500).render("error", { error: err });
-      }
-      let reviews = [];
-      try {
-        reviews = JSON.parse(reviewsData);
-      } catch (e) {
-        console.log("Error parsing reviews:", e);
-        return res.status(500).render("error", { error: e });
-      }
-      fs.readFile(usersPath, "utf8", (err, usersData) => {
-        if (err) {
-          console.log("Error loading users:", err);
-          return res.status(500).render("error", { error: err });
-        }
-        let users = [];
-        try {
-          users = JSON.parse(usersData);
-        } catch (e) {
-          console.log("Error parsing users:", e);
-          return res.status(500).render("error", { error: e });
-        }
-        res.render("review-page", {
-          products,
-          reviews,
-          users,
-          user: req.session?.user || null,
-        });
-      });
+    res.render("review-page", {
+      products,
+      reviews,
+      users,
+      user: req.session?.user || null,
     });
-  });
+  } catch (error) {
+    console.error("Error loading review page:", error);
+    res.status(500).render("error", { error: error.message });
+  }
 };
 
 // Add a review/comment
-exports.addReview = (req, res) => {
+exports.addReview = async (req, res) => {
   try {
     const { productId } = req.query;
     const { reviewText, rating } = req.body;
@@ -104,21 +51,18 @@ exports.addReview = (req, res) => {
 
     const userId = req.session.user.id;
 
-    // Create new review
-    const newReview = {
+    // Create new review in MongoDB
+    const newReview = new Review({
       reviewId: `R${Date.now()}`,
       productId: productId,
       userId: userId,
       rating: parseInt(rating),
       reviewText: reviewText.trim(),
       photos: [],
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date(),
+    });
 
-    // Load reviews, add new one, and save
-    const reviews = loadReviews();
-    reviews.push(newReview);
-    saveReviews(reviews);
+    await newReview.save();
 
     console.log(`✅ Review added for product ${productId} by user ${userId}`);
     res.redirect(`/review-page?id=${productId}`);
@@ -132,7 +76,7 @@ exports.addReview = (req, res) => {
 };
 
 // Edit a review/comment
-exports.editReview = (req, res) => {
+exports.editReview = async (req, res) => {
   try {
     const { reviewId } = req.params;
     const { productId } = req.query;
@@ -158,15 +102,13 @@ exports.editReview = (req, res) => {
       );
     }
 
-    // Load reviews
-    const reviews = loadReviews();
-    const reviewIndex = reviews.findIndex((r) => r.reviewId === reviewId);
+    // Find review in MongoDB
+    const review = await Review.findOne({ reviewId });
 
-    if (reviewIndex === -1) {
+    if (!review) {
       return res.status(404).render("error", { message: "Review not found" });
     }
 
-    const review = reviews[reviewIndex];
     const currentUserId = req.session.user.id;
 
     // Check authorization: admin can edit any review, users can only edit their own
@@ -179,9 +121,9 @@ exports.editReview = (req, res) => {
     // Update review
     review.reviewText = reviewText.trim();
     review.rating = parseInt(rating);
-    review.timestamp = new Date().toISOString();
+    review.timestamp = new Date();
 
-    saveReviews(reviews);
+    await review.save();
     console.log(`✅ Review ${reviewId} edited by user ${currentUserId}`);
     res.redirect(`/review-page?id=${productId}`);
   } catch (error) {
@@ -194,7 +136,7 @@ exports.editReview = (req, res) => {
 };
 
 // Delete a review/comment
-exports.deleteReview = (req, res) => {
+exports.deleteReview = async (req, res) => {
   try {
     const { reviewId } = req.params;
     const { productId } = req.query;
@@ -206,15 +148,13 @@ exports.deleteReview = (req, res) => {
         .redirect(`/login?redirect=/review-page?id=${productId}`);
     }
 
-    // Load reviews
-    const reviews = loadReviews();
-    const reviewIndex = reviews.findIndex((r) => r.reviewId === reviewId);
+    // Find review in MongoDB
+    const review = await Review.findOne({ reviewId });
 
-    if (reviewIndex === -1) {
+    if (!review) {
       return res.status(404).render("error", { message: "Review not found" });
     }
 
-    const review = reviews[reviewIndex];
     const currentUserId = req.session.user.id;
 
     // Check authorization: admin can delete any review, users can only delete their own
@@ -224,9 +164,8 @@ exports.deleteReview = (req, res) => {
         .render("error", { message: "You can only delete your own reviews" });
     }
 
-    // Remove review
-    reviews.splice(reviewIndex, 1);
-    saveReviews(reviews);
+    // Delete review from MongoDB
+    await Review.findOneAndDelete({ reviewId });
 
     console.log(`✅ Review ${reviewId} deleted by user ${currentUserId}`);
     res.redirect(`/review-page?id=${productId}`);
@@ -240,21 +179,13 @@ exports.deleteReview = (req, res) => {
 };
 
 // Controller function to handle the '/' route for home page
-exports.getHome = (req, res) => {
-  const productsPath = path.join(__dirname, "../data/products.json");
-  fs.readFile(productsPath, "utf8", (err, data) => {
-    if (err) {
-      console.log("Error loading products:", err);
-      return res.status(500).render("error", { error: err });
-    }
-    let products = [];
-    try {
-      products = JSON.parse(data);
-    } catch (e) {
-      console.log("Error parsing products:", e);
-      return res.status(500).render("error", { error: e });
-    }
+exports.getHome = async (req, res) => {
+  try {
+    const products = await Product.find({});
     console.log("Rendering home-page with products:", products.length);
-    res.render("home-page", { products });
-  });
+    res.render("home-page", { products, user: req.session?.user || null });
+  } catch (error) {
+    console.error("Error loading products:", error);
+    res.status(500).render("error", { error: error.message });
+  }
 };
