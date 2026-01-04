@@ -6,7 +6,12 @@ const User = require('./user');
 User.deleteMany({})
     .then(() => {
         console.log('Current users are removed!');
-        return User.insertMany(usersArray);
+        // Transform users to add _id field matching userId
+        const transformedUsers = usersArray.map(user => ({
+            _id: user.userId, // Use userId as the _id
+            ...user
+        }));
+        return User.insertMany(transformedUsers);
     })
     .then(() => {
         console.log('New users are saved!');

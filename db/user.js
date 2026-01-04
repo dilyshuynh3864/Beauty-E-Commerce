@@ -2,6 +2,7 @@ const { mongoose } = require('./mongoose');
 
 // Define a user schema that matches your JSON exactly
 const userSchema = new mongoose.Schema({
+  _id: { type: String, required: true }, // Use string ID to match userId
   userId: { type: String, unique: true, required: true },
   firstname: String,
   lastname: String,
