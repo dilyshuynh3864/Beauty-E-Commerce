@@ -36,6 +36,7 @@ const {
   processForgotPassword,
   resetPassword,
   processResetPassword,
+  verifyResetCode,
   authStatus,
   requireAdmin,
 } = require("../controllers/login");
@@ -259,6 +260,7 @@ router.post("/forgot-password", processForgotPassword);
 // Reset Password routes
 router.get("/reset-password", resetPassword);
 router.post("/reset-password", processResetPassword);
+router.post("/verify-reset-code", verifyResetCode);
 
 // Temporary debug route - remove after fixing
 router.get("/debug/posts", async (req, res) => {

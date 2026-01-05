@@ -35,4 +35,18 @@ const productSchema = new mongoose.Schema({
 });
 
 const Product = mongoose.model("Product", productSchema);
-module.exports = { Product };
+
+// Helper: fetch by app productId (e.g., "P1000") or Mongo ObjectId
+async function getProductByAnyId(id) {
+  if (!id) return null;
+  // Try string productId first
+  const byProductId = await Product.findOne({ productId: id });
+  if (byProductId) return byProductId;
+  // Fallback only if id looks like a valid ObjectId
+  if (mongoose.Types.ObjectId.isValid(id)) {
+    return await Product.findById(id);
+  }
+  return null;
+}
+
+module.exports = { Product, getProductByAnyId };

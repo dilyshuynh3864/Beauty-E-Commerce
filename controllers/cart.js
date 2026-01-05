@@ -1,5 +1,5 @@
 const Cart = require('../db/cart');
-const { Product } = require('../db/product');
+const { Product, getProductByAnyId } = require('../db/product');
 
 // Controller function to handle the '/cart' route
 
@@ -198,8 +198,10 @@ exports.addToCart = async (req, res) => {
             return res.status(400).json({ success: false, error: "Product ID is required." });
         }
 
-        // Find the product to verify it exists
-        const product = await Product.findById(productId);
+        // Find the product to verify it exists using centralized helper
+        console.log('🛒 addToCart: incoming productId =', productId);
+        const product = await getProductByAnyId(productId);
+        console.log('🛒 addToCart: product found =', !!product);
         if (!product) {
             return res.status(404).json({ success: false, error: "Product not found." });
         }
@@ -293,7 +295,7 @@ exports.getPurchase = async (req, res) => {
 
                 // Handle "Buy Now" - show only the selected product
                 if (buyNow === 'true' && productId) {
-                    const product = await Product.findById(productId);
+                    const product = await getProductByAnyId(productId);
                     if (product) {
                         const itemQuantity = parseInt(quantity) || 1;
                         purchaseItems = [{
