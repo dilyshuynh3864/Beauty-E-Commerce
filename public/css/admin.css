@@ -4,9 +4,9 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
-  }
+}
 
-  .stat-card {
+.stat-card {
     background: white;
     border-radius: 12px;
     padding: 1.5rem;
@@ -16,96 +16,96 @@
     align-items: center;
     gap: 1rem;
     transition: all 0.3s ease;
-  }
+}
 
-  .stat-card:hover {
+.stat-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  }
+}
 
-  .stat-card.primary {
+.stat-card.primary {
     border-left-color: #3b82f6;
-  }
+}
 
-  .stat-card.success {
+.stat-card.success {
     border-left-color: #10b981;
-  }
+}
 
-  .stat-card.warning {
+.stat-card.warning {
     border-left-color: #f59e0b;
-  }
+}
 
-  .stat-card.admin {
+.stat-card.admin {
     border-left-color: #8b5cf6;
-  }
+}
 
-  .stat-card.info {
+.stat-card.info {
     border-left-color: #06b6d4;
-  }
+}
 
-  .stat-card.secondary {
+.stat-card.secondary {
     border-left-color: #6b7280;
-  }
+}
 
-  .stat-icon {
+.stat-icon {
     font-size: 2rem;
     opacity: 0.8;
-  }
+}
 
-  .stat-info {
+.stat-info {
     flex: 1;
-  }
+}
 
-  .stat-number {
+.stat-number {
     font-size: 2rem;
     font-weight: 700;
     color: #1f2937;
     line-height: 1;
     margin-bottom: 0.25rem;
-  }
+}
 
-  .stat-label {
+.stat-label {
     font-size: 0.875rem;
     color: #6b7280;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 0.25rem;
-  }
+}
 
-  .stat-trend {
+.stat-trend {
     font-size: 0.75rem;
     color: #10b981;
     font-weight: 500;
-  }
+}
 
-  .stat-percentage {
+.stat-percentage {
     font-size: 0.75rem;
     color: #6b7280;
     font-weight: 500;
-  }
+}
 
-  /* Quick Stats Summary */
-  .quick-stats-summary {
+/* Quick Stats Summary */
+.quick-stats-summary {
     background: linear-gradient(135deg, #f8fafc, #e2e8f0);
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     padding: 1rem;
     margin-top: 1rem;
-  }
+}
 
-  .stats-summary-text {
+.stats-summary-text {
     margin: 0;
     color: #374151;
     font-size: 0.9rem;
-  }
+}
 
-  .stats-warning {
+.stats-warning {
     margin: 0.5rem 0 0 0;
     color: #f59e0b;
     font-size: 0.875rem;
     font-weight: 500;
-  }
+}
 
 /* Main Admin Layout Container */
 .admin-layout {
@@ -348,19 +348,24 @@
     box-shadow: 0 4px 12px rgba(217, 117, 107, 0.3);
 }
 
-/* Table Styling - Enhanced */
+/* Table Styling - Fixed alignment issues */
 .table-container {
     background: white;
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     border: 1px solid #e9ecef;
+    width: 100%;
+    overflow-x: auto;
 }
 
 .admin-table {
     width: 100%;
+    min-width: 1100px;
+    /* Increased to accommodate action buttons */
     border-collapse: collapse;
     font-size: 14px;
+    table-layout: fixed;
 }
 
 .admin-table thead {
@@ -369,18 +374,96 @@
 }
 
 .admin-table th {
-    padding: 15px 12px;
+    padding: 15px 10px;
     text-align: left;
     font-weight: 600;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    vertical-align: middle;
+    box-sizing: border-box;
 }
 
 .admin-table td {
-    padding: 15px 12px;
+    padding: 15px 10px;
     border-bottom: 1px solid #f1f3f4;
     vertical-align: middle;
+    box-sizing: border-box;
+}
+
+/* Exact column widths - ensure headers and data align perfectly */
+.admin-table th:nth-child(1),
+.admin-table td:nth-child(1) {
+    width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) {
+    width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-table th:nth-child(3),
+.admin-table td:nth-child(3) {
+    width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-table th:nth-child(4),
+.admin-table td:nth-child(4) {
+    width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-table th:nth-child(5),
+.admin-table td:nth-child(5) {
+    width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-table th:nth-child(6),
+.admin-table td:nth-child(6) {
+    width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-table th:nth-child(7),
+.admin-table td:nth-child(7) {
+    width: 110px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Actions column - NO text overflow, wider width */
+.admin-table th:nth-child(8),
+.admin-table td:nth-child(8) {
+    width: 230px;
+    /* Much wider for all buttons */
+    text-align: center;
+    white-space: nowrap;
+    /* Prevent wrapping */
+    overflow: visible;
+    /* Allow buttons to show fully */
+    text-overflow: clip;
+    /* No ellipsis dots */
+}
+
+.admin-table th:nth-child(8) {
+    text-align: center;
 }
 
 .admin-table tbody tr {
@@ -389,7 +472,7 @@
 
 .admin-table tbody tr:hover {
     background: #f8f9fa;
-    transform: scale(1.01);
+    transform: scale(1.001);
 }
 
 .admin-table tbody tr:last-child td {
@@ -432,22 +515,36 @@
     font-weight: 600;
 }
 
-/* Action Buttons */
+/* Action Buttons - Fixed alignment and NO overflow */
 .actions-cell {
-    white-space: nowrap;
+    white-space: nowrap !important;
+    padding: 12px 5px !important;
+    text-align: center;
+    vertical-align: middle;
+    overflow: visible !important;
+    /* Critical: allow buttons to be visible */
+    text-overflow: clip !important;
+    /* No dots */
 }
 
 .action-btn {
-    padding: 6px 12px;
-    margin: 0 3px;
+    padding: 4px 6px;
+    margin: 0 1px;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 500;
     transition: all 0.2s ease;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.2px;
+    display: inline-block;
+    min-width: 40px;
+    max-width: none;
+    /* Allow full width */
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
 .view-btn {
@@ -572,7 +669,7 @@
     }
 }
 
-/* Responsive Design - Similar to forum */
+/* Responsive Design - Better table handling */
 @media (max-width: 1024px) {
     .admin-layout {
         gap: 20px;
@@ -585,6 +682,29 @@
 
     .dashboard-content {
         padding: 20px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        /* Smooth scrolling on mobile */
+    }
+
+    .admin-table {
+        min-width: 1000px;
+        /* Maintain minimum width for buttons */
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 12px 8px;
+        /* Slightly smaller padding but still matching */
+    }
+
+    /* Keep actions column wide enough on tablets */
+    .admin-table th:nth-child(8),
+    .admin-table td:nth-child(8) {
+        width: 200px;
     }
 }
 
@@ -626,10 +746,67 @@
 
     .table-container {
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .admin-table {
-        min-width: 600px;
+        min-width: 900px;
+        font-size: 13px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px 6px;
+        /* Maintain matching padding */
+    }
+
+    /* Adjust column widths proportionally for smaller screens */
+    .admin-table th:nth-child(1),
+    .admin-table td:nth-child(1) {
+        width: 70px;
+    }
+
+    .admin-table th:nth-child(2),
+    .admin-table td:nth-child(2) {
+        width: 110px;
+    }
+
+    .admin-table th:nth-child(3),
+    .admin-table td:nth-child(3) {
+        width: 150px;
+    }
+
+    .admin-table th:nth-child(4),
+    .admin-table td:nth-child(4) {
+        width: 80px;
+    }
+
+    .admin-table th:nth-child(5),
+    .admin-table td:nth-child(5) {
+        width: 70px;
+    }
+
+    .admin-table th:nth-child(6),
+    .admin-table td:nth-child(6) {
+        width: 90px;
+    }
+
+    .admin-table th:nth-child(7),
+    .admin-table td:nth-child(7) {
+        width: 100px;
+    }
+
+    .admin-table th:nth-child(8),
+    .admin-table td:nth-child(8) {
+        width: 170px;
+        /* Still wide enough for buttons */
+    }
+
+    .action-btn {
+        padding: 3px 5px;
+        font-size: 8px;
+        margin: 0 1px;
+        min-width: 35px;
     }
 
     .modal-content {
@@ -656,10 +833,76 @@
         padding: 15px;
     }
 
+    .admin-table {
+        min-width: 800px;
+        font-size: 12px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 8px 4px;
+        /* Keep padding consistent */
+    }
+
+    /* Further adjust column widths for very small screens */
+    .admin-table th:nth-child(1),
+    .admin-table td:nth-child(1) {
+        width: 60px;
+    }
+
+    .admin-table th:nth-child(2),
+    .admin-table td:nth-child(2) {
+        width: 100px;
+    }
+
+    .admin-table th:nth-child(3),
+    .admin-table td:nth-child(3) {
+        width: 130px;
+    }
+
+    .admin-table th:nth-child(4),
+    .admin-table td:nth-child(4) {
+        width: 70px;
+    }
+
+    .admin-table th:nth-child(5),
+    .admin-table td:nth-child(5) {
+        width: 60px;
+    }
+
+    .admin-table th:nth-child(6),
+    .admin-table td:nth-child(6) {
+        width: 80px;
+    }
+
+    .admin-table th:nth-child(7),
+    .admin-table td:nth-child(7) {
+        width: 90px;
+    }
+
+    .admin-table th:nth-child(8),
+    .admin-table td:nth-child(8) {
+        width: 150px;
+    }
+
     .action-btn {
-        padding: 4px 8px;
-        font-size: 10px;
+        padding: 2px 4px;
+        font-size: 7px;
         margin: 0 1px;
+        min-width: 30px;
+    }
+
+    /* Stack action buttons vertically on very small screens if needed */
+    .actions-cell {
+        white-space: normal !important;
+        line-height: 1.2;
+    }
+
+    .action-btn {
+        display: block;
+        margin: 1px auto;
+        width: 85%;
+        min-width: auto;
     }
 }
 

@@ -49,6 +49,22 @@
       </div>
       <% } %> -->
 
+      <!-- Quick Stats Summary -->
+      <div class="quick-stats-summary">
+        <p class="stats-summary-text">
+          📈 Platform Overview:
+          <strong><%= stats.totalUsers %> users</strong> and
+          <strong><%= stats.totalAdmins %> administrators</strong> managing
+          <strong><%= stats.totalPosts %> forum posts</strong> and
+          <strong><%= stats.adminBlogPosts || 0 %> blog articles</strong>
+        </p>
+        <% if (stats.suspendedUsers > 0) { %>
+        <p class="stats-warning">
+          ⚠️ <strong><%= stats.suspendedUsers %></strong> suspended accounts require attention
+        </p>
+        <% } %>
+      </div>
+
       <!-- Enhanced Statistics Grid -->
       <div class="admin-stats">
         <div class="stat-card primary">
@@ -132,22 +148,6 @@
         <p><small>💡 If users show as 0, run: <code>node db/user-data.js</code> to migrate users</small></p>
       </div>
       <% } %>
-
-      <!-- Quick Stats Summary -->
-      <div class="quick-stats-summary">
-        <p class="stats-summary-text">
-          📈 Platform Overview:
-          <strong><%= stats.totalUsers %> users</strong> and
-          <strong><%= stats.totalAdmins %> administrators</strong> managing
-          <strong><%= stats.totalPosts %> forum posts</strong> and
-          <strong><%= stats.adminBlogPosts || 0 %> blog articles</strong>
-        </p>
-        <% if (stats.suspendedUsers > 0) { %>
-        <p class="stats-warning">
-          ⚠️ <strong><%= stats.suspendedUsers %></strong> suspended accounts require attention
-        </p>
-        <% } %>
-      </div>
     </div>
 
     <section class="management-section">
@@ -192,13 +192,13 @@
               <th>Status</th>
               <th>Joined</th>
               <th>Last Login</th>
-              <th>Actions</th>
+              <th style="text-align: center;">Actions</th>
             </tr>
           </thead>
           <tbody id="usersTableBody">
             <% if (users.length === 0) { %>
             <tr>
-              <td colspan="8" style="text-align: center; padding: 20px; color: #666;">
+              <td colspan="8" style="text-align: center; padding: 20px; color: #666; white-space: normal;">
                 No users found matching your criteria.
               </td>
             </tr>
@@ -207,7 +207,7 @@
             <tr data-user-id="<%= user.userId %>">
               <td><code><%= user.userId %></code></td>
               <td><strong><%= user.username %></strong></td>
-              <td><%= user.email %></td>
+              <td title="<%= user.email %>"><%= user.email %></td>
               <td>
                 <span class="role-badge role-<%= user.role.toLowerCase() %>">
                   <%= user.role %>
