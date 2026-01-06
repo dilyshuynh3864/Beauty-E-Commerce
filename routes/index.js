@@ -51,6 +51,16 @@ const {
   getStatistics,
 } = require("../controllers/admin");
 
+// Import user controller
+const {
+  getAllUsers,
+  getUserById,
+  searchUsers: searchUsersController,
+  getUserProfile,
+  updateUserProfile,
+  getUserStats,
+} = require("../controllers/user");
+
 // Import other controllers
 const {
   getCart,
@@ -111,8 +121,18 @@ router.get("/api/admin/users/:userId", requireAdmin, getUserDetails);
 router.put("/api/admin/users/:userId/status", requireAdmin, updateUserStatus);
 router.delete("/api/admin/users/:userId", requireAdmin, deleteUser);
 
-// User routes
-router.use("/api/users", require("./user"));
+// ===== USER API ROUTES =====
+// User management routes - now using controller functions
+router.get("/api/users", getAllUsers);
+router.get("/api/users/profile", getUserProfile);
+router.put("/api/users/profile", updateUserProfile);
+router.get("/api/users/stats/:userId", getUserStats);
+
+// API route for user search - updated to use controller
+router.get("/api/users/search/:query", searchUsersController);
+
+// Get specific user by ID (must be after search route)
+router.get("/api/users/:userId", getUserById);
 
 // Blog routes
 router.get("/blog-profiles", getBlogProfiles);
@@ -148,56 +168,6 @@ router.get("/api/posts", apiPost);
 
 // API route to serve paginated products (used by frontend product listing and search)
 router.get("/api/products", getPaginatedProducts);
-
-// API route to get users for search
-router.get("/api/users", apiUser);
-
-// API route for user search - now handled by a separate function in forum controller
-router.get("/api/users/search/:query", async (req, res) => {
-  try {
-    const query = req.params.query;
-    console.log("🔍 Searching users in database for:", query);
-
-    if (!query || query.trim().length < 2) {
-      return res.json({
-        success: false,
-        error: "Search query must be at least 2 characters long",
-      });
-    }
-
-    const User = require("../db/user");
-    // Search for users with username containing the query (case-insensitive)
-    const users = await User.find({
-      username: { $regex: query.trim(), $options: "i" },
-    })
-      .select("userId username avatar status")
-      .limit(10)
-      .exec();
-
-    console.log(
-      `📊 Found ${users.length} users matching "${query}" in database`
-    );
-
-    res.json({
-      success: true,
-      users: users.map((user) => ({
-        userId: user.userId,
-        username: user.username,
-        avatar: user.avatar || "/images/user-ava-1.png",
-        status: user.status || "active",
-      })),
-      query: query,
-      total: users.length,
-    });
-  } catch (err) {
-    console.error("❌ Error searching users in database:", err);
-    res.status(500).json({
-      success: false,
-      error: "Failed to search users",
-      details: err.message,
-    });
-  }
-});
 
 // POST endpoint for creating new posts
 router.post("/api/posts", requireAuth, createPost);

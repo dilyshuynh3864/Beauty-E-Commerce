@@ -11,9 +11,6 @@ const mongoose = require('mongoose');
 // MongoDB connection
 const MONGODB_URI = process.env.MONGODB_URI;
 
-console.log('🔍 Attempting to connect to MongoDB...');
-console.log('MongoDB URI:', MONGODB_URI);
-
 mongoose.connect(MONGODB_URI)
   .then(() => {
     console.log('✅ Connected to MongoDB successfully');
@@ -61,10 +58,8 @@ app.use(async (req, res, next) => {
 
         if (userCart && userCart.items && userCart.items.length > 0) {
           req.session.user.cart = userCart;
-          console.log(`🛒 Cart synced for user ${req.session.user.username}: ${userCart.items.length} items`);
         } else {
           req.session.user.cart = { items: [] };
-          console.log(`🛒 Empty cart initialized for user ${req.session.user.username}`);
         }
       } catch (error) {
         console.error('Error syncing cart data from database:', error);

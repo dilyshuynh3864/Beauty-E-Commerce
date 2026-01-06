@@ -1,6 +1,7 @@
 <%- include ('partials/head') %>
 <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/admin.css" />
+<link rel="stylesheet" href="/css/breadcrumbs.css" />
 
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
@@ -39,23 +40,42 @@
     <div class="dashboard-header-section">
       <h2 class="dashboard-header">User Management Panel</h2>
 
+      <!-- Database Status Indicator -->
+      <% if (locals.stats && stats.dbConnected !== undefined) { %>
+      <div class="db-status-indicator">
+        <span class="status-badge <%= stats.dbConnected ? 'status-connected' : 'status-disconnected' %>">
+          <%= stats.dbConnected ? '🟢 Database Connected' : '🔴 Database Disconnected' %>
+        </span>
+      </div>
+      <% } %>
+
       <!-- Enhanced Statistics Grid -->
       <div class="admin-stats">
         <div class="stat-card primary">
           <div class="stat-icon">👤</div>
           <div class="stat-info">
-            <div class="stat-number"><%= stats.totalUsers %></div>
+            <div class="stat-number" id="totalUsersCount">
+              <%= stats.totalUsers || 0 %>
+            </div>
             <div class="stat-label">Total Users</div>
-            <div class="stat-trend">+<%= stats.recentUsers %> this week</div>
+            <div class="stat-trend">+<%= stats.recentUsers || 0 %> this week</div>
           </div>
         </div>
 
         <div class="stat-card success">
           <div class="stat-icon">✅</div>
           <div class="stat-info">
-            <div class="stat-number"><%= stats.activeUsers %></div>
+            <div class="stat-number">
+              <%= stats.activeUsers || 0 %>
+            </div>
             <div class="stat-label">Active Users</div>
-            <div class="stat-percentage"><%= ((stats.activeUsers / stats.totalUsers) * 100).toFixed(1) %>% of total</div>
+            <% if (stats.totalUsers > 0) { %>
+            <div class="stat-percentage">
+              <%= ((stats.activeUsers / stats.totalUsers) * 100).toFixed(1) %>% of total
+            </div>
+            <% } else { %>
+            <div class="stat-percentage">0% of total</div>
+            <% } %>
           </div>
         </div>
 
@@ -95,6 +115,22 @@
           </div>
         </div>
       </div>
+
+      <!-- Debug Information (only show if there's an error or in development) -->
+      <% if (locals.error || (stats.totalUsers === 0 && stats.dbConnected === false)) { %>
+      <div class="debug-info">
+        <h4>🔧 Debug Information</h4>
+        <ul>
+          <li><strong>Database Connected:</strong> <%= stats.dbConnected ? 'Yes' : 'No' %></li>
+          <li><strong>Total Users Query Result:</strong> <%= stats.totalUsers %></li>
+          <li><strong>MongoDB URI:</strong> <%= process.env.MONGODB_URI ? 'Configured' : 'Not configured' %></li>
+          <% if (locals.error) { %>
+          <li><strong>Error:</strong> <%= error %></li>
+          <% } %>
+        </ul>
+        <p><small>💡 If users show as 0, run: <code>node db/user-data.js</code> to migrate users</small></p>
+      </div>
+      <% } %>
 
       <!-- Quick Stats Summary -->
       <div class="quick-stats-summary">
@@ -275,118 +311,75 @@
   </div>
 </div>
 
-<style>
-  /* Enhanced Statistics Cards */
-  .admin-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-  }
+<script src="/js/header.js"></script>
+<script src="/js/admin.js"></script>
+<%- include ('partials/footer') %>
 
-  .stat-card {
-    background: white;
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    border-left: 4px solid #d49a9a;
+<style>
+  .db-status-indicator {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #28a745;
     display: flex;
     align-items: center;
     gap: 1rem;
-    transition: all 0.3s ease;
   }
 
-  .stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  }
-
-  .stat-card.primary {
-    border-left-color: #3b82f6;
-  }
-
-  .stat-card.success {
-    border-left-color: #10b981;
-  }
-
-  .stat-card.warning {
-    border-left-color: #f59e0b;
-  }
-
-  .stat-card.admin {
-    border-left-color: #8b5cf6;
-  }
-
-  .stat-card.info {
-    border-left-color: #06b6d4;
-  }
-
-  .stat-card.secondary {
-    border-left-color: #6b7280;
-  }
-
-  .stat-icon {
-    font-size: 2rem;
-    opacity: 0.8;
-  }
-
-  .stat-info {
-    flex: 1;
-  }
-
-  .stat-number {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #1f2937;
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
-
-  .stat-label {
+  .status-badge {
     font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+  }
+
+  .status-connected {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #10b981;
+  }
+
+  .status-disconnected {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+  }
+
+  .stat-source {
+    font-size: 0.7rem;
     color: #6b7280;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.25rem;
+    font-style: italic;
+    margin-top: 0.25rem;
   }
 
-  .stat-trend {
-    font-size: 0.75rem;
-    color: #10b981;
-    font-weight: 500;
-  }
-
-  .stat-percentage {
-    font-size: 0.75rem;
-    color: #6b7280;
-    font-weight: 500;
-  }
-
-  /* Quick Stats Summary */
-  .quick-stats-summary {
-    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
-    border: 1px solid #e2e8f0;
+  .debug-info {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
     border-radius: 8px;
     padding: 1rem;
-    margin-top: 1rem;
+    margin: 1rem 0;
   }
 
-  .stats-summary-text {
-    margin: 0;
-    color: #374151;
-    font-size: 0.9rem;
+  .debug-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #856404;
   }
 
-  .stats-warning {
-    margin: 0.5rem 0 0 0;
-    color: #f59e0b;
+  .debug-info ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .debug-info li {
+    margin: 0.25rem 0;
     font-size: 0.875rem;
-    font-weight: 500;
   }
 
-  /* ...existing styles... */
+  .debug-info code {
+    background: #f8f9fa;
+    padding: 0.125rem 0.25rem;
+    border-radius: 3px;
+    font-family: monospace;
+  }
 </style>
-
-<script src="/js/admin.js"></script>
-<%- include ('partials/footer') %>

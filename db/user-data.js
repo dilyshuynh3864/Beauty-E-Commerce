@@ -1,25 +1,21 @@
-// Seed data for users
+// Seed data for users - migrate from JSON to database
+require('dotenv').config();
+const mongoose = require('mongoose');
 const usersArray = require('../data/users.json');
 const User = require('./user');
 
-// Delete all existing users
-User.deleteMany({})
-    .then(() => {
-        console.log('Current users are removed!');
-        // Transform users to add _id field matching userId
-        const transformedUsers = usersArray.map(user => ({
-            _id: user.userId, // Use userId as the _id
-            ...user
-        }));
-        return User.insertMany(transformedUsers);
-    })
-    .then(() => {
-        console.log('New users are saved!');
-        console.log(`✅ Successfully saved ${usersArray.length} users to database`);
-        process.exit();
-    })
-    .catch((error) => {
-        console.log('Error:', error.message);
-        console.error('Full error:', error);
-        process.exit(1);
-    });
+// MongoDB connection
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/beautyForum';
+
+console.log('MongoDB URI:', MONGODB_URI);
+
+async function connectToDatabase() {
+    try {
+        await mongoose.connect(MONGODB_URI);
+        console.log('✅ Connected to MongoDB successfully');
+        return true;
+    } catch (error) {
+        console.error('❌ MongoDB connection error:', error);
+        return false;
+    }
+}

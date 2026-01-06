@@ -42,8 +42,6 @@ exports.getAdminDashboard = async (req, res) => {
         const limitNum = parseInt(limit) || 10;
         const skip = (pageNum - 1) * limitNum;
 
-        console.log('📊 Fetching database statistics...');
-
         // Get comprehensive platform statistics from both collections
         const [
             totalUsers,
@@ -63,19 +61,9 @@ exports.getAdminDashboard = async (req, res) => {
             Admin.countDocuments({ $or: [{ isActive: true }, { isActive: { $exists: false } }] }),
             Post.countDocuments({}),
             User.countDocuments({
-                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
             })
         ]);
-
-        console.log(`📈 Database Statistics:`);
-        console.log(`   Total Users: ${totalUsers}`);
-        console.log(`   Active Users: ${activeUsers}`);
-        console.log(`   Banned Users: ${bannedUsers}`);
-        console.log(`   Suspended Users: ${suspendedUsers}`);
-        console.log(`   Total Admins: ${totalAdmins}`);
-        console.log(`   Active Admins: ${activeAdmins}`);
-        console.log(`   Total Posts: ${totalPosts}`);
-        console.log(`   Recent Users (7 days): ${recentUsers}`);
 
         // Fetch filtered users from database
         const users = await User.find(searchQuery)
@@ -102,15 +90,17 @@ exports.getAdminDashboard = async (req, res) => {
             activeUsers: activeUsers,
             bannedUsers: bannedUsers,
             suspendedUsers: suspendedUsers,
-            inactiveUsers: totalUsers - activeUsers, // Calculate inactive users
+            inactiveUsers: totalUsers - activeUsers,
             totalAdmins: totalAdmins,
             activeAdmins: activeAdmins,
             totalPosts: totalPosts,
             recentUsers: recentUsers,
-            totalAccounts: totalUsers + totalAdmins, // Combined total
+            totalAccounts: totalUsers + totalAdmins,
             // Additional statistics
-            userGrowthRate: recentUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
-            banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0
+            userGrowthRate: totalUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
+            banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
+            // Database connection status
+            dbConnected: require('mongoose').connection.readyState === 1
         };
 
         // Format users data for display
@@ -120,8 +110,16 @@ exports.getAdminDashboard = async (req, res) => {
             email: user.email,
             role: 'Standard',
             status: user.status || 'active',
-            joinDate: user.createdAt ? user.createdAt.toLocaleDateString('en-US') : 'Unknown',
-            lastLogin: user.lastLogin ? user.lastLogin.toLocaleDateString('en-US') : 'Never',
+            joinDate: user.createdAt ?
+                (typeof user.createdAt === 'string' ?
+                    new Date(user.createdAt).toLocaleDateString('en-US') :
+                    user.createdAt.toLocaleDateString('en-US')
+                ) : 'Unknown',
+            lastLogin: user.lastLogin ?
+                (typeof user.lastLogin === 'string' ?
+                    new Date(user.lastLogin).toLocaleDateString('en-US') :
+                    user.lastLogin.toLocaleDateString('en-US')
+                ) : 'Never',
             loginCount: user.loginCount || 0,
             isActive: user.isActive !== false
         }));
@@ -133,14 +131,19 @@ exports.getAdminDashboard = async (req, res) => {
             email: admin.email,
             role: admin.role || 'Admin',
             status: 'active',
-            joinDate: admin.createdAt ? admin.createdAt.toLocaleDateString('en-US') : 'Unknown',
-            lastLogin: admin.lastLogin ? admin.lastLogin.toLocaleDateString('en-US') : 'Never',
+            joinDate: admin.createdAt ?
+                (typeof admin.createdAt === 'string' ?
+                    new Date(admin.createdAt).toLocaleDateString('en-US') :
+                    admin.createdAt.toLocaleDateString('en-US')
+                ) : 'Unknown',
+            lastLogin: admin.lastLogin ?
+                (typeof admin.lastLogin === 'string' ?
+                    new Date(admin.lastLogin).toLocaleDateString('en-US') :
+                    admin.lastLogin.toLocaleDateString('en-US')
+                ) : 'Never',
             loginCount: admin.loginCount || 0,
             isActive: admin.isActive !== false
         }));
-
-        console.log(`📊 Admin dashboard loaded: ${formattedUsers.length} users displayed, ${formattedAdmins.length} admins shown`);
-        console.log(`📄 Pagination: Page ${pageNum} of ${totalPages} (${filteredUserCount} total filtered results)`);
 
         res.render('admin', {
             users: formattedUsers,
@@ -165,9 +168,8 @@ exports.getAdminDashboard = async (req, res) => {
 
     } catch (error) {
         console.error('❌ Error loading admin dashboard:', error);
-        console.error('Error details:', error.message);
 
-        // Provide fallback empty data structure
+        // Provide fallback empty data structure with error info
         res.render('admin', {
             users: [],
             admins: [],
@@ -183,7 +185,8 @@ exports.getAdminDashboard = async (req, res) => {
                 recentUsers: 0,
                 totalAccounts: 0,
                 userGrowthRate: 0,
-                banRate: 0
+                banRate: 0,
+                dbConnected: false
             },
             pagination: {
                 current: 1,
@@ -196,7 +199,7 @@ exports.getAdminDashboard = async (req, res) => {
                 role: 'all',
                 status: 'all'
             },
-            error: 'Unable to load admin dashboard. Please try again.',
+            error: `Unable to load admin dashboard: ${error.message}`,
             user: req.session.user,
             sessionUser: req.session.user
         });
@@ -450,8 +453,6 @@ exports.getStatistics = async (req, res) => {
             return res.status(403).json({ error: 'Admin access required' });
         }
 
-        console.log('📊 Fetching real-time statistics...');
-
         // Get comprehensive platform statistics from both collections
         const [
             totalUsers,
@@ -472,10 +473,10 @@ exports.getStatistics = async (req, res) => {
             Admin.countDocuments({ $or: [{ isActive: true }, { isActive: { $exists: false } }] }),
             Post.countDocuments({}),
             User.countDocuments({
-                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
             }),
             Post.countDocuments({
-                created_date: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+                created_date: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
             })
         ]);
 
@@ -495,8 +496,6 @@ exports.getStatistics = async (req, res) => {
             banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
             lastUpdated: new Date().toISOString()
         };
-
-        console.log('📈 Real-time statistics generated:', stats);
 
         res.json({
             success: true,

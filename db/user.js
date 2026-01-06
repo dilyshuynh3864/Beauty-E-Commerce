@@ -1,56 +1,81 @@
-const { mongoose } = require('./mongoose');
+const mongoose = require('mongoose');
 
-// Define a user schema that matches your JSON exactly
 const userSchema = new mongoose.Schema({
-  _id: { type: String, required: true }, // Use string ID to match userId
-  userId: { type: String, unique: true, required: true },
+  userId: {
+    type: String,
+    required: true,
+    unique: true,
+    index: true
+  },
+  id: {
+    type: String,
+    index: true
+  },
+  username: {
+    type: String,
+    required: true,
+    unique: true,
+    index: true
+  },
   firstname: String,
   lastname: String,
-  username: { type: String, required: true },
-  email: { type: String, unique: true },
-  passwordHash: String,
+  fullname: String,
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    index: true
+  },
   password: String,
+  passwordHash: String,
   phone: String,
   gender: String,
-  dob: String, // Keep as string to match JSON
-  status: { type: String, default: 'active' },
-  avatar: String,
-  wishlist: [String],
-  addresses: [String], // Simple string array to handle "123 Maple St, Chicago, IL"
-  // Fix paymentMethods schema - it should be an array of objects, not strings
-  paymentMethods: [{
-    type: { type: String }, // Note: wrapped in object because 'type' is reserved
-    cardType: String,
-    cardHolder: String,
-    cardNumber: String,
-    expiry: String,
-    expiryDate: String,
-    cvv: String
-  }],
-  resetToken: String,
-  resetExpiry: String,
-  lastPasswordChange: String,
-  lastLogin: String,
-  role: { type: String, default: 'user' },
-  isAdmin: { type: Boolean, default: false },
-  // Handle additional fields from newer users like U2051
-  id: String,
-  fullname: String,
+  dob: String,
   dateOfBirth: {
     day: Number,
     month: Number,
     year: Number
   },
-  createdAt: String,
-  loginAttempts: Number,
-  accountVerified: Boolean,
-  isActive: Boolean,
-  // Keep original field names for compatibility
-  firstName: String,
-  lastName: String
+  avatar: String,
+  status: {
+    type: String,
+    default: 'active',
+    enum: ['active', 'banned', 'suspended', 'inactive'],
+    index: true
+  },
+  isActive: {
+    type: Boolean,
+    default: true
+  },
+  wishlist: [String],
+  addresses: [String],
+  paymentMethods: [Object],
+  resetToken: String,
+  resetExpiry: Number,
+  resetCode: String,
+  resetCodeExpiry: Number,
+  tempResetToken: String,
+  tempTokenExpiry: Number,
+  lastPasswordChange: Date,
+  lastLogin: Date,
+  loginCount: {
+    type: Number,
+    default: 0
+  },
+  loginAttempts: {
+    type: Number,
+    default: 0
+  },
+  accountVerified: {
+    type: Boolean,
+    default: true
+  },
+  statusUpdatedBy: String,
+  statusUpdatedAt: Date,
+  statusReason: String
 }, {
-  strict: false // This allows extra fields not defined in schema
+  timestamps: true,
+  collection: 'users'
 });
 
-const User = mongoose.model('User', userSchema);
-module.exports = User;
+module.exports = mongoose.model('User', userSchema);

@@ -401,13 +401,13 @@ exports.authenticateLogin = async (req, res) => {
 
     // Note: Orders feature not yet implemented in MongoDB
     let userOrders = [];
-    // try {
-    //   userOrders = await Order.find({ user_id: userId }).sort({
-    //     created_date: -1,
-    //   });
-    // } catch (orderError) {
-    //   console.error("Error fetching user orders:", orderError);
-    // }
+    try {
+      userOrders = await Order.find({ user_id: userId }).sort({
+        created_date: -1,
+      });
+    } catch (orderError) {
+      console.error("Error fetching user orders:", orderError);
+    }
 
     // Create session with user data, cart, and orders
     const sessionData = {
