@@ -41,13 +41,13 @@
       <h2 class="dashboard-header">User Management Panel</h2>
 
       <!-- Database Status Indicator -->
-      <% if (locals.stats && stats.dbConnected !== undefined) { %>
+      <!-- <% if (locals.stats && stats.dbConnected !== undefined) { %>
       <div class="db-status-indicator">
         <span class="status-badge <%= stats.dbConnected ? 'status-connected' : 'status-disconnected' %>">
           <%= stats.dbConnected ? '🟢 Database Connected' : '🔴 Database Disconnected' %>
         </span>
       </div>
-      <% } %>
+      <% } %> -->
 
       <!-- Enhanced Statistics Grid -->
       <div class="admin-stats">
@@ -107,13 +107,14 @@
         </div>
 
         <div class="stat-card secondary">
-          <div class="stat-icon">📊</div>
+          <div class="stat-icon">📝</div>
           <div class="stat-info">
-            <div class="stat-number"><%= stats.totalAccounts %></div>
-            <div class="stat-label">Total Accounts</div>
-            <div class="stat-trend">Users + Admins</div>
+            <div class="stat-number"><%= stats.adminBlogPosts || 0 %></div>
+            <div class="stat-label">Total Blogs</div>
+            <div class="stat-trend">Blog Posts</div>
           </div>
         </div>
+
       </div>
 
       <!-- Debug Information (only show if there's an error or in development) -->
@@ -138,7 +139,8 @@
           📈 Platform Overview:
           <strong><%= stats.totalUsers %> users</strong> and
           <strong><%= stats.totalAdmins %> administrators</strong> managing
-          <strong><%= stats.totalPosts %> posts</strong>
+          <strong><%= stats.totalPosts %> forum posts</strong> and
+          <strong><%= stats.adminBlogPosts || 0 %> blog articles</strong>
         </p>
         <% if (stats.suspendedUsers > 0) { %>
         <p class="stats-warning">

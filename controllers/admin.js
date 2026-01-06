@@ -1,6 +1,7 @@
 const User = require('../db/user');
 const Admin = require('../db/admin');
 const Post = require('../db/post');
+const BlogPost = require('../db/blog-post');
 
 // Controller function to handle GET '/admin' route - User Management Dashboard
 exports.getAdminDashboard = async (req, res) => {
@@ -51,7 +52,8 @@ exports.getAdminDashboard = async (req, res) => {
             totalAdmins,
             activeAdmins,
             totalPosts,
-            recentUsers
+            recentUsers,
+            adminBlogPosts
         ] = await Promise.all([
             User.countDocuments({}),
             User.countDocuments({ $or: [{ status: 'active' }, { status: { $exists: false } }] }),
@@ -62,7 +64,8 @@ exports.getAdminDashboard = async (req, res) => {
             Post.countDocuments({}),
             User.countDocuments({
                 createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
-            })
+            }),
+            BlogPost.countDocuments({})
         ]);
 
         // Fetch filtered users from database
@@ -95,7 +98,7 @@ exports.getAdminDashboard = async (req, res) => {
             activeAdmins: activeAdmins,
             totalPosts: totalPosts,
             recentUsers: recentUsers,
-            totalAccounts: totalUsers + totalAdmins,
+            adminBlogPosts: adminBlogPosts,
             // Additional statistics
             userGrowthRate: totalUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
             banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
@@ -183,6 +186,7 @@ exports.getAdminDashboard = async (req, res) => {
                 activeAdmins: 0,
                 totalPosts: 0,
                 recentUsers: 0,
+                adminBlogPosts: 0,
                 totalAccounts: 0,
                 userGrowthRate: 0,
                 banRate: 0,
@@ -463,7 +467,8 @@ exports.getStatistics = async (req, res) => {
             activeAdmins,
             totalPosts,
             recentUsers,
-            recentPosts
+            recentPosts,
+            adminBlogPosts
         ] = await Promise.all([
             User.countDocuments({}),
             User.countDocuments({ $or: [{ status: 'active' }, { status: { $exists: false } }] }),
@@ -477,7 +482,8 @@ exports.getStatistics = async (req, res) => {
             }),
             Post.countDocuments({
                 created_date: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
-            })
+            }),
+            BlogPost.countDocuments({})
         ]);
 
         const stats = {
@@ -491,7 +497,7 @@ exports.getStatistics = async (req, res) => {
             totalPosts,
             recentUsers,
             recentPosts,
-            totalAccounts: totalUsers + totalAdmins,
+            adminBlogPosts,
             userGrowthRate: totalUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
             banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
             lastUpdated: new Date().toISOString()

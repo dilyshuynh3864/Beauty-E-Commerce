@@ -9,7 +9,7 @@ const nodemailer = require("nodemailer");
 const User = require("../db/user");
 const Admin = require("../db/admin");
 const Cart = require("../db/cart");
-// const Order = require('../db/order');
+const Order = require('../db/order');
 
 // Load admins data from database instead of JSON (keeping JSON as fallback)
 let adminsData = [];
