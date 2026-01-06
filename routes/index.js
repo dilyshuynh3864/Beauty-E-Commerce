@@ -3,7 +3,7 @@ var router = express.Router();
 const fs = require("fs");
 const path = require("path");
 
-// Import forum controllers (now contains everything)
+// Import forum controllers
 const {
   getForum,
   postID,
@@ -43,7 +43,8 @@ const {
 
 // Import admin controllers
 const {
-  getAdminDashboard: getAdminUserDashboard,
+  getAdminDashboard,
+  getUserManagementPage,
   searchUsers,
   updateUserStatus,
   deleteUser,
@@ -109,8 +110,11 @@ router.get("/discussion-page/:postId", postID);
 router.get("/sitemap", getSiteMap);
 
 // ===== ADMIN ROUTES =====
-// Admin user management dashboard
-router.get("/admin", requireAdmin, getAdminUserDashboard);
+// Admin main dashboard (overview only)
+router.get("/admin", requireAdmin, getAdminDashboard);
+
+// Admin user management page (dedicated user management)
+router.get("/admin/users", requireAdmin, getUserManagementPage);
 
 // Admin statistics API endpoint
 router.get("/api/admin/statistics", requireAdmin, getStatistics);

@@ -3,10 +3,144 @@ const Admin = require('../db/admin');
 const Post = require('../db/post');
 const BlogPost = require('../db/blog-post');
 
-// Controller function to handle GET '/admin' route - User Management Dashboard
+// Controller function to handle GET '/admin' route - Main Admin Dashboard
 exports.getAdminDashboard = async (req, res) => {
     try {
         // Check if user is admin (already handled by requireAdmin middleware, but double-check)
+        if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+            return res.redirect('/login');
+        }
+
+        // Get comprehensive platform statistics
+        const [
+            totalUsers,
+            activeUsers,
+            bannedUsers,
+            suspendedUsers,
+            totalAdmins,
+            activeAdmins,
+            totalPosts,
+            recentUsers,
+            adminBlogPosts
+        ] = await Promise.all([
+            User.countDocuments({}),
+            User.countDocuments({ $or: [{ status: 'active' }, { status: { $exists: false } }] }),
+            User.countDocuments({ status: 'banned' }),
+            User.countDocuments({ status: 'suspended' }),
+            Admin.countDocuments({}),
+            Admin.countDocuments({ $or: [{ isActive: true }, { isActive: { $exists: false } }] }),
+            Post.countDocuments({}),
+            User.countDocuments({
+                createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
+            }),
+            BlogPost.countDocuments({})
+        ]);
+
+        // Fetch a limited number of admins for the main dashboard
+        const admins = await Admin.find({ $or: [{ isActive: true }, { isActive: { $exists: false } }] })
+            .select('id username email role createdAt lastLogin loginCount isActive')
+            .sort({ createdAt: -1 })
+            .limit(5)
+            .exec();
+
+        // Create comprehensive statistics object
+        const stats = {
+            totalUsers: totalUsers,
+            activeUsers: activeUsers,
+            bannedUsers: bannedUsers,
+            suspendedUsers: suspendedUsers,
+            inactiveUsers: totalUsers - activeUsers,
+            totalAdmins: totalAdmins,
+            activeAdmins: activeAdmins,
+            totalPosts: totalPosts,
+            recentUsers: recentUsers,
+            adminBlogPosts: adminBlogPosts,
+            userGrowthRate: totalUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
+            banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
+            dbConnected: require('mongoose').connection.readyState === 1
+        };
+
+        // Format admins data for display
+        const formattedAdmins = admins.map(admin => ({
+            userId: admin.id,
+            username: admin.username,
+            email: admin.email,
+            role: admin.role || 'Admin',
+            status: 'active',
+            joinDate: admin.createdAt ?
+                (typeof admin.createdAt === 'string' ?
+                    new Date(admin.createdAt).toLocaleDateString('en-US') :
+                    admin.createdAt.toLocaleDateString('en-US')
+                ) : 'Unknown',
+            lastLogin: admin.lastLogin ?
+                (typeof admin.lastLogin === 'string' ?
+                    new Date(admin.lastLogin).toLocaleDateString('en-US') :
+                    admin.lastLogin.toLocaleDateString('en-US')
+                ) : 'Never'
+        }));
+
+        res.render('admin', {
+            users: [], // Empty for main dashboard
+            admins: formattedAdmins,
+            stats: stats,
+            pagination: {
+                current: 1,
+                total: 1,
+                hasNext: false,
+                hasPrev: false
+            },
+            filters: {
+                search: '',
+                role: 'all',
+                status: 'all'
+            },
+            user: req.session.user,
+            sessionUser: req.session.user
+        });
+
+    } catch (error) {
+        console.error('❌ Error loading admin dashboard:', error);
+
+        res.render('admin', {
+            users: [],
+            admins: [],
+            stats: {
+                totalUsers: 0,
+                activeUsers: 0,
+                bannedUsers: 0,
+                suspendedUsers: 0,
+                inactiveUsers: 0,
+                totalAdmins: 0,
+                activeAdmins: 0,
+                totalPosts: 0,
+                recentUsers: 0,
+                adminBlogPosts: 0,
+                userGrowthRate: 0,
+                banRate: 0,
+                dbConnected: false
+            },
+            pagination: {
+                current: 1,
+                total: 1,
+                hasNext: false,
+                hasPrev: false
+            },
+            filters: {
+                search: '',
+                role: 'all',
+                status: 'all'
+            },
+            error: `Unable to load admin dashboard: ${error.message}`,
+            user: req.session.user,
+            sessionUser: req.session.user
+        });
+    }
+};
+
+// Controller function to handle GET '/admin/users' route - User Management Page
+exports.getUserManagementPage = async (req, res) => {
+    try {
+        // Check if user is admin
         if (!req.session || !req.session.user || !req.session.user.isAdmin) {
             return res.redirect('/login');
         }
@@ -43,7 +177,7 @@ exports.getAdminDashboard = async (req, res) => {
         const limitNum = parseInt(limit) || 10;
         const skip = (pageNum - 1) * limitNum;
 
-        // Get comprehensive platform statistics from both collections
+        // Get comprehensive platform statistics
         const [
             totalUsers,
             activeUsers,
@@ -84,10 +218,10 @@ exports.getAdminDashboard = async (req, res) => {
         const admins = await Admin.find({ $or: [{ isActive: true }, { isActive: { $exists: false } }] })
             .select('id username email role createdAt lastLogin loginCount isActive')
             .sort({ createdAt: -1 })
-            .limit(5) // Limit admin display
+            .limit(5)
             .exec();
 
-        // Create comprehensive statistics object
+        // Create statistics object
         const stats = {
             totalUsers: totalUsers,
             activeUsers: activeUsers,
@@ -99,10 +233,8 @@ exports.getAdminDashboard = async (req, res) => {
             totalPosts: totalPosts,
             recentUsers: recentUsers,
             adminBlogPosts: adminBlogPosts,
-            // Additional statistics
             userGrowthRate: totalUsers > 0 ? ((recentUsers / totalUsers) * 100).toFixed(1) : 0,
             banRate: totalUsers > 0 ? ((bannedUsers / totalUsers) * 100).toFixed(1) : 0,
-            // Database connection status
             dbConnected: require('mongoose').connection.readyState === 1
         };
 
@@ -134,21 +266,14 @@ exports.getAdminDashboard = async (req, res) => {
             email: admin.email,
             role: admin.role || 'Admin',
             status: 'active',
-            joinDate: admin.createdAt ?
-                (typeof admin.createdAt === 'string' ?
-                    new Date(admin.createdAt).toLocaleDateString('en-US') :
-                    admin.createdAt.toLocaleDateString('en-US')
-                ) : 'Unknown',
             lastLogin: admin.lastLogin ?
                 (typeof admin.lastLogin === 'string' ?
                     new Date(admin.lastLogin).toLocaleDateString('en-US') :
                     admin.lastLogin.toLocaleDateString('en-US')
-                ) : 'Never',
-            loginCount: admin.loginCount || 0,
-            isActive: admin.isActive !== false
+                ) : 'Never'
         }));
 
-        res.render('admin', {
+        res.render('user-management', {
             users: formattedUsers,
             admins: formattedAdmins,
             stats: stats,
@@ -170,10 +295,9 @@ exports.getAdminDashboard = async (req, res) => {
         });
 
     } catch (error) {
-        console.error('❌ Error loading admin dashboard:', error);
+        console.error('❌ Error loading user management page:', error);
 
-        // Provide fallback empty data structure with error info
-        res.render('admin', {
+        res.render('user-management', {
             users: [],
             admins: [],
             stats: {
@@ -187,7 +311,6 @@ exports.getAdminDashboard = async (req, res) => {
                 totalPosts: 0,
                 recentUsers: 0,
                 adminBlogPosts: 0,
-                totalAccounts: 0,
                 userGrowthRate: 0,
                 banRate: 0,
                 dbConnected: false
@@ -203,7 +326,7 @@ exports.getAdminDashboard = async (req, res) => {
                 role: 'all',
                 status: 'all'
             },
-            error: `Unable to load admin dashboard: ${error.message}`,
+            error: `Unable to load user management page: ${error.message}`,
             user: req.session.user,
             sessionUser: req.session.user
         });

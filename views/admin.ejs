@@ -17,10 +17,19 @@
     <nav>
       <ul class="sidebar-nav">
         <li class="sidebar-nav-item">
-          <a href="/admin" class="active">👥 User Management</a>
+          <a href="/admin" class="active">🏠 Dashboard</a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/admin/users">👥 User Management</a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/home">📦 Product Management</a>
         </li>
         <li class="sidebar-nav-item">
           <a href="/admin/blog">📝 Blog Management</a>
+        </li>
+        <li class="sidebar-nav-item">
+          <a href="/forum">💬 Forum Management</a>
         </li>
         <li class="sidebar-nav-item">
           <a href="#">📊 Analytics</a>
@@ -35,19 +44,10 @@
     </nav>
   </aside>
 
-  <!-- --- RIGHT: MAIN DASHBOARD CONTENT (User Management) --- -->
+  <!-- --- RIGHT: MAIN DASHBOARD CONTENT --- -->
   <div class="dashboard-content">
     <div class="dashboard-header-section">
-      <h2 class="dashboard-header">User Management Panel</h2>
-
-      <!-- Database Status Indicator -->
-      <!-- <% if (locals.stats && stats.dbConnected !== undefined) { %>
-      <div class="db-status-indicator">
-        <span class="status-badge <%= stats.dbConnected ? 'status-connected' : 'status-disconnected' %>">
-          <%= stats.dbConnected ? '🟢 Database Connected' : '🔴 Database Disconnected' %>
-        </span>
-      </div>
-      <% } %> -->
+      <h2 class="dashboard-header">Admin Dashboard</h2>
 
       <!-- Quick Stats Summary -->
       <div class="quick-stats-summary">
@@ -130,7 +130,6 @@
             <div class="stat-trend">Blog Posts</div>
           </div>
         </div>
-
       </div>
 
       <!-- Debug Information (only show if there's an error or in development) -->
@@ -149,116 +148,6 @@
       </div>
       <% } %>
     </div>
-
-    <section class="management-section">
-      <h3 class="section-title">User Lookup and Filtering</h3>
-      <form class="filter-bar" id="userFilterForm" method="GET" action="/admin">
-        <input type="text" name="search" class="search-input" placeholder="Search by Username, ID, or Email..." value="<%= filters.search || '' %>" />
-        <select name="role" class="filter-select">
-          <option value="all" <%= filters.role === 'all' ? 'selected' : '' %>>Filter by Role (All)</option>
-          <option value="admin" <%= filters.role === 'admin' ? 'selected' : '' %>>Admin</option>
-          <option value="standard" <%= filters.role === 'standard' ? 'selected' : '' %>>Standard User</option>
-        </select>
-        <select name="status" class="filter-select">
-          <option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>Filter by Status (All)</option>
-          <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option>
-          <option value="banned" <%= filters.status === 'banned' ? 'selected' : '' %>>Banned</option>
-          <option value="suspended" <%= filters.status === 'suspended' ? 'selected' : '' %>>Suspended</option>
-        </select>
-        <button type="submit" class="filter-btn">🔍 Search & Filter</button>
-      </form>
-    </section>
-
-    <% if (locals.error) { %>
-    <div class="error-message">
-      <p>⚠️ <%= error %></p>
-    </div>
-    <% } %>
-
-    <section class="management-section">
-      <h3 class="section-title">
-        Platform Users
-        (<%= (pagination.current - 1) * 10 + 1 %>-<%= Math.min(pagination.current * 10, stats.totalUsers) %> of <%= stats.totalUsers %>)
-      </h3>
-
-      <div class="table-container">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>User ID</th>
-              <th>Username</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Status</th>
-              <th>Joined</th>
-              <th>Last Login</th>
-              <th style="text-align: center;">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="usersTableBody">
-            <% if (users.length === 0) { %>
-            <tr>
-              <td colspan="8" style="text-align: center; padding: 20px; color: #666; white-space: normal;">
-                No users found matching your criteria.
-              </td>
-            </tr>
-            <% } else { %>
-            <% users.forEach((user) => { %>
-            <tr data-user-id="<%= user.userId %>">
-              <td><code><%= user.userId %></code></td>
-              <td><strong><%= user.username %></strong></td>
-              <td title="<%= user.email %>"><%= user.email %></td>
-              <td>
-                <span class="role-badge role-<%= user.role.toLowerCase() %>">
-                  <%= user.role %>
-                </span>
-              </td>
-              <td>
-                <span class="status-<%= user.status %>"><%= user.status.charAt(0).toUpperCase() + user.status.slice(1) %></span>
-              </td>
-              <td><%= user.joinDate %></td>
-              <td><%= user.lastLogin %></td>
-              <td class="actions-cell">
-                <button class="action-btn view-btn" onclick="viewUserDetails('<%= user.userId %>')" title="View Details">
-                  👁️ View
-                </button>
-                <% if (user.status === 'active') { %>
-                <button class="action-btn ban-btn" onclick="updateUserStatus('<%= user.userId %>', 'banned')" title="Ban User">
-                  🚫 Ban
-                </button>
-                <% } else if (user.status === 'banned') { %>
-                <button class="action-btn activate-btn" onclick="updateUserStatus('<%= user.userId %>', 'active')" title="Unban User">
-                  ✅ Unban
-                </button>
-                <% } %>
-                <button class="action-btn delete-btn" onclick="deleteUser('<%= user.userId %>', '<%= user.username %>')" title="Delete User">
-                  🗑️ Delete
-                </button>
-              </td>
-            </tr>
-            <% }); %>
-            <% } %>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Pagination -->
-      <% if (pagination.total > 1) { %>
-      <div class="pagination-container">
-        <% if (pagination.hasPrev) { %>
-        <a href="?page=<%= pagination.prev %>&search=<%= filters.search %>&role=<%= filters.role %>&status=<%= filters.status %>" class="pagination-btn">« Previous</a>
-        <% } %>
-
-        <span class="pagination-info">
-          Page <%= pagination.current %> of <%= pagination.total %>
-        </span>
-
-        <% if (pagination.hasNext) { %>
-        <a href="?page=<%= pagination.next %>&search=<%= filters.search %>&role=<%= filters.role %>&status=<%= filters.status %>" class="pagination-btn">Next »</a>
-        <% } %>
-      </div>
-      <% } %>
-    </section>
 
     <!-- Admin Users Section -->
     <% if (admins && admins.length > 0) { %>
@@ -300,6 +189,36 @@
       </div>
     </section>
     <% } %>
+
+    <!-- Quick Actions Section -->
+    <section class="management-section">
+      <h3 class="section-title">Quick Actions</h3>
+      <div class="quick-actions-grid">
+        <a href="/admin/users" class="quick-action-card">
+          <div class="action-icon">👥</div>
+          <div class="action-title">Manage Users</div>
+          <div class="action-desc">View, edit, ban, and manage all users</div>
+        </a>
+
+        <a href="/admin/blog" class="quick-action-card">
+          <div class="action-icon">📝</div>
+          <div class="action-title">Blog Posts</div>
+          <div class="action-desc">Create and manage blog content</div>
+        </a>
+
+        <a href="/forum" class="quick-action-card">
+          <div class="action-icon">💬</div>
+          <div class="action-title">Forum Posts</div>
+          <div class="action-desc">Monitor forum discussions and posts</div>
+        </a>
+
+        <a href="/home" class="quick-action-card">
+          <div class="action-icon">📦</div>
+          <div class="action-title">Products</div>
+          <div class="action-desc">Manage product listings and inventory</div>
+        </a>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -318,43 +237,53 @@
 <%- include ('partials/footer') %>
 
 <style>
-  .db-status-indicator {
-    margin-bottom: 1rem;
-    padding: 0.75rem 1rem;
-    background: #f8f9fa;
-    border-radius: 8px;
-    border-left: 4px solid #28a745;
-    display: flex;
-    align-items: center;
+  /* Quick Actions Grid */
+  .quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1rem;
+    margin-top: 1rem;
   }
 
-  .status-badge {
-    font-size: 0.875rem;
-    font-weight: 600;
-    padding: 0.25rem 0.5rem;
+  .quick-action-card {
+    display: block;
+    background: white;
+    border: 1px solid #e9ecef;
     border-radius: 12px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   }
 
-  .status-connected {
-    background: #d1fae5;
-    color: #065f46;
-    border: 1px solid #10b981;
+  .quick-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--dark-pink, #d9756b);
+    text-decoration: none;
+    color: inherit;
   }
 
-  .status-disconnected {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #ef4444;
+  .action-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
   }
 
-  .stat-source {
-    font-size: 0.7rem;
-    color: #6b7280;
-    font-style: italic;
-    margin-top: 0.25rem;
+  .action-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--hd-color, #d49a9a);
+    margin-bottom: 0.5rem;
   }
 
+  .action-desc {
+    font-size: 0.9rem;
+    color: #6c757d;
+    line-height: 1.4;
+  }
+
+  /* Debug info styles */
   .debug-info {
     background: #fff3cd;
     border: 1px solid #ffeaa7;

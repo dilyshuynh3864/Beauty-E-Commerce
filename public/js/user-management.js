@@ -1,0 +1,353 @@
+// User Management Panel JavaScript
+// Global variables
+let currentUsers = [];
+
+// Initialize user management panel
+document.addEventListener('DOMContentLoaded', function () {
+    console.log('👥 User Management panel initialized');
+    loadUserData();
+});
+
+// Load user data from API
+async function loadUserData() {
+    try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchParams = {
+            search: urlParams.get('search') || '',
+            role: urlParams.get('role') || 'all',
+            status: urlParams.get('status') || 'all',
+            page: urlParams.get('page') || '1'
+        };
+
+        const response = await fetch(`/api/admin/users/search?${new URLSearchParams(searchParams)}`);
+        const data = await response.json();
+
+        if (data.success) {
+            currentUsers = data.users;
+            console.log(`📊 Loaded ${currentUsers.length} users for management`);
+        }
+    } catch (error) {
+        console.error('❌ Error loading user data:', error);
+        showNotification('Error loading user data', 'error');
+    }
+}
+
+// View user details in modal
+async function viewUserDetails(userId) {
+    try {
+        console.log(`👁️ Viewing details for user: ${userId}`);
+
+        const response = await fetch(`/api/admin/users/${userId}`);
+        const data = await response.json();
+
+        if (data.success) {
+            const user = data.user;
+
+            const modalContent = `
+        <h2>👤 User Details</h2>
+        <div class="user-detail-grid">
+          <div class="user-detail-section">
+            <h3>Basic Information</h3>
+            <p><strong>User ID:</strong> <code>${user.userId}</code></p>
+            <p><strong>Username:</strong> ${user.username}</p>
+            <p><strong>Email:</strong> ${user.email}</p>
+            <p><strong>Role:</strong> <span class="role-badge role-${user.role.toLowerCase()}">${user.role}</span></p>
+            <p><strong>Status:</strong> <span class="status-${user.status}">${user.status.charAt(0).toUpperCase() + user.status.slice(1)}</span></p>
+          </div>
+          
+          <div class="user-detail-section">
+            <h3>Account Activity</h3>
+            <p><strong>Account Created:</strong> ${user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Unknown'}</p>
+            <p><strong>Last Login:</strong> ${user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'Never'}</p>
+            <p><strong>Login Count:</strong> ${user.loginCount}</p>
+            <p><strong>Total Posts:</strong> ${user.postCount}</p>
+          </div>
+          
+          ${user.recentPosts && user.recentPosts.length > 0 ? `
+          <div class="user-detail-section">
+            <h3>Recent Posts</h3>
+            <ul class="recent-posts-list">
+              ${user.recentPosts.map(post => `
+                <li>
+                  <a href="/discussion-page/${post.post_id}" target="_blank">
+                    ${post.title}
+                  </a>
+                  <small>(${new Date(post.created_date).toLocaleDateString()})</small>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          ` : ''}
+          
+          ${user.permissions && user.permissions.length > 0 ? `
+          <div class="user-detail-section">
+            <h3>Permissions</h3>
+            <div class="permissions-list">
+              ${user.permissions.map(permission => `
+                <span class="permission-badge">${permission}</span>
+              `).join('')}
+            </div>
+          </div>
+          ` : ''}
+        </div>
+        
+        <div class="modal-actions">
+          <button class="action-btn ban-btn" onclick="updateUserStatus('${user.userId}', '${user.status === 'active' ? 'banned' : 'active'}')">
+            ${user.status === 'active' ? '🚫 Ban User' : '✅ Unban User'}
+          </button>
+          <button class="action-btn delete-btn" onclick="deleteUser('${user.userId}', '${user.username}')">
+            🗑️ Delete User
+          </button>
+          <button class="action-btn" onclick="closeUserModal()">Close</button>
+        </div>
+        
+        <style>
+          .user-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 1rem 0;
+          }
+          
+          .user-detail-section {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+          }
+          
+          .user-detail-section h3 {
+            margin: 0 0 1rem 0;
+            color: #d49a9a;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+          }
+          
+          .recent-posts-list {
+            list-style: none;
+            padding: 0;
+          }
+          
+          .recent-posts-list li {
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 4px;
+          }
+          
+          .recent-posts-list a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+          }
+          
+          .recent-posts-list small {
+            color: #666;
+            display: block;
+            margin-top: 0.25rem;
+          }
+          
+          .permissions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+          }
+          
+          .permission-badge {
+            background: #2563eb;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+          }
+          
+          .modal-actions {
+            margin-top: 2rem;
+            text-align: right;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 1rem;
+          }
+          
+          .modal-actions .action-btn {
+            margin-left: 0.5rem;
+          }
+        </style>
+      `;
+
+            document.getElementById('userModalContent').innerHTML = modalContent;
+            document.getElementById('userModal').style.display = 'block';
+        } else {
+            showNotification('Failed to load user details', 'error');
+        }
+    } catch (error) {
+        console.error('❌ Error fetching user details:', error);
+        showNotification('Error fetching user details', 'error');
+    }
+}
+
+// Close user modal
+function closeUserModal() {
+    document.getElementById('userModal').style.display = 'none';
+}
+
+// Update user status (ban, unban, suspend)
+async function updateUserStatus(userId, newStatus) {
+    try {
+        const reason = prompt(`Please provide a reason for ${newStatus}ing this user:`);
+        if (reason === null) return; // User cancelled
+
+        console.log(`🔄 Updating user ${userId} status to: ${newStatus}`);
+
+        const response = await fetch(`/api/admin/users/${userId}/status`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                status: newStatus,
+                reason: reason || 'No reason provided'
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            showNotification(`User status updated to ${newStatus}`, 'success');
+
+            // Update the UI
+            const userRow = document.querySelector(`tr[data-user-id="${userId}"]`);
+            if (userRow) {
+                const statusCell = userRow.querySelector('td:nth-child(5)');
+                statusCell.innerHTML = `<span class="status-${newStatus}">${newStatus.charAt(0).toUpperCase() + newStatus.slice(1)}</span>`;
+
+                // Update actions
+                updateUserActions(userRow, userId, newStatus);
+            }
+
+            // Close modal if open
+            closeUserModal();
+
+            // Refresh page after a short delay
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        } else {
+            showNotification(data.error || 'Failed to update user status', 'error');
+        }
+    } catch (error) {
+        console.error('❌ Error updating user status:', error);
+        showNotification('Error updating user status', 'error');
+    }
+}
+
+// Delete user permanently
+async function deleteUser(userId, username) {
+    try {
+        const confirmText = `Are you sure you want to PERMANENTLY DELETE user "${username}" (${userId})?\n\nThis action cannot be undone and will also delete all their posts and comments.\n\nType "DELETE" to confirm:`;
+        const confirmation = prompt(confirmText);
+
+        if (confirmation !== 'DELETE') {
+            showNotification('User deletion cancelled', 'info');
+            return;
+        }
+
+        console.log(`🗑️ Deleting user: ${userId} (${username})`);
+
+        const response = await fetch(`/api/admin/users/${userId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                confirm: 'DELETE'
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            showNotification(`User ${username} has been permanently deleted`, 'success');
+
+            // Remove from UI
+            const userRow = document.querySelector(`tr[data-user-id="${userId}"]`);
+            if (userRow) {
+                userRow.remove();
+            }
+
+            // Close modal if open
+            closeUserModal();
+
+            // Refresh page after a short delay
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
+        } else {
+            showNotification(data.error || 'Failed to delete user', 'error');
+        }
+    } catch (error) {
+        console.error('❌ Error deleting user:', error);
+        showNotification('Error deleting user', 'error');
+    }
+}
+
+// Update user action buttons based on status
+function updateUserActions(userRow, userId, status) {
+    const actionsCell = userRow.querySelector('.actions-cell');
+    let actionButtons = `
+    <button class="action-btn view-btn" onclick="viewUserDetails('${userId}')" title="View Details">
+      👁️ View
+    </button>
+  `;
+
+    if (status === 'active') {
+        actionButtons += `
+      <button class="action-btn ban-btn" onclick="updateUserStatus('${userId}', 'banned')" title="Ban User">
+        🚫 Ban
+      </button>
+    `;
+    } else if (status === 'banned') {
+        actionButtons += `
+      <button class="action-btn activate-btn" onclick="updateUserStatus('${userId}', 'active')" title="Unban User">
+        ✅ Unban
+      </button>
+    `;
+    }
+
+    actionButtons += `
+    <button class="action-btn delete-btn" onclick="deleteUser('${userId}', 'user')" title="Delete User">
+      🗑️ Delete
+    </button>
+  `;
+
+    actionsCell.innerHTML = actionButtons;
+}
+
+// Show notification
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+    <span>${message}</span>
+    <button onclick="this.parentElement.remove()">&times;</button>
+  `;
+
+    // Add to page
+    document.body.appendChild(notification);
+
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        if (notification.parentElement) {
+            notification.remove();
+        }
+    }, 5000);
+}
+
+// Close modal when clicking outside
+window.onclick = function (event) {
+    const modal = document.getElementById('userModal');
+    if (event.target === modal) {
+        closeUserModal();
+    }
+}
+
+console.log('👥 User Management JavaScript loaded successfully');
