@@ -104,7 +104,7 @@
               <th>User ID</th>
               <th>Username</th>
               <th>Email</th>
-              <th>Role</th>
+              <th>Membership</th>
               <th>Status</th>
               <th>Joined</th>
               <th>Last Login</th>
@@ -125,8 +125,8 @@
               <td><strong><%= user.username %></strong></td>
               <td title="<%= user.email %>"><%= user.email %></td>
               <td>
-                <span class="role-badge role-<%= user.role.toLowerCase() %>">
-                  <%= user.role %>
+                <span class="role-badge role-<%= (user.loginCount >= 50 ? 'platinum' : (user.loginCount >= 10 ? 'gold' : 'silver')) %>">
+                  <%= (user.loginCount >= 50 ? 'Platinum' : (user.loginCount >= 10 ? 'Gold' : 'Silver')) %>
                 </span>
               </td>
               <td>

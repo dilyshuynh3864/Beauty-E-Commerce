@@ -238,7 +238,7 @@ exports.getUserManagementPage = async (req, res) => {
             dbConnected: require('mongoose').connection.readyState === 1
         };
 
-        // Format users data for display
+        // Format users data for display (dates only, no categories)
         const formattedUsers = users.map(user => ({
             userId: user.userId,
             username: user.username,
@@ -249,12 +249,12 @@ exports.getUserManagementPage = async (req, res) => {
                 (typeof user.createdAt === 'string' ?
                     new Date(user.createdAt).toLocaleDateString('en-US') :
                     user.createdAt.toLocaleDateString('en-US')
-                ) : 'Unknown',
+                ) : '-',
             lastLogin: user.lastLogin ?
                 (typeof user.lastLogin === 'string' ?
                     new Date(user.lastLogin).toLocaleDateString('en-US') :
                     user.lastLogin.toLocaleDateString('en-US')
-                ) : 'Never',
+                ) : '-',
             loginCount: user.loginCount || 0,
             isActive: user.isActive !== false
         }));

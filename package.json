@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "seed:loginCounts:dry": "node db/seed-login-counts.js",
-    "seed:loginCounts": "node db/seed-login-counts.js --commit"
+    "seed:loginCounts": "node db/seed-login-counts.js --commit",
+    "seed:dates:dry": "node db/seed-user-dates.js",
+    "seed:dates": "node db/seed-user-dates.js --commit"
   },
   "keywords": [],
   "author": "",
