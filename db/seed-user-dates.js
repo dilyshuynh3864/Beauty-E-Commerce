@@ -3,11 +3,29 @@ require('dotenv').config();
 const { mongoose } = require('./mongoose');
 const User = require('./user');
 
-function randomDateBetween(start, end) {
+// Seeded random function for deterministic results
+function seededRandom(seed) {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
+function randomDateBetween(start, end, seed = null) {
   const startMs = start.getTime();
   const endMs = end.getTime();
-  const ts = Math.floor(Math.random() * (endMs - startMs + 1)) + startMs;
+  const random = seed !== null ? seededRandom(seed) : Math.random();
+  const ts = Math.floor(random * (endMs - startMs + 1)) + startMs;
   return new Date(ts);
+}
+
+// Hash userId to get consistent seed
+function hashUserId(userId) {
+  let hash = 0;
+  for (let i = 0; i < userId.length; i++) {
+    const char = userId.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash;
+  }
+  return Math.abs(hash);
 }
 
 function parseArgs(argv) {
@@ -54,10 +72,12 @@ async function main() {
       fromDate = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
     }
 
-    // Prepare target dates per user
+    // Prepare target dates per user (createdAt and lastLogin, ensuring lastLogin >= createdAt)
+    // Using deterministic seeding based on userId so dates remain fixed per user
     const planned = users.map(u => {
-      const joinDate = randomDateBetween(fromDate, toDate);
-      const lastLogin = randomDateBetween(joinDate, toDate);
+      const userSeed = hashUserId(u.userId);
+      const joinDate = randomDateBetween(fromDate, toDate, userSeed);
+      const lastLogin = randomDateBetween(joinDate, toDate, userSeed + 1000);
       return {
         userId: u.userId,
         username: u.username,
@@ -81,7 +101,7 @@ async function main() {
       return process.exit(0);
     }
 
-    // Bulk update
+    // Bulk update (createdAt and lastLogin) - bypass timestamps with direct collection access
     const ops = planned.map(p => ({
       updateOne: {
         filter: { userId: p.userId },
@@ -89,13 +109,15 @@ async function main() {
       }
     }));
 
-    const res = await User.bulkWrite(ops);
+    // Use collection directly to bypass Mongoose timestamps protection
+    const res = await User.collection.bulkWrite(ops);
     console.log('Bulk update result:', JSON.stringify(res, null, 2));
 
     // Verify
     const verify = await User.find({}).select('userId createdAt lastLogin').lean();
     const allHaveDates = verify.every(v => v.createdAt instanceof Date && v.lastLogin instanceof Date);
-    console.log(`Verification → all have createdAt & lastLogin: ${allHaveDates}`);
+    const allLogical = verify.every(v => v.lastLogin >= v.createdAt);
+    console.log(`Verification → all have createdAt & lastLogin: ${allHaveDates}, all lastLogin >= createdAt: ${allLogical}`);
   } catch (err) {
     console.error('Error seeding user dates:', err);
     process.exitCode = 1;
