@@ -168,19 +168,26 @@
     <div class="form-row">
       <div class="form-group">
         <label for="category">Category *</label>
-        <select id="category" name="category" required>
+        <select
+          id="category"
+          name="category"
+          required
+          onchange="updateSubCategories()"
+        >
           <option value="">Select Category</option>
-          <option value="makeup">Make-Up</option>
-          <option value="skincare">Skin-care</option>
-          <option value="bodycare">Body care</option>
-          <option value="haircare">Hair care</option>
+          <option value="make-up">Make-Up</option>
+          <option value="skin-care">Skin-care</option>
+          <option value="body-care">Body care</option>
+          <option value="hair-care">Hair care</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label for="subCategory">Sub-Category</label>
-        <input type="text" id="subCategory" name="subCategory" />
-        <small>e.g., lipstick, moisturizer, shampoo</small>
+        <label for="subCategory">Sub-Category *</label>
+        <select id="subCategory" name="subCategory" required>
+          <option value="">Select Sub-Category</option>
+        </select>
+        <small>Choose a sub-category based on the main category</small>
       </div>
     </div>
 
@@ -270,15 +277,68 @@
 
     <div class="form-group">
       <label>Product Flags</label>
-      <div id="flags-container" class="array-input-container"></div>
-      <button
-        type="button"
-        class="add-array-item-btn"
-        onclick="addArrayItem('flags')"
+      <div
+        id="flags-container"
+        style="
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 10px;
+        "
       >
-        + Add Flag
-      </button>
-      <small>e.g., best-seller, new-arrival, limited-edition</small>
+        <div style="display: flex; align-items: center">
+          <input
+            type="checkbox"
+            id="flag-best-seller"
+            name="flags"
+            value="best-seller"
+            style="
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+              margin-right: 8px;
+            "
+          />
+          <label for="flag-best-seller" style="cursor: pointer; margin: 0">
+            Best Seller
+          </label>
+        </div>
+        <div style="display: flex; align-items: center">
+          <input
+            type="checkbox"
+            id="flag-new-arrival"
+            name="flags"
+            value="new-arrival"
+            style="
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+              margin-right: 8px;
+            "
+          />
+          <label for="flag-new-arrival" style="cursor: pointer; margin: 0">
+            New Arrival
+          </label>
+        </div>
+        <div style="display: flex; align-items: center">
+          <input
+            type="checkbox"
+            id="flag-limited-edition"
+            name="flags"
+            value="limited-edition"
+            style="
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+              margin-right: 8px;
+            "
+          />
+          <label for="flag-limited-edition" style="cursor: pointer; margin: 0">
+            Limited Edition
+          </label>
+        </div>
+      </div>
+      <small>Select applicable flags for this product</small>
     </div>
 
     <div class="error-message" id="error-message"></div>
@@ -296,6 +356,31 @@
     </div>
   </form>
 </main>
+
+<script>
+  // Sub-category mapping based on main category
+  const subCategoryMap = <%- typeof subCategories !== 'undefined' ? JSON.stringify(subCategories) : '{}' %>;
+
+  // Function to update sub-categories based on selected main category
+  function updateSubCategories() {
+    const categorySelect = document.getElementById('category');
+    const subCategorySelect = document.getElementById('subCategory');
+    const selectedCategory = categorySelect.value;
+
+    // Clear existing options (except the placeholder)
+    subCategorySelect.innerHTML = '<option value="">Select Sub-Category</option>';
+
+    // Add new options based on selected category
+    if (selectedCategory && subCategoryMap[selectedCategory]) {
+      subCategoryMap[selectedCategory].forEach(subCat => {
+        const option = document.createElement('option');
+        option.value = subCat;
+        option.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
+        subCategorySelect.appendChild(option);
+      });
+    }
+  }
+</script>
 
 <script src="/js/add-product.js"></script>
 

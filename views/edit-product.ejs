@@ -1,0 +1,416 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/admin-page.css" />
+
+<style>
+  .add-product-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .add-product-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 12px;
+  }
+
+  .array-input-container {
+    margin-top: 8px;
+  }
+
+  .array-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .array-item input {
+    flex: 1;
+  }
+
+  .array-item button {
+    padding: 8px 12px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .add-array-item-btn {
+    padding: 8px 16px;
+    background: #d4a5a5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .add-array-item-btn:hover {
+    background: #d9756b;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: center;
+  }
+
+  .submit-btn,
+  .cancel-btn {
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .submit-btn {
+    background: #d4a5a5;
+    color: white;
+  }
+
+  .submit-btn:hover {
+    background: #d9756b;
+    transform: translateY(-2px);
+  }
+
+  .cancel-btn {
+    background: #f0f0f0;
+    color: #333;
+  }
+
+  .cancel-btn:hover {
+    background: #e0e0e0;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .error-message {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .success-message {
+    color: #51cf66;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+</style>
+
+<main class="add-product-container">
+  <h1 class="add-product-title">Edit Product</h1>
+
+  <form id="edit-product-form">
+    <div class="form-group">
+      <label for="productId">Product ID *</label>
+      <input type="text" id="productId" name="productId" value="<%= product.productId %>" readonly style="background-color: #f5f5f5; cursor: not-allowed;" />
+      <small>Product ID cannot be changed</small>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Product Name *</label>
+      <input type="text" id="name" name="name" value="<%= product.name %>" required />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="category">Category *</label>
+        <select id="category" name="category" required onchange="updateSubCategories()">
+          <option value="">Select Category</option>
+          <option value="make-up" <%= product.category === 'make-up' ? 'selected' : '' %>>Make-Up</option>
+          <option value="skin-care" <%= product.category === 'skin-care' ? 'selected' : '' %>>Skin-care</option>
+          <option value="body-care" <%= product.category === 'body-care' ? 'selected' : '' %>>Body care</option>
+          <option value="hair-care" <%= product.category === 'hair-care' ? 'selected' : '' %>>Hair care</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="subCategory">Sub-Category *</label>
+        <select id="subCategory" name="subCategory" required>
+          <option value="">Select Sub-Category</option>
+        </select>
+        <small>Choose a sub-category based on the main category</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description"><%= product.description || '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Ingredients</label>
+      <div id="ingredients-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('ingredients')"
+      >
+        + Add Ingredient
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label>Skin Types</label>
+      <div id="skinTypes-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('skinTypes')"
+      >
+        + Add Skin Type
+      </button>
+      <small>e.g., oily, dry, combination, sensitive</small>
+    </div>
+
+    <div class="form-group">
+      <label for="usage">Usage Instructions</label>
+      <textarea id="usage" name="usage"><%= product.usage || '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Image URLs</label>
+      <div id="imageUrls-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('imageUrls')"
+      >
+        + Add Image URL
+      </button>
+      <small>Enter full URLs to product images</small>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="price">Price ($) *</label>
+        <input
+          type="number"
+          id="price"
+          name="price"
+          step="0.01"
+          min="0"
+          value="<%= product.price %>"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="discountPrice">Discount Price ($)</label>
+        <input
+          type="number"
+          id="discountPrice"
+          name="discountPrice"
+          step="0.01"
+          min="0"
+          value="<%= product.discountPrice || '' %>"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="stockQuantity">Stock Quantity</label>
+      <input
+        type="number"
+        id="stockQuantity"
+        name="stockQuantity"
+        min="0"
+        value="<%= product.stockQuantity || 0 %>"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Product Flags</label>
+      <div
+        id="flags-container"
+        style="
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 10px;
+        "
+      >
+        <div style="display: flex; align-items: center">
+          <input
+            type="checkbox"
+            id="flag-best-seller"
+            name="flags"
+            value="best-seller"
+            <%= product.flags && product.flags.includes('best-seller') ? 'checked' : '' %>
+            style="
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+              margin-right: 8px;
+            "
+          />
+          <label for="flag-best-seller" style="cursor: pointer; margin: 0">
+            Best Seller
+          </label>
+        </div>
+        <div style="display: flex; align-items: center">
+          <input
+            type="checkbox"
+            id="flag-new-arrival"
+            name="flags"
+            value="new-arrival"
+            <%= product.flags && product.flags.includes('new-arrival') ? 'checked' : '' %>
+            style="
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+              margin-right: 8px;
+            "
+          />
+          <label for="flag-new-arrival" style="cursor: pointer; margin: 0">
+            New Arrival
+          </label>
+        </div>
+        <div style="display: flex; align-items: center">
+          <input
+            type="checkbox"
+            id="flag-limited-edition"
+            name="flags"
+            value="limited-edition"
+            <%= product.flags && product.flags.includes('limited-edition') ? 'checked' : '' %>
+            style="
+              width: 18px;
+              height: 18px;
+              cursor: pointer;
+              margin-right: 8px;
+            "
+          />
+          <label for="flag-limited-edition" style="cursor: pointer; margin: 0">
+            Limited Edition
+          </label>
+        </div>
+      </div>
+      <small>Select applicable flags for this product</small>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+    <div class="success-message" id="success-message"></div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="cancel-btn"
+        onclick="window.location.href='/review?id=<%= product.productId %>'"
+      >
+        Cancel
+      </button>
+      <button type="submit" class="submit-btn">Update Product</button>
+    </div>
+  </form>
+</main>
+
+<script>
+  // Sub-category mapping based on main category
+  const subCategoryMap = <%- typeof subCategories !== 'undefined' ? JSON.stringify(subCategories) : '{}' %>;
+  const existingProduct = <%- JSON.stringify(product) %>;
+
+  // Function to update sub-categories based on selected main category
+  function updateSubCategories() {
+    const categorySelect = document.getElementById('category');
+    const subCategorySelect = document.getElementById('subCategory');
+    const selectedCategory = categorySelect.value;
+
+    // Clear existing options (except the placeholder)
+    subCategorySelect.innerHTML = '<option value="">Select Sub-Category</option>';
+
+    // Add new options based on selected category
+    if (selectedCategory && subCategoryMap[selectedCategory]) {
+      subCategoryMap[selectedCategory].forEach(subCat => {
+        const option = document.createElement('option');
+        option.value = subCat;
+        option.textContent = subCat.charAt(0).toUpperCase() + subCat.slice(1);
+        // Check if this was the previous selection
+        if (subCat === existingProduct.subCategory) {
+          option.selected = true;
+        }
+        subCategorySelect.appendChild(option);
+      });
+    }
+  }
+
+  // Initialize subcategories on page load
+  window.addEventListener('DOMContentLoaded', function() {
+    updateSubCategories();
+    
+    // Pre-populate array fields with existing data
+    if (existingProduct.ingredients && existingProduct.ingredients.length > 0) {
+      existingProduct.ingredients.forEach(item => addArrayItemWithValue('ingredients', item));
+    } else {
+      addArrayItem('ingredients');
+    }
+
+    if (existingProduct.skinTypes && existingProduct.skinTypes.length > 0) {
+      existingProduct.skinTypes.forEach(item => addArrayItemWithValue('skinTypes', item));
+    } else {
+      addArrayItem('skinTypes');
+    }
+
+    if (existingProduct.imageUrls && existingProduct.imageUrls.length > 0) {
+      existingProduct.imageUrls.forEach(item => addArrayItemWithValue('imageUrls', item));
+    } else {
+      addArrayItem('imageUrls');
+    }
+  });
+</script>
+
+<script src="/js/edit-product.js"></script>
+
+<%- include ('partials/footer') %>

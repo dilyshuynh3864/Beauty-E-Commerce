@@ -80,6 +80,9 @@ const subCategories = {
   "hair-care": ["shampoo", "conditioner", "hair mask", "oil"],
 };
 
+// Available product flags
+const productFlags = ["best-seller", "new-arrival", "limited-edition"];
+
 // --- Render Products Helper (for server-side rendering, not DOM) ---
 // This is a placeholder for server-side logic if needed
 function renderProducts(products, from, to) {
@@ -1665,22 +1668,37 @@ exports.getPaginatedProducts = (req, res) => {
 
 // Controller function to render add product page
 exports.getAddProduct = (req, res) => {
-  // Check if user is authenticated and is an admin
-  if (!req.session || !req.session.user) {
-    req.session.redirectTo = "/add-product";
-    return res.redirect("/login");
-  }
+  try {
+    // Check if user is authenticated and is an admin
+    if (!req.session || !req.session.user) {
+      req.session.redirectTo = "/add-product";
+      return res.redirect("/login");
+    }
 
-  // Check if user is admin
-  if (!req.session.user.isAdmin) {
-    return res.status(403).render("error", {
-      error: "Access denied. Admin privileges required.",
+    // Check if user is admin
+    if (!req.session.user.isAdmin) {
+      return res.status(403).render("error", {
+        error: "Access denied. Admin privileges required.",
+      });
+    }
+
+    console.log(
+      "🔧 Passing to template - subCategories:",
+      Object.keys(subCategories)
+    );
+    console.log("🔧 Passing to template - productFlags:", productFlags);
+
+    res.render("add-product", {
+      user: req.session.user,
+      subCategories: subCategories,
+      productFlags: productFlags,
+    });
+  } catch (error) {
+    console.error("Error rendering add-product page:", error);
+    res.status(500).render("error", {
+      error: "Failed to load add product page: " + error.message,
     });
   }
-
-  res.render("add-product", {
-    user: req.session.user,
-  });
 };
 
 // Controller function to handle adding a new product
@@ -1786,6 +1804,132 @@ exports.addProduct = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Error adding product: " + error.message,
+    });
+  }
+};
+// Controller function to render edit product page
+exports.getEditProduct = async (req, res) => {
+  try {
+    // Check if user is authenticated and is an admin
+    if (!req.session || !req.session.user) {
+      req.session.redirectTo = `/edit-product?id=${req.query.id}`;
+      return res.redirect("/login");
+    }
+
+    if (!req.session.user.isAdmin) {
+      return res.status(403).render("error", {
+        error: "Access denied. Admin privileges required.",
+      });
+    }
+
+    const productId = req.query.id;
+    if (!productId) {
+      return res.status(400).render("error", {
+        error: "Product ID is required.",
+      });
+    }
+
+    // Fetch product from database
+    const product = await Product.findOne({ productId: productId });
+    if (!product) {
+      return res.status(404).render("error", {
+        error: "Product not found.",
+      });
+    }
+
+    console.log("📝 Editing product:", product.productId, "-", product.name);
+
+    res.render("edit-product", {
+      user: req.session.user,
+      product: product,
+      subCategories: subCategories,
+      productFlags: productFlags,
+    });
+  } catch (error) {
+    console.error("Error rendering edit-product page:", error);
+    res.status(500).render("error", {
+      error: "Failed to load edit product page: " + error.message,
+    });
+  }
+};
+
+// Controller function to handle updating a product
+exports.updateProduct = async (req, res) => {
+  try {
+    console.log("🔍 updateProduct called with body:", req.body);
+
+    // Check if user is authenticated and is an admin
+    if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+      console.log("❌ Admin check failed. User:", req.session?.user);
+      return res.status(403).json({
+        success: false,
+        message: "Access denied. Admin privileges required.",
+      });
+    }
+
+    const productData = req.body;
+    const productId = req.query.id || req.body.productId;
+
+    // Validate required fields
+    if (
+      !productId ||
+      !productData.name ||
+      !productData.category ||
+      productData.price === undefined
+    ) {
+      console.log("❌ Missing required fields");
+      return res.status(400).json({
+        success: false,
+        message:
+          "Missing required fields: productId, name, category, and price are required.",
+      });
+    }
+
+    console.log("🔍 Finding product to update:", productId);
+    // Find and update product
+    const updatedProduct = await Product.findOneAndUpdate(
+      { productId: productId },
+      {
+        name: productData.name,
+        category: productData.category,
+        subCategory: productData.subCategory || "",
+        description: productData.description || "",
+        ingredients: productData.ingredients || [],
+        skinTypes: productData.skinTypes || [],
+        usage: productData.usage || "",
+        imageUrls: productData.imageUrls || [],
+        price: productData.price,
+        discountPrice: productData.discountPrice || null,
+        stockQuantity: productData.stockQuantity || 0,
+        flags: productData.flags || [],
+        updatedAt: new Date(),
+      },
+      { new: true }
+    );
+
+    if (!updatedProduct) {
+      console.log("❌ Product not found");
+      return res.status(404).json({
+        success: false,
+        message: "Product not found.",
+      });
+    }
+
+    console.log(
+      `✅ Product updated: ${updatedProduct.productId} - ${updatedProduct.name}`
+    );
+
+    res.json({
+      success: true,
+      message: "Product updated successfully",
+      product: updatedProduct,
+    });
+  } catch (error) {
+    console.error("❌ Error updating product:", error);
+    console.error("Error stack:", error.stack);
+    res.status(500).json({
+      success: false,
+      message: "Error updating product: " + error.message,
     });
   }
 };

@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
   addArrayItem("ingredients");
   addArrayItem("skinTypes");
   addArrayItem("imageUrls");
-  addArrayItem("flags");
+  // Note: flags are now handled via checkboxes, not array items
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : null,
       stockQuantity:
         parseInt(document.getElementById("stockQuantity").value) || 0,
-      flags: getArrayValues("flags"),
+      flags: getCheckedFlags(),
     };
 
     // Validate required fields
@@ -80,6 +80,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+// Helper function to get checked flag values
+function getCheckedFlags() {
+  const flagCheckboxes = document.querySelectorAll(
+    'input[name="flags"]:checked'
+  );
+  return Array.from(flagCheckboxes).map((checkbox) => checkbox.value);
+}
 
 // Helper function to add array input fields
 function addArrayItem(fieldName) {
