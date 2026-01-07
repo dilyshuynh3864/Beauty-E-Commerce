@@ -66,19 +66,19 @@ exports.addReview = async (req, res) => {
     if (!req.session || !req.session.user) {
       return res
         .status(401)
-        .redirect(`/login?redirect=/review-page?id=${productId}`);
+        .redirect(`/login?redirect=/review?id=${productId}`);
     }
 
     // Validate inputs
     if (!reviewText || reviewText.trim().length === 0) {
       return res.redirect(
-        `/review-page?id=${productId}&error=Review+text+cannot+be+empty`
+        `/review?id=${productId}&error=Review+text+cannot+be+empty`
       );
     }
 
     if (!rating || rating < 1 || rating > 5) {
       return res.redirect(
-        `/review-page?id=${productId}&error=Please+select+a+rating`
+        `/review?id=${productId}&error=Please+select+a+rating`
       );
     }
 
@@ -124,19 +124,19 @@ exports.editReview = async (req, res) => {
     if (!req.session || !req.session.user) {
       return res
         .status(401)
-        .redirect(`/login?redirect=/review-page?id=${productId}`);
+        .redirect(`/login?redirect=/review?id=${productId}`);
     }
 
     // Validate inputs
     if (!reviewText || reviewText.trim().length === 0) {
       return res.redirect(
-        `/review-page?id=${productId}&error=Review+text+cannot+be+empty`
+        `/review?id=${productId}&error=Review+text+cannot+be+empty`
       );
     }
 
     if (!rating || rating < 1 || rating > 5) {
       return res.redirect(
-        `/review-page?id=${productId}&error=Please+select+a+rating`
+        `/review?id=${productId}&error=Please+select+a+rating`
       );
     }
 
@@ -163,7 +163,7 @@ exports.editReview = async (req, res) => {
 
     await review.save();
     console.log(`✅ Review ${reviewId} edited by user ${currentUserId}`);
-    res.redirect(`/review-page?id=${productId}`);
+    res.redirect(`/review?id=${productId}`);
   } catch (error) {
     console.error("❌ Error editing review:", error);
     res.status(500).render("error", {
@@ -183,7 +183,7 @@ exports.deleteReview = async (req, res) => {
     if (!req.session || !req.session.user) {
       return res
         .status(401)
-        .redirect(`/login?redirect=/review-page?id=${productId}`);
+        .redirect(`/login?redirect=/review?id=${productId}`);
     }
 
     // Find review in MongoDB
@@ -206,7 +206,7 @@ exports.deleteReview = async (req, res) => {
     await Review.findOneAndDelete({ reviewId });
 
     console.log(`✅ Review ${reviewId} deleted by user ${currentUserId}`);
-    res.redirect(`/review-page?id=${productId}`);
+    res.redirect(`/review?id=${productId}`);
   } catch (error) {
     console.error("❌ Error deleting review:", error);
     res.status(500).render("error", {

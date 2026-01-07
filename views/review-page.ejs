@@ -27,7 +27,33 @@
     </div>
 
     <div class="product-info">
-      <h2 class="product-title"></h2>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        "
+      >
+        <h2 class="product-title"></h2>
+        <% if (typeof user !== 'undefined' && user && user.isAdmin) { %>
+        <button
+          id="edit-product-btn"
+          style="
+            padding: 8px 16px;
+            background: #d4a5a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+          "
+        >
+          Edit Product
+        </button>
+        <% } %>
+      </div>
       <span class="product-price"></span>
       <div class="product-actions" style="margin: 1rem 0">
         <input
@@ -152,6 +178,14 @@
         ? product.imageUrls[0]
         : "/images/placeholder.png";
     // document.querySelector(".product-description").textContent = product.description || "";
+
+    // Handle edit button click (admin only)
+    const editBtn = document.getElementById("edit-product-btn");
+    if (editBtn) {
+      editBtn.addEventListener("click", () => {
+        window.location.href = `/edit-product?id=${productId}`;
+      });
+    }
 
     // Display extra product details
     const productDescription = document.querySelector('.product-description');

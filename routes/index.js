@@ -102,6 +102,8 @@ const {
   getPaginatedProducts,
   getAddProduct,
   addProduct,
+  getEditProduct,
+  updateProduct,
 } = require("../controllers/index");
 
 // Main routes
@@ -156,6 +158,8 @@ router.get("/api/blog-posts/search", searchBlogPosts);
 // Admin product routes
 router.get("/add-product", requireAdmin, getAddProduct);
 router.post("/api/product/add", requireAdmin, addProduct);
+router.get("/edit-product", requireAdmin, getEditProduct);
+router.post("/api/product/update", requireAdmin, updateProduct);
 
 // Admin blog routes (separate from user management)
 router.get("/admin/blog", requireAdmin, getBlogAdminDashboard);
