@@ -54,6 +54,14 @@ exports.addReview = async (req, res) => {
     const { productId } = req.query;
     const { reviewText, rating } = req.body;
 
+    console.log("🔍 addReview called with productId:", productId);
+    console.log(
+      "🔍 addReview form data - reviewText:",
+      reviewText,
+      "rating:",
+      rating
+    );
+
     // REQUIRE LOGIN to review
     if (!req.session || !req.session.user) {
       return res
@@ -74,6 +82,11 @@ exports.addReview = async (req, res) => {
       );
     }
 
+    if (!productId) {
+      console.error("❌ ERROR: productId is missing!");
+      return res.redirect(`/review?error=Product+not+found`);
+    }
+
     const userId = req.session.user.id;
 
     // Create new review in MongoDB
@@ -90,7 +103,7 @@ exports.addReview = async (req, res) => {
     await newReview.save();
 
     console.log(`✅ Review added for product ${productId} by user ${userId}`);
-    res.redirect(`/review-page?id=${productId}`);
+    res.redirect(`/review?id=${productId}`);
   } catch (error) {
     console.error("❌ Error adding review:", error);
     res.status(500).render("error", {
