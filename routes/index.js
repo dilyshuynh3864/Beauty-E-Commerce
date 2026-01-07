@@ -221,7 +221,7 @@ router.post("/api/change-password", changePassword);
 router.get("/login", login);
 router.post("/login", authenticateLogin);
 router.get("/create-account", createAccount);
-router.post("/create-account", processRegistration);
+router.post("/create-account", processRegistration); // This handles both regular form and AJAX requests
 router.post("/logout", logout);
 
 // Protected routes

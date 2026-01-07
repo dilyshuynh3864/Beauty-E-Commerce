@@ -34,7 +34,7 @@
     </div>
 
     <div class="form-row">
-      <label for="fullname">Full Name</label>
+      <label for="fullname">Full Name *</label>
       <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required minlength="2" maxlength="50" pattern="^[a-zA-Z\s]+$" value="<%= locals.formData ? formData.fullname || '' : '' %>" />
       <span class="error-text" id="fullname-error"></span>
     </div>
@@ -123,6 +123,14 @@
       <button class="create-btn" type="submit">Create Account</button>
     </div>
   </form>
+
+  <!-- Login Link -->
+  <div class="login-link-container">
+    <p>
+      Already have an account?
+      <a href="/login">Login here</a>
+    </p>
+  </div>
 </div>
 
 <!-- Header -->

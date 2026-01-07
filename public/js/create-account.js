@@ -1,9 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Form validation and submission
     const form = document.getElementById('registrationForm');
     const inputs = form.querySelectorAll('input, select');
 
-    // Real-time validation
+    // Real-time validation for all inputs
     inputs.forEach(input => {
         input.addEventListener('blur', () => validateField(input));
         input.addEventListener('input', () => clearError(input));
@@ -24,20 +23,70 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Form submission
+    // Real-time username availability checking
+    const usernameInput = document.getElementById('username');
+    let usernameTimeout;
+
+    if (usernameInput) {
+        usernameInput.addEventListener('input', function () {
+            const username = this.value.trim();
+
+            // Clear previous timeout
+            if (usernameTimeout) {
+                clearTimeout(usernameTimeout);
+            }
+
+            // Clear previous feedback
+            clearError(this);
+            clearSuccess('username');
+
+            if (username.length >= 3) {
+                // Add loading indicator
+                showLoading('username', 'Checking availability...');
+
+                // Debounce the API call
+                usernameTimeout = setTimeout(() => {
+                    checkUsernameAvailability(username);
+                }, 500);
+            } else if (username.length > 0 && username.length < 3) {
+                showError('username', 'Username must be at least 3 characters');
+            }
+        });
+    }
+
+    // Real-time email domain validation
+    const emailInput = document.getElementById('email');
+    let emailTimeout;
+
+    if (emailInput) {
+        emailInput.addEventListener('input', function () {
+            const email = this.value.trim();
+
+            // Clear previous timeout
+            if (emailTimeout) {
+                clearTimeout(emailTimeout);
+            }
+
+            // Clear previous feedback
+            clearError(this);
+            clearSuccess('email');
+
+            if (email.length > 0) {
+                // Debounce the validation
+                emailTimeout = setTimeout(() => {
+                    validateEmailDomain(email, this);
+                }, 300);
+            }
+        });
+    }
+
+    // Form submission with AJAX
     if (form) {
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
             if (validateForm()) {
-                // Show loading state
-                const submitBtn = form.querySelector('.create-btn');
-                const originalText = submitBtn.textContent;
-                submitBtn.textContent = 'Creating Account...';
-                submitBtn.disabled = true;
-
-                // Submit the form
-                this.submit();
+                submitFormAjax();
             }
         });
     }
@@ -90,22 +139,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 break;
 
             case 'fullname':
-                // Only validate if user has entered something (it's optional)
-                if (value && value.length > 0) {
-                    if (value.length < 2) {
-                        showError(name, 'Full name must be at least 2 characters if provided');
-                        return false;
-                    }
-                    if (!/^[a-zA-Z\s]+$/.test(value)) {
-                        showError(name, 'Name can only contain letters and spaces');
-                        return false;
-                    }
+                if (value && !/^[a-zA-Z\s]+$/.test(value)) {
+                    showError(name, 'Name can only contain letters and spaces');
+                    return false;
                 }
                 break;
 
             case 'email':
+                // First check if it's a valid email format
                 if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
                     showError(name, 'Please enter a valid email address');
+                    return false;
+                }
+
+                // Then check if it's from allowed domains
+                if (value && !isValidEmailDomain(value)) {
+                    showError(name, 'Only Gmail, Outlook, and iCloud email addresses are allowed');
+                    showEmailDomainHelp(name);
                     return false;
                 }
                 break;
@@ -130,62 +180,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         return true;
-    }
-
-    function showError(fieldName, message) {
-        const errorSpan = document.getElementById(fieldName + '-error');
-        const field = document.getElementById(fieldName) || document.querySelector(`[name="${fieldName}"]`);
-
-        if (errorSpan) {
-            errorSpan.textContent = message;
-            errorSpan.style.display = 'block';
-        }
-
-        if (field) {
-            field.classList.add('error');
-        }
-    }
-
-    function clearError(field) {
-        const errorSpan = document.getElementById(field.name + '-error') ||
-            document.getElementById(field.id + '-error');
-
-        if (errorSpan) {
-            errorSpan.style.display = 'none';
-        }
-
-        field.classList.remove('error');
-    }
-
-    // Real-time username checking
-    const usernameInput = document.getElementById('username');
-    let usernameTimeout;
-
-    if (usernameInput) {
-        usernameInput.addEventListener('input', function () {
-            const username = this.value.trim();
-
-            // Clear previous timeout
-            if (usernameTimeout) {
-                clearTimeout(usernameTimeout);
-            }
-
-            // Clear previous feedback
-            clearError(this);
-            clearSuccess('username');
-
-            if (username.length >= 3) {
-                // Add loading indicator
-                showLoading('username', 'Checking availability...');
-
-                // Debounce the API call
-                usernameTimeout = setTimeout(() => {
-                    checkUsernameAvailability(username);
-                }, 500);
-            } else if (username.length > 0 && username.length < 3) {
-                showError('username', 'Username must be at least 3 characters');
-            }
-        });
     }
 
     // Function to check username availability
@@ -208,141 +202,27 @@ document.addEventListener('DOMContentLoaded', function () {
             });
     }
 
-    // Helper functions for feedback
-    function showLoading(fieldName, message) {
-        const errorSpan = document.getElementById(fieldName + '-error');
-        if (errorSpan) {
-            errorSpan.innerHTML = `<span class="loading-text">⏳ ${message}</span>`;
-            errorSpan.style.display = 'block';
-            errorSpan.style.color = '#17a2b8'; // Blue color for loading
-        }
-    }
-
-    function clearLoading(fieldName) {
-        const errorSpan = document.getElementById(fieldName + '-error');
-        if (errorSpan) {
-            errorSpan.innerHTML = '';
-            errorSpan.style.display = 'none';
-        }
-    }
-
-    function showSuccess(fieldName, message) {
-        const errorSpan = document.getElementById(fieldName + '-error');
-        if (errorSpan) {
-            errorSpan.innerHTML = `✅ ${message}`;
-            errorSpan.style.display = 'block';
-            errorSpan.style.color = '#28a745'; // Green color for success
-        }
-    }
-
-    function showError(fieldName, message) {
-        const errorSpan = document.getElementById(fieldName + '-error');
-        const field = document.getElementById(fieldName) || document.querySelector(`[name="${fieldName}"]`);
-
-        if (errorSpan) {
-            errorSpan.textContent = message;
-            errorSpan.style.display = 'block';
-            errorSpan.style.color = '#e74c3c'; // Red color for errors
-        }
-
-        if (field) {
-            field.classList.add('error');
-        }
-    }
-
-    function clearError(field) {
-        const errorSpan = document.getElementById(field.name + '-error') ||
-            document.getElementById(field.id + '-error');
-
-        if (errorSpan) {
-            errorSpan.style.display = 'none';
-            errorSpan.style.color = '#e74c3c'; // Reset to default error color
-        }
-
-        if (field) {
-            field.classList.remove('error');
-        }
-    }
-
-    function clearSuccess(fieldName) {
-        const errorSpan = document.getElementById(fieldName + '-error');
-        if (errorSpan && errorSpan.style.color === 'rgb(40, 167, 69)') { // green color
-            errorSpan.style.display = 'none';
-            errorSpan.style.color = '#e74c3c'; // reset to red
-        }
-    }
-
-    // Update the validateField function - replace the email case with this:
-    function validateField(field) {
-        const value = field.value.trim();
-        const name = field.name;
-
-        // Clear previous errors
-        clearError(field);
-
-        // Check if required field is empty
-        if (field.hasAttribute('required') && !value) {
-            showError(name, 'This field is required');
+    // Function to validate email domain in real-time
+    function validateEmailDomain(email, field) {
+        // First check basic email format
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError('email', 'Please enter a valid email address');
             return false;
         }
 
-        // Specific validations
-        switch (name) {
-            case 'username':
-                if (value && (value.length < 3 || value.length > 20)) {
-                    showError(name, 'Username must be between 3-20 characters');
-                    return false;
-                }
-                if (value && !/^[a-zA-Z0-9_]+$/.test(value)) {
-                    showError(name, 'Username can only contain letters, numbers, and underscores');
-                    return false;
-                }
-                break;
-
-            case 'fullname':
-                if (value && !/^[a-zA-Z\s]+$/.test(value)) {
-                    showError(name, 'Name can only contain letters and spaces');
-                    return false;
-                }
-                break;
-
-            case 'email':
-                // First check if it's a valid email format
-                if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                    showError(name, 'Please enter a valid email address');
-                    return false;
-                }
-
-                // Then check if it's from allowed domains
-                if (value && !isValidEmailDomain(value)) {
-                    showError(name, 'Only Gmail, Outlook, and iCloud email addresses are allowed');
-                    return false;
-                }
-                break;
-
-            case 'phone':
-                if (value && !/^[0-9]{10,15}$/.test(value)) {
-                    showError(name, 'Phone number must be 10-15 digits');
-                    return false;
-                }
-                break;
-
-            case 'password':
-                if (value && value.length < 8) {
-                    showError(name, 'Password must be at least 8 characters long');
-                    return false;
-                }
-                if (value && !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(value)) {
-                    showError(name, 'Password must contain uppercase, lowercase, number, and special character');
-                    return false;
-                }
-                break;
+        // Then check domain
+        if (!isValidEmailDomain(email)) {
+            showError('email', 'Only Gmail, Outlook, and iCloud email addresses are allowed');
+            showEmailDomainHelp('email');
+            return false;
         }
 
+        // If valid, show success
+        showSuccess('email', 'Valid email domain!');
         return true;
     }
 
-    // Add this new function after the validateField function
+    // Function to check if email domain is allowed
     function isValidEmailDomain(email) {
         // Convert email to lowercase for case-insensitive comparison
         const lowercaseEmail = email.toLowerCase();
@@ -369,67 +249,253 @@ document.addEventListener('DOMContentLoaded', function () {
         return allowedDomains.some(domain => lowercaseEmail.endsWith(domain));
     }
 
-    // Real-time email checking
-    const emailInput = document.getElementById('email');
-    let emailTimeout;
-
-    if (emailInput) {
-        emailInput.addEventListener('input', function () {
-            const email = this.value.trim();
-
-            // Clear previous timeout
-            if (emailTimeout) {
-                clearTimeout(emailTimeout);
-            }
-
-            // Clear previous feedback
-            clearError(this);
-            clearSuccess('email');
-
-            if (email.length > 0) {
-                // Debounce the validation
-                emailTimeout = setTimeout(() => {
-                    validateEmailDomain(email, this);
-                }, 300);
-            }
-        });
-    }
-
-    // Function to validate email domain in real-time
-    function validateEmailDomain(email, field) {
-        // First check basic email format
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            showError('email', 'Please enter a valid email address');
-            return false;
-        }
-
-        // Then check domain
-        if (!isValidEmailDomain(email)) {
-            showError('email', 'Only Gmail, Outlook, and iCloud email addresses are allowed');
-            showEmailDomainHelp();
-            return false;
-        }
-
-        // If valid, show success
-        showSuccess('email', 'Valid email domain!');
-        return true;
-    }
-
     // Function to show helpful domain suggestions
-    function showEmailDomainHelp() {
-        const errorSpan = document.getElementById('email-error');
+    function showEmailDomainHelp(fieldName) {
+        const errorSpan = document.getElementById(fieldName + '-error');
         if (errorSpan) {
             const helpText = `
-            <div class="email-help">
-                <p><strong>Allowed email providers:</strong></p>
-                <ul>
-                    <li>📧 Gmail: @gmail.com</li>
-                    <li>📧 Outlook: @outlook.com, @hotmail.com, @live.com</li>
-                    <li>📧 iCloud: @icloud.com, @me.com</li>
-                </ul>
+            <div class="email-help" style="margin-top: 8px; padding: 10px; background: #fff3cd; border-radius: 4px; border: 1px solid #ffeaa7;">
+                <p style="margin: 0 0 8px 0; font-weight: 600; color: #856404;">Allowed email providers:</p>
+                <div style="font-size: 12px; color: #6c757d;">
+                    <div>📧 Gmail: @gmail.com</div>
+                    <div>📧 Outlook: @outlook.com, @hotmail.com, @live.com</div>
+                    <div>📧 iCloud: @icloud.com, @me.com</div>
+                </div>
             </div>
         `;
             errorSpan.innerHTML = errorSpan.innerHTML + helpText;
         }
     }
+
+    // AJAX form submission
+    async function submitFormAjax() {
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        // Show loading state
+        submitButton.textContent = 'Creating Account...';
+        submitButton.disabled = true;
+
+        // Clear previous messages
+        const existingMessage = document.querySelector('.message');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+
+        try {
+            const formData = new FormData(form);
+
+            const response = await fetch('/create-account', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(Object.fromEntries(formData))
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Show success message
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                messageDiv.innerHTML = `
+                    <div style="color: #10b981; background: #ecfdf5; padding: 15px; border-radius: 8px; margin: 15px 0; text-align: center; border: 1px solid #10b981;">
+                        <p style="margin: 0; font-weight: 600;">✅ ${data.message}</p>
+                        <p style="margin: 5px 0 0 0; font-size: 14px;">Redirecting to home page...</p>
+                    </div>
+                `;
+                form.parentNode.insertBefore(messageDiv, form);
+
+                // Redirect to home page after short delay
+                setTimeout(() => {
+                    window.location.href = data.redirect || '/';
+                }, 1500);
+
+            } else {
+                // Show error message
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                messageDiv.innerHTML = `
+                    <div style="color: #dc2626; background: #fef2f2; padding: 15px; border-radius: 8px; margin: 15px 0; border: 1px solid #dc2626;">
+                        <p style="margin: 0;">❌ ${data.error}</p>
+                    </div>
+                `;
+                form.parentNode.insertBefore(messageDiv, form);
+
+                // Reset button state
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+
+                // Focus on relevant field if specified
+                if (data.field) {
+                    const field = form.querySelector(`input[name="${data.field}"]`);
+                    if (field) {
+                        field.focus();
+                        field.select();
+                    }
+                }
+            }
+
+        } catch (error) {
+            console.error('Registration error:', error);
+
+            // Show generic error
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            messageDiv.innerHTML = `
+                <div style="color: #dc2626; background: #fef2f2; padding: 15px; border-radius: 8px; margin: 15px 0; border: 1px solid #dc2626;">
+                    <p style="margin: 0;">❌ Network error. Please check your connection and try again.</p>
+                </div>
+            `;
+            form.parentNode.insertBefore(messageDiv, form);
+
+            // Reset button state
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+        }
+    }
+
+    // Helper functions for displaying feedback under input fields
+    function showLoading(fieldName, message) {
+        const errorSpan = document.getElementById(fieldName + '-error');
+        const passwordRequirements = document.querySelector('.password-requirements');
+
+        if (errorSpan) {
+            errorSpan.innerHTML = `<span class="loading-text" style="color: #17a2b8; font-size: 12px; display: block; margin-top: 4px;">⏳ ${message}</span>`;
+            errorSpan.style.display = 'block';
+
+            // Hide password requirements if this is the password field
+            if (fieldName === 'password' && passwordRequirements) {
+                passwordRequirements.style.opacity = '0';
+                passwordRequirements.style.visibility = 'hidden';
+            }
+        }
+    }
+
+    function clearLoading(fieldName) {
+        const errorSpan = document.getElementById(fieldName + '-error');
+        const passwordRequirements = document.querySelector('.password-requirements');
+
+        if (errorSpan) {
+            errorSpan.innerHTML = '';
+            errorSpan.style.display = 'none';
+
+            // Show password requirements again if this is the password field and no other errors
+            if (fieldName === 'password' && passwordRequirements) {
+                passwordRequirements.style.opacity = '1';
+                passwordRequirements.style.visibility = 'visible';
+            }
+        }
+    }
+
+    function showSuccess(fieldName, message) {
+        const errorSpan = document.getElementById(fieldName + '-error');
+        const passwordRequirements = document.querySelector('.password-requirements');
+
+        if (errorSpan) {
+            errorSpan.innerHTML = `<span style="color: #28a745; font-size: 12px; display: block; margin-top: 4px;">✅ ${message}</span>`;
+            errorSpan.style.display = 'block';
+
+            // Hide password requirements if this is the password field
+            if (fieldName === 'password' && passwordRequirements) {
+                passwordRequirements.style.opacity = '0';
+                passwordRequirements.style.visibility = 'hidden';
+            }
+        }
+    }
+
+    function showError(fieldName, message) {
+        const errorSpan = document.getElementById(fieldName + '-error');
+        const field = document.getElementById(fieldName) || document.querySelector(`[name="${fieldName}"]`);
+        const passwordRequirements = document.querySelector('.password-requirements');
+
+        if (errorSpan) {
+            errorSpan.innerHTML = `<span style="color: #e74c3c; font-size: 12px; display: block; margin-top: 4px;">${message}</span>`;
+            errorSpan.style.display = 'block';
+
+            // Hide password requirements if this is the password field
+            if (fieldName === 'password' && passwordRequirements) {
+                passwordRequirements.style.opacity = '0';
+                passwordRequirements.style.visibility = 'hidden';
+            }
+        }
+
+        if (field) {
+            field.classList.add('error');
+        }
+    }
+
+    function clearError(field) {
+        const errorSpan = document.getElementById(field.name + '-error') ||
+            document.getElementById(field.id + '-error');
+        const passwordRequirements = document.querySelector('.password-requirements');
+
+        if (errorSpan) {
+            errorSpan.style.display = 'none';
+            errorSpan.innerHTML = '';
+
+            // Show password requirements again if this is the password field and no errors
+            if (field.name === 'password' && passwordRequirements) {
+                passwordRequirements.style.opacity = '1';
+                passwordRequirements.style.visibility = 'visible';
+            }
+        }
+
+        if (field) {
+            field.classList.remove('error');
+        }
+    }
+
+    function clearSuccess(fieldName) {
+        const errorSpan = document.getElementById(fieldName + '-error');
+        const passwordRequirements = document.querySelector('.password-requirements');
+
+        if (errorSpan) {
+            // Only clear if it's currently showing a success message (green color)
+            const currentContent = errorSpan.innerHTML;
+            if (currentContent.includes('#28a745') || currentContent.includes('✅')) {
+                errorSpan.style.display = 'none';
+                errorSpan.innerHTML = '';
+
+                // Show password requirements again if this is the password field
+                if (fieldName === 'password' && passwordRequirements) {
+                    passwordRequirements.style.opacity = '1';
+                    passwordRequirements.style.visibility = 'visible';
+                }
+            }
+        }
+    }
+
+    // Password confirmation validation
+    const passwordInput = document.querySelector('input[name="password"]');
+    if (confirmPasswordField && passwordInput) {
+        confirmPasswordField.addEventListener('input', function () {
+            if (this.value && passwordInput.value) {
+                if (this.value === passwordInput.value) {
+                    this.style.borderColor = '#10b981';
+                    clearError(this);
+                    showSuccess('confirmPassword', 'Passwords match!');
+                } else {
+                    this.style.borderColor = '#dc2626';
+                    showError('confirmPassword', 'Passwords do not match');
+                }
+            } else {
+                this.style.borderColor = '#e9ecef';
+                clearError(this);
+            }
+        });
+
+        // Also clear password field errors when user starts typing
+        passwordInput.addEventListener('input', function () {
+            // Clear any existing error for password field to show requirements again
+            const hasError = document.getElementById('password-error').innerHTML.trim() !== '';
+            if (!hasError) {
+                clearError(this);
+            }
+        });
+    }
 });
+
+console.log('✅ Create Account JavaScript loaded successfully');

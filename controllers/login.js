@@ -563,6 +563,8 @@ exports.processRegistration = async (req, res) => {
       id: newUserId,
       username: username.trim(),
       fullname: fullname.trim(),
+      firstname: fullname.trim().split(' ')[0] || fullname.trim(),
+      lastname: fullname.trim().split(' ').slice(1).join(' ') || '',
       email: email.toLowerCase().trim(),
       phone: phone.trim(),
       password: hashedPassword, // Store as 'password' field
@@ -578,11 +580,11 @@ exports.processRegistration = async (req, res) => {
       },
       avatar: getRandomAvatar(),
       createdAt: new Date(),
-      lastLogin: null,
+      lastLogin: new Date(), // Set initial login time
       isActive: true,
       status: "active",
       loginAttempts: 0,
-      loginCount: 0,
+      loginCount: 1, // First login
       accountVerified: true,
     });
 
@@ -593,36 +595,103 @@ exports.processRegistration = async (req, res) => {
       `✅ New user registered: ${newUser.username} (${newUser.email}) with ID: ${newUserId}`
     );
 
-    // Render login page with success message
-    res.render("login-page", {
-      success:
-        "Account created successfully! Please log in with your credentials.",
-      error: null,
+    // Get user's cart (empty for new user)
+    const userCart = { items: [] };
+
+    // Create session for automatic login
+    const sessionData = {
+      id: newUser.userId,
+      userId: newUser.userId,
+      username: newUser.username,
       email: newUser.email,
-    });
+      fullname: newUser.fullname,
+      firstname: newUser.firstname,
+      lastname: newUser.lastname,
+      phone: newUser.phone,
+      avatar: newUser.avatar,
+      loginTime: new Date().toISOString(),
+      rememberMe: false,
+      cart: userCart,
+      orders: [],
+      isAdmin: false,
+    };
+
+    req.session.user = sessionData;
+
+    // Set session expiry (7 days default)
+    req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days
+
+    console.log(
+      `🔐 Auto-login successful for new user: ${newUser.username}`
+    );
+
+    // For AJAX requests, return JSON response
+    if (req.headers['content-type']?.includes('application/json') ||
+      req.headers.accept?.includes('application/json')) {
+      return res.json({
+        success: true,
+        message: "Account created successfully! Welcome to Beauty Forum!",
+        redirect: "/",
+        user: {
+          username: newUser.username,
+          email: newUser.email,
+          avatar: newUser.avatar
+        }
+      });
+    }
+
+    // For regular form submission, redirect to home page
+    res.redirect("/");
+
   } catch (error) {
     console.error("❌ Registration error:", error);
 
     // Handle duplicate key errors
     if (error.code === 11000) {
       let duplicateField = "field";
+      let errorMessage = "This information is already registered.";
+
       if (error.keyPattern?.email) {
         duplicateField = "email";
+        errorMessage = "This email is already registered. Please use a different email or try logging in.";
       } else if (error.keyPattern?.username) {
         duplicateField = "username";
+        errorMessage = "This username is already taken. Please choose a different username.";
       } else if (error.keyPattern?.userId) {
         duplicateField = "user ID";
+        errorMessage = "Account creation failed. Please try again.";
+      }
+
+      // For AJAX requests
+      if (req.headers['content-type']?.includes('application/json') ||
+        req.headers.accept?.includes('application/json')) {
+        return res.status(400).json({
+          success: false,
+          error: errorMessage,
+          field: duplicateField
+        });
       }
 
       return res.render("create-account", {
-        error: `This ${duplicateField} is already registered. Please use a different ${duplicateField}.`,
+        error: errorMessage,
         success: null,
         formData: req.body,
       });
     }
 
+    const errorMessage = "An error occurred during registration. Please try again.";
+
+    // For AJAX requests
+    if (req.headers['content-type']?.includes('application/json') ||
+      req.headers.accept?.includes('application/json')) {
+      return res.status(500).json({
+        success: false,
+        error: errorMessage
+      });
+    }
+
     res.render("create-account", {
-      error: "An error occurred during registration. Please try again.",
+      error: errorMessage,
       success: null,
       formData: req.body,
     });

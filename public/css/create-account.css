@@ -4,43 +4,239 @@
   box-sizing: border-box;
 
   --bg-color: #f5f5f5;
-  /* Light gray background (used for post/comment background) */
   --hd-color: #d4a5a5;
-  /* Header/Accent pink (used for borders/lines) */
   --contentbg-color: #e8d4d4;
-  /* Main content background pink (used for sidebar) */
   --text-color: #333;
-  /* Dark text color */
   --dark-pink: #d9756b;
-  /* Darker pink for buttons/borders */
   --sidebar-color: #f0c8c8;
-  /* Lighter sidebar pink to match image */
+}
+
+.profile-container {
+  max-width: 1100px;
+  background: #f3dada;
+  margin: 40px auto;
+  padding: 35px 50px;
+  border-radius: 10px;
+}
+
+.profile-container h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-family: Itim;
+  color: var(--text-color, #333);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  /* Increased spacing between form rows */
+  position: relative;
+  font-size: 18px;
+  font-family: Itim;
+}
+
+.form-row label {
+  width: 200px;
+  font-weight: bold;
+  color: var(--text-color, #333);
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+/* All input fields aligned consistently */
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="tel"],
+.form-row input[type="password"],
+.form-row select {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #d49a9a;
+  font-size: 16px;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-row input::placeholder {
+  color: #ffe7e7;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  background: #c48a8a;
+  box-shadow: 0 0 0 3px rgba(217, 117, 107, 0.3);
+}
+
+.form-row input.error,
+.form-row select.error {
+  background: #e74c3c;
+}
+
+/* Error text positioning - MORE space from input */
+.error-text {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 215px;
+  /* Align with input field (200px label + 15px margin) */
+  width: calc(100% - 215px);
+  margin-top: 10px;
+  /* Increased space from input field */
+  margin-bottom: 8px;
+  /* Space before next input */
+  font-size: 12px;
+  line-height: 1.3;
+  color: #e74c3c;
+  z-index: 5;
+}
+
+.error-text:not(:empty) {
+  display: block;
+}
+
+.form-row .input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+/* Password requirements positioning - MORE space from input */
+.password-requirements {
+  position: absolute;
+  top: calc(100% + 5px);
+  /* Position just below the input field */
+  left: 215px;
+  /* Same alignment as error text */
+  width: calc(100% - 215px);
+  z-index: 5;
+  background:var(--content-color);
+  /* Slight background to separate from other elements */
+  padding: 8px 0;
+  border-radius: 4px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.password-requirements small {
+  color: #6c757d;
+  font-size: 12px;
+  line-height: 1.3;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide password requirements when error message is shown */
+.form-row.password-row:has(.error-text:not(:empty)) .password-requirements {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Hide password requirements when any feedback message is active */
+.form-row.password-row:has([style*="display: block"]) .password-requirements {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Special spacing for password row to accommodate requirements text */
+.form-row.password-row {
+  margin-bottom: 4rem;
+  /* Much more space to accommodate requirements text */
+}
+
+/* Error text positioning - ensure it doesn't overlap with requirements */
+.form-row.password-row .error-text {
+  top: calc(100% + 8px);
+  /* Position below the input field */
+  left: 215px;
+  width: calc(100% - 215px);
+  margin-top: 0;
+  z-index: 6;
+}
+
+/* Ensure password requirements are shown when no error is present */
+.form-row.password-row:not(:has(.error-text:not(:empty))) .password-requirements {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Gender group - proper alignment with other inputs */
+.form-row:has(.gender-group) {
+  margin-bottom: 2rem;
+  /* Standard spacing for gender row */
+}
+
+.gender-group {
+  display: flex;
+  gap: 1rem;
+  margin-left: 0;
+  /* Align with other inputs, not offset */
+  width: 100%;
+  align-items: center;
+}
+
+.gender-group label {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  margin-right: 0;
+  width: auto;
+  color: var(--text-color, #333);
+}
+
+.gender-group input[type="radio"] {
+  width: auto;
+  margin-right: 8px;
+  transform: scale(1.2);
+  background: none;
+}
+
+/* Date of Birth group - proper alignment with other inputs */
+.form-row:has(.dob-group) {
+  margin-bottom: 2rem;
+  /* Standard spacing for DOB row */
+}
+
+.dob-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-left: 0;
+  /* Align with other inputs, not offset */
+  width: 100%;
+}
+
+.dob-group select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #d49a9a;
+  color: #fff;
+  font-size: 16px;
 }
 
 .button-row {
   display: flex;
-  flex-direction: row;
-  gap: 16px;
-  margin-top: 30px;
-  justify-content: flex-end;
-}
-
-.button-row .create-btn,
-.button-row .back-btn {
-  margin-top: 0;
-  margin-left: 0;
-  width: 200px;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 3rem;
+  /* More space from last form field */
+  padding-top: 1rem;
 }
 
 .back-btn {
-  display: inline-block;
-  margin-top: 30px;
-  margin-left: 16px;
-  padding: 12px 32px;
+  width: 200px;
+  padding: 12px;
   background: #f3dada;
   color: #d49a9a;
-  border: none;
-  font-size: 18px;
+  border: 2px solid #d49a9a;
+  font-size: 16px;
   border-radius: 8px;
   cursor: pointer;
   font-family: Itim;
@@ -53,18 +249,118 @@
   color: #fff;
 }
 
-/* Date of Birth styling */
-.dob-group {
-  display: flex;
-  gap: 15px;
-  width: 100%;
+.create-btn {
+  width: 200px;
+  padding: 12px;
+  background: var(--dark-pink, #d9756b);
+  border: none;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: Itim;
+  transition: 0.2s;
+  color: white;
+  font-weight: bold;
 }
 
-.dob-group select {
-  flex: 1;
+.create-btn:hover {
+  background: var(--hd-color, #b85450);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(217, 117, 107, 0.3);
 }
 
-/* Form validation styles */
+.create-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.login-link-container {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.login-link-container p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 0.95rem;
+  font-family: Itim;
+}
+
+.login-link-container a {
+  color: var(--dark-pink, #d9756b);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-link-container a:hover {
+  color: var(--hd-color, #b85450) !important;
+  text-decoration: underline !important;
+}
+
+/* Email help positioning - MORE space and better positioning */
+.email-help {
+  position: absolute !important;
+  top: 100% !important;
+  left: 215px !important;
+  /* Align with input field left edge */
+  width: calc(100% - 215px) !important;
+  margin-top: 12px !important;
+  /* More space from input */
+  margin-bottom: 10px !important;
+  /* Space before next input */
+  padding: 10px !important;
+  background: #fff3cd !important;
+  border-radius: 4px !important;
+  border: 1px solid #ffeaa7 !important;
+  font-size: 12px !important;
+  font-family: Arial, sans-serif;
+  z-index: 10;
+}
+
+.email-help p {
+  margin: 0 0 8px 0 !important;
+  font-weight: 600 !important;
+  color: #856404 !important;
+}
+
+.email-help div {
+  color: #6c757d !important;
+  line-height: 1.4 !important;
+  margin: 2px 0;
+}
+
+/* Adjust spacing for fields that might have feedback messages */
+.form-row:has(.error-text:not(:empty)) {
+  margin-bottom: 3rem;
+  /* Extra space when error message is present */
+}
+
+.form-row:has(.email-help) {
+  margin-bottom: 4rem;
+  /* Extra space when email help is shown */
+}
+
+.loading-text {
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.5;
+  }
+}
+
 .error-message {
   background: #fee;
   border: 1px solid #fcc;
@@ -83,221 +379,131 @@
   margin-bottom: 15px;
 }
 
-.error-text {
-  display: none;
-  color: #e74c3c;
-  font-size: 12px;
-  margin-top: 5px;
+.message {
+  margin: 1rem 0;
 }
 
-.form-row input.error,
-.form-row select.error {
-  border-color: #e74c3c;
-  background-color: #ffeaea;
-}
-
-/* Fix password input styling to match other inputs */
-.form-row input[type="password"] {
-  width: 100%;
-  padding: 10px 15px;
-  border-radius: 8px;
-  border: none;
-  background: #d49a9a;
-  font-size: 16px;
-  color: #fff;
-}
-
-/* Fix password placeholder styling */
-.form-row input[type="password"]::placeholder {
-  color: #ffe7e7;
-}
-
-/* Position password requirements below the input field */
-.password-requirements {
-  margin-top: 8px;
-  margin-left: 200px;
-  /* Align with input field, not the label */
-  width: calc(100% - 200px);
-  /* Take up remaining space */
-}
-
-.password-requirements small {
-  color: #666;
-  font-size: 11px;
-  font-style: italic;
-  display: block;
-  line-height: 1.4;
-}
-
-/* Special styling for form rows with requirements */
-.form-row.password-row {
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.form-row.password-row .input-wrapper {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 5px;
-}
-
-.form-row.password-row .input-wrapper label {
-  width: 200px;
-  font-weight: bold;
-}
-
-.form-row.password-row .input-wrapper input {
-  width: 100%;
-}
-
-/* Error text positioning for password fields */
-.form-row.password-row .error-text {
-  margin-left: 200px;
-  width: calc(100% - 200px);
-}
-
-/* Email domain help styling */
-.email-help {
-  margin-top: 10px;
-  padding: 10px;
-  background: #f8f9fa;
-  border-radius: 5px;
-  border-left: 3px solid #17a2b8;
-  font-size: 12px;
-}
-
-.email-help p {
-  margin: 0 0 8px 0;
-  font-weight: 600;
-  color: #495057;
-}
-
-.email-help ul {
-  margin: 0;
-  padding-left: 20px;
-  list-style-type: none;
-}
-
-.email-help li {
-  margin: 3px 0;
-  color: #666;
-}
-
-.email-help li:before {
-  content: "✓ ";
-  color: #28a745;
-  font-weight: bold;
-  margin-right: 5px;
-}
-
-/* Enhanced error display for email */
-#email-error {
-  max-width: 100%;
-}
-
-/* Success message styling */
-.loading-text {
-  color: #17a2b8 !important;
-  font-style: italic;
-}
-
-/* Button loading states */
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Responsive improvements for date selection */
 @media (max-width: 768px) {
-  .dob-group {
+  .profile-container {
+    margin: 20px;
+    padding: 25px 30px;
+  }
+
+  .form-row {
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 2.5rem;
+    /* More space on mobile too */
+  }
+
+  .form-row .input-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-row label {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+
+  /* Reset positioning for mobile - align with container edge */
+  .error-text {
+    left: 0;
+    width: 100%;
+    margin-top: 8px;
+    /* Less space on mobile */
+  }
+
+  .password-requirements {
+    left: 0;
+    width: 100%;
+    position: relative;
+    /* Change to relative on mobile */
+    top: auto;
+    background: transparent;
+    padding: 4px 0;
+    margin-top: 8px;
+  }
+
+  .form-row.password-row .error-text {
+    top: auto;
+    position: relative;
+    left: 0;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  /* Hide requirements on mobile when error is shown */
+  .form-row.password-row:has(.error-text:not(:empty)) .password-requirements {
+    display: none;
   }
 
   .gender-group {
-    flex-direction: column;
-    gap: 10px;
+    margin-left: 0;
+    width: 100%;
+    flex-direction: row;
+    /* Keep horizontal on mobile */
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+
+  .dob-group {
+    margin-left: 0;
+    width: 100%;
+    grid-template-columns: 1fr;
+    /* Stack vertically on mobile */
+    gap: 0.75rem;
   }
 
   .button-row {
     flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .button-row .create-btn,
+  .button-row .back-btn {
+    width: 100%;
+  }
+
+  .email-help {
+    left: 0 !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+
+  /* Adjust spacing for mobile */
+  .form-row.password-row {
+    margin-bottom: 3rem;
   }
 }
 
-.profile-container {
-  max-width: 1100px;
-  background: #f3dada;
-  margin: 40px auto;
-  padding: 35px 50px;
-  border-radius: 10px;
-}
+@media (max-width: 480px) {
+  .profile-container {
+    margin: 10px;
+    padding: 20px;
+  }
 
-.profile-container h2 {
-  text-align: center;
-  font-size: 28px;
-  margin-bottom: 30px;
-  font-family: Itim;
-}
+  .profile-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
 
-.form-row {
-  display: flex;
-  align-items: center;
-  margin-bottom: 22px;
-  font-size: 18px;
-  font-family: Itim;
-}
+  .form-row {
+    font-size: 16px;
+    margin-bottom: 2rem;
+  }
 
-.form-row label {
-  width: 200px;
-  font-weight: bold;
-}
+  .create-btn,
+  .back-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
 
-.form-row input[type="text"],
-.form-row input[type="email"],
-.form-row input[type="tel"],
-.form-row select {
-  width: 100%;
-  padding: 10px 15px;
-  border-radius: 8px;
-  border: none;
-  background: #d49a9a;
-  font-size: 16px;
-  color: #fff;
-}
-
-.form-row input::placeholder {
-  color: #ffe7e7;
-}
-
-.gender-group {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.gender-group input {
-  transform: scale(1.5);
-  margin-right: 8px;
-}
-
-.create-btn {
-  margin-top: 30px;
-  display: block;
-  width: 200px;
-  padding: 12px;
-  text-align: center;
-  background: #d49a9a;
-  border: none;
-  font-size: 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-left: auto;
-  font-family: Itim;
-  transition: 0.2s;
-}
-
-.create-btn:hover {
-  background: #c58989;
-  font-weight: bold;
+  .gender-group {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
 }
