@@ -394,6 +394,45 @@
     text-align: center;
 }
 
+/* Filter Row Styles */
+.filter-row th {
+    padding: 0.5rem;
+    background-color: #f9fafb;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.column-filter {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background-color: white;
+    transition: all 0.2s ease;
+}
+
+.column-filter:focus {
+    outline: none;
+    border-color: #d49a9a;
+    box-shadow: 0 0 0 3px rgba(212, 154, 154, 0.1);
+}
+
+.column-filter::placeholder {
+    color: #9ca3af;
+    font-style: italic;
+}
+
+select.column-filter {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+}
+
 .admin-table tbody tr {
     transition: all 0.2s ease;
 }

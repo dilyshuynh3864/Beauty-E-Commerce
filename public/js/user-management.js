@@ -6,7 +6,147 @@ let currentUsers = [];
 document.addEventListener('DOMContentLoaded', function () {
     console.log('👥 User Management panel initialized');
     loadUserData();
+    initializeColumnFilters();
 });
+
+// Initialize column filters
+function initializeColumnFilters() {
+    const filters = document.querySelectorAll('.column-filter');
+    
+    filters.forEach(filter => {
+        filter.addEventListener('input', filterTable);
+        filter.addEventListener('change', filterTable);
+    });
+}
+
+// Filter table based on column inputs
+function filterTable() {
+    const filters = document.querySelectorAll('.column-filter');
+    const table = document.querySelector('.admin-table tbody');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    
+    // Check for sorting options (priority order)
+    const userIdSort = document.getElementById('userId-sort');
+    const usernameSort = document.getElementById('username-sort');
+    const joinedSort = document.getElementById('joined-sort');
+    const lastLoginSort = document.getElementById('lastlogin-sort');
+    
+    if (userIdSort && userIdSort.value) {
+        sortByUserId(rows, userIdSort.value);
+    } else if (usernameSort && usernameSort.value) {
+        sortByUsername(rows, usernameSort.value);
+    } else if (joinedSort && joinedSort.value) {
+        sortByDate(rows, joinedSort.value, 5); // Column 5 is Joined
+    } else if (lastLoginSort && lastLoginSort.value) {
+        sortByDate(rows, lastLoginSort.value, 6); // Column 6 is Last Login
+    }
+    
+    // Get filter values (excluding sort columns)
+    const filterValues = Array.from(filters).map(filter => {
+        return {
+            column: parseInt(filter.getAttribute('data-column')),
+            value: filter.value.toLowerCase().trim(),
+            isSort: filter.id === 'userId-sort' || filter.id === 'username-sort' || 
+                    filter.id === 'joined-sort' || filter.id === 'lastlogin-sort'
+        };
+    });
+    
+    // Filter each row
+    rows.forEach(row => {
+        let showRow = true;
+        
+        filterValues.forEach(filter => {
+            if (filter.isSort || filter.value === '') return; // Skip sort dropdown and empty filters
+            
+            const cell = row.cells[filter.column];
+            if (!cell) return;
+            
+            let cellText = cell.textContent.toLowerCase().trim();
+            
+            // For badge elements, get text from the badge
+            const badge = cell.querySelector('.badge');
+            if (badge) {
+                cellText = badge.textContent.toLowerCase().trim();
+            }
+            
+            // Check if cell text includes filter value
+            if (!cellText.includes(filter.value)) {
+                showRow = false;
+            }
+        });
+        
+        // Show/hide row based on filter match
+        row.style.display = showRow ? '' : 'none';
+    });
+}
+
+// Sort table by User ID
+function sortByUserId(rows, order) {
+    const table = document.querySelector('.admin-table tbody');
+    
+    // Sort rows by numeric User ID
+    rows.sort((a, b) => {
+        const aId = a.cells[0].textContent.trim();
+        const bId = b.cells[0].textContent.trim();
+        
+        // Extract numeric part (e.g., U2000 -> 2000)
+        const aNum = parseInt(aId.replace(/[^0-9]/g, ''));
+        const bNum = parseInt(bId.replace(/[^0-9]/g, ''));
+        
+        if (order === 'asc') {
+            return aNum - bNum;
+        } else {
+            return bNum - aNum;
+        }
+    });
+    
+    // Re-append rows in sorted order
+    rows.forEach(row => table.appendChild(row));
+}
+
+// Sort table by Username
+function sortByUsername(rows, order) {
+    const table = document.querySelector('.admin-table tbody');
+    
+    // Sort rows alphabetically by username
+    rows.sort((a, b) => {
+        const aUsername = a.cells[1].textContent.trim().toLowerCase();
+        const bUsername = b.cells[1].textContent.trim().toLowerCase();
+        
+        if (order === 'asc') {
+            return aUsername.localeCompare(bUsername);
+        } else {
+            return bUsername.localeCompare(aUsername);
+        }
+    });
+    
+    // Re-append rows in sorted order
+    rows.forEach(row => table.appendChild(row));
+}
+
+// Sort table by Date (Joined or Last Login)
+function sortByDate(rows, order, columnIndex) {
+    const table = document.querySelector('.admin-table tbody');
+    
+    // Sort rows by date
+    rows.sort((a, b) => {
+        const aDateStr = a.cells[columnIndex].textContent.trim();
+        const bDateStr = b.cells[columnIndex].textContent.trim();
+        
+        // Parse dates (format: M/D/YYYY)
+        const aDate = new Date(aDateStr);
+        const bDate = new Date(bDateStr);
+        
+        if (order === 'asc') {
+            return aDate - bDate; 
+        } else {
+            return bDate - aDate; 
+        }
+    });
+    
+    // Re-append rows in sorted order
+    rows.forEach(row => table.appendChild(row));
+}
 
 // Derive membership tier from activity
 function getMembershipTier(loginCount) {

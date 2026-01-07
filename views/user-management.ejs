@@ -79,7 +79,6 @@
           <option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>Filter by Status (All)</option>
           <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option>
           <option value="banned" <%= filters.status === 'banned' ? 'selected' : '' %>>Banned</option>
-          <option value="suspended" <%= filters.status === 'suspended' ? 'selected' : '' %>>Suspended</option>
         </select>
         <button type="submit" class="filter-btn">🔍 Search & Filter</button>
       </form>
@@ -101,7 +100,7 @@
         <table class="admin-table">
           <thead>
             <tr>
-              <th>User ID</th>
+              <th>UserID</th>
               <th>Username</th>
               <th>Email</th>
               <th>Membership</th>
@@ -109,6 +108,53 @@
               <th>Joined</th>
               <th>Last Login</th>
               <th style="text-align: center;">Actions</th>
+            </tr>
+            <tr class="filter-row">
+              <th>
+                <select class="column-filter" data-column="0" id="userId-sort">
+                  <option value="">All</option>
+                  <option value="asc">Ascending ↑</option>
+                  <option value="desc">Descending ↓</option>
+                </select>
+              </th>
+              <th>
+                <select class="column-filter" data-column="1" id="username-sort">
+                  <option value="">All</option>
+                  <option value="asc">A-Z ↑</option>
+                  <option value="desc">Z-A ↓</option>
+                </select>
+              </th>
+              <th></th>
+              <th>
+                <select class="column-filter" data-column="3">
+                  <option value="">All</option>
+                  <option value="Platinum">Platinum</option>
+                  <option value="Gold">Gold</option>
+                  <option value="Silver">Silver</option>
+                </select>
+              </th>
+              <th>
+                <select class="column-filter" data-column="4">
+                  <option value="">All</option>
+                  <option value="active">Active</option>
+                  <option value="banned">Banned</option>
+                </select>
+              </th>
+              <th>
+                <select class="column-filter" data-column="5" id="joined-sort">
+                  <option value="">All</option>
+                  <option value="asc">Oldest ↑</option>
+                  <option value="desc">Newest ↓</option>
+                </select>
+              </th>
+              <th>
+                <select class="column-filter" data-column="6" id="lastlogin-sort">
+                  <option value="">All</option>
+                  <option value="asc">Oldest ↑</option>
+                  <option value="desc">Newest ↓</option>
+                </select>
+              </th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="usersTableBody">
@@ -147,9 +193,6 @@
                   ✅ Unban
                 </button>
                 <% } %>
-                <button class="action-btn delete-btn" onclick="deleteUser('<%= user.userId %>', '<%= user.username %>')" title="Delete User">
-                  🗑️ Delete
-                </button>
               </td>
             </tr>
             <% }); %>
