@@ -257,6 +257,105 @@ exports.checkEmailExists = async (req, res) => {
   }
 };
 
+// Controller function to verify reset code
+exports.verifyResetCode = async (req, res) => {
+  try {
+    const { email, code } = req.body;
+
+    console.log(`🔍 Verifying reset code for email: ${email}, code: ${code}`);
+
+    if (!email || !code) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and verification code are required",
+      });
+    }
+
+    // Validate code format
+    if (!/^[0-9]{6}$/.test(code)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid 6-digit code",
+      });
+    }
+
+    // Find user with valid reset code that hasn't expired
+    const user = await User.findOne({
+      email: { $regex: `^${email}$`, $options: "i" },
+      resetCode: code,
+      resetCodeExpiry: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      console.log(`❌ Invalid or expired code for email: ${email}`);
+
+      // Check if user exists but code is wrong/expired
+      const userExists = await User.findOne({
+        email: { $regex: `^${email}$`, $options: "i" },
+      });
+
+      if (!userExists) {
+        return res.status(400).json({
+          success: false,
+          message: "Email address not found. Please check your email or create an account.",
+        });
+      }
+
+      // User exists but code is wrong or expired
+      const userWithCode = await User.findOne({
+        email: { $regex: `^${email}$`, $options: "i" },
+        resetCode: code,
+      });
+
+      if (userWithCode) {
+        return res.status(400).json({
+          success: false,
+          message: "Your verification code has expired. Please request a new password reset.",
+        });
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid verification code. Please check the code from your email.",
+        });
+      }
+    }
+
+    // Generate a temporary session token for password reset
+    const tempResetToken = crypto.randomBytes(32).toString("hex");
+    const tempTokenExpiry = Date.now() + 1800000; // 30 minutes
+
+    // Store temporary token in user data and clear the reset code
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: {
+          tempResetToken: tempResetToken,
+          tempTokenExpiry: tempTokenExpiry,
+        },
+        $unset: {
+          resetCode: 1,
+          resetCodeExpiry: 1,
+        },
+      }
+    );
+
+    console.log(`✅ Reset code verified successfully for: ${email}`);
+
+    res.json({
+      success: true,
+      message: "Verification code confirmed! You can now set your new password.",
+      tempToken: tempResetToken,
+    });
+
+  } catch (error) {
+    console.error("❌ Verify reset code error:", error);
+    res.status(500).json({
+      success: false,
+      message: "An error occurred while verifying your code. Please try again.",
+    });
+  }
+};
+
 // Controller function to handle POST '/login' route with authentication
 exports.authenticateLogin = async (req, res) => {
   try {
@@ -1021,114 +1120,6 @@ exports.processForgotPassword = async (req, res) => {
       error: "An error occurred. Please try again.",
       success: null,
       email: req.body.email || "",
-    });
-  }
-};
-
-// Controller function to verify reset code
-exports.verifyResetCode = async (req, res) => {
-  try {
-    const { email, code } = req.body;
-
-    console.log(`🔍 Verifying reset code for email: ${email}, code: ${code}`);
-
-    if (!email || !code) {
-      return res.status(400).json({
-        success: false,
-        message: "Email and verification code are required",
-      });
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid email address",
-      });
-    }
-
-    // Validate code format
-    if (!/^[0-9]{6}$/.test(code)) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a valid 6-digit code",
-      });
-    }
-
-    // Find user with valid reset code that hasn't expired
-    const user = await User.findOne({
-      email: { $regex: `^${email}$`, $options: "i" },
-      resetCode: code,
-      resetCodeExpiry: { $gt: Date.now() },
-    });
-
-    if (!user) {
-      console.log(`❌ Invalid or expired code for email: ${email}`);
-
-      // Check if user exists but code is wrong/expired
-      const userExists = await User.findOne({
-        email: { $regex: `^${email}$`, $options: "i" },
-      });
-
-      if (!userExists) {
-        return res.status(400).json({
-          success: false,
-          message: "Email address not found. Please check your email or create an account.",
-        });
-      }
-
-      // User exists but code is wrong or expired
-      const userWithCode = await User.findOne({
-        email: { $regex: `^${email}$`, $options: "i" },
-        resetCode: code,
-      });
-
-      if (userWithCode) {
-        return res.status(400).json({
-          success: false,
-          message: "Your verification code has expired. Please request a new password reset.",
-        });
-      } else {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid verification code. Please check the code from your email.",
-        });
-      }
-    }
-
-    // Generate a temporary session token for password reset
-    const tempResetToken = crypto.randomBytes(32).toString("hex");
-    const tempTokenExpiry = Date.now() + 1800000; // 30 minutes
-
-    // Store temporary token in user data and clear the reset code
-    await User.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          tempResetToken: tempToken,
-          tempTokenExpiry: tempTokenExpiry,
-        },
-        $unset: {
-          resetCode: 1,
-          resetCodeExpiry: 1,
-        },
-      }
-    );
-
-    console.log(`✅ Reset code verified successfully for: ${email}`);
-
-    res.json({
-      success: true,
-      message: "Verification code confirmed! You can now set your new password.",
-      tempToken: tempResetToken,
-    });
-
-  } catch (error) {
-    console.error("❌ Verify reset code error:", error);
-    res.status(500).json({
-      success: false,
-      message: "An error occurred while verifying your code. Please try again.",
     });
   }
 };

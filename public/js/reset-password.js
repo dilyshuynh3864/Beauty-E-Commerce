@@ -59,23 +59,8 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault();
         console.log('📤 Code verification started');
 
-        const emailInput = document.getElementById('email');
-        const email = emailInput ? emailInput.value.trim() : '';
         const code = resetCodeInput.value.trim();
         const submitBtn = e.target.querySelector('.login-btn');
-
-        // Validate email
-        if (!email) {
-            showMessage('Please enter your email address', 'error');
-            emailInput.focus();
-            return;
-        }
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            showMessage('Please enter a valid email address', 'error');
-            emailInput.focus();
-            return;
-        }
 
         // Validate code format
         if (!/^[0-9]{6}$/.test(code)) {
@@ -88,6 +73,20 @@ document.addEventListener('DOMContentLoaded', function () {
         setLoadingState(submitBtn, true, 'Verifying...');
 
         try {
+            // Get email from session storage (set by forgot password page)
+            const email = sessionStorage.getItem('forgot_password_email');
+
+            if (!email) {
+                showMessage('Email information is missing. Please go back to the forgot password page to restart the process.', 'error');
+                setLoadingState(submitBtn, false);
+
+                // Redirect back to forgot password page after delay
+                setTimeout(() => {
+                    window.location.href = '/forgot-password';
+                }, 2000);
+                return;
+            }
+
             const response = await fetch('/verify-reset-code', {
                 method: 'POST',
                 headers: {
@@ -174,6 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Clean up session storage
                 sessionStorage.removeItem('forgot_password_email');
+                sessionStorage.removeItem('reset_password_email');
 
                 // Redirect to login page after delay
                 setTimeout(() => {
@@ -520,6 +520,22 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // Focus on the code input when page loads
+    if (resetCodeInput) {
+        resetCodeInput.focus();
+    }
+
+    // Check if we have email from previous step
+    const savedEmail = sessionStorage.getItem('forgot_password_email');
+    if (!savedEmail && codeVerificationForm) {
+        // If no email in session and we're on step 1, redirect back to forgot password
+        console.log('⚠️ No email found in session, redirecting to forgot password page');
+        showMessage('Please start from the forgot password page to reset your password.', 'error');
+        setTimeout(() => {
+            window.location.href = '/forgot-password';
+        }, 2000);
+    }
+
     // Handle page visibility changes (cleanup on leave)
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden') {
@@ -541,25 +557,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Clean up any temporary data
         if (window.location.pathname !== '/reset-password') {
             sessionStorage.removeItem('forgot_password_email');
-        }
-    });
-
-    // Auto-populate email from previous step or session storage
-    document.addEventListener('DOMContentLoaded', function () {
-        // Auto-populate email if available
-        const emailInput = document.getElementById('email');
-        if (emailInput && !emailInput.value) {
-            const savedEmail = sessionStorage.getItem('forgot_password_email') ||
-                sessionStorage.getItem('reset_password_email');
-            if (savedEmail) {
-                emailInput.value = savedEmail;
-                console.log('🔄 Auto-populated email from session storage');
-            }
-        }
-
-        // Focus on the code input if email is already filled
-        if (emailInput && emailInput.value && resetCodeInput) {
-            resetCodeInput.focus();
+            sessionStorage.removeItem('reset_password_email');
         }
     });
 
