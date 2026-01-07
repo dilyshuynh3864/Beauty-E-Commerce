@@ -80,6 +80,9 @@ const subCategories = {
   "hair-care": ["shampoo", "conditioner", "hair mask", "oil"],
 };
 
+// Available product flags
+const productFlags = ["best-seller", "new-arrival", "limited-edition"];
+
 // --- Render Products Helper (for server-side rendering, not DOM) ---
 // This is a placeholder for server-side logic if needed
 function renderProducts(products, from, to) {
@@ -1665,22 +1668,37 @@ exports.getPaginatedProducts = (req, res) => {
 
 // Controller function to render add product page
 exports.getAddProduct = (req, res) => {
-  // Check if user is authenticated and is an admin
-  if (!req.session || !req.session.user) {
-    req.session.redirectTo = "/add-product";
-    return res.redirect("/login");
-  }
+  try {
+    // Check if user is authenticated and is an admin
+    if (!req.session || !req.session.user) {
+      req.session.redirectTo = "/add-product";
+      return res.redirect("/login");
+    }
 
-  // Check if user is admin
-  if (!req.session.user.isAdmin) {
-    return res.status(403).render("error", {
-      error: "Access denied. Admin privileges required.",
+    // Check if user is admin
+    if (!req.session.user.isAdmin) {
+      return res.status(403).render("error", {
+        error: "Access denied. Admin privileges required.",
+      });
+    }
+
+    console.log(
+      "🔧 Passing to template - subCategories:",
+      Object.keys(subCategories)
+    );
+    console.log("🔧 Passing to template - productFlags:", productFlags);
+
+    res.render("add-product", {
+      user: req.session.user,
+      subCategories: subCategories,
+      productFlags: productFlags,
+    });
+  } catch (error) {
+    console.error("Error rendering add-product page:", error);
+    res.status(500).render("error", {
+      error: "Failed to load add product page: " + error.message,
     });
   }
-
-  res.render("add-product", {
-    user: req.session.user,
-  });
 };
 
 // Controller function to handle adding a new product

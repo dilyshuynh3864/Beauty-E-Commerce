@@ -153,6 +153,10 @@ router.post("/blog-content/:postId/comment/:commentId/delete", deleteComment);
 // Blog search API route (filtering and sorting)
 router.get("/api/blog-posts/search", searchBlogPosts);
 
+// Admin product routes
+router.get("/add-product", requireAdmin, getAddProduct);
+router.post("/api/product/add", requireAdmin, addProduct);
+
 // Admin blog routes (separate from user management)
 router.get("/admin/blog", requireAdmin, getBlogAdminDashboard);
 router.post("/api/blog-posts", requireAdmin, createBlogPost);
