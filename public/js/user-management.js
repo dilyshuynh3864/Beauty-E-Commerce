@@ -8,6 +8,14 @@ document.addEventListener('DOMContentLoaded', function () {
     loadUserData();
 });
 
+// Derive membership tier from activity
+function getMembershipTier(loginCount) {
+  if (typeof loginCount !== 'number') return 'Silver';
+  if (loginCount >= 50) return 'Platinum';
+  if (loginCount >= 10) return 'Gold';
+  return 'Silver';
+}
+
 // Load user data from API
 async function loadUserData() {
     try {
@@ -43,6 +51,7 @@ async function viewUserDetails(userId) {
         if (data.success) {
             const user = data.user;
 
+            const membership = getMembershipTier(user.loginCount);
             const modalContent = `
         <h2>👤 User Details</h2>
         <div class="user-detail-grid">
@@ -51,7 +60,7 @@ async function viewUserDetails(userId) {
             <p><strong>User ID:</strong> <code>${user.userId}</code></p>
             <p><strong>Username:</strong> ${user.username}</p>
             <p><strong>Email:</strong> ${user.email}</p>
-            <p><strong>Role:</strong> <span class="role-badge role-${user.role.toLowerCase()}">${user.role}</span></p>
+            <p><strong>Membership:</strong> <span class="role-badge role-${membership.toLowerCase()}">${membership}</span></p>
             <p><strong>Status:</strong> <span class="status-${user.status}">${user.status.charAt(0).toUpperCase() + user.status.slice(1)}</span></p>
           </div>
           
