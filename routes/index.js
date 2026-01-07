@@ -39,6 +39,7 @@ const {
   verifyResetCode,
   authStatus,
   requireAdmin,
+  checkEmailExists, // Add this new controller
 } = require("../controllers/login");
 
 // Import admin controllers
@@ -230,6 +231,7 @@ router.post("/api/product/delete", deleteProduct);
 
 // Other API routes
 router.get("/api/check-username", checkUsernameAvailability);
+router.get("/api/check-email", checkEmailExists); // Add this new route
 router.post("/api/verify-password", verifyCurrentPassword);
 router.post("/api/change-password", changePassword);
 

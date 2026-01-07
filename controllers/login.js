@@ -209,6 +209,153 @@ exports.checkUsernameAvailability = async (req, res) => {
   }
 };
 
+// Add this new function for real-time email checking
+exports.checkEmailExists = async (req, res) => {
+  try {
+    const { email } = req.query;
+
+    if (!email) {
+      return res.json({
+        exists: false,
+        message: "Email is required"
+      });
+    }
+
+    // Basic email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.json({
+        exists: false,
+        message: "Please enter a valid email address"
+      });
+    }
+
+    // Check if email exists in the database
+    const existingUser = await User.findOne({
+      email: { $regex: `^${email}$`, $options: "i" },
+    });
+
+    if (existingUser) {
+      return res.json({
+        exists: true,
+        message: `Email is registered! You can reset your password.`,
+        username: existingUser.username
+      });
+    } else {
+      return res.json({
+        exists: false,
+        message: `Email "${email}" is not registered. Please check your email or create a new account.`
+      });
+    }
+
+  } catch (error) {
+    console.error("Email check error:", error);
+    res.status(500).json({
+      exists: false,
+      error: "Server error checking email"
+    });
+  }
+};
+
+// Controller function to verify reset code
+exports.verifyResetCode = async (req, res) => {
+  try {
+    const { email, code } = req.body;
+
+    console.log(`🔍 Verifying reset code for email: ${email}, code: ${code}`);
+
+    if (!email || !code) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and verification code are required",
+      });
+    }
+
+    // Validate code format
+    if (!/^[0-9]{6}$/.test(code)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid 6-digit code",
+      });
+    }
+
+    // Find user with valid reset code that hasn't expired
+    const user = await User.findOne({
+      email: { $regex: `^${email}$`, $options: "i" },
+      resetCode: code,
+      resetCodeExpiry: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      console.log(`❌ Invalid or expired code for email: ${email}`);
+
+      // Check if user exists but code is wrong/expired
+      const userExists = await User.findOne({
+        email: { $regex: `^${email}$`, $options: "i" },
+      });
+
+      if (!userExists) {
+        return res.status(400).json({
+          success: false,
+          message: "Email address not found. Please check your email or create an account.",
+        });
+      }
+
+      // User exists but code is wrong or expired
+      const userWithCode = await User.findOne({
+        email: { $regex: `^${email}$`, $options: "i" },
+        resetCode: code,
+      });
+
+      if (userWithCode) {
+        return res.status(400).json({
+          success: false,
+          message: "Your verification code has expired. Please request a new password reset.",
+        });
+      } else {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid verification code. Please check the code from your email.",
+        });
+      }
+    }
+
+    // Generate a temporary session token for password reset
+    const tempResetToken = crypto.randomBytes(32).toString("hex");
+    const tempTokenExpiry = Date.now() + 1800000; // 30 minutes
+
+    // Store temporary token in user data and clear the reset code
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: {
+          tempResetToken: tempResetToken,
+          tempTokenExpiry: tempTokenExpiry,
+        },
+        $unset: {
+          resetCode: 1,
+          resetCodeExpiry: 1,
+        },
+      }
+    );
+
+    console.log(`✅ Reset code verified successfully for: ${email}`);
+
+    res.json({
+      success: true,
+      message: "Verification code confirmed! You can now set your new password.",
+      tempToken: tempResetToken,
+    });
+
+  } catch (error) {
+    console.error("❌ Verify reset code error:", error);
+    res.status(500).json({
+      success: false,
+      message: "An error occurred while verifying your code. Please try again.",
+    });
+  }
+};
+
 // Controller function to handle POST '/login' route with authentication
 exports.authenticateLogin = async (req, res) => {
   try {
@@ -462,9 +609,9 @@ exports.authenticateLogin = async (req, res) => {
 
 // Controller function to handle GET '/login' route
 exports.login = (req, res) => {
-  // If user is already logged in, redirect to account page
+  // If user is already logged in, redirect to home page instead of account page
   if (req.session && req.session.user) {
-    return res.redirect("/account");
+    return res.redirect("/");
   }
 
   res.render("login-page", {
@@ -503,9 +650,9 @@ exports.logout = (req, res) => {
 
 // Controller function to handle GET '/create-account' route
 exports.createAccount = (req, res) => {
-  // If user is already logged in, redirect to account page
+  // If user is already logged in, redirect to home page instead of account page
   if (req.session && req.session.user) {
-    return res.redirect("/account");
+    return res.redirect("/");
   }
 
   res.render("create-account", {
@@ -899,12 +1046,11 @@ exports.processForgotPassword = async (req, res) => {
     });
 
     if (!user) {
-      // For security, don't reveal if email exists or not
+      // Return specific error message for unregistered email
       return res.render("forgot-password", {
-        success:
-          "If an account with that email exists, we've sent you a 6-digit verification code.",
-        error: null,
-        email: "",
+        error: `Email "${email}" is not registered. Please check your email or create a new account.`,
+        success: null,
+        email: email,
       });
     }
 
@@ -930,100 +1076,43 @@ exports.processForgotPassword = async (req, res) => {
         to: email,
         subject: "Password Reset Code - Beauty Forum",
         html: `
-                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                        <h2 style="color: #333;">Password Reset Request</h2>
-                        <p>Hello ${user.username},</p>
-                        <p>You requested a password reset for your Beauty Forum account.</p>
-                        <p>Use the 6-digit code below to reset your password:</p>
-                        <div style="text-align: center; margin: 30px 0;">
-                            <div style="background-color: #f0f0f0; padding: 20px; border-radius: 5px; 
-                                        letter-spacing: 5px; font-size: 32px; font-weight: bold; color: #007bff;">
-                                ${resetCode}
-                            </div>
-                        </div>
-                        <p style="color: #666; font-size: 14px;">
-                            This code will expire in 15 minutes.
-                        </p>
-                        <p style="color: #666; font-size: 14px;">
-                            If you didn't request this password reset, please ignore this email 
-                            and your password will remain unchanged.
-                        </p>
-                        <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-                        <p style="color: #999; font-size: 12px;">
-                            Beauty Forum Support Team
-                        </p>
-                    </div>
-                `,
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #333;">Password Reset Request</h2>
+            <p>Hello ${user.username},</p>
+            <p>You requested a password reset for your Beauty Forum account.</p>
+            <p>Use the 6-digit code below to reset your password:</p>
+            <div style="text-align: center; margin: 30px 0;">
+              <div style="background-color: #f0f0f0; padding: 20px; border-radius: 5px; 
+                          letter-spacing: 5px; font-size: 32px; font-weight: bold; color: #007bff;">
+                ${resetCode}
+              </div>
+            </div>
+            <p style="color: #666; font-size: 14px;">This code will expire in 15 minutes.</p>
+            <p style="color: #666; font-size: 14px;">
+              Your new password must contain at least 8 characters, including uppercase, lowercase, number, and special character.
+            </p>
+            <p style="color: #666; font-size: 14px;">
+              If you didn't request this password reset, please ignore this email.
+            </p>
+            <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
+            <p style="color: #999; font-size: 12px;">Beauty Forum Support Team</p>
+          </div>
+        `,
       });
 
       console.log(`📧 Password reset code sent to: ${user.email}`);
       console.log(`🔑 Reset code: ${resetCode}`); // For development testing
 
-      res.render("forgot-password", {
-        success:
-          "If an account with that email exists, we've sent you a 6-digit verification code to your email.",
-        error: null,
-        email: email,
-      });
+      // Redirect to reset-password page instead of showing success message
+      return res.redirect('/reset-password');
+
     } catch (emailError) {
       console.error("❌ Email sending error:", emailError.message || emailError);
-      console.error("Email config - USER:", process.env.EMAIL_USER);
-      console.error("Email config - PASSWORD exists:", !!process.env.EMAIL_PASSWORD);
-      console.error("Error code:", emailError.code);
-      console.error("Error response:", emailError.response);
-
-      // Still log the reset code for development
       console.log(`🔑 Reset code (email failed): ${resetCode}`);
-      // Fallback: use Ethereal test SMTP to ensure the flow can be tested
-      try {
-        const testAccount = await nodemailer.createTestAccount();
-        const fallbackTransporter = nodemailer.createTransport({
-          host: 'smtp.ethereal.email',
-          port: 587,
-          secure: false,
-          auth: {
-            user: testAccount.user,
-            pass: testAccount.pass,
-          },
-        });
 
-        const info = await fallbackTransporter.sendMail({
-          from: 'noreply@beautyforum.local',
-          to: email,
-          subject: "Password Reset Code - Beauty Forum (Test)",
-          html: `
-                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                        <h2 style="color: #333;">Password Reset Code (Test)</h2>
-                        <p>Hello ${user.username},</p>
-                        <p>Your 6-digit code:</p>
-                        <div style="text-align: center; margin: 30px 0;">
-                            <div style="background-color: #f0f0f0; padding: 20px; border-radius: 5px; 
-                                        letter-spacing: 5px; font-size: 32px; font-weight: bold; color: #007bff;">
-                                ${resetCode}
-                            </div>
-                        </div>
-                        <p style="color: #666; font-size: 14px;">This code will expire in 15 minutes.</p>
-                    </div>
-                `,
-        });
-
-        console.log('✅ Fallback email sent via Ethereal');
-        const previewUrl = nodemailer.getTestMessageUrl(info);
-        if (previewUrl) console.log('📨 Preview URL:', previewUrl);
-
-        res.render("forgot-password", {
-          success: "Verification code sent (test inbox). Open the preview URL in server logs.",
-          error: null,
-          email: "",
-        });
-      } catch (fallbackError) {
-        console.error('❌ Fallback email error:', fallbackError);
-        res.render("forgot-password", {
-          error: "Email failed. Please try again later.",
-          success: null,
-          email: req.body.email || "",
-        });
-      }
+      // Still redirect to reset-password page even if email fails
+      // The code is still stored in the database
+      return res.redirect('/reset-password');
     }
   } catch (error) {
     console.error("❌ Forgot password error:", error);
@@ -1040,73 +1129,40 @@ exports.resetPassword = async (req, res) => {
   const tempToken = (req.query.tempToken || '').trim();
   const codeVerified = !!tempToken;
 
+  // If there's a tempToken, verify it's still valid
+  if (tempToken) {
+    try {
+      const user = await User.findOne({
+        tempResetToken: tempToken,
+        tempTokenExpiry: { $gt: Date.now() },
+      });
+
+      if (!user) {
+        // Token is invalid or expired
+        return res.render("reset-password", {
+          error: "Your session has expired. Please start the password reset process again.",
+          success: null,
+          codeVerified: false,
+          tempToken: null,
+        });
+      }
+    } catch (error) {
+      console.error("❌ Error validating temp token:", error);
+      return res.render("reset-password", {
+        error: "An error occurred. Please try again.",
+        success: null,
+        codeVerified: false,
+        tempToken: null,
+      });
+    }
+  }
+
   res.render("reset-password", {
     error: null,
     success: null,
     codeVerified,
     tempToken: tempToken || null,
   });
-};
-
-// Controller function to verify reset code
-exports.verifyResetCode = async (req, res) => {
-  try {
-    const { email, code } = req.body;
-
-    if (!email || !code) {
-      return res.status(400).json({
-        success: false,
-        message: "Email and code are required",
-      });
-    }
-
-    // Find user with valid reset code
-    const user = await User.findOne({
-      email: { $regex: `^${email}$`, $options: "i" },
-      resetCode: code,
-      resetCodeExpiry: { $gt: Date.now() },
-    });
-
-    if (!user) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid or expired code. Please request a new code.",
-      });
-    }
-
-    // Generate a temporary session token for password reset
-    const tempResetToken = crypto.randomBytes(32).toString("hex");
-    const tempTokenExpiry = Date.now() + 1800000; // 30 minutes
-
-    // Store temporary token in user data
-    await User.updateOne(
-      { _id: user._id },
-      {
-        $set: {
-          tempResetToken: tempResetToken,
-          tempTokenExpiry: tempTokenExpiry,
-        },
-        $unset: {
-          resetCode: 1,
-          resetCodeExpiry: 1,
-        },
-      }
-    );
-
-    console.log(`✅ Reset code verified for: ${email}`);
-
-    res.json({
-      success: true,
-      message: "Code verified successfully!",
-      tempToken: tempResetToken,
-    });
-  } catch (error) {
-    console.error("❌ Verify reset code error:", error);
-    res.status(500).json({
-      success: false,
-      message: "An error occurred. Please try again.",
-    });
-  }
 };
 
 // Controller function to handle POST '/reset-password' route
@@ -1145,6 +1201,7 @@ exports.processResetPassword = async (req, res) => {
           error: "Both password fields are required",
           success: null,
           codeVerified: true,
+          tempToken: tempToken,
         });
       }
     }
@@ -1160,6 +1217,7 @@ exports.processResetPassword = async (req, res) => {
           error: "Passwords do not match",
           success: null,
           codeVerified: true,
+          tempToken: tempToken,
         });
       }
     }
@@ -1175,6 +1233,27 @@ exports.processResetPassword = async (req, res) => {
           error: "Password must be at least 8 characters long",
           success: null,
           codeVerified: true,
+          tempToken: tempToken,
+        });
+      }
+    }
+
+    // Enhanced password strength validation
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+    if (!passwordRegex.test(password)) {
+      const errorMessage = "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character";
+
+      if (wantsJson) {
+        return res.status(400).json({
+          success: false,
+          message: errorMessage,
+        });
+      } else {
+        return res.render("reset-password", {
+          error: errorMessage,
+          success: null,
+          codeVerified: true,
+          tempToken: tempToken,
         });
       }
     }
@@ -1199,6 +1278,29 @@ exports.processResetPassword = async (req, res) => {
           success: null,
           codeVerified: false,
         });
+      }
+    }
+
+    // Check if new password is same as current password
+    const storedHash = user.password || user.passwordHash;
+    if (storedHash) {
+      const isSamePassword = await bcrypt.compare(password, storedHash);
+      if (isSamePassword) {
+        const errorMessage = "New password cannot be the same as your previous password. Please choose a different password.";
+
+        if (wantsJson) {
+          return res.status(400).json({
+            success: false,
+            message: errorMessage,
+          });
+        } else {
+          return res.render("reset-password", {
+            error: errorMessage,
+            success: null,
+            codeVerified: true,
+            tempToken: tempToken,
+          });
+        }
       }
     }
 
@@ -1245,16 +1347,17 @@ exports.processResetPassword = async (req, res) => {
     const wantsJson =
       (req.headers["content-type"] || "").includes("application/json") ||
       (req.headers.accept || "").includes("application/json");
+
+    const errorMessage = "An error occurred while resetting your password. Please try again.";
+
     if (wantsJson) {
       return res.status(500).json({
         success: false,
-        message:
-          "An error occurred while resetting your password. Please try again.",
+        message: errorMessage,
       });
     } else {
       return res.render("reset-password", {
-        error:
-          "An error occurred while resetting your password. Please try again.",
+        error: errorMessage,
         success: null,
         codeVerified: false,
       });
