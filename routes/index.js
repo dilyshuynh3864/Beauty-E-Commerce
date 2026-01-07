@@ -84,6 +84,8 @@ const {
   createBlogPost,
   updateBlogPost,
   deleteBlogPost,
+  toggleLike,
+  getLikeStatus,
   searchBlogPosts,
 } = require("../controllers/blog");
 
@@ -98,6 +100,8 @@ const {
   getHome,
   deleteProduct,
   getPaginatedProducts,
+  getAddProduct,
+  addProduct,
 } = require("../controllers/index");
 
 // Main routes
@@ -154,6 +158,10 @@ router.get("/admin/blog", requireAdmin, getBlogAdminDashboard);
 router.post("/api/blog-posts", requireAdmin, createBlogPost);
 router.put("/api/blog-posts/:postId", requireAdmin, updateBlogPost);
 router.delete("/api/blog-posts/:postId", requireAdmin, deleteBlogPost);
+
+// Blog like routes
+router.post("/api/blog-posts/:postId/like", toggleLike);
+router.get("/api/blog-posts/:postId/like-status", getLikeStatus);
 
 // Review/Comment routes for review page
 router.post("/review-page/comment", addReview);

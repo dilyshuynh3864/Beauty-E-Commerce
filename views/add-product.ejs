@@ -1,0 +1,302 @@
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
+<link rel="stylesheet" href="/css/admin-page.css" />
+
+<style>
+  .add-product-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .add-product-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 12px;
+  }
+
+  .array-input-container {
+    margin-top: 8px;
+  }
+
+  .array-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .array-item input {
+    flex: 1;
+  }
+
+  .array-item button {
+    padding: 8px 12px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .add-array-item-btn {
+    padding: 8px 16px;
+    background: #d4a5a5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .add-array-item-btn:hover {
+    background: #d9756b;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: center;
+  }
+
+  .submit-btn,
+  .cancel-btn {
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .submit-btn {
+    background: #d4a5a5;
+    color: white;
+  }
+
+  .submit-btn:hover {
+    background: #d9756b;
+    transform: translateY(-2px);
+  }
+
+  .cancel-btn {
+    background: #f0f0f0;
+    color: #333;
+  }
+
+  .cancel-btn:hover {
+    background: #e0e0e0;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .error-message {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .success-message {
+    color: #51cf66;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+</style>
+
+<main class="add-product-container">
+  <h1 class="add-product-title">Add New Product</h1>
+
+  <form id="add-product-form">
+    <div class="form-group">
+      <label for="productId">Product ID *</label>
+      <input type="text" id="productId" name="productId" required />
+      <small>Unique identifier for the product (e.g., PROD001)</small>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Product Name *</label>
+      <input type="text" id="name" name="name" required />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="category">Category *</label>
+        <select id="category" name="category" required>
+          <option value="">Select Category</option>
+          <option value="makeup">Make-Up</option>
+          <option value="skincare">Skin-care</option>
+          <option value="bodycare">Body care</option>
+          <option value="haircare">Hair care</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="subCategory">Sub-Category</label>
+        <input type="text" id="subCategory" name="subCategory" />
+        <small>e.g., lipstick, moisturizer, shampoo</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Ingredients</label>
+      <div id="ingredients-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('ingredients')"
+      >
+        + Add Ingredient
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label>Skin Types</label>
+      <div id="skinTypes-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('skinTypes')"
+      >
+        + Add Skin Type
+      </button>
+      <small>e.g., oily, dry, combination, sensitive</small>
+    </div>
+
+    <div class="form-group">
+      <label for="usage">Usage Instructions</label>
+      <textarea id="usage" name="usage"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Image URLs</label>
+      <div id="imageUrls-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('imageUrls')"
+      >
+        + Add Image URL
+      </button>
+      <small>Enter full URLs to product images</small>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="price">Price ($) *</label>
+        <input
+          type="number"
+          id="price"
+          name="price"
+          step="0.01"
+          min="0"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="discountPrice">Discount Price ($)</label>
+        <input
+          type="number"
+          id="discountPrice"
+          name="discountPrice"
+          step="0.01"
+          min="0"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="stockQuantity">Stock Quantity</label>
+      <input
+        type="number"
+        id="stockQuantity"
+        name="stockQuantity"
+        min="0"
+        value="0"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Product Flags</label>
+      <div id="flags-container" class="array-input-container"></div>
+      <button
+        type="button"
+        class="add-array-item-btn"
+        onclick="addArrayItem('flags')"
+      >
+        + Add Flag
+      </button>
+      <small>e.g., best-seller, new-arrival, limited-edition</small>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+    <div class="success-message" id="success-message"></div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="cancel-btn"
+        onclick="window.location.href='/'"
+      >
+        Cancel
+      </button>
+      <button type="submit" class="submit-btn">Add Product</button>
+    </div>
+  </form>
+</main>
+
+<script src="/js/add-product.js"></script>
+
+<%- include ('partials/footer') %>

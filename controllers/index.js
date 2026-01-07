@@ -133,7 +133,8 @@ const { Product } = require("../db/product");
 const { Review } = require("../db/review");
 const { Post } = require("../db/post");
 const { User } = require("../db/user");
-// Note: BlogPost and Admin imports removed - blog functions moved to controllers/blog.js
+const BlogPost = require("../db/blog-post");
+const Admin = require("../db/admin");
 
 // Note: All data now loaded from MongoDB, not JSON files
 // These variables kept for backwards compatibility but should be replaced with async DB calls
@@ -1145,7 +1146,15 @@ exports.exclusiveVote = (req, res) => {
 // Controller function to handle the '/' route for home page
 exports.getHome = async (req, res) => {
   try {
+    console.log("🏠 Loading home page...");
     const products = await Product.find({});
+    console.log(`📦 Found ${products.length} products from database`);
+    if (products.length > 0) {
+      console.log(
+        "📝 Sample products:",
+        products.map((p) => ({ id: p.productId, name: p.name })).slice(0, 3)
+      );
+    }
     res.render("home-page", {
       products,
       user: req.session?.user || null,
@@ -1156,9 +1165,182 @@ exports.getHome = async (req, res) => {
   }
 };
 
-// Note: Blog controllers moved to controllers/blog.js
-// All blog-related functions (getBlogProfiles, getBlogPage, getBlogContent, addComment, etc.)
-// are now in the dedicated blog controller for better code organization.
+// Note: Blog data now loaded from MongoDB, not JSON files
+let blogPostsData = [];
+let blogCommentsData = [];
+
+// Helper function to save blog posts data (deprecated - use MongoDB)
+function saveBlogPostsData() {
+  console.warn(
+    "⚠️ saveBlogPostsData is deprecated - data should be saved to MongoDB"
+  );
+}
+
+// Helper function to save blog comments data (deprecated - use MongoDB)
+function saveBlogCommentsData() {
+  console.warn(
+    "⚠️ saveBlogCommentsData is deprecated - data should be saved to MongoDB"
+  );
+}
+
+// helpers to load admins and users data
+
+async function enrichCommentWithUserData(comment) {
+  const user = await User.findOne({ id: comment.userId });
+  return {
+    ...comment,
+    userName: user ? user.username : "Anonymous",
+  };
+}
+
+// Helper function to enrich a post with author details
+async function enrichPostWithAuthorData(post) {
+  const author = await Admin.findOne({
+    $or: [{ id: post.authorId }, { username: post.authorId }],
+  });
+
+  // Get embedded comments from the post
+  const comments = post.comments || [];
+  const enrichedComments = await Promise.all(
+    comments.map(async (comment) => await enrichCommentWithUserData(comment))
+  );
+
+  // Enrich the post with author name and comments
+  const enrichedPost = {
+    ...(post.toObject ? post.toObject() : post),
+    authorName: author ? author.name : "Unknown Author",
+    comments: enrichedComments,
+  };
+
+  return enrichedPost;
+}
+
+// Blog controller: Get blog profiles page
+exports.getBlogProfiles = async (req, res) => {
+  try {
+    const authors = await Admin.find({});
+    res.render("blog-profiles", { authors });
+  } catch (error) {
+    console.error("Error loading authors:", error);
+    res.status(500).render("error", { error: error.message });
+  }
+};
+
+// Blog controller: Get blog posts by author
+exports.getBlogPage = async (req, res) => {
+  try {
+    const { authorId } = req.params;
+
+    // Get posts for this author
+    const authorPosts = await BlogPost.find({ authorId });
+
+    // Enrich all posts with author and comment data
+    const enrichedPosts = await Promise.all(
+      authorPosts.map(async (post) => await enrichPostWithAuthorData(post))
+    );
+
+    // Find author details
+    const author = await Admin.findOne({ id: authorId });
+
+    res.render("blog-page", {
+      posts: enrichedPosts,
+      author,
+      authorId,
+    });
+  } catch (error) {
+    console.error("Error loading blog page:", error);
+    res.status(500).render("error", { error: error.message });
+  }
+};
+
+// Blog controller: Get single blog post
+exports.getBlogContent = async (req, res) => {
+  try {
+    const { postId } = req.params;
+
+    // Find the post
+    const post = await BlogPost.findOne({ postId });
+
+    if (!post) {
+      return res
+        .status(404)
+        .render("error", { message: "Blog post not found" });
+    }
+
+    // Enrich post with author and comment user data
+    const enrichedPost = await enrichPostWithAuthorData(post);
+
+    res.render("blog-content", { post: enrichedPost });
+  } catch (error) {
+    console.error("Error loading blog content:", error);
+    res.status(500).render("error", { error: error.message });
+  }
+};
+
+// Blog controller: Add a comment to a blog post
+exports.addComment = async (req, res) => {
+  try {
+    const { postId } = req.params;
+    const { commentText } = req.body;
+
+    // Validate comment text
+    if (!commentText || commentText.trim().length === 0) {
+      return res.redirect(
+        `/blog-content/${postId}?error=Comment+cannot+be+empty`
+      );
+    }
+
+    // Check if the blog post exists
+    const post = await BlogPost.findOne({ postId });
+
+    if (!post) {
+      return res
+        .status(404)
+        .render("error", { message: "Blog post not found" });
+    }
+
+    // Use guest user if not logged in
+    let userId = "guest";
+    let userName = "Guest";
+    /*
+        // Uncomment this block to require login for commenting
+        if (!req.session || !req.session.user) {
+            return res.status(401).redirect('/login');
+        }
+        userId = req.session.user.id;
+        userName = req.session.user.username;
+        */
+    if (req.session && req.session.user) {
+      userId = req.session.user.id;
+      userName = req.session.user.username;
+    }
+
+    // Create new comment object
+    const newComment = {
+      commentId: `COM${Date.now()}`,
+      userId,
+      userName,
+      text: commentText.trim(),
+      timestamp: new Date(),
+    };
+
+    // Add comment to the post's comments array
+    post.comments.push(newComment);
+    await post.save();
+
+    console.log(`✅ Comment added to post ${postId} by user ${userName}`);
+
+    // Redirect back to the blog post
+    res.redirect(`/blog-content/${postId}`);
+  } catch (error) {
+    console.error("❌ Error adding comment:", error);
+    res.status(500).render("error", {
+      message:
+        "An error occurred while posting your comment. Please try again.",
+      error: error.message,
+    });
+  }
+};
 
 /////////////////////////
 // DUNG's controllers //
@@ -1479,4 +1661,131 @@ exports.getPaginatedProducts = (req, res) => {
       hasMore: offset + limit < products.length,
     });
   });
+};
+
+// Controller function to render add product page
+exports.getAddProduct = (req, res) => {
+  // Check if user is authenticated and is an admin
+  if (!req.session || !req.session.user) {
+    req.session.redirectTo = "/add-product";
+    return res.redirect("/login");
+  }
+
+  // Check if user is admin
+  if (!req.session.user.isAdmin) {
+    return res.status(403).render("error", {
+      error: "Access denied. Admin privileges required.",
+    });
+  }
+
+  res.render("add-product", {
+    user: req.session.user,
+  });
+};
+
+// Controller function to handle adding a new product
+exports.addProduct = async (req, res) => {
+  try {
+    console.log("🔍 addProduct called with body:", req.body);
+
+    // Check if user is authenticated and is an admin
+    if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+      console.log("❌ Admin check failed. User:", req.session?.user);
+      return res.status(403).json({
+        success: false,
+        message: "Access denied. Admin privileges required.",
+      });
+    }
+
+    const productData = req.body;
+
+    // Validate required fields
+    if (
+      !productData.productId ||
+      !productData.name ||
+      !productData.category ||
+      productData.price === undefined
+    ) {
+      console.log("❌ Missing required fields:", {
+        productId: productData.productId,
+        name: productData.name,
+        category: productData.category,
+        price: productData.price,
+      });
+      return res.status(400).json({
+        success: false,
+        message:
+          "Missing required fields: productId, name, category, and price are required.",
+      });
+    }
+
+    console.log(
+      "🔍 Checking if product ID already exists:",
+      productData.productId
+    );
+    // Check if product ID already exists
+    const existingProduct = await Product.findOne({
+      productId: productData.productId,
+    });
+    if (existingProduct) {
+      console.log("❌ Product ID already exists");
+      return res.status(400).json({
+        success: false,
+        message: "Product ID already exists. Please use a unique product ID.",
+      });
+    }
+
+    console.log("✅ Creating new product object...");
+    // Create new product
+    const newProduct = new Product({
+      productId: productData.productId,
+      name: productData.name,
+      category: productData.category,
+      subCategory: productData.subCategory || "",
+      description: productData.description || "",
+      ingredients: productData.ingredients || [],
+      skinTypes: productData.skinTypes || [],
+      usage: productData.usage || "",
+      imageUrls: productData.imageUrls || [],
+      price: productData.price,
+      discountPrice: productData.discountPrice || null,
+      stockQuantity: productData.stockQuantity || 0,
+      averageRating: 0,
+      numberOfReviews: 0,
+      flags: productData.flags || [],
+      variants: [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    console.log("💾 Saving product to database...");
+    // Save to database
+    const savedProduct = await newProduct.save();
+    console.log(
+      `✅ New product added: ${savedProduct.productId} - ${savedProduct.name}`
+    );
+
+    // Verify product was saved by querying it back
+    const verifyProduct = await Product.findOne({
+      productId: productData.productId,
+    });
+    if (verifyProduct) {
+      console.log("✅ Product verified in database!");
+    } else {
+      console.log("⚠️ Warning: Product not found after save!");
+    }
+
+    res.json({
+      success: true,
+      message: "Product added successfully",
+      product: savedProduct,
+    });
+  } catch (error) {
+    console.error("❌ Error adding product:", error);
+    console.error("Error stack:", error.stack);
+    res.status(500).json({
+      success: false,
+      message: "Error adding product: " + error.message,
+    });
+  }
 };
