@@ -162,61 +162,113 @@
   </section>
 </main>
 
-<!-- Add CSS for edit mode styling -->
-<style>
-  .discussion-post.edit-mode .post-clickable {
-    cursor: default !important;
-    pointer-events: none;
-  }
+<!-- Add New Post Modal -->
+<div id="addPostModal" class="add-post-modal-overlay" style="display: none;">
+  <div class="add-post-modal">
+    <div class="modal-header">
+      <h3>Create New Discussion Post</h3>
+      <button class="modal-close-btn" onclick="closeAddPostModal()">&times;</button>
+    </div>
 
-  .discussion-post.edit-mode .post-title::after {
-    content: " ✏️ (Editing...)";
-    color: #007bff;
-    font-size: 0.8em;
-    font-weight: normal;
-  }
+    <div class="modal-body">
+      <form id="addPostForm">
+        <div class="form-group">
+          <label for="newPostTitle">Post Title *</label>
+          <input type="text" id="newPostTitle" class="form-input" placeholder="What would you like to discuss?" maxlength="100" required>
+          <span class="char-count" id="titleCharCount">0/100</span>
+        </div>
 
-  .post-clickable {
-    cursor: pointer;
-  }
+        <div class="form-group">
+          <label for="newPostContent">Post Content *</label>
+          <textarea id="newPostContent" class="form-textarea" placeholder="Share your thoughts, questions, or experiences..." rows="6" maxlength="2000" required></textarea>
+          <span class="char-count" id="contentCharCount">0/2000</span>
+        </div>
 
-  .discussion-post.edit-mode {
-    border-left: 4px solid #007bff;
-    background-color: #f8f9ff;
-  }
-</style>
+        <div class="form-group">
+          <label for="postCategory">Category</label>
+          <select id="postCategory" class="form-select">
+            <option value="general">💬 General Discussion</option>
+            <option value="skincare">🧴 Skincare</option>
+            <option value="makeup">💄 Makeup</option>
+            <option value="haircare">💇‍♀️ Hair Care</option>
+            <!-- Edit post -->n value="bodycare">🧼 Body Care</option>
+            <script src="/js/edit-post.js"></script>
+        </div>
+        <!-- Add new post -->
+        <script src="/js/add-post.js"></script> id="validationMessage" style="display: none;">
+    </div>
+    </form>
+    <!-- Add new post modal -->
+    <script src="/js/add-post-modal.js"></script>
+    <div class="modal-actions">
+      <!-- Forum -->utton" class="btn-secondary" onclick="closeAddPostModal()">
+      <script src="/js/forum.js"></script>
+      </button>
+      <!-- Forum Search -->button" class="btn-primary" id="createPostBtn" onclick="createNewPost()">
+      <script src="/js/forum-search.js"></script>
+      </button>
+      <!-- User Search -->
+      <script src="/js/user-search.js"></script>
+    </div>
+    <!-- Auth redirect handler -->
 
-<!-- Header -->
-<script src="/js/header.js"></script>
 
-<!-- Auth status script - MUST load first -->
-<script src="/js/auth-status.js"></script>
 
-<!-- Post content toggle -->
-<script src="/js/post-content-toggle.js"></script>
+    <%- include ('partials/footer') %><script src="/js/auth-redirect.js"></script><!-- Add CSS for edit mode styling -->
+    <style>
+      .discussion-post.edit-mode .post-clickable {
+        cursor: default !important;
+        pointer-events: none;
+      }
 
-<!-- Filter -->
-<script src="/js/filter.js"></script>
+      .discussion-post.edit-mode .post-title::after {
+        content: " ✏️ (Editing...)";
+        color: #007bff;
+        font-size: 0.8em;
+        font-weight: normal;
+      }
 
-<!-- Vote (heart) -->
-<script src="/js/vote.js"></script>
+      .post-clickable {
+        cursor: pointer;
+      }
 
-<!-- Edit post -->
-<script src="/js/edit-post.js"></script>
+      .discussion-post.edit-mode {
+        border-left: 4px solid #007bff;
+        background-color: #f8f9ff;
+      }
+    </style>
 
-<!-- Add new post -->
-<script src="/js/add-post.js"></script>
+    <!-- Header -->
+    <script src="/js/header.js"></script>
 
-<!-- Forum -->
-<script src="/js/forum.js"></script>
+    <!-- Auth status script - MUST load first -->
+    <script src="/js/auth-status.js"></script>
 
-<!-- Forum Search -->
-<script src="/js/forum-search.js"></script>
+    <!-- Post content toggle -->
+    <script src="/js/post-content-toggle.js"></script>
 
-<!-- User Search -->
-<script src="/js/user-search.js"></script>
+    <!-- Filter -->
+    <script src="/js/filter.js"></script>
 
-<!-- Auth redirect handler -->
-<script src="/js/auth-redirect.js"></script>
+    <!-- Vote (heart) -->
+    <script src="/js/vote.js"></script>
 
-<%- include ('partials/footer') %>
+    <!-- Edit post -->
+    <script src="/js/edit-post.js"></script>
+
+    <!-- Add new post -->
+    <script src="/js/add-post.js"></script>
+
+    <!-- Forum -->
+    <script src="/js/forum.js"></script>
+
+    <!-- Forum Search -->
+    <script src="/js/forum-search.js"></script>
+
+    <!-- User Search -->
+    <script src="/js/user-search.js"></script>
+
+    <!-- Auth redirect handler -->
+    <script src="/js/auth-redirect.js"></script>
+
+    <%- include ('partials/footer') %>

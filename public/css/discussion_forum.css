@@ -759,6 +759,327 @@ mark {
     font-size: 14px;
 }
 
+/* Add Post Modal Styles */
+.add-post-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+}
+
+.add-post-modal {
+    background: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.add-post-modal.closing {
+    animation: modalSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes modalSlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+}
+
+.add-post-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    background: var(--hd-color);
+    color: #333;
+    border-radius: 15px 15px 0 0;
+    border-bottom: 3px solid var(--dark-pink);
+}
+
+.add-post-modal .modal-header h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+}
+
+.add-post-modal .modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #333;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.add-post-modal .modal-close-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+    transform: rotate(90deg);
+}
+
+.add-post-modal .modal-body {
+    padding: 30px;
+    background: #f8f9fa;
+}
+
+.add-post-modal .form-group {
+    margin-bottom: 25px;
+}
+
+.add-post-modal .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 16px;
+}
+
+.add-post-modal .form-input,
+.add-post-modal .form-textarea,
+.add-post-modal .form-select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.add-post-modal .form-input:focus,
+.add-post-modal .form-textarea:focus,
+.add-post-modal .form-select:focus {
+    outline: none;
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 0 3px rgba(217, 117, 107, 0.1);
+}
+
+.add-post-modal .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+.add-post-modal .form-select {
+    cursor: pointer;
+}
+
+.add-post-modal .char-count {
+    display: block;
+    text-align: right;
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.add-post-modal .char-count.warning {
+    color: #ffc107;
+}
+
+.add-post-modal .char-count.error {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.add-post-modal .validation-message {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 15px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-post-modal .validation-message::before {
+    content: '⚠️';
+    flex-shrink: 0;
+}
+
+.add-post-modal .validation-message.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.add-post-modal .validation-message.success::before {
+    content: '✅';
+}
+
+.add-post-modal .modal-actions {
+    display: flex;
+    gap: 15px;
+    padding: 25px 30px;
+    background: white;
+    border-radius: 0 0 15px 15px;
+    border-top: 1px solid #dee2e6;
+}
+
+.add-post-modal .btn-primary,
+.add-post-modal .btn-secondary {
+    flex: 1;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-post-modal .btn-primary {
+    background: var(--dark-pink);
+    color: white;
+}
+
+.add-post-modal .btn-primary:hover:not(:disabled) {
+    background: #c66459;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(217, 117, 107, 0.3);
+}
+
+.add-post-modal .btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.add-post-modal .btn-secondary {
+    background: white;
+    color: #666;
+    border: 2px solid #ddd;
+}
+
+.add-post-modal .btn-secondary:hover {
+    background: #f0f0f0;
+    border-color: #ccc;
+    color: #555;
+    transform: translateY(-1px);
+}
+
+/* Loading state */
+.add-post-modal .btn-primary.loading {
+    position: relative;
+    color: transparent;
+}
+
+.add-post-modal .btn-primary.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .add-post-modal {
+        width: 95%;
+        max-width: none;
+        margin: 20px;
+    }
+
+    .add-post-modal .modal-header,
+    .add-post-modal .modal-body,
+    .add-post-modal .modal-actions {
+        padding: 20px;
+    }
+
+    .add-post-modal .modal-header h3 {
+        font-size: 20px;
+    }
+
+    .add-post-modal .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .add-post-modal .form-input,
+    .add-post-modal .form-textarea,
+    .add-post-modal .form-select {
+        font-size: 16px;
+        /* Prevent zoom on iOS */
+    }
+}
+
+@media (max-width: 480px) {
+    .add-post-modal {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+
+    .add-post-modal .modal-header {
+        border-radius: 0;
+    }
+
+    .add-post-modal .modal-actions {
+        border-radius: 0;
+    }
+}
+
 /* Mobile responsiveness */
 @media (max-width: 768px) {
     .discussion-container.two-column {

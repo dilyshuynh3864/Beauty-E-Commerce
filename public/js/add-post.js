@@ -96,57 +96,56 @@ function openAddPostModal() {
 
   // Create modal HTML
   const modalHTML = `
-        <div class="add-post-modal-overlay" id="addPostModal">
-            <div class="add-post-modal">
-                <div class="modal-header">
-                    <h3>Create New Discussion Post</h3>
-                    <button class="modal-close-btn" onclick="closeAddPostModal()">&times;</button>
-                </div>
-                
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="newPostTitle">Post Title *</label>
-                        <input type="text" 
-                               id="newPostTitle" 
-                               class="form-input" 
-                               placeholder="What would you like to discuss?"
-                               maxlength="100">
-                        <span class="char-count" id="titleCharCount">0/100</span>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="newPostText">Post Content *</label>
-                        <textarea id="newPostText" 
-                                  class="form-textarea" 
-                                  placeholder="Share your thoughts, questions, or experiences..."
-                                  rows="6"
-                                  maxlength="1000"></textarea>
-                        <span class="char-count" id="textCharCount">0/1000</span>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="postCategory">Category</label>
-                        <select id="postCategory" class="form-select">
-                            <option value="general">General Discussion</option>
-                            <option value="skincare">Skincare</option>
-                            <option value="makeup">Makeup</option>
-                            <option value="haircare">Hair Care</option>
-                            <option value="bodycare">Body Care</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="modal-actions">
-                    <button class="btn-secondary" onclick="closeAddPostModal()">
-                        Cancel
-                    </button>
-                    <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">
-                        Create Post
-                    </button>
-                </div>
-            </div>
+    <div class="add-post-modal-overlay" id="addPostModal">
+      <div class="add-post-modal">
+        <div class="modal-header">
+          <h3>Create New Discussion Post</h3>
+          <button class="modal-close-btn" onclick="closeAddPostModal()">&times;</button>
         </div>
-    `;
+        
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="newPostTitle">Post Title *</label>
+            <input type="text" 
+                   id="newPostTitle" 
+                   class="form-input" 
+                   placeholder="What would you like to discuss?"
+                   maxlength="100">
+            <span class="char-count" id="titleCharCount">0/100</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="newPostText">Post Content *</label>
+            <textarea id="newPostText" 
+                      class="form-textarea" 
+                      placeholder="Share your thoughts, questions, or experiences..."
+                      rows="6"
+                      maxlength="1000"></textarea>
+            <span class="char-count" id="textCharCount">0/1000</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="postCategory">Category</label>
+            <select id="postCategory" class="form-select">
+              <option value="skincare">🧴 Skincare</option>
+              <option value="makeup">💄 Makeup</option>
+              <option value="haircare">💇‍♀️ Hair Care</option>
+              <option value="bodycare">🧼 Body Care</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeAddPostModal()">
+            Cancel
+          </button>
+          <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">
+            Create Post
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
 
   // Add modal to page
   document.body.insertAdjacentHTML("beforeend", modalHTML);
@@ -311,9 +310,8 @@ function addPostToPage(postData) {
             </div>
             
             <div class="post-meta-tags">
-                <span class="post-category ${
-                  postData.category
-                }">${formatCategory(postData.category)}</span>
+                <span class="post-category ${postData.category
+    }">${formatCategory(postData.category)}</span>
             </div>
 
             <div class="post-actions">
