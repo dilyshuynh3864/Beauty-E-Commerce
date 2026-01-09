@@ -558,12 +558,18 @@ select.column-filter {
     border-radius: 6px;
     font-weight: 500;
     transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
 }
 
 .pagination-btn:hover {
     background: var(--hd-color, #b85450);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(217, 117, 107, 0.3);
+}
+
+.pagination-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 .pagination-info {
