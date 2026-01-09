@@ -107,9 +107,9 @@ function saveProfile(panel, editBtn) {
   // Disable button while saving
   const originalText = editBtn.textContent;
   editBtn.textContent = "Saving...";
-    editBtn.disabled = true;
-    editBtn.classList.remove('editing');
-    editBtn.classList.add('saving');
+  editBtn.disabled = true;
+  editBtn.classList.remove("editing");
+  editBtn.classList.add("saving");
 
   fetch("/api/users/profile", {
     method: "PUT",
@@ -136,7 +136,7 @@ function saveProfile(panel, editBtn) {
 
       editBtn.textContent = "Edit";
       editBtn.classList.remove("saving");
-      editBtn.classList.remove('editing');
+      editBtn.classList.remove("editing");
       showMessage("Profile updated successfully!", "success");
     })
     .catch((err) => {
@@ -145,7 +145,7 @@ function saveProfile(panel, editBtn) {
     })
     .finally(() => {
       editBtn.disabled = false;
-      editBtn.classList.remove('saving');
+      editBtn.classList.remove("saving");
       if (editBtn.textContent === "Saving...") {
         editBtn.textContent = originalText === "Save" ? "Edit" : originalText;
       }
