@@ -1,0 +1,178 @@
+/* Inline Edit Styles */
+.post-editing {
+    background-color: #fef8f8;
+    border: 2px solid #e74c3c;
+    border-radius: 8px;
+    position: relative;
+}
+
+.post-editing .post-title,
+.post-editing .post-content {
+    margin-bottom: 8px;
+}
+
+.inline-edit-title {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    margin-bottom: 10px;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.inline-edit-title:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.inline-edit-content {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    font-size: 1em;
+    line-height: 1.5;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.inline-edit-content:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.inline-edit-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.inline-edit-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.inline-edit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-save {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-save:hover:not(:disabled) {
+    background-color: #218838;
+    transform: translateY(-1px);
+}
+
+.btn-cancel {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    margin-left: auto;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Loading state */
+.inline-edit-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.inline-edit-loading .inline-edit-btn {
+    opacity: 0.5;
+}
+
+/* Character count */
+.character-count {
+    font-size: 0.8em;
+    color: #666;
+    text-align: right;
+    margin-top: 5px;
+}
+
+.character-count.warning {
+    color: #e67e22;
+}
+
+.character-count.error {
+    color: #e74c3c;
+}
+
+/* Validation errors */
+.inline-edit-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+/* Success message */
+.inline-edit-success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+/* Animation for edit mode transition */
+.post-edit-transition {
+    transition: all 0.3s ease;
+}
+
+/* Hide read more button during edit */
+.post-editing .read-more-btn {
+    display: none;
+}
+
+/* Hide post actions during edit */
+.post-editing .post-actions {
+    display: none;
+}
+
+/* Edit button active state */
+.edit-btn.editing {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.edit-btn.editing:hover {
+    background-color: #e0a800;
+}

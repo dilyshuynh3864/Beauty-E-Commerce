@@ -74,7 +74,7 @@ null} ] }) %>
       <!-- Post Actions with Vote Button - FORUM STYLE -->
       <div class="post-actions">
         <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
-          🤍 <span class="vote-count"><%= post.voteCount || 0 %></span>
+          🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="scrollToComments()">
           💬 Reply
@@ -128,7 +128,7 @@ null} ] }) %>
         <!-- Comment Actions with Vote Button -->
         <div class="comment-actions">
           <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="<%= locals.user ? 'Like this comment' : 'Login to like this comment' %>">
-            🤍 <span class="vote-count"><%= comment.voteCount || 0 %></span>
+            🤍 <span class="vote-count">0</span>
           </button>
           <button class="comment-btn reply-comment" data-comment-id="<%= comment.comment_id %>">
             💬 Reply
@@ -165,7 +165,7 @@ null} ] }) %>
             </div>
             <div class="comment-actions">
               <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="<%= locals.user ? 'Like this reply' : 'Login to like this reply' %>">
-                🤍 <span class="vote-count"><%= reply.voteCount || 0 %></span>
+                🤍 <span class="vote-count">0</span>
               </button>
               <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>">
                 💬 Reply

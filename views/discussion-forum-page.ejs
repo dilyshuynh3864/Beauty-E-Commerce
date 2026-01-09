@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="/css/vote.css" />
 <link rel="stylesheet" href="/css/filter.css" />
 <link rel="stylesheet" href="/css/user-search.css" />
+<link rel="stylesheet" href="/css/inline-edit.css" />
 
 <!-- Breadcrumbs -->
 <%- include('partials/breadcrumbs', {
@@ -92,7 +93,7 @@
 
           <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
           <div class="discussion-actions">
-            <button class="action-btn edit-btn" title="Edit Post">Edit</button>
+            <button class="action-btn edit-btn" title="Edit Post" onclick="event.stopPropagation();">Edit</button>
           </div>
           <% } %>
         </div>
@@ -112,7 +113,7 @@
 
       <div class="post-actions">
         <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
-          🤍 <span class="vote-count"><%= post.voteCount || 0 %></span>
+          🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="viewPost('<%= post.postId %>')">
           💬 <%= post.commentCount || 0 %>
