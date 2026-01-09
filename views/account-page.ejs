@@ -13,7 +13,7 @@
   <div class="account-mobile-container">
     <aside class="account-sidebar">
       <% if (locals.isAdmin) { %>
-      <button class="side-btn" type="button" style="background: #2563eb; color: white;">
+      <button class="side-btn admin-panel-btn" type="button">
         🛡️ Admin Panel
       </button>
       <% } %>
@@ -34,18 +34,14 @@
         <button type="button" onclick="showPanel('password')">
           Change Password
         </button>
-        <button type="button" onclick="showPanel('privacy')">
-          Privacy Setting
+        <button type="button" onclick="showPanel('setting')">
+          Setting
         </button>
         <% if (locals.isAdmin) { %>
         <button type="button" onclick="showPanel('admin-info')">
           Admin Information
         </button>
-        <% } else { %>
-        <button type="button" onclick="showPanel('personal')">
-          Personal Information
-        </button>
-        <% } %>
+        <% }  %>
       </div>
       <% if (!locals.isAdmin) { %>
       <button class="side-btn" type="button" onclick="showPanel('purchase')">
@@ -56,9 +52,10 @@
         Log Out
       </button>
     </aside>
+
     <section class="main-panel">
       <div id="profile-panel" style="display: block">
-        <h2 style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <h2 class="<%= locals.isAdmin ? 'admin-info-section' : '' %>">
           <% if (locals.isAdmin) { %>
           🛡️ Admin Profile
           <% } else { %>
@@ -71,7 +68,7 @@
         <!-- Admin Profile Fields -->
         <div class="form-row">
           <label>Admin ID</label>
-          <input type="text" readonly value="<%= accountUser.id || '' %>" style="background: #e8f4f8;" />
+          <input type="text" readonly value="<%= accountUser.id || '' %>" class="admin-id-field" />
         </div>
         <div class="form-row">
           <label>Username</label>
@@ -87,15 +84,15 @@
         </div>
         <div class="form-row">
           <label>Role</label>
-          <input type="text" readonly value="<%= accountUser.role || 'admin' %>" style="background: #fef3c7; color: #92400e;" />
+          <input type="text" readonly value="<%= accountUser.role || 'admin' %>" class="admin-role-field" />
         </div>
         <div class="form-row">
           <label>Permissions</label>
-          <textarea readonly style="min-height: 80px; background: #f0f9ff;"><%= accountUser.permissions ? accountUser.permissions.join(', ') : 'No permissions set' %></textarea>
+          <textarea readonly class="admin-permissions-field"><%= accountUser.permissions ? accountUser.permissions.join(', ') : 'No permissions set' %></textarea>
         </div>
         <div class="form-row">
           <label>Login Count</label>
-          <input type="text" readonly value="<%= accountUser.loginCount || 0 %> logins" style="background: #ecfdf5;" />
+          <input type="text" readonly value="<%= accountUser.loginCount || 0 %> logins" class="admin-login-count-field" />
         </div>
         <div class="form-row">
           <label>Last Login</label>
@@ -143,87 +140,6 @@
           </div>
         </div>
         <% } %>
-
-        <script>
-          document.addEventListener('DOMContentLoaded', function() {
-            <% if (!locals.isAdmin) { %>
-            // Populate day and month dropdowns for regular users
-            const daySelect = document.getElementById('dob-day');
-            const monthSelect = document.getElementById('dob-month');
-            if (daySelect && daySelect.options.length < 31) {
-              daySelect.innerHTML = '';
-              for (let i = 1; i <= 31; i++) {
-                const opt = document.createElement('option');
-                opt.value = i;
-                opt.textContent = i;
-                daySelect.appendChild(opt);
-              }
-              daySelect.value = '<%= dobDay || "" %>';
-            }
-            if (monthSelect && monthSelect.options.length < 12) {
-              const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-              monthSelect.innerHTML = '';
-              months.forEach((m, idx) => {
-                const opt = document.createElement('option');
-                opt.value = m;
-                opt.textContent = m;
-                monthSelect.appendChild(opt);
-              });
-              monthSelect.value = '<%= dobMonth || "" %>';
-            }
-            <% } %>
-
-            const editBtn = document.getElementById('edit-profile-btn');
-            const panel = document.getElementById('profile-panel');
-            let editing = false;
-            editBtn.addEventListener('click', function() {
-              if (!editing) {
-                // Enable all inputs/selects in profile panel (except admin-specific readonly fields)
-                panel.querySelectorAll('input, select, textarea').forEach(el => {
-                  <% if (locals.isAdmin) { %>
-                  // For admin, only allow editing name and email
-                  if (el.previousElementSibling &&
-                    (el.previousElementSibling.textContent === 'Full Name' ||
-                      el.previousElementSibling.textContent === 'Email')) {
-                    el.removeAttribute('readonly');
-                    el.removeAttribute('disabled');
-                  }
-                  <% } else { %>
-                  // For regular users, enable all fields
-                  el.removeAttribute('readonly');
-                  el.removeAttribute('disabled');
-                  <% } %>
-                });
-                // Enable gender radio buttons for regular users
-                <% if (!locals.isAdmin) { %>
-                panel.querySelectorAll('input[type="radio"]').forEach(el => {
-                  el.disabled = false;
-                });
-                <% } %>
-                editBtn.textContent = 'Save';
-                editing = true;
-              } else {
-                // Save: set all fields back to readonly/disabled
-                panel.querySelectorAll('input, select, textarea').forEach(el => {
-                  if (el.type === 'radio') {
-                    el.disabled = true;
-                  } else {
-                    el.setAttribute('readonly', '');
-                    el.setAttribute('disabled', '');
-                  }
-                });
-                editBtn.textContent = 'Edit';
-                editing = false;
-                // Here you would typically save the data to the server
-                <% if (locals.isAdmin) { %>
-                console.log('Admin profile update would be saved here');
-                <% } else { %>
-                console.log('User profile update would be saved here');
-                <% } %>
-              }
-            });
-          });
-        </script>
       </div>
 
       <% if (!locals.isAdmin) { %>
@@ -282,36 +198,34 @@
         <h2>🛡️ Admin Information</h2>
         <div class="form-row">
           <label>System Role:</label>
-          <input type="text" readonly value="<%= accountUser.role || 'admin' %>" style="background: #fef3c7; color: #92400e; font-weight: bold;" />
+          <input type="text" readonly value="<%= accountUser.role || 'admin' %>" class="system-role-field" />
         </div>
         <div class="form-row">
           <label>Access Level:</label>
-          <input type="text" readonly value="Full System Access" style="background: #dcfce7; color: #166534; font-weight: bold;" />
+          <input type="text" readonly value="Full System Access" class="access-level-field" />
         </div>
         <div class="form-row">
           <label>Permissions:</label>
-          <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; border: 1px solid #0ea5e9;">
+          <div class="permissions-container">
             <% if (accountUser.permissions && accountUser.permissions.length > 0) { %>
             <% accountUser.permissions.forEach((permission) => { %>
-            <span style="display: inline-block; background: #0ea5e9; color: white; padding: 4px 8px; border-radius: 4px; margin: 2px; font-size: 12px;">
-              <%= permission %>
-            </span>
+            <span class="permission-tag"><%= permission %></span>
             <% }); %>
             <% } else { %>
-            <span style="color: #666;">No specific permissions set</span>
+            <span class="no-permissions">No specific permissions set</span>
             <% } %>
           </div>
         </div>
         <div class="form-row">
           <label>Account Statistics:</label>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <div style="background: #ecfdf5; padding: 10px; border-radius: 6px; text-align: center;">
-              <div style="font-size: 24px; font-weight: bold; color: #059669;"><%= accountUser.loginCount || 0 %></div>
-              <div style="font-size: 12px; color: #065f46;">Total Logins</div>
+          <div class="admin-stats-grid">
+            <div class="stat-card logins">
+              <div class="stat-number"><%= accountUser.loginCount || 0 %></div>
+              <div class="stat-label">Total Logins</div>
             </div>
-            <div style="background: #fef3c7; padding: 10px; border-radius: 6px; text-align: center;">
-              <div style="font-size: 16px; font-weight: bold; color: #92400e;">Active</div>
-              <div style="font-size: 12px; color: #78350f;">Account Status</div>
+            <div class="stat-card status">
+              <div class="stat-status">Active</div>
+              <div class="stat-status-label">Account Status</div>
             </div>
           </div>
         </div>
@@ -353,134 +267,85 @@
         <button class="add-btn" onclick="changePassword()">Update password</button>
       </div>
 
-      <!-- PRIVACY PANEL - Available for both -->
-      <div id="privacy-panel" style="display: none">
-        <h2>Privacy Setting</h2>
-        <% if (locals.isAdmin) { %>
-        <div style="background: #fef3c7; border-radius: 7px; padding: 16px 18px 10px 18px; margin-bottom: 16px;">
-          <div style="font-weight: bold; margin-bottom: 8px;">Admin Notifications:</div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="margin-left: 18px;">System Alerts</span>
+      <!-- SETTING PANEL - Available for both -->
+      <div id="setting-panel" style="display: none">
+        <h2>Setting</h2>
+        <div class="notification-section <%= locals.isAdmin ? 'admin' : 'user' %>">
+          <div class="notification-title">
+            <%= locals.isAdmin ? 'Admin Notifications:' : 'Notification:' %>
+          </div>
+
+          <% if (locals.isAdmin) { %>
+          <div class="notification-item">
+            <span class="notification-label">System Alerts</span>
             <label class="switch-label">
               <input type="checkbox" class="notif-switch" id="notif-system" checked>
               <span class="slider"></span>
             </label>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="margin-left: 18px;">User Reports</span>
+          <div class="notification-item">
+            <span class="notification-label">User Reports</span>
             <label class="switch-label">
               <input type="checkbox" class="notif-switch" id="notif-reports" checked>
               <span class="slider"></span>
             </label>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <span style="margin-left: 18px;">Blog Management</span>
+          <div class="notification-item">
+            <span class="notification-label">Blog Management</span>
             <label class="switch-label">
               <input type="checkbox" class="notif-switch" id="notif-blog" checked>
               <span class="slider"></span>
             </label>
           </div>
-        </div>
-        <% } else { %>
-        <div style="background: #d49a9a; border-radius: 7px; padding: 16px 18px 10px 18px; margin-bottom: 16px;">
-          <div style="font-weight: bold; margin-bottom: 8px;">Notification:</div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="margin-left: 18px;">Sales</span>
+          <% } else { %>
+          <div class="notification-item">
+            <span class="notification-label">Sales</span>
             <label class="switch-label">
               <input type="checkbox" class="notif-switch" id="notif-sales" checked>
               <span class="slider"></span>
             </label>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="margin-left: 18px;">Your order</span>
+          <div class="notification-item">
+            <span class="notification-label">Your order</span>
             <label class="switch-label">
               <input type="checkbox" class="notif-switch" id="notif-order" checked>
               <span class="slider"></span>
             </label>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <span style="margin-left: 18px;">Blog</span>
+          <div class="notification-item">
+            <span class="notification-label">Post</span>
             <label class="switch-label">
               <input type="checkbox" class="notif-switch" id="notif-blog" checked>
               <span class="slider"></span>
             </label>
           </div>
+          <% } %>
         </div>
-        <% } %>
 
         <% if (!locals.isAdmin) { %>
-        <div style="background: #d49a9a; border-radius: 7px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" id="delete-account-btn">
-          <span style="font-weight: 500;">Delete account</span>
-          <span style="font-size: 1.7em; color: #222; margin-left: 8px;">
+        <div class="delete-account-btn" id="delete-account-btn">
+          <span class="delete-account-text">Delete account</span>
+          <span class="delete-account-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24">
               <path fill="#222" d="M7 21q-.825 0-1.413-.588T5 19V7H4V5h5V4h6v1h5v2h-1v12q0 .825-.588 1.413T17 21H7Zm10-14H7v12h10V7ZM9 17h2v-7H9v7Zm4 0h2v-7h-2v7Z" />
             </svg>
           </span>
         </div>
         <% } %>
-
-        <!-- CSS and JavaScript for switches remain the same -->
-        <style>
-          .switch-label {
-            position: relative;
-            display: inline-block;
-            width: 38px;
-            height: 20px;
-          }
-
-          .switch-label input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-          }
-
-          .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #eee;
-            border-radius: 12px;
-            transition: background 0.2s;
-          }
-
-          .switch-label input:checked+.slider {
-            background-color: #4ade80;
-          }
-
-          .slider:before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 2px;
-            bottom: 2px;
-            background-color: #fff;
-            border-radius: 50%;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s;
-          }
-
-          .switch-label input:checked+.slider:before {
-            transform: translateX(18px);
-          }
-        </style>
       </div>
 
       <% if (!locals.isAdmin) { %>
       <!-- PURCHASE PANEL - Only for regular users -->
       <div id="purchase-panel" style="display: none">
         <h2>My Purchase</h2>
-        <div class="purchase-tabs" style="display: flex; gap: 18px; margin-bottom: 18px;">
-          <button class="purchase-tab active" data-tab="all" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">All</button>
-          <button class="purchase-tab" data-tab="confirmed" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Confirmed</button>
-          <button class="purchase-tab" data-tab="shipping" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Shipping</button>
-          <button class="purchase-tab" data-tab="delivered" style="background: #d49a9a; border: none; border-radius: 7px; padding: 8px 28px; font-family: Itim; font-size: 18px; font-weight: 500; cursor: pointer;">Delivered</button>
+        <div class="purchase-tabs">
+          <button class="purchase-tab active" data-tab="all">All</button>
+          <button class="purchase-tab" data-tab="confirmed">Confirmed</button>
+          <button class="purchase-tab" data-tab="shipping">Shipping</button>
+          <button class="purchase-tab" data-tab="delivered">Delivered</button>
         </div>
         <div class="purchase-list">
-          <!-- No products to display -->
+          <!-- Purchase content will be loaded here -->
         </div>
       </div>
       <% } %>
@@ -488,89 +353,6 @@
   </div>
 </div>
 
-<script>
-  // Account panel switching
-  function showPanel(name) {
-    var panels = document.querySelectorAll('[id$="-panel"]');
-    panels.forEach(function(p) {
-      p.style.display = "none";
-    });
-    var target = document.getElementById(name + "-panel");
-    if (!target) {
-      console.warn("Panel not found:", name + "-panel");
-      return;
-    }
-    target.style.display = "block";
-    // update nav-list active state
-    var navButtons = document.querySelectorAll(".nav-list button");
-    navButtons.forEach(function(btn) {
-      btn.classList.remove("active");
-      var onclick = btn.getAttribute("onclick") || "";
-      if (
-        onclick.indexOf("'" + name + "'") !== -1 ||
-        onclick.indexOf('"' + name + '"') !== -1
-      ) {
-        btn.classList.add("active");
-      }
-    });
-  }
-
-  // Password change function
-  function changePassword() {
-    const currentPassword = document.getElementById('current-password').value;
-    const newPassword = document.getElementById('new-password').value;
-    const confirmPassword = document.getElementById('confirm-password').value;
-
-    if (!currentPassword || !newPassword || !confirmPassword) {
-      alert('Please fill in all password fields');
-      return;
-    }
-
-    if (newPassword !== confirmPassword) {
-      alert('New password and confirmation do not match');
-      return;
-    }
-
-    // Here you would make an AJAX call to change the password
-    console.log('Password change requested for <%= locals.isAdmin ? "admin" : "user" %>');
-    alert('Password change functionality would be implemented here');
-  }
-
-  // Notification toggles
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.notif-switch').forEach(function(switchEl) {
-      switchEl.addEventListener('change', function() {
-        const type = this.id.replace('notif-', '');
-        if (this.checked) {
-          alert('"' + type.charAt(0).toUpperCase() + type.slice(1) + '" notifications enabled.');
-        } else {
-          alert('"' + type.charAt(0).toUpperCase() + type.slice(1) + '" notifications disabled.');
-        }
-      });
-    });
-
-    <% if (!locals.isAdmin) { %>
-    // Delete account (only for regular users)
-    const deleteBtn = document.getElementById('delete-account-btn');
-    if (deleteBtn) {
-      deleteBtn.onclick = function() {
-        if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
-          alert('Your account has been deleted. (Demo only)');
-        }
-      };
-    }
-
-    // Purchase tab switching
-    document.querySelectorAll('.purchase-tab').forEach(function(tab) {
-      tab.addEventListener('click', function() {
-        document.querySelectorAll('.purchase-tab').forEach(function(t) {
-          t.classList.remove('active');
-        });
-        this.classList.add('active');
-      });
-    });
-    <% } %>
-  });
-</script>
+<script src="/js/header.js"></script>
 <script src="/js/account.js"></script>
 <%- include ('partials/footer') %>

@@ -1,461 +1,464 @@
-// Wait for DOM to be fully loaded
-document.addEventListener("DOMContentLoaded", function () {
-  // ===== PROFILE EDIT FUNCTIONALITY =====
-  initializeProfileEdit();
+document.addEventListener('DOMContentLoaded', function () {
+  console.log('🔧 Account page script loading...');
 
-  // ===== DOB DROPDOWNS =====
-  populateDobDropdowns();
+  // Initialize all functionality
+  initializeProfileEditing();
+  initializeDateOfBirthDropdowns();
+  initializePasswordChange();
+  initializeNotificationToggles();
+  initializePurchaseTabs();
+  initializeDeleteAccount();
 
-  // ===== PANEL SWITCHING =====
-  setupPanelSwitching();
-
-  // ===== NOTIFICATION TOGGLES =====
-  setupNotificationToggles();
-
-  // ===== DELETE ACCOUNT =====
-  setupDeleteAccount();
-
-  // ===== PURCHASE TABS =====
-  setupPurchaseTabs();
-
-  // ===== PASSWORD CHANGE =====
-  setupPasswordChange();
+  console.log('✅ Account page script initialized');
 });
 
-// Handle logout
-function handleLogout() {
-  if (confirm("Are you sure you want to log out?")) {
-    // Clear any local storage or session data
-    localStorage.clear();
-    sessionStorage.clear();
-
-    // Clear global authentication variables if they exist
-    if (window.isUserAuthenticated !== undefined) {
-      window.isUserAuthenticated = false;
-    }
-    if (window.currentUser !== undefined) {
-      window.currentUser = null;
-    }
-
-    // Make a POST request to the logout endpoint
-    fetch("/logout", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "same-origin", // Include session cookies
-    })
-      .then((response) => {
-        // Always redirect to login page regardless of response
-        window.location.href = "/login";
-      })
-      .catch((error) => {
-        console.error("Error during logout:", error);
-        // Still redirect even if there's an error
-        window.location.href = "/login";
-      });
-  }
-}
-
-// Profile Edit/Save functionality
-function initializeProfileEdit() {
-  const editBtn = document.getElementById("edit-profile-btn");
-  const panel = document.getElementById("profile-panel");
+// Profile editing functionality
+function initializeProfileEditing() {
+  const editBtn = document.getElementById('edit-profile-btn');
+  const panel = document.getElementById('profile-panel');
 
   if (!editBtn || !panel) return;
 
   let editing = false;
 
-  editBtn.addEventListener("click", function () {
+  editBtn.addEventListener('click', function () {
     if (!editing) {
-      // Enable all inputs/selects in profile panel
-      panel.querySelectorAll("input, select").forEach((el) => {
-        el.removeAttribute("readonly");
-        el.removeAttribute("disabled");
-      });
-      // Enable gender radio buttons
-      panel.querySelectorAll('input[type="radio"]').forEach((el) => {
-        el.disabled = false;
-      });
-      editBtn.textContent = "Save";
+      enableEditMode(panel, editBtn);
       editing = true;
     } else {
-      // Save: set all fields back to readonly/disabled
-      panel.querySelectorAll("input, select").forEach((el) => {
-        if (el.type === "radio") {
-          el.disabled = true;
-        } else {
-          el.setAttribute("readonly", "");
-          el.setAttribute("disabled", "");
-        }
-      });
-      editBtn.textContent = "Edit";
+      saveProfile(panel, editBtn);
       editing = false;
-
-      // Here you could add AJAX call to save data to server
-      console.log("Profile data saved (demo)");
     }
   });
 }
 
-// Populate day and month dropdowns for Date of Birth
-function populateDobDropdowns() {
-  const daySelect = document.getElementById("dob-day");
-  const monthSelect = document.getElementById("dob-month");
+// Enable edit mode for profile
+function enableEditMode(panel, editBtn) {
+  // Enable all inputs/selects in profile panel
+  panel.querySelectorAll('input, select, textarea').forEach(el => {
+    // Check if user is admin (from global variable or data attribute)
+    const isAdmin = document.body.classList.contains('admin-user') ||
+      document.querySelector('.admin-panel-btn') !== null;
+
+    if (isAdmin) {
+      // For admin, only allow editing name and email
+      const label = el.previousElementSibling;
+      if (label && (
+        label.textContent === 'Full Name' ||
+        label.textContent === 'Email'
+      )) {
+        el.removeAttribute('readonly');
+        el.removeAttribute('disabled');
+        el.parentNode.classList.add('editable');
+      }
+    } else {
+      // For regular users, enable all fields
+      el.removeAttribute('readonly');
+      el.removeAttribute('disabled');
+      el.parentNode.classList.add('editable');
+    }
+  });
+
+  // Enable gender radio buttons for regular users
+  if (!document.querySelector('.admin-panel-btn')) {
+    panel.querySelectorAll('input[type="radio"]').forEach(el => {
+      el.disabled = false;
+    });
+  }
+
+  editBtn.textContent = 'Save';
+  editBtn.classList.add('saving');
+}
+
+// Save profile changes
+function saveProfile(panel, editBtn) {
+  // Collect form data
+  const formData = {};
+  panel.querySelectorAll('input, select, textarea').forEach(el => {
+    if (el.name || el.id) {
+      const key = el.name || el.id;
+      if (el.type === 'radio') {
+        if (el.checked) {
+          formData[key] = el.value;
+        }
+      } else {
+        formData[key] = el.value;
+      }
+    }
+  });
+
+  console.log('💾 Saving profile data:', formData);
+
+  // Simulate API call
+  setTimeout(() => {
+    // Set all fields back to readonly/disabled
+    panel.querySelectorAll('input, select, textarea').forEach(el => {
+      if (el.type === 'radio') {
+        el.disabled = true;
+      } else {
+        el.setAttribute('readonly', '');
+        el.setAttribute('disabled', '');
+      }
+      el.parentNode.classList.remove('editable');
+    });
+
+    editBtn.textContent = 'Edit';
+    editBtn.classList.remove('saving');
+
+    // Show success message
+    showMessage('Profile updated successfully!', 'success');
+  }, 1000);
+}
+
+// Initialize date of birth dropdowns
+function initializeDateOfBirthDropdowns() {
+  const daySelect = document.getElementById('dob-day');
+  const monthSelect = document.getElementById('dob-month');
+
+  // Skip if admin or elements don't exist
+  if (!daySelect || !monthSelect || document.querySelector('.admin-panel-btn')) {
+    return;
+  }
 
   // Populate day dropdown
-  if (daySelect && daySelect.options.length < 31) {
+  if (daySelect.options.length < 31) {
     const currentDay = daySelect.value;
-    daySelect.innerHTML = "";
+    daySelect.innerHTML = '';
+
     for (let i = 1; i <= 31; i++) {
-      const opt = document.createElement("option");
+      const opt = document.createElement('option');
       opt.value = i;
       opt.textContent = i;
       daySelect.appendChild(opt);
     }
-    if (currentDay) daySelect.value = currentDay;
+
+    daySelect.value = currentDay;
   }
 
   // Populate month dropdown
-  if (monthSelect && monthSelect.options.length < 12) {
+  if (monthSelect.options.length < 12) {
     const currentMonth = monthSelect.value;
     const months = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
+      'January', 'February', 'March', 'April',
+      'May', 'June', 'July', 'August',
+      'September', 'October', 'November', 'December'
     ];
-    monthSelect.innerHTML = "";
-    months.forEach((m) => {
-      const opt = document.createElement("option");
-      opt.value = m;
-      opt.textContent = m;
+
+    monthSelect.innerHTML = '';
+
+    months.forEach((month) => {
+      const opt = document.createElement('option');
+      opt.value = month;
+      opt.textContent = month;
       monthSelect.appendChild(opt);
     });
-    if (currentMonth) monthSelect.value = currentMonth;
+
+    monthSelect.value = currentMonth;
   }
-}
-
-// Panel switching functionality
-function setupPanelSwitching() {
-  // Make showPanel function globally accessible
-  window.showPanel = function (name) {
-    const panels = document.querySelectorAll('[id$="-panel"]');
-    panels.forEach(function (p) {
-      p.style.display = "none";
-    });
-
-    const target = document.getElementById(name + "-panel");
-    if (!target) {
-      console.warn("Panel not found:", name + "-panel");
-      return;
-    }
-    target.style.display = "block";
-
-    // Update nav-list active state
-    const navButtons = document.querySelectorAll(".nav-list button");
-    navButtons.forEach(function (btn) {
-      btn.classList.remove("active");
-      const onclick = btn.getAttribute("onclick") || "";
-      if (
-        onclick.indexOf("'" + name + "'") !== -1 ||
-        onclick.indexOf('"' + name + '"') !== -1
-      ) {
-        btn.classList.add("active");
-      }
-    });
-  };
-}
-
-// Notification toggle switches
-function setupNotificationToggles() {
-  document.querySelectorAll(".notif-switch").forEach(function (switchEl) {
-    switchEl.addEventListener("change", function () {
-      const type = this.id.replace("notif-", "");
-      const typeName = type.charAt(0).toUpperCase() + type.slice(1);
-
-      if (this.checked) {
-        console.log(`"${typeName}" notifications enabled.`);
-        alert(`"${typeName}" notifications enabled.`);
-      } else {
-        console.log(`"${typeName}" notifications disabled.`);
-        alert(`"${typeName}" notifications disabled.`);
-      }
-    });
-  });
-}
-
-// Delete account functionality
-function setupDeleteAccount() {
-  const deleteBtn = document.getElementById("delete-account-btn");
-  if (!deleteBtn) return;
-
-  deleteBtn.addEventListener("click", function () {
-    if (
-      confirm(
-        "Are you sure you want to delete your account? This action cannot be undone."
-      )
-    ) {
-      alert("Your account has been deleted. (Demo only)");
-      // Here you would add actual account deletion logic
-      console.log("Account deletion requested");
-    }
-  });
-}
-
-// Purchase tab filtering
-function setupPurchaseTabs() {
-  document.querySelectorAll(".purchase-tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      // Remove active class from all tabs
-      document
-        .querySelectorAll(".purchase-tab")
-        .forEach((t) => t.classList.remove("active"));
-
-      // Add active class to clicked tab
-      this.classList.add("active");
-
-      // Filter order cards
-      const filterStatus = this.getAttribute("data-tab");
-      document.querySelectorAll(".order-card").forEach((card) => {
-        const cardStatus = card.getAttribute("data-status");
-        if (filterStatus === "all" || cardStatus === filterStatus) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
-      });
-
-      console.log(`Filtered orders by: ${filterStatus}`);
-    });
-  });
 }
 
 // Password change functionality
-function setupPasswordChange() {
-  const verifyForm = document.getElementById("verify-password-form");
-  const changeForm = document.getElementById("change-password-form");
-  const cancelBtn = document.getElementById("cancel-password-btn");
+function initializePasswordChange() {
+  // Function is already globally available, just log initialization
+  console.log('🔑 Password change functionality ready');
+}
 
-  if (!verifyForm || !changeForm) return;
+// Password change function (called by button)
+function changePassword() {
+  const currentPassword = document.getElementById('current-password').value;
+  const newPassword = document.getElementById('new-password').value;
+  const confirmPassword = document.getElementById('confirm-password').value;
 
-  let verifiedPassword = null;
+  // Validation
+  if (!currentPassword || !newPassword || !confirmPassword) {
+    showMessage('Please fill in all password fields', 'error');
+    return;
+  }
 
-  // Step 1: Verify current password
-  verifyForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  if (newPassword !== confirmPassword) {
+    showMessage('New password and confirmation do not match', 'error');
+    return;
+  }
 
-    const currentPassword = document.getElementById(
-      "verify-current-password"
-    ).value;
-    const verifyMessageDiv = document.getElementById("verify-message");
+  if (newPassword.length < 8) {
+    showMessage('New password must be at least 8 characters long', 'error');
+    return;
+  }
 
-    // Clear previous messages
-    verifyMessageDiv.style.display = "none";
-    verifyMessageDiv.textContent = "";
+  // Password strength validation
+  if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(newPassword)) {
+    showMessage('Password must contain at least one uppercase letter, lowercase letter, number, and special character', 'error');
+    return;
+  }
 
-    if (!currentPassword) {
-      showVerifyMessage("Please enter your current password", "error");
-      return;
-    }
+  // Show loading state
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = 'Updating...';
+  btn.disabled = true;
 
-    try {
-      const response = await fetch("/api/verify-password", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ currentPassword }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        // Store verified password
-        verifiedPassword = currentPassword;
-
-        // Hide verification form
-        verifyForm.style.display = "none";
-
-        // Show change password form
-        changeForm.style.display = "block";
-
-        // Display current password (masked)
-        document.getElementById("current-password-display").value = "••••••••";
-
-        console.log("✅ Password verified, showing new password fields");
+  // Make API call to change password
+  fetch('/api/change-password', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      currentPassword,
+      newPassword,
+      confirmPassword
+    })
+  })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        showMessage('Password changed successfully!', 'success');
+        // Clear form
+        document.getElementById('current-password').value = '';
+        document.getElementById('new-password').value = '';
+        document.getElementById('confirm-password').value = '';
       } else {
-        showVerifyMessage(data.message || "Incorrect password", "error");
-        console.error("❌ Password verification failed:", data.message);
+        showMessage(data.message || 'Failed to change password', 'error');
       }
-    } catch (error) {
-      showVerifyMessage("An error occurred. Please try again.", "error");
-      console.error("❌ Password verification error:", error);
-    }
-  });
-
-  // Step 2: Change password
-  changeForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    const newPassword = document.getElementById("new-password").value;
-    const confirmPassword = document.getElementById("confirm-password").value;
-    const messageDiv = document.getElementById("password-message");
-
-    // Clear previous messages
-    messageDiv.style.display = "none";
-    messageDiv.textContent = "";
-
-    // Client-side validation
-    if (!newPassword || !confirmPassword) {
-      showPasswordMessage("All fields are required", "error");
-      return;
-    }
-
-    if (newPassword !== confirmPassword) {
-      showPasswordMessage(
-        "New password and confirmation do not match",
-        "error"
-      );
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      showPasswordMessage(
-        "New password must be at least 8 characters long",
-        "error"
-      );
-      return;
-    }
-
-    if (verifiedPassword === newPassword) {
-      showPasswordMessage(
-        "New password must be different from current password",
-        "error"
-      );
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/change-password", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          currentPassword: verifiedPassword,
-          newPassword,
-          confirmPassword,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        showPasswordMessage(data.message, "success");
-
-        // Reset forms after successful change
-        setTimeout(() => {
-          resetPasswordForms();
-        }, 2000);
-
-        // Update last password change timestamp if available
-        if (data.lastPasswordChange) {
-          const lastChangeElement = document.getElementById(
-            "last-password-change"
-          );
-          if (lastChangeElement) {
-            const date = new Date(data.lastPasswordChange);
-            lastChangeElement.textContent = `Last changed: ${date.toLocaleString()}`;
-            lastChangeElement.style.display = "block";
-          }
-        }
-
-        console.log("✅ Password changed successfully");
-      } else {
-        showPasswordMessage(
-          data.message || "Failed to change password",
-          "error"
-        );
-        console.error("❌ Password change failed:", data.message);
-      }
-    } catch (error) {
-      showPasswordMessage("An error occurred. Please try again.", "error");
-      console.error("❌ Password change error:", error);
-    }
-  });
-
-  // Cancel button - go back to verification form
-  if (cancelBtn) {
-    cancelBtn.addEventListener("click", function () {
-      resetPasswordForms();
+    })
+    .catch(error => {
+      console.error('Password change error:', error);
+      showMessage('Network error. Please try again.', 'error');
+    })
+    .finally(() => {
+      btn.textContent = originalText;
+      btn.disabled = false;
     });
+}
+
+// Initialize notification toggles
+function initializeNotificationToggles() {
+  document.querySelectorAll('.notif-switch').forEach(function (switchEl) {
+    switchEl.addEventListener('change', function () {
+      const type = this.id.replace('notif-', '');
+      const typeName = type.charAt(0).toUpperCase() + type.slice(1);
+
+      if (this.checked) {
+        showMessage(`"${typeName}" notifications enabled.`, 'success');
+      } else {
+        showMessage(`"${typeName}" notifications disabled.`, 'info');
+      }
+
+      // Here you would make an API call to save the notification preference
+      console.log(`🔔 Notification ${type}: ${this.checked ? 'enabled' : 'disabled'}`);
+    });
+  });
+}
+
+// Initialize purchase tabs
+function initializePurchaseTabs() {
+  document.querySelectorAll('.purchase-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      // Remove active class from all tabs
+      document.querySelectorAll('.purchase-tab').forEach(function (t) {
+        t.classList.remove('active');
+      });
+
+      // Add active class to clicked tab
+      this.classList.add('active');
+
+      // Get tab type
+      const tabType = this.dataset.tab;
+      console.log(`📦 Switched to ${tabType} purchases`);
+
+      // Here you would load purchase data based on tab type
+      loadPurchases(tabType);
+    });
+  });
+}
+
+// Load purchases based on tab
+function loadPurchases(type) {
+  const purchaseList = document.querySelector('.purchase-list');
+  if (!purchaseList) return;
+
+  // Show loading state
+  purchaseList.innerHTML = '<div style="text-align: center; padding: 20px;">Loading purchases...</div>';
+
+  // Simulate API call
+  setTimeout(() => {
+    purchaseList.innerHTML = `
+            <div style="text-align: center; padding: 40px; color: #666;">
+                <p>No ${type === 'all' ? '' : type + ' '}purchases found</p>
+                <p style="font-size: 14px; margin-top: 8px;">Start shopping to see your orders here!</p>
+            </div>
+        `;
+  }, 500);
+}
+
+// Initialize delete account functionality
+function initializeDeleteAccount() {
+  const deleteBtn = document.getElementById('delete-account-btn');
+  if (!deleteBtn) return;
+
+  deleteBtn.onclick = function () {
+    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+      // Show confirmation dialog
+      const confirmation = prompt('Type "DELETE" to confirm account deletion:');
+
+      if (confirmation === 'DELETE') {
+        showMessage('Account deletion initiated. You will be logged out shortly.', 'warning');
+
+        // Here you would make an API call to delete the account
+        console.log('🗑️ Account deletion requested');
+
+        // Simulate account deletion
+        setTimeout(() => {
+          alert('Your account has been deleted. You will now be redirected to the home page.');
+          window.location.href = '/';
+        }, 2000);
+      } else if (confirmation !== null) {
+        showMessage('Account deletion cancelled. Please type "DELETE" exactly to confirm.', 'error');
+      }
+    }
+  };
+}
+
+// Panel switching function (called by navigation buttons)
+function showPanel(name) {
+  const panels = document.querySelectorAll('[id$="-panel"]');
+  panels.forEach(function (panel) {
+    panel.style.display = "none";
+  });
+
+  const targetPanel = document.getElementById(name + "-panel");
+  if (!targetPanel) {
+    console.warn("Panel not found:", name + "-panel");
+    return;
   }
 
-  // Helper function to reset both forms
-  function resetPasswordForms() {
-    verifyForm.reset();
-    changeForm.reset();
-    verifyForm.style.display = "block";
-    changeForm.style.display = "none";
-    verifiedPassword = null;
+  targetPanel.style.display = "block";
 
-    // Clear all messages
-    document.getElementById("verify-message").style.display = "none";
-    document.getElementById("password-message").style.display = "none";
-  }
-
-  // Helper function to show verification messages
-  function showVerifyMessage(message, type) {
-    const messageDiv = document.getElementById("verify-message");
-    messageDiv.textContent = message;
-    messageDiv.style.display = "block";
-
-    if (type === "success") {
-      messageDiv.style.backgroundColor = "#d4edda";
-      messageDiv.style.color = "#155724";
-      messageDiv.style.border = "1px solid #c3e6cb";
-    } else {
-      messageDiv.style.backgroundColor = "#f8d7da";
-      messageDiv.style.color = "#721c24";
-      messageDiv.style.border = "1px solid #f5c6cb";
+  // Update navigation active state
+  const navButtons = document.querySelectorAll(".nav-list button");
+  navButtons.forEach(function (btn) {
+    btn.classList.remove("active");
+    const onclick = btn.getAttribute("onclick") || "";
+    if (onclick.includes(`'${name}'`) || onclick.includes(`"${name}"`)) {
+      btn.classList.add("active");
     }
+  });
 
-    // Auto-hide after 5 seconds
-    setTimeout(() => {
-      messageDiv.style.display = "none";
-    }, 5000);
-  }
+  console.log(`📋 Switched to ${name} panel`);
+}
 
-  // Helper function to show password change messages
-  function showPasswordMessage(message, type) {
-    const messageDiv = document.getElementById("password-message");
-    messageDiv.textContent = message;
-    messageDiv.style.display = "block";
+// Logout function (called by logout button)
+function handleLogout() {
+  if (confirm('Are you sure you want to log out?')) {
+    // Show loading state
+    showMessage('Logging out...', 'info');
 
-    if (type === "success") {
-      messageDiv.style.backgroundColor = "#d4edda";
-      messageDiv.style.color = "#155724";
-      messageDiv.style.border = "1px solid #c3e6cb";
-    } else {
-      messageDiv.style.backgroundColor = "#f8d7da";
-      messageDiv.style.color = "#721c24";
-      messageDiv.style.border = "1px solid #f5c6cb";
-    }
-
-    // Auto-hide after 5 seconds for errors
-    if (type === "error") {
-      setTimeout(() => {
-        messageDiv.style.display = "none";
-      }, 5000);
-    }
+    // Make logout request
+    fetch('/logout', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => {
+        if (response.ok) {
+          window.location.href = '/login';
+        } else {
+          throw new Error('Logout failed');
+        }
+      })
+      .catch(error => {
+        console.error('Logout error:', error);
+        // Fallback: redirect anyway
+        window.location.href = '/login';
+      });
   }
 }
+
+// Utility function to show messages
+function showMessage(message, type = 'info') {
+  // Remove existing messages
+  const existingMessages = document.querySelectorAll('.account-message');
+  existingMessages.forEach(msg => msg.remove());
+
+  // Create message element
+  const messageEl = document.createElement('div');
+  messageEl.className = `account-message ${type}-message`;
+
+  const icons = {
+    success: '✅',
+    error: '❌',
+    warning: '⚠️',
+    info: 'ℹ️'
+  };
+
+  const colors = {
+    success: { bg: '#d1fae5', border: '#10b981', text: '#065f46' },
+    error: { bg: '#fee2e2', border: '#ef4444', text: '#991b1b' },
+    warning: { bg: '#fef3c7', border: '#f59e0b', text: '#92400e' },
+    info: { bg: '#e0f2fe', border: '#0ea5e9', text: '#075985' }
+  };
+
+  const style = colors[type] || colors.info;
+
+  messageEl.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${style.bg};
+        border: 1px solid ${style.border};
+        color: ${style.text};
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 1000;
+        max-width: 300px;
+        font-weight: 500;
+        animation: slideInRight 0.3s ease;
+    `;
+
+  messageEl.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span>${icons[type] || icons.info}</span>
+            <span>${message}</span>
+            <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; font-size: 18px; cursor: pointer; margin-left: 8px; opacity: 0.6;">×</button>
+        </div>
+    `;
+
+  // Add CSS animation
+  if (!document.querySelector('#account-message-styles')) {
+    const style = document.createElement('style');
+    style.id = 'account-message-styles';
+    style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+    document.head.appendChild(style);
+  }
+
+  document.body.appendChild(messageEl);
+
+  // Auto-remove after 5 seconds
+  setTimeout(() => {
+    if (messageEl && messageEl.parentNode) {
+      messageEl.remove();
+    }
+  }, 5000);
+}
+
+// Handle page visibility for cleanup
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden') {
+    // Clear any temporary data when page is hidden
+    console.log('🧹 Page hidden, cleaning up...');
+  }
+});
+
+// Enhanced error handling
+window.addEventListener('error', function (e) {
+  console.error('🚨 JavaScript error in account page:', e);
+});
+
+console.log('📄 Account page utilities loaded');
