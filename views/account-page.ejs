@@ -74,7 +74,6 @@
       </div>
       <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px;">
         <button type="submit" class="add-btn" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Save Changes</button>
-        <button type="button" class="edit-btn" onclick="deleteAddressFromModal()" style="flex: 1; padding: 10px 18px; background: #d97676; font-weight: 500; color: #333; border: none; cursor: pointer;">Delete Address</button>
         <button type="button" class="edit-btn" onclick="closeEditAddressModal()" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Cancel</button>
       </div>
     </form>
@@ -346,7 +345,6 @@
           <span><%= address %> <%= index === 0 ? '(default)' : '' %></span>
           <div>
             <button class="edit-btn" onclick="editAddress(<%= index %>)" style="margin-right: 5px;">Edit</button>
-            <button class="edit-btn" onclick="deleteAddress(<%= index %>)" style="background: #d97676;">Delete</button>
           </div>
         </div>
         <% }); %>

@@ -551,7 +551,7 @@ function initializeAddCardForm() {
 
         if (result.success) {
           alert('Card added successfully!');
-          window.location.reload(); // Reload to show the new card
+          window.location.href = '/account?section=bank'; // Reload to show the new card
         } else {
           alert(result.message || 'Failed to add card');
         }
@@ -629,7 +629,7 @@ function initializeEditCardForm() {
 
       if (result.success) {
         alert('Card updated successfully!');
-        window.location.reload();
+        window.location.href = '/account?section=bank';
       } else {
         alert(result.message || 'Failed to update card');
       }
@@ -698,7 +698,7 @@ async function deleteCard(cardIndex) {
 
     if (result.success) {
       alert('Card deleted successfully!');
-      window.location.reload();
+      window.location.href = '/account?section=bank';
     } else {
       alert(result.message || 'Failed to delete card');
     }
