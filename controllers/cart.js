@@ -125,7 +125,11 @@ exports.cartUpdate = async (req, res) => {
     }
 
     await userCart.save();
-    res.json({ success: true, totalItems: cartItems.length });
+    const cartItemCount = cartItems.reduce(
+      (sum, item) => sum + item.quantity,
+      0
+    );
+    res.json({ success: true, totalItems: cartItems.length, cartItemCount });
   } catch (error) {
     console.error("Error updating cart:", error);
     res.status(500).json({ success: false, error: "Failed to update cart" });
@@ -156,7 +160,15 @@ exports.deleteCartItem = async (req, res) => {
 
     if (userCart.items.length < initialLength) {
       await userCart.save();
-      return res.json({ success: true, message: "Item removed" });
+      const cartItemCount = userCart.items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+      return res.json({
+        success: true,
+        message: "Item removed",
+        cartItemCount,
+      });
     }
 
     res.status(404).json({ success: false, error: "Item not found in cart." });
@@ -196,7 +208,15 @@ exports.deleteSelectedCartItems = async (req, res) => {
 
     if (userCart.items.length < initialLength) {
       await userCart.save();
-      return res.json({ success: true, message: "Selected items removed." });
+      const cartItemCount = userCart.items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+      return res.json({
+        success: true,
+        message: "Selected items removed.",
+        cartItemCount,
+      });
     }
 
     res.status(404).json({ success: false, error: "No items were removed." });
