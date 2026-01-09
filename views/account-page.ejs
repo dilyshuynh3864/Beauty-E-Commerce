@@ -39,9 +39,43 @@
         </div>
       </div>
       <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px;">
-        <button type="submit" class="add-btn" style="flex: 1;">Save Changes</button>
-        <button type="button" class="edit-btn" onclick="deleteCardFromModal()" style="flex: 1; background: #d97676;">Delete Card</button>
-        <button type="button" class="edit-btn" onclick="closeEditModal()" style="flex: 1;">Cancel</button>
+        <button type="submit" class="add-btn" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Save Changes</button>
+        <button type="button" class="edit-btn" onclick="deleteCardFromModal()" style="flex: 1; padding: 10px 18px; background: #d97676; font-weight: 500; color: #333; border: none; cursor: pointer;">Delete Card</button>
+        <button type="button" class="edit-btn" onclick="closeEditModal()" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Address Modal -->
+<div id="editAddressModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+  <div style="background-color: #fefefe; margin: 5% auto; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h3 style="margin: 0; color: #333;">Edit Address</h3>
+      <span onclick="closeEditAddressModal()" style="font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; line-height: 20px;">&times;</span>
+    </div>
+    <form id="editAddressForm">
+      <input type="hidden" id="editAddressIndex" name="addressIndex" />
+      <div class="form-row">
+        <label for="editAddressLine1">ADDRESS LINE 1</label>
+        <input type="text" id="editAddressLine1" name="addressLine1" placeholder="Street address" required />
+      </div>
+      <div class="form-row">
+        <label for="editAddressLine2">ADDRESS LINE 2 (Optional)</label>
+        <input type="text" id="editAddressLine2" name="addressLine2" placeholder="Apartment, suite, unit, etc." />
+      </div>
+      <div class="form-row">
+        <label for="editCity">CITY</label>
+        <input type="text" id="editCity" name="city" placeholder="City" required />
+      </div>
+      <div class="form-row">
+        <label for="editCountry">COUNTRY</label>
+        <input type="text" id="editCountry" name="country" placeholder="Country" required />
+      </div>
+      <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px;">
+        <button type="submit" class="add-btn" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Save Changes</button>
+        <button type="button" class="edit-btn" onclick="deleteAddressFromModal()" style="flex: 1; padding: 10px 18px; background: #d97676; font-weight: 500; color: #333; border: none; cursor: pointer;">Delete Address</button>
+        <button type="button" class="edit-btn" onclick="closeEditAddressModal()" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Cancel</button>
       </div>
     </form>
   </div>
@@ -259,7 +293,6 @@
           </div>
           <div>
             <button class="edit-btn" onclick="editCard(<%= index %>)" style="margin-right: 5px;">Edit</button>
-            <button class="edit-btn" onclick="deleteCard(<%= index %>)" style="background: #d97676;">Delete</button>
           </div>
         </div>
         <% }); %>
@@ -273,13 +306,48 @@
       <!-- ADDRESS PANEL - Only for regular users -->
       <div id="address-panel" style="display: none">
         <h2>Addresses</h2>
-        <button class="add-btn">+ Add address</button>
+        <button class="add-btn" id="addAddressBtn">+ Add address</button>
+        
+        <!-- Add Address Form (hidden by default) -->
+        <div id="addAddressForm" style="display: none; margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+          <h3 style="margin-bottom: 12px; color: #333; font-size: 18px;">Add New Address</h3>
+          <form id="newAddressForm">
+            <div class="form-row">
+              <label for="addressLine1">ADDRESS LINE 1</label>
+              <input type="text" id="addressLine1" name="addressLine1" placeholder="Street address" required />
+            </div>
+            <div class="form-row">
+              <label for="addressLine2">ADDRESS LINE 2 (Optional)</label>
+              <input type="text" id="addressLine2" name="addressLine2" placeholder="Apartment, suite, unit, etc." />
+            </div>
+            <div class="form-row">
+              <label for="city">CITY</label>
+              <input type="text" id="city" name="city" placeholder="City" required />
+            </div>
+            <div class="form-row">
+              <label for="country">COUNTRY</label>
+              <input type="text" id="country" name="country" placeholder="Country" required />
+            </div>
+            <div class="form-row" style="display: flex; gap: 10px; margin-top: 15px;">
+              <button type="submit" class="add-btn" style="flex: 1;">Save Address</button>
+              <button type="button" class="edit-btn" id="cancelAddressBtn" style="flex: 1;">Cancel</button>
+            </div>
+          </form>
+        </div>
+        
         <% if (accountUser.addresses && accountUser.addresses.length > 0) { %>
+        <div style="margin-top: 15px;">
+          <span class="detail-label">My Addresses:</span>
+        </div>
         <% accountUser.addresses.forEach((address, index) => { %>
-        <div class="form-row">
-          <span class="detail-label"><%= index === 0 ? 'My address:' : '' %></span>
-          <%= address %> <%= index === 0 ? '(default)' : '' %>
-          <button class="edit-btn">Edit</button>
+        <div style="margin: 8px 0; padding: 10px; background: #f5f5f5; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;"
+             data-address-index="<%= index %>"
+             data-address="<%= address %>">
+          <span><%= address %> <%= index === 0 ? '(default)' : '' %></span>
+          <div>
+            <button class="edit-btn" onclick="editAddress(<%= index %>)" style="margin-right: 5px;">Edit</button>
+            <button class="edit-btn" onclick="deleteAddress(<%= index %>)" style="background: #d97676;">Delete</button>
+          </div>
         </div>
         <% }); %>
         <% } else { %>

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initializePurchaseTabs();
   initializeDeleteAccount();
   initializeAddCardForm();
+  initializeAddAddressForm();
 
   console.log('✅ Account page script initialized');
 });
@@ -165,7 +166,7 @@ function initializePasswordChange() {
 }
 
 // Password change function (called by button)
-function changePassword() {
+window.changePassword = function() {
   const currentPassword = document.getElementById('current-password').value;
   const newPassword = document.getElementById('new-password').value;
   const confirmPassword = document.getElementById('confirm-password').value;
@@ -320,8 +321,8 @@ function initializeDeleteAccount() {
   };
 }
 
-// Panel switching function (called by navigation buttons)
-function showPanel(name) {
+// Panel switching function (called by navigation buttons) - GLOBAL SCOPE
+window.showPanel = function(name) {
   const panels = document.querySelectorAll('[id$="-panel"]');
   panels.forEach(function (panel) {
     panel.style.display = "none";
@@ -346,10 +347,10 @@ function showPanel(name) {
   });
 
   console.log(`📋 Switched to ${name} panel`);
-}
+};
 
-// Logout function (called by logout button)
-function handleLogout() {
+// Logout function (called by logout button) - GLOBAL SCOPE
+window.handleLogout = function() {
   if (confirm('Are you sure you want to log out?')) {
     // Show loading state
     showMessage('Logging out...', 'info');
@@ -552,6 +553,359 @@ function initializeAddCardForm() {
         alert('An error occurred while adding the card');
       }
     });
+  }
+
+  // Initialize edit card form
+  initializeEditCardForm();
+}
+
+// Initialize edit card modal and form
+function initializeEditCardForm() {
+  const editCardForm = document.getElementById('editCardForm');
+  const editCardNumberInput = document.getElementById('editCardNumber');
+  const editExpiryDateInput = document.getElementById('editExpiryDate');
+  const editCvvInput = document.getElementById('editCvv');
+
+  if (!editCardForm) return;
+
+  // Format card number input (add spaces every 4 digits)
+  if (editCardNumberInput) {
+    editCardNumberInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+      e.target.value = formattedValue;
+    });
+  }
+
+  // Format expiry date input (MM/YY)
+  if (editExpiryDateInput) {
+    editExpiryDateInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/[^0-9]/g, '');
+      if (value.length >= 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+      }
+      e.target.value = value;
+    });
+  }
+
+  // Format CVV input (numbers only)
+  if (editCvvInput) {
+    editCvvInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    });
+  }
+
+  // Handle form submission
+  editCardForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(editCardForm);
+    const cardData = {
+      cardIndex: parseInt(formData.get('cardIndex')),
+      type: formData.get('cardType'),
+      cardNumber: formData.get('cardNumber').replace(/\s/g, ''),
+      cardHolder: formData.get('cardHolder'),
+      expiryDate: formData.get('expiryDate'),
+      cvv: formData.get('cvv')
+    };
+
+    try {
+      const response = await fetch('/account/edit-card', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(cardData)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert('Card updated successfully!');
+        window.location.reload();
+      } else {
+        alert(result.message || 'Failed to update card');
+      }
+    } catch (error) {
+      console.error('Error updating card:', error);
+      alert('An error occurred while updating the card');
+    }
+  });
+}
+
+// Open edit card modal with pre-filled data
+window.editCard = function(cardIndex) {
+  // Find the card div element
+  const cardDiv = document.querySelector(`[data-card-index="${cardIndex}"]`);
+  if (!cardDiv) {
+    alert('Card not found');
+    return;
+  }
+
+  // Get card data from data attributes
+  const cardType = cardDiv.getAttribute('data-card-type');
+  const cardNumber = cardDiv.getAttribute('data-card-number');
+  const cardHolder = cardDiv.getAttribute('data-card-holder');
+  const cardExpiry = cardDiv.getAttribute('data-card-expiry');
+
+  // Pre-fill the edit form
+  document.getElementById('editCardIndex').value = cardIndex;
+  document.getElementById('editCardType').value = cardType;
+  document.getElementById('editCardNumber').value = cardNumber.match(/.{1,4}/g)?.join(' ') || cardNumber;
+  document.getElementById('editCardHolder').value = cardHolder;
+  document.getElementById('editExpiryDate').value = cardExpiry;
+  document.getElementById('editCvv').value = ''; // CVV not stored
+
+  // Show modal
+  document.getElementById('editCardModal').style.display = 'block';
+}
+
+// Close edit modal
+window.closeEditModal = function() {
+  document.getElementById('editCardModal').style.display = 'none';
+  document.getElementById('editCardForm').reset();
+}
+
+// Delete card from edit modal
+window.deleteCardFromModal = async function() {
+  const cardIndex = parseInt(document.getElementById('editCardIndex').value);
+  closeEditModal();
+  await deleteCard(cardIndex);
+}
+
+// Delete card
+async function deleteCard(cardIndex) {
+  const confirmed = confirm('Are you sure you want to delete this card? This action cannot be undone.');
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch('/account/delete-card', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ cardIndex })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert('Card deleted successfully!');
+      window.location.reload();
+    } else {
+      alert(result.message || 'Failed to delete card');
+    }
+  } catch (error) {
+    console.error('Error deleting card:', error);
+    alert('An error occurred while deleting the card');
+  }
+}
+
+// Initialize address form
+function initializeAddAddressForm() {
+  const addAddressBtn = document.getElementById('addAddressBtn');
+  const addAddressForm = document.getElementById('addAddressForm');
+  const cancelAddressBtn = document.getElementById('cancelAddressBtn');
+  const newAddressForm = document.getElementById('newAddressForm');
+  const zipCodeInput = document.getElementById('zipCode');
+
+  if (!addAddressBtn || !addAddressForm) return;
+
+  // Show form when "+ Add address" button is clicked
+  addAddressBtn.addEventListener('click', () => {
+    addAddressForm.style.display = 'block';
+    addAddressBtn.style.display = 'none';
+  });
+
+  // Hide form when Cancel button is clicked
+  if (cancelAddressBtn) {
+    cancelAddressBtn.addEventListener('click', () => {
+      addAddressForm.style.display = 'none';
+      addAddressBtn.style.display = 'block';
+      newAddressForm.reset();
+    });
+  }
+
+  // Handle form submission
+  if (newAddressForm) {
+    newAddressForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(newAddressForm);
+      const addressData = {
+        addressLine1: formData.get('addressLine1'),
+        addressLine2: formData.get('addressLine2'),
+        city: formData.get('city'),
+        country: formData.get('country')
+      };
+
+      try {
+        const response = await fetch('/account/add-address', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(addressData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Address added successfully!');
+          window.location.reload();
+        } else {
+          alert(result.message || 'Failed to add address');
+        }
+      } catch (error) {
+        console.error('Error adding address:', error);
+        alert('An error occurred while adding the address');
+      }
+    });
+  }
+
+  // Initialize edit address form
+  initializeEditAddressForm();
+}
+
+// Initialize edit address modal and form
+function initializeEditAddressForm() {
+  const editAddressForm = document.getElementById('editAddressForm');
+
+  if (!editAddressForm) return;
+
+  // Handle form submission
+  editAddressForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(editAddressForm);
+    const addressData = {
+      addressIndex: parseInt(formData.get('addressIndex')),
+      addressLine1: formData.get('addressLine1'),
+      addressLine2: formData.get('addressLine2'),
+      city: formData.get('city'),
+      country: formData.get('country')
+    };
+
+    try {
+      const response = await fetch('/account/edit-address', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(addressData)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert('Address updated successfully!');
+        window.location.reload();
+      } else {
+        alert(result.message || 'Failed to update address');
+      }
+    } catch (error) {
+      console.error('Error updating address:', error);
+      alert('An error occurred while updating the address');
+    }
+  });
+}
+
+// Parse address string into components
+function parseAddress(addressString) {
+  // Expected format: "Street, Optional Line 2, City, Country"
+  const parts = addressString.split(', ');
+  
+  const result = {
+    addressLine1: '',
+    addressLine2: '',
+    city: '',
+    country: ''
+  };
+
+  if (parts.length >= 3) {
+    result.addressLine1 = parts[0] || '';
+    result.country = parts[parts.length - 1];
+    result.city = parts[parts.length - 2];
+    
+    // Check if there are extra parts (address line 2)
+    if (parts.length > 3) {
+      result.addressLine2 = parts.slice(1, parts.length - 2).join(', ');
+    }
+  } else if (parts.length === 2) {
+    result.addressLine1 = parts[0];
+    result.city = parts[1];
+  } else {
+    // Simple format, just put it in address line 1
+    result.addressLine1 = addressString;
+  }
+  
+  return result;
+}
+
+// Open edit address modal with pre-filled data
+window.editAddress = function(addressIndex) {
+  // Find the address div element
+  const addressDiv = document.querySelector(`[data-address-index="${addressIndex}"]`);
+  if (!addressDiv) {
+    alert('Address not found');
+    return;
+  }
+
+  // Get address data from data attribute
+  const addressString = addressDiv.getAttribute('data-address');
+  
+  // Parse the address string
+  const parsedAddress = parseAddress(addressString);
+
+  // Pre-fill the edit form
+  document.getElementById('editAddressIndex').value = addressIndex;
+  document.getElementById('editAddressLine1').value = parsedAddress.addressLine1;
+  document.getElementById('editAddressLine2').value = parsedAddress.addressLine2;
+  document.getElementById('editCity').value = parsedAddress.city;
+  document.getElementById('editCountry').value = parsedAddress.country;
+
+  // Show modal
+  document.getElementById('editAddressModal').style.display = 'block';
+}
+
+// Close edit address modal
+window.closeEditAddressModal = function() {
+  document.getElementById('editAddressModal').style.display = 'none';
+  document.getElementById('editAddressForm').reset();
+}
+
+// Delete address from edit modal
+window.deleteAddressFromModal = async function() {
+  const addressIndex = parseInt(document.getElementById('editAddressIndex').value);
+  closeEditAddressModal();
+  await deleteAddress(addressIndex);
+}
+
+// Delete address
+window.deleteAddress = async function(addressIndex) {
+  const confirmed = confirm('Are you sure you want to delete this address? This action cannot be undone.');
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch('/account/delete-address', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ addressIndex })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert('Address deleted successfully!');
+      window.location.reload();
+    } else {
+      alert(result.message || 'Failed to delete address');
+    }
+  } catch (error) {
+    console.error('Error deleting address:', error);
+    alert('An error occurred while deleting the address');
   }
 }
 

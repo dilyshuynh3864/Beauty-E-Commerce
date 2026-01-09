@@ -62,6 +62,11 @@ const {
   updateUserProfile,
   getUserStats,
   addPaymentCard,
+  deletePaymentCard,
+  editPaymentCard,
+  addAddress,
+  deleteAddress,
+  editAddress,
 } = require("../controllers/user");
 
 // Import other controllers
@@ -254,7 +259,12 @@ router.post("/logout", logout);
 
 // Protected routes
 router.get("/account", getAccount);
-router.post("/account/add-card", addPaymentCard);
+router.post("/account/add-card", requireAuth, addPaymentCard);
+router.post("/account/delete-card", requireAuth, deletePaymentCard);
+router.post("/account/edit-card", requireAuth, editPaymentCard);
+router.post("/account/add-address", requireAuth, addAddress);
+router.post("/account/delete-address", requireAuth, deleteAddress);
+router.post("/account/edit-address", requireAuth, editAddress);
 
 // Forgot Password routes
 router.get("/forgot-password", forgotPassword);

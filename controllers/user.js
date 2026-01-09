@@ -352,3 +352,332 @@ exports.addPaymentCard = async (req, res) => {
         });
     }
 };
+
+exports.deletePaymentCard = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Please login to delete a payment card'
+            });
+        }
+
+        const { cardIndex } = req.body;
+
+        // Find user
+        const userId = req.session.user.userId || req.session.user.id;
+        const user = await User.findOne({
+            $or: [
+                { userId: userId },
+                { username: req.session.user.username },
+                { email: req.session.user.email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Validate card index
+        if (cardIndex === undefined || cardIndex < 0 || cardIndex >= user.paymentMethods.length) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid card index'
+            });
+        }
+
+        // Remove the card
+        user.paymentMethods.splice(cardIndex, 1);
+        await user.save();
+
+        res.json({
+            success: true,
+            message: 'Card deleted successfully'
+        });
+    } catch (err) {
+        console.error('Error deleting payment card:', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to delete payment card',
+            details: err.message
+        });
+    }
+};
+
+exports.editPaymentCard = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Please login to edit a payment card'
+            });
+        }
+
+        const { cardIndex, type, cardNumber, cardHolder, expiryDate, cvv } = req.body;
+
+        // Find user
+        const userId = req.session.user.userId || req.session.user.id;
+        const user = await User.findOne({
+            $or: [
+                { userId: userId },
+                { username: req.session.user.username },
+                { email: req.session.user.email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Validate card index
+        if (cardIndex === undefined || cardIndex < 0 || cardIndex >= user.paymentMethods.length) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid card index'
+            });
+        }
+
+        // Validate required fields
+        if (!type || !cardNumber || !cardHolder || !expiryDate) {
+            return res.status(400).json({
+                success: false,
+                message: 'Missing required card information'
+            });
+        }
+
+        // Update the card at the specified index
+        user.paymentMethods[cardIndex] = {
+            type,
+            cardNumber,
+            cardHolder,
+            expiry: expiryDate,
+            expiryDate: expiryDate,
+            // CVV is validated but not stored for security
+            addedAt: user.paymentMethods[cardIndex].addedAt || new Date()
+        };
+
+        await user.save();
+
+        res.json({
+            success: true,
+            message: 'Card updated successfully'
+        });
+    } catch (err) {
+        console.error('Error updating payment card:', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to update payment card',
+            details: err.message
+        });
+    }
+};
+
+// Controller to add address
+exports.addAddress = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Please login to add an address'
+            });
+        }
+
+        const { addressLine1, addressLine2, city, country } = req.body;
+
+        // Validate required fields
+        if (!addressLine1 || !city || !country) {
+            return res.status(400).json({
+                success: false,
+                message: 'All required address fields must be filled'
+            });
+        }
+
+        // Find user
+        const userId = req.session.user.userId || req.session.user.id;
+        const user = await User.findOne({
+            $or: [
+                { userId: userId },
+                { username: req.session.user.username },
+                { email: req.session.user.email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Format address string
+        let addressString = addressLine1;
+        if (addressLine2) {
+            addressString += ', ' + addressLine2;
+        }
+        addressString += `, ${city}, ${country}`;
+
+        // Initialize addresses array if it doesn't exist
+        if (!user.addresses) {
+            user.addresses = [];
+        }
+
+        // Add the new address
+        user.addresses.push(addressString);
+
+        // Save user
+        await user.save();
+
+        console.log(`✅ Address added for user ${user.username}`);
+
+        res.json({
+            success: true,
+            message: 'Address added successfully'
+        });
+    } catch (err) {
+        console.error('❌ Error adding address:', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to add address',
+            details: err.message
+        });
+    }
+};
+
+// Controller to delete address
+exports.deleteAddress = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Please login to delete an address'
+            });
+        }
+
+        const { addressIndex } = req.body;
+
+        // Find user
+        const userId = req.session.user.userId || req.session.user.id;
+        const user = await User.findOne({
+            $or: [
+                { userId: userId },
+                { username: req.session.user.username },
+                { email: req.session.user.email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Validate address index
+        if (addressIndex === undefined || addressIndex < 0 || addressIndex >= user.addresses.length) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid address index'
+            });
+        }
+
+        // Remove the address
+        user.addresses.splice(addressIndex, 1);
+        await user.save();
+
+        res.json({
+            success: true,
+            message: 'Address deleted successfully'
+        });
+    } catch (err) {
+        console.error('Error deleting address:', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to delete address',
+            details: err.message
+        });
+    }
+};
+
+// Controller to edit address
+exports.editAddress = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Please login to edit an address'
+            });
+        }
+
+        const { addressIndex, addressLine1, addressLine2, city, country } = req.body;
+
+        // Validate required fields
+        if (!addressLine1 || !city || !country) {
+            return res.status(400).json({
+                success: false,
+                message: 'All required address fields must be filled'
+            });
+        }
+
+        // Find user
+        const userId = req.session.user.userId || req.session.user.id;
+        const user = await User.findOne({
+            $or: [
+                { userId: userId },
+                { username: req.session.user.username },
+                { email: req.session.user.email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Validate address index
+        if (addressIndex === undefined || addressIndex < 0 || addressIndex >= user.addresses.length) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid address index'
+            });
+        }
+
+        // Format address string
+        let addressString = addressLine1;
+        if (addressLine2) {
+            addressString += ', ' + addressLine2;
+        }
+        addressString += `, ${city}, ${country}`;
+
+        // Update the address at the specified index
+        user.addresses[addressIndex] = addressString;
+
+        await user.save();
+
+        console.log(`✅ Address updated for user ${user.username}`);
+
+        res.json({
+            success: true,
+            message: 'Address updated successfully'
+        });
+    } catch (err) {
+        console.error('Error updating address:', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to update address',
+            details: err.message
+        });
+    }
+};
