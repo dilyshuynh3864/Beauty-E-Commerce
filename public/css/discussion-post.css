@@ -176,6 +176,110 @@
     filter: brightness(1.1);
 }
 
+/* Admin-specific button styles */
+.action-btn.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.action-btn.delete-btn:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Remove the bin icon from delete buttons */
+.action-btn.delete-btn::before {
+    content: '';
+    margin-right: 0;
+}
+
+/* Admin-specific styling for comment delete buttons */
+.comment-header-right .delete-btn {
+    background-color: #dc3545;
+    color: white;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+}
+
+.comment-header-right .delete-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Visual indicator that admin is viewing */
+body.admin-view .discussion-actions {
+    border-left: 3px solid #dc3545;
+    padding-left: 8px;
+}
+
+/* Admin badge/indicator */
+.admin-indicator {
+    display: inline-block;
+    background: #dc3545;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+/* Hover effects for admin delete functionality */
+.discussion-post:hover .delete-btn,
+.comment-thread:hover .delete-btn,
+.comment-reply:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Initially hide delete buttons slightly for cleaner look */
+.delete-btn {
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+/* Loading state for delete operations */
+.deleting {
+    opacity: 0.5 !important;
+    pointer-events: none !important;
+    position: relative;
+}
+
+.deleting::after {
+    content: 'Deleting...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    z-index: 10;
+}
+
+/* Responsive adjustments for admin controls */
+@media (max-width: 768px) {
+    .discussion-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .action-btn {
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .comment-header-right .delete-btn {
+        font-size: 0.8rem;
+        padding: 3px 6px;
+    }
+}
+
 /* Post title styling - FORUM STYLE */
 .discussion-container.single-column .post-title {
     font-size: 28px;

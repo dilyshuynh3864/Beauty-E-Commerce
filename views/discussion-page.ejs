@@ -41,11 +41,19 @@ null} ] }) %>
           </span>
           <% } %>
 
-          <!-- Edit button - Updated for inline editing -->
-          <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
+          <!-- Edit/Delete button - Admin vs User permissions -->
+          <% if (locals.user) { %>
+          <% if (locals.user.isAdmin) { %>
+          <!-- Admin gets delete button -->
+          <div class="discussion-actions">
+            <button class="action-btn delete-btn" title="Delete Post" data-post-id="<%= post.postId %>">Delete</button>
+          </div>
+          <% } else if (locals.user.userId === post.userId) { %>
+          <!-- User gets edit button for their own posts -->
           <div class="discussion-actions">
             <button class="action-btn edit-btn" title="Edit Post" data-post-id="<%= post.postId %>">Edit</button>
           </div>
+          <% } %>
           <% } %>
         </div>
       </div>
@@ -102,12 +110,15 @@ null} ] }) %>
           </div>
           <% if (locals.user && (locals.user.userId === comment.userId || locals.user.isAdmin)) { %>
           <div class="comment-header-right">
-            <button class="action-btn edit-btn edit-comment" data-comment-id="<%= comment.comment_id %>" title="Edit Comment">
-              Edit
-            </button>
             <% if (locals.user.isAdmin) { %>
+            <!-- Admin gets delete button for comments -->
             <button class="action-btn delete-btn delete-comment" data-comment-id="<%= comment.comment_id %>" data-post-id="<%= post.postId %>" title="Delete Comment">
               Delete
+            </button>
+            <% } else { %>
+            <!-- User gets edit button for their own comments -->
+            <button class="action-btn edit-btn edit-comment" data-comment-id="<%= comment.comment_id %>" title="Edit Comment">
+              Edit
             </button>
             <% } %>
           </div>
@@ -146,12 +157,15 @@ null} ] }) %>
               </div>
               <% if (locals.user && (locals.user.userId === reply.userId || locals.user.isAdmin)) { %>
               <div class="comment-header-right">
-                <button class="action-btn edit-btn edit-comment" data-comment-id="<%= reply.comment_id %>" title="Edit Comment">
-                  Edit
-                </button>
                 <% if (locals.user.isAdmin) { %>
+                <!-- Admin gets delete button for replies -->
                 <button class="action-btn delete-btn delete-comment" data-comment-id="<%= reply.comment_id %>" data-post-id="<%= post.postId %>" title="Delete Comment">
                   Delete
+                </button>
+                <% } else { %>
+                <!-- User gets edit button for their own replies -->
+                <button class="action-btn edit-btn edit-comment" data-comment-id="<%= reply.comment_id %>" title="Edit Comment">
+                  Edit
                 </button>
                 <% } %>
               </div>
@@ -183,12 +197,15 @@ null} ] }) %>
                   </div>
                   <% if (locals.user && (locals.user.userId === nestedReply.userId || locals.user.isAdmin)) { %>
                   <div class="comment-header-right">
-                    <button class="action-btn edit-btn edit-comment" data-comment-id="<%= nestedReply.comment_id %>" title="Edit Comment">
-                      Edit
-                    </button>
                     <% if (locals.user.isAdmin) { %>
+                    <!-- Admin gets delete button for nested replies -->
                     <button class="action-btn delete-btn delete-comment" data-comment-id="<%= nestedReply.comment_id %>" data-post-id="<%= post.postId %>" title="Delete Comment">
                       Delete
+                    </button>
+                    <% } else { %>
+                    <!-- User gets edit button for their own nested replies -->
+                    <button class="action-btn edit-btn edit-comment" data-comment-id="<%= nestedReply.comment_id %>" title="Edit Comment">
+                      Edit
                     </button>
                     <% } %>
                   </div>

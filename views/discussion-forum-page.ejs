@@ -91,11 +91,18 @@
             <%= categoryIcon %> <%= categoryName %>
           </span>
 
-          <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
           <div class="discussion-actions">
-            <button class="action-btn edit-btn" title="Edit Post" onclick="event.stopPropagation();">Edit</button>
+            <% if (locals.user) { %>
+            <% if (locals.user.isAdmin) { %>
+            <!-- Admin gets delete button -->
+            <button class="action-btn delete-btn" title="Delete Post" data-post-id="<%= post.postId %>">Delete</button>
+            <% } else if (locals.user.userId === post.userId) { %>
+            <!-- User gets edit button for their own posts -->
+            <button class="action-btn edit-btn" title="Edit Post" data-post-id="<%= post.postId %>">Edit</button>
+            <% } %>
+            <% } %>
           </div>
-          <% } %>
+
         </div>
       </div>
 
