@@ -187,88 +187,53 @@
         <div class="form-group">
           <label for="postCategory">Category</label>
           <select id="postCategory" class="form-select">
-            <option value="general">💬 General Discussion</option>
-            <option value="skincare">🧴 Skincare</option>
-            <option value="makeup">💄 Makeup</option>
-            <option value="haircare">💇‍♀️ Hair Care</option>
-            <!-- Edit post -->n value="bodycare">🧼 Body Care</option>
-            <script src="/js/edit-post.js"></script>
+            <option value="skincare">Skincare</option>
+            <option value="makeup">Makeup</option>
+            <option value="haircare">Hair Care</option>
+            <option value="bodycare">Body Care</option>
+          </select>
         </div>
-        <!-- Add new post -->
-        <script src="/js/add-post.js"></script> id="validationMessage" style="display: none;">
+        <div id="validationMessage" style="display: none;"></div>
+      </form>
     </div>
-    </form>
-    <!-- Add new post modal -->
-    <script src="/js/add-post-modal.js"></script>
     <div class="modal-actions">
-      <!-- Forum -->utton" class="btn-secondary" onclick="closeAddPostModal()">
-      <script src="/js/forum.js"></script>
-      </button>
-      <!-- Forum Search -->button" class="btn-primary" id="createPostBtn" onclick="createNewPost()">
-      <script src="/js/forum-search.js"></script>
-      </button>
-      <!-- User Search -->
-      <script src="/js/user-search.js"></script>
+      <button class="btn-secondary" onclick="closeAddPostModal()">Cancel</button>
+      <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">Create Post</button>
     </div>
-    <!-- Auth redirect handler -->
+  </div>
+</div>
 
+<!-- Header -->
+<script src="/js/header.js"></script>
 
+<!-- Auth status script - MUST load first -->
+<script src="/js/auth-status.js"></script>
 
-    <%- include ('partials/footer') %><script src="/js/auth-redirect.js"></script><!-- Add CSS for edit mode styling -->
-    <style>
-      .discussion-post.edit-mode .post-clickable {
-        cursor: default !important;
-        pointer-events: none;
-      }
+<!-- Post content toggle -->
+<script src="/js/post-content-toggle.js"></script>
 
-      .discussion-post.edit-mode .post-title::after {
-        content: " ✏️ (Editing...)";
-        color: #007bff;
-        font-size: 0.8em;
-        font-weight: normal;
-      }
+<!-- Filter -->
+<script src="/js/filter.js"></script>
 
-      .post-clickable {
-        cursor: pointer;
-      }
+<!-- Vote (heart) -->
+<script src="/js/vote.js"></script>
 
-      .discussion-post.edit-mode {
-        border-left: 4px solid #007bff;
-        background-color: #f8f9ff;
-      }
-    </style>
+<!-- Edit post -->
+<script src="/js/edit-post.js"></script>
 
-    <!-- Header -->
-    <script src="/js/header.js"></script>
+<!-- Forum -->
+<script src="/js/forum.js"></script>
 
-    <!-- Auth status script - MUST load first -->
-    <script src="/js/auth-status.js"></script>
+<!-- Forum Search -->
+<script src="/js/forum-search.js"></script>
 
-    <!-- Post content toggle -->
-    <script src="/js/post-content-toggle.js"></script>
+<!-- User Search -->
+<script src="/js/user-search.js"></script>
 
-    <!-- Filter -->
-    <script src="/js/filter.js"></script>
+<!-- Auth redirect handler -->
+<script src="/js/auth-redirect.js"></script>
 
-    <!-- Vote (heart) -->
-    <script src="/js/vote.js"></script>
+<!-- Add new post modal -->
+<script src="/js/add-post-modal.js"></script>
 
-    <!-- Edit post -->
-    <script src="/js/edit-post.js"></script>
-
-    <!-- Add new post -->
-    <script src="/js/add-post.js"></script>
-
-    <!-- Forum -->
-    <script src="/js/forum.js"></script>
-
-    <!-- Forum Search -->
-    <script src="/js/forum-search.js"></script>
-
-    <!-- User Search -->
-    <script src="/js/user-search.js"></script>
-
-    <!-- Auth redirect handler -->
-    <script src="/js/auth-redirect.js"></script>
-
-    <%- include ('partials/footer') %>
+<%- include ('partials/footer') %>

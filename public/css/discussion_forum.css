@@ -99,6 +99,28 @@
     z-index: 2;
 }
 
+/* Edit mode styling */
+.discussion-post.edit-mode .post-clickable {
+    cursor: default !important;
+    pointer-events: none;
+}
+
+.discussion-post.edit-mode .post-title::after {
+    content: " ✏️ (Editing...)";
+    color: #007bff;
+    font-size: 0.8em;
+    font-weight: normal;
+}
+
+.post-clickable {
+    cursor: pointer;
+}
+
+.discussion-post.edit-mode {
+    border-left: 4px solid #007bff;
+    background-color: #f8f9ff;
+}
+
 /* Post Meta - forum layout */
 .post-meta {
     display: flex;
@@ -1187,4 +1209,37 @@ mark {
     .notification.show {
         transform: translateY(0);
     }
+}
+
+/* Add New Post Button Styling */
+.add-post-section {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.add-new-post-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+.add-new-post-btn:hover {
+    background: #c66459;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(217, 117, 107, 0.3);
+}
+
+.add-new-post-btn:active {
+    transform: translateY(0);
 }

@@ -20,28 +20,80 @@
      * Initialize modal event listeners
      */
     function initializeAddPostModal() {
-        // Find the "Add New Post" button in the sidebar
-        const addNewPostBtn = document.querySelector('button:contains("Add New Post"), .btn-primary:contains("Add New Post"), #addNewPostBtn, [data-action="add-post"]');
+        // Try multiple selectors to find the "Add New Post" button
+        const buttonSelectors = [
+            '#addNewPostBtn',
+            '[data-action="add-post"]',
+            '.btn-primary:contains("Add New Post")',
+            'button[title*="Add New Post"]',
+            'a[href*="add-post"]'
+        ];
 
-        // Also try to find by text content
-        const buttons = document.querySelectorAll('button, .btn-primary');
         let addPostButton = null;
 
-        buttons.forEach(btn => {
-            if (btn.textContent && btn.textContent.trim().includes('Add New Post')) {
-                addPostButton = btn;
+        // Try each selector
+        for (const selector of buttonSelectors) {
+            addPostButton = document.querySelector(selector);
+            if (addPostButton) {
+                console.log(`✅ Found Add New Post button using selector: ${selector}`);
+                break;
             }
-        });
+        }
+
+        // If no button found with selectors, search by text content
+        if (!addPostButton) {
+            const buttons = document.querySelectorAll('button, .btn-primary, a');
+            buttons.forEach(btn => {
+                if (btn.textContent && btn.textContent.trim().toLowerCase().includes('add new post')) {
+                    addPostButton = btn;
+                    console.log('✅ Found Add New Post button by text content');
+                }
+            });
+        }
+
+        // If still not found, look in the sidebar specifically
+        if (!addPostButton) {
+            const sidebar = document.querySelector('.sidebar, .filter-section, .two-column > div:first-child');
+            if (sidebar) {
+                const sidebarButtons = sidebar.querySelectorAll('button, .btn-primary, a');
+                sidebarButtons.forEach(btn => {
+                    if (btn.textContent && (
+                        btn.textContent.trim().toLowerCase().includes('add') ||
+                        btn.textContent.trim().toLowerCase().includes('new post') ||
+                        btn.textContent.trim().toLowerCase().includes('create')
+                    )) {
+                        addPostButton = btn;
+                        console.log('✅ Found Add New Post button in sidebar');
+                    }
+                });
+            }
+        }
 
         if (addPostButton) {
             addPostButton.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
+                console.log('🖱️ Add New Post button clicked');
                 openAddPostModal();
             });
-            console.log('✅ Add New Post button found and initialized');
+            console.log('✅ Add New Post button event listener attached');
         } else {
-            console.warn('⚠️ Add New Post button not found');
+            console.warn('⚠️ Add New Post button not found - creating fallback listener');
+
+            // Create a fallback event listener for any button that might be added later
+            document.addEventListener('click', function (e) {
+                const target = e.target;
+                if (target.tagName === 'BUTTON' || target.classList.contains('btn-primary')) {
+                    const text = target.textContent?.trim().toLowerCase() || '';
+                    if (text.includes('add new post') || text.includes('create post') ||
+                        (text.includes('add') && text.includes('post'))) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('🖱️ Fallback: Add New Post button clicked');
+                        openAddPostModal();
+                    }
+                }
+            });
         }
 
         // Close modal when clicking outside
@@ -63,17 +115,26 @@
      * Open the add post modal
      */
     function openAddPostModal() {
+        console.log('🔍 Attempting to open add post modal...');
+
         // Check if user is authenticated
         if (!window.isUserAuthenticated) {
+            console.log('❌ User not authenticated, showing auth required message');
             showAuthRequiredMessage();
             return;
         }
 
-        // Create modal HTML if it doesn't exist
+        // Show modal - either existing one or create new one
         let modal = document.getElementById('addPostModal');
         if (!modal) {
+            console.log('📝 Modal not found in DOM, creating new one');
             createModalHTML();
             modal = document.getElementById('addPostModal');
+        }
+
+        if (!modal) {
+            console.error('❌ Failed to create modal');
+            return;
         }
 
         // Show modal
@@ -92,7 +153,7 @@
             }
         }, 100);
 
-        console.log('📝 Add post modal opened');
+        console.log('✅ Add post modal opened successfully');
     }
 
     /**
