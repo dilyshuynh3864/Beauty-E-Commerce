@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initializeNotificationToggles();
   initializePurchaseTabs();
   initializeDeleteAccount();
+  initializeAddCardForm();
 
   console.log('✅ Account page script initialized');
 });
@@ -460,5 +461,98 @@ document.addEventListener('visibilitychange', function () {
 window.addEventListener('error', function (e) {
   console.error('🚨 JavaScript error in account page:', e);
 });
+
+// Add Card Form functionality
+function initializeAddCardForm() {
+  const addCardBtn = document.getElementById('addCardBtn');
+  const addCardForm = document.getElementById('addCardForm');
+  const cancelCardBtn = document.getElementById('cancelCardBtn');
+  const newCardForm = document.getElementById('newCardForm');
+  const cardNumberInput = document.getElementById('cardNumber');
+  const expiryDateInput = document.getElementById('expiryDate');
+  const cvvInput = document.getElementById('cvv');
+
+  if (!addCardBtn || !addCardForm) return;
+
+  // Show form when Add Card button is clicked
+  addCardBtn.addEventListener('click', () => {
+    addCardForm.style.display = 'block';
+    addCardBtn.style.display = 'none';
+  });
+
+  // Hide form when Cancel button is clicked
+  if (cancelCardBtn) {
+    cancelCardBtn.addEventListener('click', () => {
+      addCardForm.style.display = 'none';
+      addCardBtn.style.display = 'block';
+      newCardForm.reset();
+    });
+  }
+
+  // Format card number input (add spaces every 4 digits)
+  if (cardNumberInput) {
+    cardNumberInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+      e.target.value = formattedValue;
+    });
+  }
+
+  // Format expiry date input (MM/YY)
+  if (expiryDateInput) {
+    expiryDateInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/[^0-9]/g, '');
+      if (value.length >= 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+      }
+      e.target.value = value;
+    });
+  }
+
+  // Format CVV input (numbers only)
+  if (cvvInput) {
+    cvvInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    });
+  }
+
+  // Handle form submission
+  if (newCardForm) {
+    newCardForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(newCardForm);
+      const cardData = {
+        type: formData.get('cardType'),
+        cardNumber: formData.get('cardNumber').replace(/\s/g, ''),
+        cardHolder: formData.get('cardHolder'),
+        expiryDate: formData.get('expiryDate'),
+        cvv: formData.get('cvv')
+      };
+
+      try {
+        const response = await fetch('/account/add-card', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(cardData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Card added successfully!');
+          window.location.reload(); // Reload to show the new card
+        } else {
+          alert(result.message || 'Failed to add card');
+        }
+      } catch (error) {
+        console.error('Error adding card:', error);
+        alert('An error occurred while adding the card');
+      }
+    });
+  }
+}
 
 console.log('📄 Account page utilities loaded');

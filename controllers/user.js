@@ -277,3 +277,78 @@ exports.getUserStats = async (req, res) => {
         });
     }
 };
+
+// Controller to add payment card
+exports.addPaymentCard = async (req, res) => {
+    try {
+        // Check if user is authenticated
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Please login to add a payment card'
+            });
+        }
+
+        const { type, cardNumber, cardHolder, expiryDate, cvv } = req.body;
+
+        // Validate required fields
+        if (!type || !cardNumber || !cardHolder || !expiryDate || !cvv) {
+            return res.status(400).json({
+                success: false,
+                message: 'All card fields are required'
+            });
+        }
+
+        // Find user
+        const userId = req.session.user.userId || req.session.user.id;
+        const user = await User.findOne({
+            $or: [
+                { userId: userId },
+                { username: req.session.user.username },
+                { email: req.session.user.email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+
+        // Create new payment method object
+        const newCard = {
+            type: type,
+            cardNumber: cardNumber,
+            cardHolder: cardHolder,
+            expiryDate: expiryDate,
+            // Don't store CVV for security reasons
+            addedAt: new Date()
+        };
+
+        // Initialize paymentMethods array if it doesn't exist
+        if (!user.paymentMethods) {
+            user.paymentMethods = [];
+        }
+
+        // Add the new card
+        user.paymentMethods.push(newCard);
+
+        // Save user
+        await user.save();
+
+        console.log(`✅ Card added for user ${user.username}`);
+
+        res.json({
+            success: true,
+            message: 'Card added successfully'
+        });
+    } catch (err) {
+        console.error('❌ Error adding payment card:', err);
+        res.status(500).json({
+            success: false,
+            message: 'Failed to add payment card',
+            details: err.message
+        });
+    }
+};

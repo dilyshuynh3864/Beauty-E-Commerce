@@ -98,6 +98,7 @@ const {
   getUserProfile,
   updateUserProfile,
   getUserStats,
+  addPaymentCard,
 } = require("../controllers/user");
 
 // Import other controllers
@@ -292,6 +293,7 @@ router.post("/logout", logout);
 
 // Protected routes
 router.get("/account", getAccount);
+router.post("/account/add-card", addPaymentCard);
 
 // Forgot Password routes
 router.get("/forgot-password", forgotPassword);
