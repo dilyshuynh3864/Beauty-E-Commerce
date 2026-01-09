@@ -1,5 +1,5 @@
-document.addEventListener('DOMContentLoaded', function () {
-  console.log('🔧 Account page script loading...');
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("🔧 Account page script loading...");
 
   // Initialize all functionality
   initializeProfileEditing();
@@ -13,24 +13,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Check if there's a section parameter in URL
   const urlParams = new URLSearchParams(window.location.search);
-  const section = urlParams.get('section');
+  const section = urlParams.get("section");
   if (section) {
     showPanel(section);
   }
 
-  console.log('✅ Account page script initialized');
+  console.log("✅ Account page script initialized");
 });
 
 // Profile editing functionality
 function initializeProfileEditing() {
-  const editBtn = document.getElementById('edit-profile-btn');
-  const panel = document.getElementById('profile-panel');
+  const editBtn = document.getElementById("edit-profile-btn");
+  const panel = document.getElementById("profile-panel");
 
   if (!editBtn || !panel) return;
 
   let editing = false;
 
-  editBtn.addEventListener('click', function () {
+  editBtn.addEventListener("click", function () {
     if (!editing) {
       enableEditMode(panel, editBtn);
       editing = true;
@@ -44,98 +44,135 @@ function initializeProfileEditing() {
 // Enable edit mode for profile
 function enableEditMode(panel, editBtn) {
   // Enable all inputs/selects in profile panel
-  panel.querySelectorAll('input, select, textarea').forEach(el => {
+  panel.querySelectorAll("input, select, textarea").forEach((el) => {
     // Check if user is admin (from global variable or data attribute)
-    const isAdmin = document.body.classList.contains('admin-user') ||
-      document.querySelector('.admin-panel-btn') !== null;
+    const isAdmin =
+      document.body.classList.contains("admin-user") ||
+      document.querySelector(".admin-panel-btn") !== null;
 
     if (isAdmin) {
       // For admin, only allow editing name and email
       const label = el.previousElementSibling;
-      if (label && (
-        label.textContent === 'Full Name' ||
-        label.textContent === 'Email'
-      )) {
-        el.removeAttribute('readonly');
-        el.removeAttribute('disabled');
-        el.parentNode.classList.add('editable');
+      if (
+        label &&
+        (label.textContent === "Full Name" || label.textContent === "Email")
+      ) {
+        el.removeAttribute("readonly");
+        el.removeAttribute("disabled");
+        el.parentNode.classList.add("editable");
       }
     } else {
       // For regular users, enable all fields
-      el.removeAttribute('readonly');
-      el.removeAttribute('disabled');
-      el.parentNode.classList.add('editable');
+      el.removeAttribute("readonly");
+      el.removeAttribute("disabled");
+      el.parentNode.classList.add("editable");
     }
   });
 
   // Enable gender radio buttons for regular users
-  if (!document.querySelector('.admin-panel-btn')) {
-    panel.querySelectorAll('input[type="radio"]').forEach(el => {
+  if (!document.querySelector(".admin-panel-btn")) {
+    panel.querySelectorAll('input[type="radio"]').forEach((el) => {
       el.disabled = false;
     });
   }
 
-  editBtn.textContent = 'Save';
-  editBtn.classList.add('saving');
+  editBtn.textContent = "Save";
+  // Use an 'editing' state that keeps the button clickable
+  editBtn.classList.add("editing");
 }
 
 // Save profile changes
 function saveProfile(panel, editBtn) {
-  // Collect form data
-  const formData = {};
-  panel.querySelectorAll('input, select, textarea').forEach(el => {
-    if (el.name || el.id) {
-      const key = el.name || el.id;
-      if (el.type === 'radio') {
-        if (el.checked) {
-          formData[key] = el.value;
+  // Collect only fields we actually persist
+  const fullname = (
+    document.getElementById("profile-fullname")?.value || ""
+  ).trim();
+  const phone = (document.getElementById("profile-phone")?.value || "").trim();
+  const genderEl = panel.querySelector('input[name="gender"]:checked');
+  const gender = genderEl ? genderEl.value : undefined;
+
+  if (!fullname) {
+    showMessage("Name is required", "error");
+    return;
+  }
+
+  // Derive first and last name from full name (best-effort)
+  const parts = fullname.split(/\s+/).filter(Boolean);
+  const firstname = parts[0] || "";
+  const lastname = parts.slice(1).join(" ") || parts[0] || "";
+
+  const payload = { fullname, firstname, lastname, phone, gender };
+  console.log("💾 Saving profile data via API:", payload);
+
+  // Disable button while saving
+  const originalText = editBtn.textContent;
+  editBtn.textContent = "Saving...";
+    editBtn.disabled = true;
+    editBtn.classList.remove('editing');
+    editBtn.classList.add('saving');
+
+  fetch("/api/users/profile", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then(async (res) => {
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(
+          data.error || data.message || "Failed to update profile"
+        );
+      }
+      // Lock fields again
+      panel.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.type === "radio") {
+          el.disabled = true;
+        } else {
+          el.setAttribute("readonly", "");
+          el.setAttribute("disabled", "");
         }
-      } else {
-        formData[key] = el.value;
-      }
-    }
-  });
+        el.parentNode.classList.remove("editable");
+      });
 
-  console.log('💾 Saving profile data:', formData);
-
-  // Simulate API call
-  setTimeout(() => {
-    // Set all fields back to readonly/disabled
-    panel.querySelectorAll('input, select, textarea').forEach(el => {
-      if (el.type === 'radio') {
-        el.disabled = true;
-      } else {
-        el.setAttribute('readonly', '');
-        el.setAttribute('disabled', '');
+      editBtn.textContent = "Edit";
+      editBtn.classList.remove("saving");
+      editBtn.classList.remove('editing');
+      showMessage("Profile updated successfully!", "success");
+    })
+    .catch((err) => {
+      console.error("❌ Profile update failed:", err);
+      showMessage(err.message || "Failed to update profile", "error");
+    })
+    .finally(() => {
+      editBtn.disabled = false;
+      editBtn.classList.remove('saving');
+      if (editBtn.textContent === "Saving...") {
+        editBtn.textContent = originalText === "Save" ? "Edit" : originalText;
       }
-      el.parentNode.classList.remove('editable');
     });
-
-    editBtn.textContent = 'Edit';
-    editBtn.classList.remove('saving');
-
-    // Show success message
-    showMessage('Profile updated successfully!', 'success');
-  }, 1000);
 }
 
 // Initialize date of birth dropdowns
 function initializeDateOfBirthDropdowns() {
-  const daySelect = document.getElementById('dob-day');
-  const monthSelect = document.getElementById('dob-month');
+  const daySelect = document.getElementById("dob-day");
+  const monthSelect = document.getElementById("dob-month");
 
   // Skip if admin or elements don't exist
-  if (!daySelect || !monthSelect || document.querySelector('.admin-panel-btn')) {
+  if (
+    !daySelect ||
+    !monthSelect ||
+    document.querySelector(".admin-panel-btn")
+  ) {
     return;
   }
 
   // Populate day dropdown
   if (daySelect.options.length < 31) {
     const currentDay = daySelect.value;
-    daySelect.innerHTML = '';
+    daySelect.innerHTML = "";
 
     for (let i = 1; i <= 31; i++) {
-      const opt = document.createElement('option');
+      const opt = document.createElement("option");
       opt.value = i;
       opt.textContent = i;
       daySelect.appendChild(opt);
@@ -148,15 +185,24 @@ function initializeDateOfBirthDropdowns() {
   if (monthSelect.options.length < 12) {
     const currentMonth = monthSelect.value;
     const months = [
-      'January', 'February', 'March', 'April',
-      'May', 'June', 'July', 'August',
-      'September', 'October', 'November', 'December'
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
     ];
 
-    monthSelect.innerHTML = '';
+    monthSelect.innerHTML = "";
 
     months.forEach((month) => {
-      const opt = document.createElement('option');
+      const opt = document.createElement("option");
       opt.value = month;
       opt.textContent = month;
       monthSelect.appendChild(opt);
@@ -169,107 +215,112 @@ function initializeDateOfBirthDropdowns() {
 // Password change functionality
 function initializePasswordChange() {
   // Function is already globally available, just log initialization
-  console.log('🔑 Password change functionality ready');
+  console.log("🔑 Password change functionality ready");
 }
 
 // Password change function (called by button)
-window.changePassword = function() {
-  const currentPassword = document.getElementById('current-password').value;
-  const newPassword = document.getElementById('new-password').value;
-  const confirmPassword = document.getElementById('confirm-password').value;
+window.changePassword = function () {
+  const currentPassword = document.getElementById("current-password").value;
+  const newPassword = document.getElementById("new-password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
 
   // Validation
   if (!currentPassword || !newPassword || !confirmPassword) {
-    showMessage('Please fill in all password fields', 'error');
+    showMessage("Please fill in all password fields", "error");
     return;
   }
 
   if (newPassword !== confirmPassword) {
-    showMessage('New password and confirmation do not match', 'error');
+    showMessage("New password and confirmation do not match", "error");
     return;
   }
 
   if (newPassword.length < 8) {
-    showMessage('New password must be at least 8 characters long', 'error');
+    showMessage("New password must be at least 8 characters long", "error");
     return;
   }
 
   // Password strength validation
   if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(newPassword)) {
-    showMessage('Password must contain at least one uppercase letter, lowercase letter, number, and special character', 'error');
+    showMessage(
+      "Password must contain at least one uppercase letter, lowercase letter, number, and special character",
+      "error"
+    );
     return;
   }
 
   // Show loading state
   const btn = event.target;
   const originalText = btn.textContent;
-  btn.textContent = 'Updating...';
+  btn.textContent = "Updating...";
   btn.disabled = true;
 
   // Make API call to change password
-  fetch('/api/change-password', {
-    method: 'POST',
+  fetch("/api/change-password", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       currentPassword,
       newPassword,
-      confirmPassword
-    })
+      confirmPassword,
+    }),
   })
-    .then(response => response.json())
-    .then(data => {
+    .then((response) => response.json())
+    .then((data) => {
       if (data.success) {
-        showMessage('Password changed successfully!', 'success');
+        showMessage("Password changed successfully!", "success");
         // Clear form
-        document.getElementById('current-password').value = '';
-        document.getElementById('new-password').value = '';
-        document.getElementById('confirm-password').value = '';
+        document.getElementById("current-password").value = "";
+        document.getElementById("new-password").value = "";
+        document.getElementById("confirm-password").value = "";
       } else {
-        showMessage(data.message || 'Failed to change password', 'error');
+        showMessage(data.message || "Failed to change password", "error");
       }
     })
-    .catch(error => {
-      console.error('Password change error:', error);
-      showMessage('Network error. Please try again.', 'error');
+    .catch((error) => {
+      console.error("Password change error:", error);
+      showMessage("Network error. Please try again.", "error");
     })
     .finally(() => {
       btn.textContent = originalText;
       btn.disabled = false;
     });
-}
+};
 
 // Initialize notification toggles
 function initializeNotificationToggles() {
-  document.querySelectorAll('.notif-switch').forEach(function (switchEl) {
-    switchEl.addEventListener('change', function () {
-      const type = this.id.replace('notif-', '');
+  document.querySelectorAll(".notif-switch").forEach(function (switchEl) {
+    switchEl.addEventListener("change", function () {
+      const type = this.id.replace("notif-", "");
       const typeName = type.charAt(0).toUpperCase() + type.slice(1);
 
       if (this.checked) {
-        showMessage(`"${typeName}" notifications enabled.`, 'success');
+        showMessage(`"${typeName}" notifications enabled.`, "success");
       } else {
-        showMessage(`"${typeName}" notifications disabled.`, 'info');
+        showMessage(`"${typeName}" notifications disabled.`, "info");
       }
 
       // Here you would make an API call to save the notification preference
-      console.log(`🔔 Notification ${type}: ${this.checked ? 'enabled' : 'disabled'}`);
+      console.log(
+        `🔔 Notification ${type}: ${this.checked ? "enabled" : "disabled"}`
+      );
     });
   });
 }
 
 // Initialize purchase tabs
 function initializePurchaseTabs() {
-  document.querySelectorAll('.purchase-tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
+  document.querySelectorAll(".purchase-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
       // Remove active class from all tabs
-      document.querySelectorAll('.purchase-tab').forEach(function (t) {
-        t.classList.remove('active');
+      document.querySelectorAll(".purchase-tab").forEach(function (t) {
+        t.classList.remove("active");
       });
 
       // Add active class to clicked tab
-      this.classList.add('active');
+      this.classList.add("active");
 
       // Get tab type
       const tabType = this.dataset.tab;
@@ -283,17 +334,18 @@ function initializePurchaseTabs() {
 
 // Load purchases based on tab
 function loadPurchases(type) {
-  const purchaseList = document.querySelector('.purchase-list');
+  const purchaseList = document.querySelector(".purchase-list");
   if (!purchaseList) return;
 
   // Show loading state
-  purchaseList.innerHTML = '<div style="text-align: center; padding: 20px;">Loading purchases...</div>';
+  purchaseList.innerHTML =
+    '<div style="text-align: center; padding: 20px;">Loading purchases...</div>';
 
   // Simulate API call
   setTimeout(() => {
     purchaseList.innerHTML = `
             <div style="text-align: center; padding: 40px; color: #666;">
-                <p>No ${type === 'all' ? '' : type + ' '}purchases found</p>
+                <p>No ${type === "all" ? "" : type + " "}purchases found</p>
                 <p style="font-size: 14px; margin-top: 8px;">Start shopping to see your orders here!</p>
             </div>
         `;
@@ -302,34 +354,46 @@ function loadPurchases(type) {
 
 // Initialize delete account functionality
 function initializeDeleteAccount() {
-  const deleteBtn = document.getElementById('delete-account-btn');
+  const deleteBtn = document.getElementById("delete-account-btn");
   if (!deleteBtn) return;
 
   deleteBtn.onclick = function () {
-    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+    if (
+      confirm(
+        "Are you sure you want to delete your account? This action cannot be undone."
+      )
+    ) {
       // Show confirmation dialog
       const confirmation = prompt('Type "DELETE" to confirm account deletion:');
 
-      if (confirmation === 'DELETE') {
-        showMessage('Account deletion initiated. You will be logged out shortly.', 'warning');
+      if (confirmation === "DELETE") {
+        showMessage(
+          "Account deletion initiated. You will be logged out shortly.",
+          "warning"
+        );
 
         // Here you would make an API call to delete the account
-        console.log('🗑️ Account deletion requested');
+        console.log("🗑️ Account deletion requested");
 
         // Simulate account deletion
         setTimeout(() => {
-          alert('Your account has been deleted. You will now be redirected to the home page.');
-          window.location.href = '/';
+          alert(
+            "Your account has been deleted. You will now be redirected to the home page."
+          );
+          window.location.href = "/";
         }, 2000);
       } else if (confirmation !== null) {
-        showMessage('Account deletion cancelled. Please type "DELETE" exactly to confirm.', 'error');
+        showMessage(
+          'Account deletion cancelled. Please type "DELETE" exactly to confirm.',
+          "error"
+        );
       }
     }
   };
 }
 
 // Panel switching function (called by navigation buttons) - GLOBAL SCOPE
-window.showPanel = function(name) {
+window.showPanel = function (name) {
   const panels = document.querySelectorAll('[id$="-panel"]');
   panels.forEach(function (panel) {
     panel.style.display = "none";
@@ -357,55 +421,55 @@ window.showPanel = function(name) {
 };
 
 // Logout function (called by logout button) - GLOBAL SCOPE
-window.handleLogout = function() {
-  if (confirm('Are you sure you want to log out?')) {
+window.handleLogout = function () {
+  if (confirm("Are you sure you want to log out?")) {
     // Show loading state
-    showMessage('Logging out...', 'info');
+    showMessage("Logging out...", "info");
 
     // Make logout request
-    fetch('/logout', {
-      method: 'POST',
+    fetch("/logout", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-      }
+        "Content-Type": "application/json",
+      },
     })
-      .then(response => {
+      .then((response) => {
         if (response.ok) {
-          window.location.href = '/login';
+          window.location.href = "/login";
         } else {
-          throw new Error('Logout failed');
+          throw new Error("Logout failed");
         }
       })
-      .catch(error => {
-        console.error('Logout error:', error);
+      .catch((error) => {
+        console.error("Logout error:", error);
         // Fallback: redirect anyway
-        window.location.href = '/login';
+        window.location.href = "/login";
       });
   }
-}
+};
 
 // Utility function to show messages
-function showMessage(message, type = 'info') {
+function showMessage(message, type = "info") {
   // Remove existing messages
-  const existingMessages = document.querySelectorAll('.account-message');
-  existingMessages.forEach(msg => msg.remove());
+  const existingMessages = document.querySelectorAll(".account-message");
+  existingMessages.forEach((msg) => msg.remove());
 
   // Create message element
-  const messageEl = document.createElement('div');
+  const messageEl = document.createElement("div");
   messageEl.className = `account-message ${type}-message`;
 
   const icons = {
-    success: '✅',
-    error: '❌',
-    warning: '⚠️',
-    info: 'ℹ️'
+    success: "✅",
+    error: "❌",
+    warning: "⚠️",
+    info: "ℹ️",
   };
 
   const colors = {
-    success: { bg: '#d1fae5', border: '#10b981', text: '#065f46' },
-    error: { bg: '#fee2e2', border: '#ef4444', text: '#991b1b' },
-    warning: { bg: '#fef3c7', border: '#f59e0b', text: '#92400e' },
-    info: { bg: '#e0f2fe', border: '#0ea5e9', text: '#075985' }
+    success: { bg: "#d1fae5", border: "#10b981", text: "#065f46" },
+    error: { bg: "#fee2e2", border: "#ef4444", text: "#991b1b" },
+    warning: { bg: "#fef3c7", border: "#f59e0b", text: "#92400e" },
+    info: { bg: "#e0f2fe", border: "#0ea5e9", text: "#075985" },
   };
 
   const style = colors[type] || colors.info;
@@ -435,9 +499,9 @@ function showMessage(message, type = 'info') {
     `;
 
   // Add CSS animation
-  if (!document.querySelector('#account-message-styles')) {
-    const style = document.createElement('style');
-    style.id = 'account-message-styles';
+  if (!document.querySelector("#account-message-styles")) {
+    const style = document.createElement("style");
+    style.id = "account-message-styles";
     style.textContent = `
             @keyframes slideInRight {
                 from { transform: translateX(100%); opacity: 0; }
@@ -458,60 +522,60 @@ function showMessage(message, type = 'info') {
 }
 
 // Handle page visibility for cleanup
-document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState === 'hidden') {
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "hidden") {
     // Clear any temporary data when page is hidden
-    console.log('🧹 Page hidden, cleaning up...');
+    console.log("🧹 Page hidden, cleaning up...");
   }
 });
 
 // Enhanced error handling
-window.addEventListener('error', function (e) {
-  console.error('🚨 JavaScript error in account page:', e);
+window.addEventListener("error", function (e) {
+  console.error("🚨 JavaScript error in account page:", e);
 });
 
 // Add Card Form functionality
 function initializeAddCardForm() {
-  const addCardBtn = document.getElementById('addCardBtn');
-  const addCardForm = document.getElementById('addCardForm');
-  const cancelCardBtn = document.getElementById('cancelCardBtn');
-  const newCardForm = document.getElementById('newCardForm');
-  const cardNumberInput = document.getElementById('cardNumber');
-  const expiryDateInput = document.getElementById('expiryDate');
-  const cvvInput = document.getElementById('cvv');
+  const addCardBtn = document.getElementById("addCardBtn");
+  const addCardForm = document.getElementById("addCardForm");
+  const cancelCardBtn = document.getElementById("cancelCardBtn");
+  const newCardForm = document.getElementById("newCardForm");
+  const cardNumberInput = document.getElementById("cardNumber");
+  const expiryDateInput = document.getElementById("expiryDate");
+  const cvvInput = document.getElementById("cvv");
 
   if (!addCardBtn || !addCardForm) return;
 
   // Show form when Add Card button is clicked
-  addCardBtn.addEventListener('click', () => {
-    addCardForm.style.display = 'block';
-    addCardBtn.style.display = 'none';
+  addCardBtn.addEventListener("click", () => {
+    addCardForm.style.display = "block";
+    addCardBtn.style.display = "none";
   });
 
   // Hide form when Cancel button is clicked
   if (cancelCardBtn) {
-    cancelCardBtn.addEventListener('click', () => {
-      addCardForm.style.display = 'none';
-      addCardBtn.style.display = 'block';
+    cancelCardBtn.addEventListener("click", () => {
+      addCardForm.style.display = "none";
+      addCardBtn.style.display = "block";
       newCardForm.reset();
     });
   }
 
   // Format card number input (add spaces every 4 digits)
   if (cardNumberInput) {
-    cardNumberInput.addEventListener('input', (e) => {
-      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+    cardNumberInput.addEventListener("input", (e) => {
+      let value = e.target.value.replace(/\s/g, "").replace(/[^0-9]/g, "");
+      let formattedValue = value.match(/.{1,4}/g)?.join(" ") || value;
       e.target.value = formattedValue;
     });
   }
 
   // Format expiry date input (MM/YY)
   if (expiryDateInput) {
-    expiryDateInput.addEventListener('input', (e) => {
-      let value = e.target.value.replace(/[^0-9]/g, '');
+    expiryDateInput.addEventListener("input", (e) => {
+      let value = e.target.value.replace(/[^0-9]/g, "");
       if (value.length >= 2) {
-        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        value = value.slice(0, 2) + "/" + value.slice(2, 4);
       }
       e.target.value = value;
     });
@@ -519,45 +583,45 @@ function initializeAddCardForm() {
 
   // Format CVV input (numbers only)
   if (cvvInput) {
-    cvvInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    cvvInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, "");
     });
   }
 
   // Handle form submission
   if (newCardForm) {
-    newCardForm.addEventListener('submit', async (e) => {
+    newCardForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const formData = new FormData(newCardForm);
       const cardData = {
-        type: formData.get('cardType'),
-        cardNumber: formData.get('cardNumber').replace(/\s/g, ''),
-        cardHolder: formData.get('cardHolder'),
-        expiryDate: formData.get('expiryDate'),
-        cvv: formData.get('cvv')
+        type: formData.get("cardType"),
+        cardNumber: formData.get("cardNumber").replace(/\s/g, ""),
+        cardHolder: formData.get("cardHolder"),
+        expiryDate: formData.get("expiryDate"),
+        cvv: formData.get("cvv"),
       };
 
       try {
-        const response = await fetch('/account/add-card', {
-          method: 'POST',
+        const response = await fetch("/account/add-card", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify(cardData)
+          body: JSON.stringify(cardData),
         });
 
         const result = await response.json();
 
         if (result.success) {
-          alert('Card added successfully!');
-          window.location.href = '/account?section=bank'; // Reload to show the new card
+          alert("Card added successfully!");
+          window.location.href = "/account?section=bank"; // Reload to show the new card
         } else {
-          alert(result.message || 'Failed to add card');
+          alert(result.message || "Failed to add card");
         }
       } catch (error) {
-        console.error('Error adding card:', error);
-        alert('An error occurred while adding the card');
+        console.error("Error adding card:", error);
+        alert("An error occurred while adding the card");
       }
     });
   }
@@ -568,28 +632,28 @@ function initializeAddCardForm() {
 
 // Initialize edit card modal and form
 function initializeEditCardForm() {
-  const editCardForm = document.getElementById('editCardForm');
-  const editCardNumberInput = document.getElementById('editCardNumber');
-  const editExpiryDateInput = document.getElementById('editExpiryDate');
-  const editCvvInput = document.getElementById('editCvv');
+  const editCardForm = document.getElementById("editCardForm");
+  const editCardNumberInput = document.getElementById("editCardNumber");
+  const editExpiryDateInput = document.getElementById("editExpiryDate");
+  const editCvvInput = document.getElementById("editCvv");
 
   if (!editCardForm) return;
 
   // Format card number input (add spaces every 4 digits)
   if (editCardNumberInput) {
-    editCardNumberInput.addEventListener('input', (e) => {
-      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+    editCardNumberInput.addEventListener("input", (e) => {
+      let value = e.target.value.replace(/\s/g, "").replace(/[^0-9]/g, "");
+      let formattedValue = value.match(/.{1,4}/g)?.join(" ") || value;
       e.target.value = formattedValue;
     });
   }
 
   // Format expiry date input (MM/YY)
   if (editExpiryDateInput) {
-    editExpiryDateInput.addEventListener('input', (e) => {
-      let value = e.target.value.replace(/[^0-9]/g, '');
+    editExpiryDateInput.addEventListener("input", (e) => {
+      let value = e.target.value.replace(/[^0-9]/g, "");
       if (value.length >= 2) {
-        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        value = value.slice(0, 2) + "/" + value.slice(2, 4);
       }
       e.target.value = value;
     });
@@ -597,175 +661,178 @@ function initializeEditCardForm() {
 
   // Format CVV input (numbers only)
   if (editCvvInput) {
-    editCvvInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    editCvvInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/[^0-9]/g, "");
     });
   }
 
   // Handle form submission
-  editCardForm.addEventListener('submit', async (e) => {
+  editCardForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const formData = new FormData(editCardForm);
     const cardData = {
-      cardIndex: parseInt(formData.get('cardIndex')),
-      type: formData.get('cardType'),
-      cardNumber: formData.get('cardNumber').replace(/\s/g, ''),
-      cardHolder: formData.get('cardHolder'),
-      expiryDate: formData.get('expiryDate'),
-      cvv: formData.get('cvv')
+      cardIndex: parseInt(formData.get("cardIndex")),
+      type: formData.get("cardType"),
+      cardNumber: formData.get("cardNumber").replace(/\s/g, ""),
+      cardHolder: formData.get("cardHolder"),
+      expiryDate: formData.get("expiryDate"),
+      cvv: formData.get("cvv"),
     };
 
     try {
-      const response = await fetch('/account/edit-card', {
-        method: 'POST',
+      const response = await fetch("/account/edit-card", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(cardData)
+        body: JSON.stringify(cardData),
       });
 
       const result = await response.json();
 
       if (result.success) {
-        alert('Card updated successfully!');
-        window.location.href = '/account?section=bank';
+        alert("Card updated successfully!");
+        window.location.href = "/account?section=bank";
       } else {
-        alert(result.message || 'Failed to update card');
+        alert(result.message || "Failed to update card");
       }
     } catch (error) {
-      console.error('Error updating card:', error);
-      alert('An error occurred while updating the card');
+      console.error("Error updating card:", error);
+      alert("An error occurred while updating the card");
     }
   });
 }
 
 // Open edit card modal with pre-filled data
-window.editCard = function(cardIndex) {
+window.editCard = function (cardIndex) {
   // Find the card div element
   const cardDiv = document.querySelector(`[data-card-index="${cardIndex}"]`);
   if (!cardDiv) {
-    alert('Card not found');
+    alert("Card not found");
     return;
   }
 
   // Get card data from data attributes
-  const cardType = cardDiv.getAttribute('data-card-type');
-  const cardNumber = cardDiv.getAttribute('data-card-number');
-  const cardHolder = cardDiv.getAttribute('data-card-holder');
-  const cardExpiry = cardDiv.getAttribute('data-card-expiry');
+  const cardType = cardDiv.getAttribute("data-card-type");
+  const cardNumber = cardDiv.getAttribute("data-card-number");
+  const cardHolder = cardDiv.getAttribute("data-card-holder");
+  const cardExpiry = cardDiv.getAttribute("data-card-expiry");
 
   // Pre-fill the edit form
-  document.getElementById('editCardIndex').value = cardIndex;
-  document.getElementById('editCardType').value = cardType;
-  document.getElementById('editCardNumber').value = cardNumber.match(/.{1,4}/g)?.join(' ') || cardNumber;
-  document.getElementById('editCardHolder').value = cardHolder;
-  document.getElementById('editExpiryDate').value = cardExpiry;
-  document.getElementById('editCvv').value = ''; // CVV not stored
+  document.getElementById("editCardIndex").value = cardIndex;
+  document.getElementById("editCardType").value = cardType;
+  document.getElementById("editCardNumber").value =
+    cardNumber.match(/.{1,4}/g)?.join(" ") || cardNumber;
+  document.getElementById("editCardHolder").value = cardHolder;
+  document.getElementById("editExpiryDate").value = cardExpiry;
+  document.getElementById("editCvv").value = ""; // CVV not stored
 
   // Show modal
-  document.getElementById('editCardModal').style.display = 'block';
-}
+  document.getElementById("editCardModal").style.display = "block";
+};
 
 // Close edit modal
-window.closeEditModal = function() {
-  document.getElementById('editCardModal').style.display = 'none';
-  document.getElementById('editCardForm').reset();
-}
+window.closeEditModal = function () {
+  document.getElementById("editCardModal").style.display = "none";
+  document.getElementById("editCardForm").reset();
+};
 
 // Delete card from edit modal
-window.deleteCardFromModal = async function() {
-  const cardIndex = parseInt(document.getElementById('editCardIndex').value);
+window.deleteCardFromModal = async function () {
+  const cardIndex = parseInt(document.getElementById("editCardIndex").value);
   closeEditModal();
   await deleteCard(cardIndex);
-}
+};
 
 // Delete card
 async function deleteCard(cardIndex) {
-  const confirmed = confirm('Are you sure you want to delete this card? This action cannot be undone.');
+  const confirmed = confirm(
+    "Are you sure you want to delete this card? This action cannot be undone."
+  );
   if (!confirmed) return;
 
   try {
-    const response = await fetch('/account/delete-card', {
-      method: 'POST',
+    const response = await fetch("/account/delete-card", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json'
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify({ cardIndex })
+      body: JSON.stringify({ cardIndex }),
     });
 
     const result = await response.json();
 
     if (result.success) {
-      alert('Card deleted successfully!');
-      window.location.href = '/account?section=bank';
+      alert("Card deleted successfully!");
+      window.location.href = "/account?section=bank";
     } else {
-      alert(result.message || 'Failed to delete card');
+      alert(result.message || "Failed to delete card");
     }
   } catch (error) {
-    console.error('Error deleting card:', error);
-    alert('An error occurred while deleting the card');
+    console.error("Error deleting card:", error);
+    alert("An error occurred while deleting the card");
   }
 }
 
 // Initialize address form
 function initializeAddAddressForm() {
-  const addAddressBtn = document.getElementById('addAddressBtn');
-  const addAddressForm = document.getElementById('addAddressForm');
-  const cancelAddressBtn = document.getElementById('cancelAddressBtn');
-  const newAddressForm = document.getElementById('newAddressForm');
-  const zipCodeInput = document.getElementById('zipCode');
+  const addAddressBtn = document.getElementById("addAddressBtn");
+  const addAddressForm = document.getElementById("addAddressForm");
+  const cancelAddressBtn = document.getElementById("cancelAddressBtn");
+  const newAddressForm = document.getElementById("newAddressForm");
+  const zipCodeInput = document.getElementById("zipCode");
 
   if (!addAddressBtn || !addAddressForm) return;
 
   // Show form when "+ Add address" button is clicked
-  addAddressBtn.addEventListener('click', () => {
-    addAddressForm.style.display = 'block';
-    addAddressBtn.style.display = 'none';
+  addAddressBtn.addEventListener("click", () => {
+    addAddressForm.style.display = "block";
+    addAddressBtn.style.display = "none";
   });
 
   // Hide form when Cancel button is clicked
   if (cancelAddressBtn) {
-    cancelAddressBtn.addEventListener('click', () => {
-      addAddressForm.style.display = 'none';
-      addAddressBtn.style.display = 'block';
+    cancelAddressBtn.addEventListener("click", () => {
+      addAddressForm.style.display = "none";
+      addAddressBtn.style.display = "block";
       newAddressForm.reset();
     });
   }
 
   // Handle form submission
   if (newAddressForm) {
-    newAddressForm.addEventListener('submit', async (e) => {
+    newAddressForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const formData = new FormData(newAddressForm);
       const addressData = {
-        addressLine1: formData.get('addressLine1'),
-        addressLine2: formData.get('addressLine2'),
-        city: formData.get('city'),
-        country: formData.get('country')
+        addressLine1: formData.get("addressLine1"),
+        addressLine2: formData.get("addressLine2"),
+        city: formData.get("city"),
+        country: formData.get("country"),
       };
 
       try {
-        const response = await fetch('/account/add-address', {
-          method: 'POST',
+        const response = await fetch("/account/add-address", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify(addressData)
+          body: JSON.stringify(addressData),
         });
 
         const result = await response.json();
 
         if (result.success) {
-          alert('Address added successfully!');
-          window.location.href = '/account?section=address';
+          alert("Address added successfully!");
+          window.location.href = "/account?section=address";
         } else {
-          alert(result.message || 'Failed to add address');
+          alert(result.message || "Failed to add address");
         }
       } catch (error) {
-        console.error('Error adding address:', error);
-        alert('An error occurred while adding the address');
+        console.error("Error adding address:", error);
+        alert("An error occurred while adding the address");
       }
     });
   }
@@ -776,43 +843,43 @@ function initializeAddAddressForm() {
 
 // Initialize edit address modal and form
 function initializeEditAddressForm() {
-  const editAddressForm = document.getElementById('editAddressForm');
+  const editAddressForm = document.getElementById("editAddressForm");
 
   if (!editAddressForm) return;
 
   // Handle form submission
-  editAddressForm.addEventListener('submit', async (e) => {
+  editAddressForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const formData = new FormData(editAddressForm);
     const addressData = {
-      addressIndex: parseInt(formData.get('addressIndex')),
-      addressLine1: formData.get('addressLine1'),
-      addressLine2: formData.get('addressLine2'),
-      city: formData.get('city'),
-      country: formData.get('country')
+      addressIndex: parseInt(formData.get("addressIndex")),
+      addressLine1: formData.get("addressLine1"),
+      addressLine2: formData.get("addressLine2"),
+      city: formData.get("city"),
+      country: formData.get("country"),
     };
 
     try {
-      const response = await fetch('/account/edit-address', {
-        method: 'POST',
+      const response = await fetch("/account/edit-address", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(addressData)
+        body: JSON.stringify(addressData),
       });
 
       const result = await response.json();
 
       if (result.success) {
-        alert('Address updated successfully!');
-        window.location.href = '/account?section=address';
+        alert("Address updated successfully!");
+        window.location.href = "/account?section=address";
       } else {
-        alert(result.message || 'Failed to update address');
+        alert(result.message || "Failed to update address");
       }
     } catch (error) {
-      console.error('Error updating address:', error);
-      alert('An error occurred while updating the address');
+      console.error("Error updating address:", error);
+      alert("An error occurred while updating the address");
     }
   });
 }
@@ -820,23 +887,23 @@ function initializeEditAddressForm() {
 // Parse address string into components
 function parseAddress(addressString) {
   // Expected format: "Street, Optional Line 2, City, Country"
-  const parts = addressString.split(', ');
-  
+  const parts = addressString.split(", ");
+
   const result = {
-    addressLine1: '',
-    addressLine2: '',
-    city: '',
-    country: ''
+    addressLine1: "",
+    addressLine2: "",
+    city: "",
+    country: "",
   };
 
   if (parts.length >= 3) {
-    result.addressLine1 = parts[0] || '';
+    result.addressLine1 = parts[0] || "";
     result.country = parts[parts.length - 1];
     result.city = parts[parts.length - 2];
-    
+
     // Check if there are extra parts (address line 2)
     if (parts.length > 3) {
-      result.addressLine2 = parts.slice(1, parts.length - 2).join(', ');
+      result.addressLine2 = parts.slice(1, parts.length - 2).join(", ");
     }
   } else if (parts.length === 2) {
     result.addressLine1 = parts[0];
@@ -845,75 +912,83 @@ function parseAddress(addressString) {
     // Simple format, just put it in address line 1
     result.addressLine1 = addressString;
   }
-  
+
   return result;
 }
 
 // Open edit address modal with pre-filled data
-window.editAddress = function(addressIndex) {
+window.editAddress = function (addressIndex) {
   // Find the address div element
-  const addressDiv = document.querySelector(`[data-address-index="${addressIndex}"]`);
+  const addressDiv = document.querySelector(
+    `[data-address-index="${addressIndex}"]`
+  );
   if (!addressDiv) {
-    alert('Address not found');
+    alert("Address not found");
     return;
   }
 
   // Get address data from data attribute
-  const addressString = addressDiv.getAttribute('data-address');
-  
+  const addressString = addressDiv.getAttribute("data-address");
+
   // Parse the address string
   const parsedAddress = parseAddress(addressString);
 
   // Pre-fill the edit form
-  document.getElementById('editAddressIndex').value = addressIndex;
-  document.getElementById('editAddressLine1').value = parsedAddress.addressLine1;
-  document.getElementById('editAddressLine2').value = parsedAddress.addressLine2;
-  document.getElementById('editCity').value = parsedAddress.city;
-  document.getElementById('editCountry').value = parsedAddress.country;
+  document.getElementById("editAddressIndex").value = addressIndex;
+  document.getElementById("editAddressLine1").value =
+    parsedAddress.addressLine1;
+  document.getElementById("editAddressLine2").value =
+    parsedAddress.addressLine2;
+  document.getElementById("editCity").value = parsedAddress.city;
+  document.getElementById("editCountry").value = parsedAddress.country;
 
   // Show modal
-  document.getElementById('editAddressModal').style.display = 'block';
-}
+  document.getElementById("editAddressModal").style.display = "block";
+};
 
 // Close edit address modal
-window.closeEditAddressModal = function() {
-  document.getElementById('editAddressModal').style.display = 'none';
-  document.getElementById('editAddressForm').reset();
-}
+window.closeEditAddressModal = function () {
+  document.getElementById("editAddressModal").style.display = "none";
+  document.getElementById("editAddressForm").reset();
+};
 
 // Delete address from edit modal
-window.deleteAddressFromModal = async function() {
-  const addressIndex = parseInt(document.getElementById('editAddressIndex').value);
+window.deleteAddressFromModal = async function () {
+  const addressIndex = parseInt(
+    document.getElementById("editAddressIndex").value
+  );
   closeEditAddressModal();
   await deleteAddress(addressIndex);
-}
+};
 
 // Delete address
-window.deleteAddress = async function(addressIndex) {
-  const confirmed = confirm('Are you sure you want to delete this address? This action cannot be undone.');
+window.deleteAddress = async function (addressIndex) {
+  const confirmed = confirm(
+    "Are you sure you want to delete this address? This action cannot be undone."
+  );
   if (!confirmed) return;
 
   try {
-    const response = await fetch('/account/delete-address', {
-      method: 'POST',
+    const response = await fetch("/account/delete-address", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json'
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify({ addressIndex })
+      body: JSON.stringify({ addressIndex }),
     });
 
     const result = await response.json();
 
     if (result.success) {
-      alert('Address deleted successfully!');
-      window.location.href = '/account?section=address';
+      alert("Address deleted successfully!");
+      window.location.href = "/account?section=address";
     } else {
-      alert(result.message || 'Failed to delete address');
+      alert(result.message || "Failed to delete address");
     }
   } catch (error) {
-    console.error('Error deleting address:', error);
-    alert('An error occurred while deleting the address');
+    console.error("Error deleting address:", error);
+    alert("An error occurred while deleting the address");
   }
-}
+};
 
-console.log('📄 Account page utilities loaded');
+console.log("📄 Account page utilities loaded");

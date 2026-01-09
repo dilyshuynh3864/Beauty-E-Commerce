@@ -1004,6 +1004,11 @@ header {
 }
 
 /* Edit button states */
+.edit-btn.editing {
+  background: #28a745 !important;
+  color: white !important;
+}
+
 .edit-btn.saving {
   background: #28a745 !important;
   color: white !important;

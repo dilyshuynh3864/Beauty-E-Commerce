@@ -1,13 +1,52 @@
-<%- include ('partials/head') %>
-<%- include ('partials/nav') %>
+<%- include ('partials/head') %> <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/account-page.css" />
 
 <!-- Edit Card Modal -->
-<div id="editCardModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
-  <div style="background-color: #fefefe; margin: 5% auto; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-      <h3 style="margin: 0; color: #333;">Edit Card</h3>
-      <span onclick="closeEditModal()" style="font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; line-height: 20px;">&times;</span>
+<div
+  id="editCardModal"
+  style="
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+  "
+>
+  <div
+    style="
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    "
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      "
+    >
+      <h3 style="margin: 0; color: #333">Edit Card</h3>
+      <span
+        onclick="closeEditModal()"
+        style="
+          font-size: 28px;
+          font-weight: bold;
+          color: #aaa;
+          cursor: pointer;
+          line-height: 20px;
+        "
+        >&times;</span
+      >
     </div>
     <form id="editCardForm">
       <input type="hidden" id="editCardIndex" name="cardIndex" />
@@ -22,70 +61,226 @@
       </div>
       <div class="form-row">
         <label for="editCardNumber">CARD NUMBER</label>
-        <input type="text" id="editCardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+        <input
+          type="text"
+          id="editCardNumber"
+          name="cardNumber"
+          placeholder="1234 5678 9012 3456"
+          maxlength="19"
+          required
+        />
       </div>
       <div class="form-row">
         <label for="editCardHolder">CARDHOLDER NAME</label>
-        <input type="text" id="editCardHolder" name="cardHolder" placeholder="JOHN DOE" required />
+        <input
+          type="text"
+          id="editCardHolder"
+          name="cardHolder"
+          placeholder="JOHN DOE"
+          required
+        />
       </div>
-      <div class="form-row" style="display: flex; gap: 15px;">
-        <div style="flex: 1;">
+      <div class="form-row" style="display: flex; gap: 15px">
+        <div style="flex: 1">
           <label for="editExpiryDate">EXPIRY DATE</label>
-          <input type="text" id="editExpiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required />
+          <input
+            type="text"
+            id="editExpiryDate"
+            name="expiryDate"
+            placeholder="MM/YY"
+            maxlength="5"
+            required
+          />
         </div>
-        <div style="flex: 1;">
+        <div style="flex: 1">
           <label for="editCvv">CVV</label>
-          <input type="text" id="editCvv" name="cvv" placeholder="123" maxlength="4" required />
+          <input
+            type="text"
+            id="editCvv"
+            name="cvv"
+            placeholder="123"
+            maxlength="4"
+            required
+          />
         </div>
       </div>
-      <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px;">
-        <button type="submit" class="add-btn" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Save Changes</button>
-        <button type="button" class="edit-btn" onclick="deleteCardFromModal()" style="flex: 1; padding: 10px 18px; background: #d97676; font-weight: 500; color: #333; border: none; cursor: pointer;">Delete Card</button>
-        <button type="button" class="edit-btn" onclick="closeEditModal()" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Cancel</button>
+      <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px">
+        <button
+          type="submit"
+          class="add-btn"
+          style="
+            flex: 1;
+            padding: 10px 18px;
+            font-weight: 500;
+            color: #333;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Save Changes
+        </button>
+        <button
+          type="button"
+          class="edit-btn"
+          onclick="deleteCardFromModal()"
+          style="
+            flex: 1;
+            padding: 10px 18px;
+            background: #d97676;
+            font-weight: 500;
+            color: #333;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Delete Card
+        </button>
+        <button
+          type="button"
+          class="edit-btn"
+          onclick="closeEditModal()"
+          style="
+            flex: 1;
+            padding: 10px 18px;
+            font-weight: 500;
+            color: #333;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Cancel
+        </button>
       </div>
     </form>
   </div>
 </div>
 
 <!-- Edit Address Modal -->
-<div id="editAddressModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
-  <div style="background-color: #fefefe; margin: 5% auto; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-      <h3 style="margin: 0; color: #333;">Edit Address</h3>
-      <span onclick="closeEditAddressModal()" style="font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; line-height: 20px;">&times;</span>
+<div
+  id="editAddressModal"
+  style="
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+  "
+>
+  <div
+    style="
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    "
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      "
+    >
+      <h3 style="margin: 0; color: #333">Edit Address</h3>
+      <span
+        onclick="closeEditAddressModal()"
+        style="
+          font-size: 28px;
+          font-weight: bold;
+          color: #aaa;
+          cursor: pointer;
+          line-height: 20px;
+        "
+        >&times;</span
+      >
     </div>
     <form id="editAddressForm">
       <input type="hidden" id="editAddressIndex" name="addressIndex" />
       <div class="form-row">
         <label for="editAddressLine1">ADDRESS LINE 1</label>
-        <input type="text" id="editAddressLine1" name="addressLine1" placeholder="Street address" required />
+        <input
+          type="text"
+          id="editAddressLine1"
+          name="addressLine1"
+          placeholder="Street address"
+          required
+        />
       </div>
       <div class="form-row">
         <label for="editAddressLine2">ADDRESS LINE 2 (Optional)</label>
-        <input type="text" id="editAddressLine2" name="addressLine2" placeholder="Apartment, suite, unit, etc." />
+        <input
+          type="text"
+          id="editAddressLine2"
+          name="addressLine2"
+          placeholder="Apartment, suite, unit, etc."
+        />
       </div>
       <div class="form-row">
         <label for="editCity">CITY</label>
-        <input type="text" id="editCity" name="city" placeholder="City" required />
+        <input
+          type="text"
+          id="editCity"
+          name="city"
+          placeholder="City"
+          required
+        />
       </div>
       <div class="form-row">
         <label for="editCountry">COUNTRY</label>
-        <input type="text" id="editCountry" name="country" placeholder="Country" required />
+        <input
+          type="text"
+          id="editCountry"
+          name="country"
+          placeholder="Country"
+          required
+        />
       </div>
-      <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px;">
-        <button type="submit" class="add-btn" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Save Changes</button>
-        <button type="button" class="edit-btn" onclick="closeEditAddressModal()" style="flex: 1; padding: 10px 18px; font-weight: 500; color: #333; border: none; cursor: pointer;">Cancel</button>
+      <div class="form-row" style="display: flex; gap: 10px; margin-top: 20px">
+        <button
+          type="submit"
+          class="add-btn"
+          style="
+            flex: 1;
+            padding: 10px 18px;
+            font-weight: 500;
+            color: #333;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Save Changes
+        </button>
+        <button
+          type="button"
+          class="edit-btn"
+          onclick="closeEditAddressModal()"
+          style="
+            flex: 1;
+            padding: 10px 18px;
+            font-weight: 500;
+            color: #333;
+            border: none;
+            cursor: pointer;
+          "
+        >
+          Cancel
+        </button>
       </div>
     </form>
   </div>
 </div>
 
 <!-- Breadcrumbs -->
-<%- include('partials/breadcrumbs', {
-  breadcrumbs: [
-    { text: locals.isAdmin ? 'Admin Account' : 'My account', url: null }
-  ]
-}) %>
+<%- include('partials/breadcrumbs', { breadcrumbs: [ { text: locals.isAdmin ?
+'Admin Account' : 'My account', url: null } ] }) %>
 
 <div class="account-mobile-flex">
   <div class="account-mobile-container">
@@ -102,24 +297,18 @@
           Profile
         </button>
         <% if (!locals.isAdmin) { %>
-        <button type="button" onclick="showPanel('bank')">
-          Banks & Cards
-        </button>
-        <button type="button" onclick="showPanel('address')">
-          Addresses
-        </button>
+        <button type="button" onclick="showPanel('bank')">Banks & Cards</button>
+        <button type="button" onclick="showPanel('address')">Addresses</button>
         <% } %>
         <button type="button" onclick="showPanel('password')">
           Change Password
         </button>
-        <button type="button" onclick="showPanel('setting')">
-          Setting
-        </button>
+        <button type="button" onclick="showPanel('setting')">Setting</button>
         <% if (locals.isAdmin) { %>
         <button type="button" onclick="showPanel('admin-info')">
           Admin Information
         </button>
-        <% }  %>
+        <% } %>
       </div>
       <% if (!locals.isAdmin) { %>
       <button class="side-btn" type="button" onclick="showPanel('purchase')">
@@ -134,23 +323,36 @@
     <section class="main-panel">
       <div id="profile-panel" style="display: block">
         <h2 class="<%= locals.isAdmin ? 'admin-info-section' : '' %>">
-          <% if (locals.isAdmin) { %>
-          🛡️ Admin Profile
-          <% } else { %>
-          My Profile
+          <% if (locals.isAdmin) { %> 🛡️ Admin Profile <% } else { %> My Profile
           <% } %>
         </h2>
-        <button id="edit-profile-btn" class="edit-btn" type="button" style="margin-bottom: 18px;">Edit</button>
+        <button
+          id="edit-profile-btn"
+          class="edit-btn"
+          type="button"
+          style="margin-bottom: 18px"
+        >
+          Edit
+        </button>
 
         <% if (locals.isAdmin) { %>
         <!-- Admin Profile Fields -->
         <div class="form-row">
           <label>Admin ID</label>
-          <input type="text" readonly value="<%= accountUser.id || '' %>" class="admin-id-field" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.id || '' %>"
+            class="admin-id-field"
+          />
         </div>
         <div class="form-row">
           <label>Username</label>
-          <input type="text" readonly value="<%= accountUser.username || '' %>" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.username || '' %>"
+          />
         </div>
         <div class="form-row">
           <label>Full Name</label>
@@ -162,47 +364,94 @@
         </div>
         <div class="form-row">
           <label>Role</label>
-          <input type="text" readonly value="<%= accountUser.role || 'admin' %>" class="admin-role-field" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.role || 'admin' %>"
+            class="admin-role-field"
+          />
         </div>
         <div class="form-row">
           <label>Permissions</label>
-          <textarea readonly class="admin-permissions-field"><%= accountUser.permissions ? accountUser.permissions.join(', ') : 'No permissions set' %></textarea>
+          <textarea readonly class="admin-permissions-field">
+<%= accountUser.permissions ? accountUser.permissions.join(', ') : 'No permissions set' %></textarea
+          >
         </div>
         <div class="form-row">
           <label>Login Count</label>
-          <input type="text" readonly value="<%= accountUser.loginCount || 0 %> logins" class="admin-login-count-field" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.loginCount || 0 %> logins"
+            class="admin-login-count-field"
+          />
         </div>
         <div class="form-row">
           <label>Last Login</label>
-          <input type="text" readonly value="<%= accountUser.lastLogin ? new Date(accountUser.lastLogin).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'}) : 'Never' %>" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.lastLogin ? new Date(accountUser.lastLogin).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'}) : 'Never' %>"
+          />
         </div>
         <div class="form-row">
           <label>Account Created</label>
-          <input type="text" readonly value="<%= accountUser.createdAt ? new Date(accountUser.createdAt).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}) : 'Unknown' %>" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.createdAt ? new Date(accountUser.createdAt).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}) : 'Unknown' %>"
+          />
         </div>
         <% } else { %>
         <!-- Regular User Profile Fields -->
         <div class="form-row">
           <label>Username</label>
-          <input type="text" readonly value="<%= accountUser.username || '' %>" />
+          <input
+            id="profile-username"
+            name="username"
+            type="text"
+            readonly
+            value="<%= accountUser.username || '' %>"
+          />
         </div>
         <div class="form-row">
           <label>Name</label>
-          <input type="text" readonly value="<%= accountUser.firstname && accountUser.lastname ? accountUser.firstname + ' ' + accountUser.lastname : (accountUser.fullname || '') %>" />
+          <input
+            id="profile-fullname"
+            name="fullname"
+            type="text"
+            readonly
+            value="<%= accountUser.firstname && accountUser.lastname ? accountUser.firstname + ' ' + accountUser.lastname : (accountUser.fullname || '') %>"
+          />
         </div>
         <div class="form-row">
           <label>Email</label>
-          <input type="email" readonly value="<%= accountUser.email || '' %>" />
+          <input
+            id="profile-email"
+            name="email"
+            type="email"
+            readonly
+            value="<%= accountUser.email || '' %>"
+          />
         </div>
         <div class="form-row">
           <label>Phone number</label>
-          <input type="tel" readonly value="<%= accountUser.phone || '' %>" />
+          <input
+            id="profile-phone"
+            name="phone"
+            type="tel"
+            readonly
+            value="<%= accountUser.phone || '' %>"
+          />
         </div>
         <div class="form-row">
           <label>Gender</label>
           <span class="gender-group">
-            <input type="radio" name="gender" value="male" <%= accountUser.gender === 'male' ? 'checked' : '' %> disabled />Male
-            <input type="radio" name="gender" value="female" <%= accountUser.gender === 'female' ? 'checked' : '' %> disabled />Female
+            <input type="radio" name="gender" value="male" <%=
+            accountUser.gender === 'male' ? 'checked' : '' %> disabled />Male
+            <input type="radio" name="gender" value="female" <%=
+            accountUser.gender === 'female' ? 'checked' : '' %> disabled
+            />Female
           </span>
         </div>
         <div class="form-row">
@@ -214,7 +463,15 @@
             <select id="dob-month" disabled>
               <option><%= dobMonth || '' %></option>
             </select>
-            <input id="dob-year" type="text" value="<%= dobYear || '' %>" maxlength="4" size="4" pattern="\\d{4}" disabled />
+            <input
+              id="dob-year"
+              type="text"
+              value="<%= dobYear || '' %>"
+              maxlength="4"
+              size="4"
+              pattern="\\d{4}"
+              disabled
+            />
           </div>
         </div>
         <% } %>
@@ -225,10 +482,19 @@
       <div id="bank-panel" style="display: none">
         <h2>Banks & Cards</h2>
         <button class="add-btn" id="addCardBtn">+ Add card</button>
-        
+
         <!-- Add New Card Form (hidden by default) -->
-        <div id="addCardForm" style="display: none; margin: 20px 0; padding: 20px; background: #f9f9f9; border-radius: 8px;">
-          <h3 style="margin-bottom: 15px;">Add New Card</h3>
+        <div
+          id="addCardForm"
+          style="
+            display: none;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+          "
+        >
+          <h3 style="margin-bottom: 15px">Add New Card</h3>
           <form id="newCardForm">
             <div class="form-row">
               <label for="cardType">CARD TYPE</label>
@@ -242,60 +508,158 @@
             </div>
             <div class="form-row">
               <label for="cardNumber">CARD NUMBER</label>
-              <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required />
+              <input
+                type="text"
+                id="cardNumber"
+                name="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+              />
             </div>
             <div class="form-row">
               <label for="cardHolder">CARDHOLDER NAME</label>
-              <input type="text" id="cardHolder" name="cardHolder" placeholder="JOHN DOE" required />
+              <input
+                type="text"
+                id="cardHolder"
+                name="cardHolder"
+                placeholder="JOHN DOE"
+                required
+              />
             </div>
-            <div class="form-row" style="display: flex; gap: 15px;">
-              <div style="flex: 1;">
+            <div class="form-row" style="display: flex; gap: 15px">
+              <div style="flex: 1">
                 <label for="expiryDate">EXPIRY DATE</label>
-                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required />
+                <input
+                  type="text"
+                  id="expiryDate"
+                  name="expiryDate"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  required
+                />
               </div>
-              <div style="flex: 1;">
+              <div style="flex: 1">
                 <label for="cvv">CVV</label>
-                <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required />
+                <input
+                  type="text"
+                  id="cvv"
+                  name="cvv"
+                  placeholder="123"
+                  maxlength="4"
+                  required
+                />
               </div>
             </div>
-            <div class="form-row" style="display: flex; gap: 10px; margin-top: 15px;">
-              <button type="submit" class="add-btn" style="flex: 1;">Save Card</button>
-              <button type="button" class="edit-btn" id="cancelCardBtn" style="flex: 1;">Cancel</button>
+            <div
+              class="form-row"
+              style="display: flex; gap: 10px; margin-top: 15px"
+            >
+              <button type="submit" class="add-btn" style="flex: 1">
+                Save Card
+              </button>
+              <button
+                type="button"
+                class="edit-btn"
+                id="cancelCardBtn"
+                style="flex: 1"
+              >
+                Cancel
+              </button>
             </div>
           </form>
         </div>
-        
-        <% if (accountUser.paymentMethods && accountUser.paymentMethods.length > 0) { %>
-        <div style="margin-top: 15px;">
+
+        <% if (accountUser.paymentMethods && accountUser.paymentMethods.length >
+        0) { %>
+        <div style="margin-top: 15px">
           <span class="detail-label">My Cards:</span>
         </div>
         <% accountUser.paymentMethods.forEach((card, index) => { %>
-        <div style="margin: 8px 0; padding-left: 0; display: flex; align-items: center; justify-content: space-between;" 
-             data-card-index="<%= index %>"
-             data-card-type="<%= card.type %>"
-             data-card-number="<%= card.cardNumber %>"
-             data-card-holder="<%= card.cardHolder %>"
-             data-card-expiry="<%= card.expiry || card.expiryDate %>">
-          <div style="display: flex; align-items: center;">
+        <div
+          style="
+            margin: 8px 0;
+            padding-left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+          data-card-index="<%= index %>"
+          data-card-type="<%= card.type %>"
+          data-card-number="<%= card.cardNumber %>"
+          data-card-holder="<%= card.cardHolder %>"
+          data-card-expiry="<%= card.expiry || card.expiryDate %>"
+        >
+          <div style="display: flex; align-items: center">
             <% if (card.type === 'Visa') { %>
-            <img src="./images/visa.png" alt="Visa" style="height: 20px; width: 40px; object-fit: contain; margin-right: 8px;" onerror="this.style.display='none'" />
+            <img
+              src="./images/visa.png"
+              alt="Visa"
+              style="
+                height: 20px;
+                width: 40px;
+                object-fit: contain;
+                margin-right: 8px;
+              "
+              onerror="this.style.display='none'"
+            />
             <% } else if (card.type === 'Mastercard') { %>
-            <img src="./images/mastercard.png" alt="Mastercard" style="height: 20px; width: 40px; object-fit: contain; margin-right: 8px;" onerror="this.style.display='none'" />
+            <img
+              src="./images/mastercard.png"
+              alt="Mastercard"
+              style="
+                height: 20px;
+                width: 40px;
+                object-fit: contain;
+                margin-right: 8px;
+              "
+              onerror="this.style.display='none'"
+            />
             <% } else if (card.type === 'AMEX') { %>
-            <img src="./images/amex.png" alt="AMEX" style="height: 20px; width: 40px; object-fit: contain; margin-right: 8px;" onerror="this.style.display='none'" />
+            <img
+              src="./images/amex.png"
+              alt="AMEX"
+              style="
+                height: 20px;
+                width: 40px;
+                object-fit: contain;
+                margin-right: 8px;
+              "
+              onerror="this.style.display='none'"
+            />
             <% } else if (card.type === 'Discover') { %>
-            <img src="./images/discover.png" alt="Discover" style="height: 20px; width: 40px; object-fit: contain; margin-right: 8px;" onerror="this.style.display='none'" />
+            <img
+              src="./images/discover.png"
+              alt="Discover"
+              style="
+                height: 20px;
+                width: 40px;
+                object-fit: contain;
+                margin-right: 8px;
+              "
+              onerror="this.style.display='none'"
+            />
             <% } else { %>
-            <span style="display: inline-block; width: 40px; margin-right: 8px;"><%= card.type %></span>
+            <span style="display: inline-block; width: 40px; margin-right: 8px"
+              ><%= card.type %></span
+            >
             <% } %>
-            <span>****<%= card.cardNumber ? card.cardNumber.slice(-4) : '' %> <%= index === 0 ? '(default)' : '' %></span>
+            <span
+              >****<%= card.cardNumber ? card.cardNumber.slice(-4) : '' %> <%=
+              index === 0 ? '(default)' : '' %></span
+            >
           </div>
           <div>
-            <button class="edit-btn" onclick="editCard(<%= index %>)" style="margin-right: 5px;">Edit</button>
+            <button
+              class="edit-btn"
+              onclick="editCard(<%= index %>)"
+              style="margin-right: 5px"
+            >
+              Edit
+            </button>
           </div>
         </div>
-        <% }); %>
-        <% } else { %>
+        <% }); %> <% } else { %>
         <div class="form-row">
           <span class="detail-label">No cards added yet</span>
         </div>
@@ -306,76 +670,144 @@
       <div id="address-panel" style="display: none">
         <h2>Addresses</h2>
         <button class="add-btn" id="addAddressBtn">+ Add address</button>
-        
+
         <!-- Add Address Form (hidden by default) -->
-        <div id="addAddressForm" style="display: none; margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
-          <h3 style="margin-bottom: 12px; color: #333; font-size: 18px;">Add New Address</h3>
+        <div
+          id="addAddressForm"
+          style="
+            display: none;
+            margin-top: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+          "
+        >
+          <h3 style="margin-bottom: 12px; color: #333; font-size: 18px">
+            Add New Address
+          </h3>
           <form id="newAddressForm">
             <div class="form-row">
               <label for="addressLine1">ADDRESS LINE 1</label>
-              <input type="text" id="addressLine1" name="addressLine1" placeholder="Street address" required />
+              <input
+                type="text"
+                id="addressLine1"
+                name="addressLine1"
+                placeholder="Street address"
+                required
+              />
             </div>
             <div class="form-row">
               <label for="addressLine2">ADDRESS LINE 2 (Optional)</label>
-              <input type="text" id="addressLine2" name="addressLine2" placeholder="Apartment, suite, unit, etc." />
+              <input
+                type="text"
+                id="addressLine2"
+                name="addressLine2"
+                placeholder="Apartment, suite, unit, etc."
+              />
             </div>
             <div class="form-row">
               <label for="city">CITY</label>
-              <input type="text" id="city" name="city" placeholder="City" required />
+              <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="City"
+                required
+              />
             </div>
             <div class="form-row">
               <label for="country">COUNTRY</label>
-              <input type="text" id="country" name="country" placeholder="Country" required />
+              <input
+                type="text"
+                id="country"
+                name="country"
+                placeholder="Country"
+                required
+              />
             </div>
-            <div class="form-row" style="display: flex; gap: 10px; margin-top: 15px;">
-              <button type="submit" class="add-btn" style="flex: 1;">Save Address</button>
-              <button type="button" class="edit-btn" id="cancelAddressBtn" style="flex: 1;">Cancel</button>
+            <div
+              class="form-row"
+              style="display: flex; gap: 10px; margin-top: 15px"
+            >
+              <button type="submit" class="add-btn" style="flex: 1">
+                Save Address
+              </button>
+              <button
+                type="button"
+                class="edit-btn"
+                id="cancelAddressBtn"
+                style="flex: 1"
+              >
+                Cancel
+              </button>
             </div>
           </form>
         </div>
-        
+
         <% if (accountUser.addresses && accountUser.addresses.length > 0) { %>
-        <div style="margin-top: 15px;">
+        <div style="margin-top: 15px">
           <span class="detail-label">My Addresses:</span>
         </div>
         <% accountUser.addresses.forEach((address, index) => { %>
-        <div style="margin: 8px 0; padding: 10px; background: #f5f5f5; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;"
-             data-address-index="<%= index %>"
-             data-address="<%= address %>">
+        <div
+          style="
+            margin: 8px 0;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+          data-address-index="<%= index %>"
+          data-address="<%= address %>"
+        >
           <span><%= address %> <%= index === 0 ? '(default)' : '' %></span>
           <div>
-            <button class="edit-btn" onclick="editAddress(<%= index %>)" style="margin-right: 5px;">Edit</button>
+            <button
+              class="edit-btn"
+              onclick="editAddress(<%= index %>)"
+              style="margin-right: 5px"
+            >
+              Edit
+            </button>
           </div>
         </div>
-        <% }); %>
-        <% } else { %>
+        <% }); %> <% } else { %>
         <div class="form-row">
           <span class="detail-label">No addresses added yet</span>
         </div>
         <% } %>
       </div>
-      <% } %>
-
-      <% if (locals.isAdmin) { %>
+      <% } %> <% if (locals.isAdmin) { %>
       <!-- ADMIN INFO PANEL - Only for admins -->
       <div id="admin-info-panel" style="display: none">
         <h2>🛡️ Admin Information</h2>
         <div class="form-row">
           <label>System Role:</label>
-          <input type="text" readonly value="<%= accountUser.role || 'admin' %>" class="system-role-field" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.role || 'admin' %>"
+            class="system-role-field"
+          />
         </div>
         <div class="form-row">
           <label>Access Level:</label>
-          <input type="text" readonly value="Full System Access" class="access-level-field" />
+          <input
+            type="text"
+            readonly
+            value="Full System Access"
+            class="access-level-field"
+          />
         </div>
         <div class="form-row">
           <label>Permissions:</label>
           <div class="permissions-container">
-            <% if (accountUser.permissions && accountUser.permissions.length > 0) { %>
-            <% accountUser.permissions.forEach((permission) => { %>
+            <% if (accountUser.permissions && accountUser.permissions.length >
+            0) { %> <% accountUser.permissions.forEach((permission) => { %>
             <span class="permission-tag"><%= permission %></span>
-            <% }); %>
-            <% } else { %>
+            <% }); %> <% } else { %>
             <span class="no-permissions">No specific permissions set</span>
             <% } %>
           </div>
@@ -400,11 +832,19 @@
         <h2>Personal Information</h2>
         <div class="form-row">
           <label>Name:</label>
-          <input type="text" readonly value="<%= accountUser.firstname && accountUser.lastname ? accountUser.firstname + ' ' + accountUser.lastname : (accountUser.fullname || '') %>" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.firstname && accountUser.lastname ? accountUser.firstname + ' ' + accountUser.lastname : (accountUser.fullname || '') %>"
+          />
         </div>
         <div class="form-row">
           <label>Address:</label>
-          <input type="text" readonly value="<%= accountUser.addresses && accountUser.addresses.length > 0 ? accountUser.addresses[0] : '' %>" />
+          <input
+            type="text"
+            readonly
+            value="<%= accountUser.addresses && accountUser.addresses.length > 0 ? accountUser.addresses[0] : '' %>"
+          />
         </div>
         <div class="form-row">
           <label>Phone number:</label>
@@ -418,23 +858,39 @@
         <h2>Change Password</h2>
         <div class="form-row">
           <label>Current password:</label>
-          <input type="password" id="current-password" placeholder="Enter current password" />
+          <input
+            type="password"
+            id="current-password"
+            placeholder="Enter current password"
+          />
         </div>
         <div class="form-row">
           <label>New password:</label>
-          <input type="password" id="new-password" placeholder="Enter new password" />
+          <input
+            type="password"
+            id="new-password"
+            placeholder="Enter new password"
+          />
         </div>
         <div class="form-row">
           <label>Confirm password:</label>
-          <input type="password" id="confirm-password" placeholder="Confirm new password" />
+          <input
+            type="password"
+            id="confirm-password"
+            placeholder="Confirm new password"
+          />
         </div>
-        <button class="add-btn" onclick="changePassword()">Update password</button>
+        <button class="add-btn" onclick="changePassword()">
+          Update password
+        </button>
       </div>
 
       <!-- SETTING PANEL - Available for both -->
       <div id="setting-panel" style="display: none">
         <h2>Setting</h2>
-        <div class="notification-section <%= locals.isAdmin ? 'admin' : 'user' %>">
+        <div
+          class="notification-section <%= locals.isAdmin ? 'admin' : 'user' %>"
+        >
           <div class="notification-title">
             <%= locals.isAdmin ? 'Admin Notifications:' : 'Notification:' %>
           </div>
@@ -443,21 +899,36 @@
           <div class="notification-item">
             <span class="notification-label">System Alerts</span>
             <label class="switch-label">
-              <input type="checkbox" class="notif-switch" id="notif-system" checked>
+              <input
+                type="checkbox"
+                class="notif-switch"
+                id="notif-system"
+                checked
+              />
               <span class="slider"></span>
             </label>
           </div>
           <div class="notification-item">
             <span class="notification-label">User Reports</span>
             <label class="switch-label">
-              <input type="checkbox" class="notif-switch" id="notif-reports" checked>
+              <input
+                type="checkbox"
+                class="notif-switch"
+                id="notif-reports"
+                checked
+              />
               <span class="slider"></span>
             </label>
           </div>
           <div class="notification-item">
             <span class="notification-label">Blog Management</span>
             <label class="switch-label">
-              <input type="checkbox" class="notif-switch" id="notif-blog" checked>
+              <input
+                type="checkbox"
+                class="notif-switch"
+                id="notif-blog"
+                checked
+              />
               <span class="slider"></span>
             </label>
           </div>
@@ -465,21 +936,36 @@
           <div class="notification-item">
             <span class="notification-label">Sales</span>
             <label class="switch-label">
-              <input type="checkbox" class="notif-switch" id="notif-sales" checked>
+              <input
+                type="checkbox"
+                class="notif-switch"
+                id="notif-sales"
+                checked
+              />
               <span class="slider"></span>
             </label>
           </div>
           <div class="notification-item">
             <span class="notification-label">Your order</span>
             <label class="switch-label">
-              <input type="checkbox" class="notif-switch" id="notif-order" checked>
+              <input
+                type="checkbox"
+                class="notif-switch"
+                id="notif-order"
+                checked
+              />
               <span class="slider"></span>
             </label>
           </div>
           <div class="notification-item">
             <span class="notification-label">Post</span>
             <label class="switch-label">
-              <input type="checkbox" class="notif-switch" id="notif-blog" checked>
+              <input
+                type="checkbox"
+                class="notif-switch"
+                id="notif-blog"
+                checked
+              />
               <span class="slider"></span>
             </label>
           </div>
@@ -490,8 +976,17 @@
         <div class="delete-account-btn" id="delete-account-btn">
           <span class="delete-account-text">Delete account</span>
           <span class="delete-account-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24">
-              <path fill="#222" d="M7 21q-.825 0-1.413-.588T5 19V7H4V5h5V4h6v1h5v2h-1v12q0 .825-.588 1.413T17 21H7Zm10-14H7v12h10V7ZM9 17h2v-7H9v7Zm4 0h2v-7h-2v7Z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="#222"
+                d="M7 21q-.825 0-1.413-.588T5 19V7H4V5h5V4h6v1h5v2h-1v12q0 .825-.588 1.413T17 21H7Zm10-14H7v12h10V7ZM9 17h2v-7H9v7Zm4 0h2v-7h-2v7Z"
+              />
             </svg>
           </span>
         </div>
