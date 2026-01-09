@@ -208,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Reply functionality for comments - only handle reply buttons, let edit-post.js handle edit buttons
+  // Reply functionality for comments - enhanced to handle nested replies
   document.addEventListener("click", function (e) {
     if (e.target.classList.contains("reply-comment")) {
       // Check if user is authenticated
@@ -218,14 +218,22 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const commentId = e.target.getAttribute("data-comment-id");
+      const parentCommentId = e.target.getAttribute("data-parent-comment-id") || commentId;
+
       console.log("Replying to comment:", commentId);
-      // Store the parent comment ID in a global variable
+      console.log("Parent comment ID:", parentCommentId);
+
+      // Store both the comment being replied to and the top-level parent
       window.replyingToCommentId = commentId;
+      window.parentCommentId = parentCommentId;
+
       // Update modal title to indicate it's a reply
       const modalTitle = document.querySelector("#commentModal .modal-header h3");
       if (modalTitle) {
-        modalTitle.textContent = "Add a Reply";
+        const replyingToUser = e.target.closest('.comment-thread, .comment-reply')?.querySelector('.comment-username')?.textContent || 'comment';
+        modalTitle.textContent = `Reply to ${replyingToUser}`;
       }
+
       // Open the comment modal for reply
       openCommentModal();
     }
@@ -300,7 +308,7 @@ function updateUIForAuthStatus() {
   }
 }
 
-// Function to add a comment to the page dynamically
+// Function to add a comment to the page dynamically - enhanced for nested replies
 function addCommentToPage(commentData, parentCommentId) {
   const commentsSection = document.getElementById("commentsSection");
 
@@ -358,6 +366,7 @@ function addCommentToPage(commentData, parentCommentId) {
         <button
           class="comment-btn reply-comment"
           data-comment-id="${commentData.comment_id}"
+          ${parentCommentId ? `data-parent-comment-id="${parentCommentId}"` : ''}
         >
           💬 Reply
         </button>
@@ -367,19 +376,42 @@ function addCommentToPage(commentData, parentCommentId) {
 
   // If this is a reply to an existing comment
   if (parentCommentId) {
-    const parentComment = document.querySelector(
-      `.comment-thread[data-comment-id="${parentCommentId}"]`
-    );
-    if (parentComment) {
-      // Find or create the replies container
-      let repliesContainer = parentComment.querySelector(".comment-replies");
-      if (!repliesContainer) {
-        repliesContainer = document.createElement("div");
-        repliesContainer.className = "comment-replies";
-        parentComment.appendChild(repliesContainer);
+    // First try to find the specific comment being replied to
+    let targetComment = document.querySelector(`.comment-thread[data-comment-id="${parentCommentId}"], .comment-reply[data-comment-id="${parentCommentId}"]`);
+
+    if (targetComment) {
+      // Check if we're replying to a nested reply
+      if (targetComment.classList.contains('comment-reply') && !targetComment.classList.contains('comment-thread')) {
+        // This is a reply to a reply - add it as a nested reply
+        let nestedRepliesContainer = targetComment.querySelector(".nested-replies");
+        if (!nestedRepliesContainer) {
+          // Create nested replies container
+          nestedRepliesContainer = document.createElement("div");
+          nestedRepliesContainer.className = "comment-replies nested-replies";
+          targetComment.appendChild(nestedRepliesContainer);
+        }
+
+        // Add nested reply class to the new comment
+        const nestedCommentHTML = commentHTML.replace(
+          'class="comment-reply"',
+          'class="comment-reply nested-reply"'
+        );
+        nestedRepliesContainer.insertAdjacentHTML("beforeend", nestedCommentHTML);
+      } else {
+        // This is a reply to a top-level comment
+        let repliesContainer = targetComment.querySelector(".comment-replies:not(.nested-replies)");
+        if (!repliesContainer) {
+          // Create replies container
+          repliesContainer = document.createElement("div");
+          repliesContainer.className = "comment-replies";
+          targetComment.appendChild(repliesContainer);
+        }
+        repliesContainer.insertAdjacentHTML("beforeend", commentHTML);
       }
-      // Add the reply to the replies container
-      repliesContainer.insertAdjacentHTML("beforeend", commentHTML);
+
+      // Update reply buttons to include parent comment ID for proper nesting
+      updateReplyButtonsForNesting(targetComment);
+
       return;
     }
   }
@@ -390,7 +422,7 @@ function addCommentToPage(commentData, parentCommentId) {
     'class="comment-thread"'
   );
 
-  // Insert the new comment at the end of comments section (before any footer/pagination)
+  // Insert the new comment at the end of comments section
   const commentsHeader = commentsSection.querySelector(".comments-header");
   if (commentsHeader) {
     commentsHeader.insertAdjacentHTML("afterend", topLevelCommentHTML);
@@ -404,6 +436,35 @@ function addCommentToPage(commentData, parentCommentId) {
       window.reinitializeEditButtons();
     }, 100);
   }
+}
+
+/**
+ * Update reply buttons in a comment tree to maintain proper parent relationships
+ */
+function updateReplyButtonsForNesting(commentElement) {
+  const topLevelCommentId = commentElement.dataset.commentId;
+
+  // Update reply buttons in direct replies
+  const directReplies = commentElement.querySelectorAll('.comment-replies:not(.nested-replies) > .comment-reply');
+  directReplies.forEach(reply => {
+    const replyButton = reply.querySelector('.reply-comment');
+    if (replyButton) {
+      replyButton.setAttribute('data-parent-comment-id', topLevelCommentId);
+    }
+  });
+
+  // Update reply buttons in nested replies
+  const nestedReplies = commentElement.querySelectorAll('.nested-replies .nested-reply');
+  nestedReplies.forEach(nestedReply => {
+    const replyButton = nestedReply.querySelector('.reply-comment');
+    if (replyButton) {
+      // For nested replies, set the parent as the direct parent reply
+      const parentReply = nestedReply.closest('.comment-reply:not(.nested-reply)');
+      if (parentReply) {
+        replyButton.setAttribute('data-parent-comment-id', parentReply.dataset.commentId);
+      }
+    }
+  });
 }
 
 // Function to update comment count

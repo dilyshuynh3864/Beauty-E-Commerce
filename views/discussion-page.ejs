@@ -164,10 +164,51 @@ null} ] }) %>
               <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="<%= locals.user ? 'Like this reply' : 'Login to like this reply' %>">
                 🤍 <span class="vote-count">0</span>
               </button>
-              <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>">
+              <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>" data-parent-comment-id="<%= comment.comment_id %>">
                 💬 Reply
               </button>
             </div>
+
+            <!-- Nested replies to replies -->
+            <% if (reply.replies && reply.replies.length > 0) { %>
+            <div class="comment-replies nested-replies">
+              <% reply.replies.forEach((nestedReply) => { %>
+              <div class="comment-reply nested-reply" data-comment-id="<%= nestedReply.comment_id %>">
+                <div class="comment-header">
+                  <div class="comment-header-left">
+                    <img src="<%= nestedReply.user && nestedReply.user.avatar ? nestedReply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= nestedReply.user.username %> Avatar" class="comment-avatar" />
+                    <span class="comment-username"><%= nestedReply.user.username %></span>
+                    <span class="comment-time"><%= nestedReply.timeAgo %></span>
+                    <span class="comment-date">• <%= nestedReply.formattedDate %></span>
+                  </div>
+                  <% if (locals.user && (locals.user.userId === nestedReply.userId || locals.user.isAdmin)) { %>
+                  <div class="comment-header-right">
+                    <button class="action-btn edit-btn edit-comment" data-comment-id="<%= nestedReply.comment_id %>" title="Edit Comment">
+                      Edit
+                    </button>
+                    <% if (locals.user.isAdmin) { %>
+                    <button class="action-btn delete-btn delete-comment" data-comment-id="<%= nestedReply.comment_id %>" data-post-id="<%= post.postId %>" title="Delete Comment">
+                      Delete
+                    </button>
+                    <% } %>
+                  </div>
+                  <% } %>
+                </div>
+                <div class="comment-body">
+                  <p><%= nestedReply.text %></p>
+                </div>
+                <div class="comment-actions">
+                  <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= nestedReply.comment_id %>" title="<%= locals.user ? 'Like this nested reply' : 'Login to like this nested reply' %>">
+                    🤍 <span class="vote-count">0</span>
+                  </button>
+                  <button class="comment-btn reply-comment" data-comment-id="<%= nestedReply.comment_id %>" data-parent-comment-id="<%= reply.comment_id %>">
+                    💬 Reply
+                  </button>
+                </div>
+              </div>
+              <% }); %>
+            </div>
+            <% } %>
           </div>
           <% }); %>
         </div>

@@ -749,6 +749,137 @@
     margin-bottom: 0;
 }
 
+/* Nested replies styling */
+.nested-replies {
+    margin-left: 20px;
+    border-left: 2px solid #e9ecef;
+    padding-left: 15px;
+    margin-top: 10px;
+}
+
+.nested-reply {
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    border-left: 3px solid #dee2e6;
+}
+
+.nested-reply .comment-avatar {
+    width: 28px;
+    height: 28px;
+}
+
+.nested-reply .comment-username {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.nested-reply .comment-time,
+.nested-reply .comment-date {
+    font-size: 0.8rem;
+}
+
+.nested-reply .comment-body {
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.nested-reply .comment-actions {
+    margin-top: 8px;
+}
+
+.nested-reply .comment-actions button {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+/* Visual indicators for reply depth */
+.comment-replies {
+    position: relative;
+}
+
+.comment-replies::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #dee2e6, transparent);
+}
+
+.nested-replies::before {
+    background: linear-gradient(to bottom, #adb5bd, transparent);
+}
+
+/* Hover effects for nested structure */
+.comment-thread:hover .comment-replies::before {
+    background: linear-gradient(to bottom, #007bff, transparent);
+}
+
+.comment-reply:hover .nested-replies::before {
+    background: linear-gradient(to bottom, #28a745, transparent);
+}
+
+/* Responsive adjustments for nested replies */
+@media (max-width: 768px) {
+    .nested-replies {
+        margin-left: 10px;
+        padding-left: 10px;
+    }
+
+    .nested-reply {
+        padding: 8px;
+    }
+
+    .nested-reply .comment-avatar {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nested-replies {
+        margin-left: 5px;
+        padding-left: 8px;
+    }
+
+    .nested-reply {
+        padding: 6px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Animation for new nested replies */
+.nested-reply.just-added {
+    animation: slideInFromLeft 0.3s ease-out;
+    border-left-color: #28a745;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Reply depth limit styling */
+.comment-replies .comment-replies .comment-replies {
+    margin-left: 10px;
+    /* Reduce indentation for very deep nesting */
+}
+
+.comment-replies .comment-replies .comment-replies .nested-reply {
+    background-color: #ffffff;
+    border-left-color: #6c757d;
+}
+
 /* No comments state - MATCH POST STYLE */
 .discussion-container.single-column .no-comments {
     text-align: center;

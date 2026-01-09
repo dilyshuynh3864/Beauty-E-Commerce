@@ -924,29 +924,49 @@ exports.postID = async (req, res) => {
       };
     }));
 
-    // Build nested comment structure
+    // Build nested comment structure - enhanced for multiple levels
     const commentMap = {};
     const topLevelComments = [];
 
-    // First pass: create a map of all comments
+    // First pass: create a map of all comments and initialize replies arrays
     enrichedComments.forEach((comment) => {
+      comment.replies = []; // Initialize replies array
       commentMap[comment.comment_id] = comment;
     });
 
-    // Second pass: organize into nested structure
+    // Second pass: organize into nested structure with support for multiple levels
     enrichedComments.forEach((comment) => {
       if (comment.parent_comment_id && commentMap[comment.parent_comment_id]) {
         // This is a reply, add it to parent's replies array
-        commentMap[comment.parent_comment_id].replies.push(comment);
+        const parent = commentMap[comment.parent_comment_id];
+        parent.replies.push(comment);
+
+        // Sort replies by timestamp (oldest first for natural conversation flow)
+        parent.replies.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
       } else {
         // This is a top-level comment
         topLevelComments.push(comment);
       }
     });
 
+    // Sort top-level comments by timestamp (newest first)
+    topLevelComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+    // Function to count all comments including nested replies
+    function countAllComments(comments) {
+      let count = 0;
+      comments.forEach(comment => {
+        count++; // Count the comment itself
+        if (comment.replies && comment.replies.length > 0) {
+          count += countAllComments(comment.replies); // Recursively count replies
+        }
+      });
+      return count;
+    }
+
     // Calculate comment counts
     const topLevelCount = topLevelComments.length;
-    const totalWithReplies = enrichedComments.length;
+    const totalWithReplies = countAllComments(topLevelComments);
 
     console.log("Calculated comment counts:", {
       topLevelCount,
