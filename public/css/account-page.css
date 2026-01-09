@@ -2,6 +2,7 @@
 .active-panel {
   display: block;
 }
+
 .hidden-panel {
   display: none;
 }
@@ -26,16 +27,19 @@
   padding: 16px 18px 10px 18px;
   margin-bottom: 16px;
 }
+
 .privacy-notification-title {
   font-weight: bold;
   margin-bottom: 8px;
 }
+
 .privacy-notification-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 6px;
 }
+
 .privacy-notification-label {
   margin-left: 18px;
 }
@@ -50,20 +54,24 @@
   justify-content: space-between;
   cursor: pointer;
 }
+
 .privacy-delete-label {
   font-weight: 500;
 }
+
 .privacy-delete-icon {
   font-size: 1.7em;
   color: #222;
   margin-left: 8px;
 }
+
 /* Purchase Tabs Styles */
 .purchase-tabs {
   display: flex;
   gap: 18px;
   margin-bottom: 18px;
 }
+
 .purchase-tab {
   background: #d49a9a;
   border: none;
@@ -75,11 +83,13 @@
   cursor: pointer;
   transition: background 0.18s;
 }
+
 .purchase-tab.active,
 .purchase-tab:active {
   background: #c58989;
   font-weight: bold;
 }
+
 /* Toggle Switch Styles (from account-page.html) */
 .switch-label {
   position: relative;
@@ -87,11 +97,13 @@
   width: 38px;
   height: 20px;
 }
+
 .switch-label input {
   opacity: 0;
   width: 0;
   height: 0;
 }
+
 .slider {
   position: absolute;
   cursor: pointer;
@@ -103,9 +115,11 @@
   border-radius: 12px;
   transition: background 0.2s;
 }
-.switch-label input:checked + .slider {
+
+.switch-label input:checked+.slider {
   background-color: #4ade80;
 }
+
 .slider:before {
   position: absolute;
   content: "";
@@ -118,9 +132,11 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s;
 }
-.switch-label input:checked + .slider:before {
+
+.switch-label input:checked+.slider:before {
   transform: translateX(18px);
 }
+
 .dob-row {
   display: flex;
   flex-direction: row;
@@ -150,10 +166,11 @@ body {
   font-family: "Avenir", sans-serif;
   background-color: var(--bg-color);
 }
+
 header {
   background-color: var(--hd-color);
 
-  > div {
+  >div {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -244,7 +261,7 @@ header {
   font-weight: bold;
   padding: 2px;
   border: 2px solid white;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .cart-icon:hover,
@@ -768,4 +785,267 @@ header {
 .purchase-tab.active {
   background: #c58989;
   font-weight: bold;
+}
+
+/* Admin specific styling */
+.admin-panel-btn {
+  background: #2563eb !important;
+  color: white !important;
+}
+
+.admin-id-field {
+  background: #e8f4f8 !important;
+}
+
+.admin-role-field {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.admin-permissions-field {
+  min-height: 80px;
+  background: #f0f9ff !important;
+}
+
+.admin-login-count-field {
+  background: #ecfdf5 !important;
+}
+
+.admin-info-section h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Admin system role styling */
+.system-role-field {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  font-weight: bold !important;
+}
+
+.access-level-field {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  font-weight: bold !important;
+}
+
+/* Admin permissions container */
+.permissions-container {
+  background: #f0f9ff;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #0ea5e9;
+}
+
+.permission-tag {
+  display: inline-block;
+  background: #0ea5e9;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 2px;
+  font-size: 12px;
+}
+
+.no-permissions {
+  color: #666;
+}
+
+/* Admin statistics grid */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-card {
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.stat-card.logins {
+  background: #ecfdf5;
+}
+
+.stat-card.status {
+  background: #fef3c7;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: #059669;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #065f46;
+}
+
+.stat-status {
+  font-size: 16px;
+  font-weight: bold;
+  color: #92400e;
+}
+
+.stat-status-label {
+  font-size: 12px;
+  color: #78350f;
+}
+
+/* Notification sections */
+.notification-section {
+  border-radius: 7px;
+  padding: 16px 18px 10px 18px;
+  margin-bottom: 16px;
+}
+
+.notification-section.admin {
+  background: #fef3c7;
+}
+
+.notification-section.user {
+  background: #d49a9a;
+}
+
+.notification-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.notification-item:last-child {
+  margin-bottom: 0;
+}
+
+.notification-label {
+  margin-left: 18px;
+}
+
+/* Delete account button */
+.delete-account-btn {
+  background: #d49a9a !important;
+  border-radius: 7px !important;
+  padding: 12px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  cursor: pointer !important;
+}
+
+.delete-account-text {
+  font-weight: 500;
+}
+
+.delete-account-icon {
+  font-size: 1.7em;
+  color: #222;
+  margin-left: 8px;
+}
+
+/* Form row enhancements for profile editing */
+.form-row.editable input,
+.form-row.editable select,
+.form-row.editable textarea {
+  transition: all 0.3s ease;
+}
+
+.form-row.editable input:not([readonly]):not([disabled]),
+.form-row.editable select:not([readonly]):not([disabled]),
+.form-row.editable textarea:not([readonly]):not([disabled]) {
+  background: #f8f9fa !important;
+  border: 2px solid #dee2e6 !important;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1) !important;
+}
+
+.form-row.editable input:focus:not([readonly]):not([disabled]),
+.form-row.editable select:focus:not([readonly]):not([disabled]),
+.form-row.editable textarea:focus:not([readonly]):not([disabled]) {
+  background: white !important;
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15) !important;
+}
+
+/* Edit button states */
+.edit-btn.saving {
+  background: #28a745 !important;
+  color: white !important;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.edit-btn.saving::after {
+  content: ' ⏳';
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .notification-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .notification-label {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .purchase-tabs {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .purchase-tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+
+  .permissions-container {
+    padding: 10px;
+  }
+
+  .permission-tag {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-number {
+    font-size: 20px;
+  }
+
+  .stat-label,
+  .stat-status-label {
+    font-size: 10px;
+  }
+
+  .notification-section {
+    padding: 12px;
+  }
+
+  .delete-account-btn {
+    padding: 10px 15px !important;
+  }
+
+  .delete-account-icon {
+    font-size: 1.5em;
+  }
 }
