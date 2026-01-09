@@ -133,7 +133,7 @@
     <% }); %>
 
     <!-- Load More Section -->
-    <% if (posts.length === 10) { %>
+    <% if (posts.length >= 10 && totalPosts > 10) { %>
     <div class="load-more-container">
       <button id="loadMoreBtn" class="btn-load-more">
         <span class="load-text">Load More Posts</span>
@@ -146,7 +146,7 @@
         <p>Loading more posts...</p>
       </div>
     </div>
-    <% } else if (posts.length > 0 && posts.length < 10) { %>
+    <% } else if (posts.length > 0 && totalPosts <= posts.length) { %>
     <div class="load-more-container">
       <div class="end-message">
         <p>🎉 You've seen all posts! Check back later for new discussions.</p>

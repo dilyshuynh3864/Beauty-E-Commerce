@@ -9,13 +9,16 @@
     let currentSkip = 10; // Start after initial 10 posts
     let isLoading = false;
     let hasMorePosts = true;
+    let endMessageShown = false; // Track if end message is already shown
 
     /**
      * Initialize load more functionality
      */
     document.addEventListener('DOMContentLoaded', function () {
-        initializeLoadMore();
-        console.log('✅ Load More Posts functionality initialized');
+        setTimeout(() => {
+            initializeLoadMore();
+            console.log('✅ Load More Posts functionality initialized');
+        }, 100); // Small delay to ensure DOM is ready
     });
 
     /**
@@ -29,18 +32,34 @@
             console.log('✅ Load More button event listener attached');
         } else {
             console.warn('⚠️ Load More button not found');
+            // Check if end message should be shown initially
+            checkInitialState();
         }
 
-        // Check if we should show or hide the load more button initially
-        checkLoadMoreVisibility();
+        console.log(`📊 Initial state: skip=${currentSkip}, hasMore=${hasMorePosts}`);
+    }
+
+    /**
+     * Check initial state and show end message if needed
+     */
+    function checkInitialState() {
+        const posts = document.querySelectorAll('.discussion-post');
+        const loadMoreContainer = document.querySelector('.load-more-container');
+
+        // If there's already an end message, don't add another
+        if (loadMoreContainer && loadMoreContainer.querySelector('.end-message')) {
+            endMessageShown = true;
+            hasMorePosts = false;
+            console.log('📢 End message already shown in template');
+        }
     }
 
     /**
      * Load more posts from the server
      */
     async function loadMorePosts() {
-        if (isLoading || !hasMorePosts) {
-            console.log(`⚠️ Cannot load more: isLoading=${isLoading}, hasMorePosts=${hasMorePosts}`);
+        if (isLoading || !hasMorePosts || endMessageShown) {
+            console.log(`⚠️ Cannot load more: isLoading=${isLoading}, hasMorePosts=${hasMorePosts}, endMessageShown=${endMessageShown}`);
             return;
         }
 
@@ -64,20 +83,25 @@
             }
 
             console.log(`✅ Loaded ${data.posts.length} more posts`);
+            console.log(`📊 Server says hasMore: ${data.hasMore}, total: ${data.totalPosts}`);
 
-            // Add new posts to the page
-            addPostsToPage(data.posts);
-
-            // Update pagination state
+            // Update pagination state first
             currentSkip = data.nextSkip;
             hasMorePosts = data.hasMore;
 
-            console.log(`📊 Updated pagination: skip=${currentSkip}, hasMore=${hasMorePosts}, total=${data.totalPosts}`);
-
-            // Update UI based on whether there are more posts
-            if (!hasMorePosts) {
-                showEndMessage();
+            // Check if we actually got posts
+            if (data.posts.length === 0 || !data.hasMore) {
+                console.log('📭 No more posts available');
+                hasMorePosts = false;
+                if (!endMessageShown) {
+                    showEndMessage();
+                }
+            } else {
+                // Add new posts to the page
+                addPostsToPage(data.posts);
             }
+
+            console.log(`📊 Updated pagination: skip=${currentSkip}, hasMore=${hasMorePosts}`);
 
         } catch (error) {
             console.error('❌ Error loading more posts:', error);
@@ -96,12 +120,6 @@
 
         if (!postsContainer) {
             console.error('Posts container not found');
-            return;
-        }
-
-        if (posts.length === 0) {
-            console.log('No posts to add');
-            showEndMessage();
             return;
         }
 
@@ -236,24 +254,37 @@
                 loadMoreBtn.style.display = 'none';
                 loadingIndicator.style.display = 'block';
             } else {
-                loadMoreBtn.style.display = 'block';
+                // Only show the button again if there are more posts and end message not shown
+                if (hasMorePosts && !endMessageShown) {
+                    loadMoreBtn.style.display = 'block';
+                }
                 loadingIndicator.style.display = 'none';
             }
         }
     }
 
     /**
-     * Show end of posts message
+     * Show end of posts message - only once
      */
     function showEndMessage() {
+        if (endMessageShown) {
+            console.log('📢 End message already shown, skipping');
+            return;
+        }
+
         const loadMoreContainer = document.querySelector('.load-more-container');
 
         if (loadMoreContainer) {
+            // Clear existing content and show end message
             loadMoreContainer.innerHTML = `
                 <div class="end-message">
                     <p>🎉 You've seen all posts! Check back later for new discussions.</p>
                 </div>
             `;
+
+            endMessageShown = true;
+            hasMorePosts = false;
+            console.log('📢 End message displayed - no more posts available');
         }
     }
 
@@ -263,7 +294,7 @@
     function showErrorMessage(message) {
         const loadMoreContainer = document.querySelector('.load-more-container');
 
-        if (loadMoreContainer) {
+        if (loadMoreContainer && !endMessageShown) {
             const errorDiv = document.createElement('div');
             errorDiv.className = 'error-message';
             errorDiv.style.cssText = `
@@ -302,24 +333,6 @@
                     errorDiv.remove();
                 }
             }, 5000);
-        }
-    }
-
-    /**
-     * Check if load more button should be visible
-     */
-    function checkLoadMoreVisibility() {
-        const posts = document.querySelectorAll('.discussion-post');
-        const loadMoreContainer = document.querySelector('.load-more-container');
-
-        console.log(`🔍 Checking visibility: ${posts.length} posts found, container exists: ${!!loadMoreContainer}`);
-
-        // Only show load more if we have posts and container exists
-        if (posts.length < 10) {
-            hasMorePosts = false;
-            if (loadMoreContainer) {
-                showEndMessage();
-            }
         }
     }
 
