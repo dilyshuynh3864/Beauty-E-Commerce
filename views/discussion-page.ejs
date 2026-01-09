@@ -1,7 +1,5 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
-<link rel="stylesheet" href="/css/discussion-page.css" />
 <link rel="stylesheet" href="/css/discussion-post.css" />
-<link rel="stylesheet" href="/css/discussion_forum.css" />
 <link rel="stylesheet" href="/css/vote.css" />
 
 <!-- Dynamic Breadcrumbs -->
@@ -73,15 +71,6 @@ null} ] }) %>
         <% } %>
       </div>
 
-      <!-- Post Stats - FORUM STYLE -->
-      <div class="post-stats">
-        <span class="comment-count">
-          💬 <%= post.commentCount || 0 %> comment<%= (post.commentCount || 0) !== 1 ? 's' : '' %>
-        </span>
-        <span class="post-date">📅 <%= post.createdAt ? new Date(post.createdAt).toLocaleDateString() : 'Unknown date' %></span>
-        <span class="post-id">#<%= post.postId || 'UNKNOWN' %></span>
-      </div>
-
       <!-- Post Actions with Vote Button - FORUM STYLE -->
       <div class="post-actions">
         <button class="vote-btn" data-post-id="<%= post.postId %>" title="Like this post">
@@ -93,7 +82,6 @@ null} ] }) %>
         <button class="share-btn" onclick="sharePost('<%= post.postId %>')">
           📤 Share
         </button>
-        <a href="/forum" class="btn-primary back-btn">← Back to Forum</a>
       </div>
     </article>
 
@@ -274,9 +262,6 @@ null} ] }) %>
 
 <!-- Edit -->
 <script src="/js/edit-post.js"></script>
-
-<!-- Add new post -->
-<script src="/js/add-post.js"></script>
 
 <!-- Delete post -->
 <script src="/js/delete-post.js"></script>
