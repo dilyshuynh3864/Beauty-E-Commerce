@@ -32,15 +32,6 @@
         <li class="sidebar-nav-item">
           <a href="/forum">💬 Forum Management</a>
         </li>
-        <li class="sidebar-nav-item">
-          <a href="#">📊 Analytics</a>
-        </li>
-        <li class="sidebar-nav-item">
-          <a href="#">⚙️ Site Settings</a>
-        </li>
-        <li class="sidebar-nav-item">
-          <a href="#">📧 Reports</a>
-        </li>
       </ul>
     </nav>
   </aside>
@@ -70,16 +61,7 @@
       <h3 class="section-title">User Lookup and Filtering</h3>
       <form class="filter-bar" id="userFilterForm" method="GET" action="/admin/users">
         <input type="text" name="search" class="search-input" placeholder="Search by Username, ID, or Email..." value="<%= filters.search || '' %>" />
-        <select name="role" class="filter-select">
-          <option value="all" <%= filters.role === 'all' ? 'selected' : '' %>>Filter by Role (All)</option>
-          <option value="admin" <%= filters.role === 'admin' ? 'selected' : '' %>>Admin</option>
-          <option value="standard" <%= filters.role === 'standard' ? 'selected' : '' %>>Standard User</option>
-        </select>
-        <select name="status" class="filter-select">
-          <option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>Filter by Status (All)</option>
-          <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option>
-          <option value="banned" <%= filters.status === 'banned' ? 'selected' : '' %>>Banned</option>
-        </select>
+        
         <button type="submit" class="filter-btn">🔍 Search & Filter</button>
       </form>
     </section>
