@@ -9,7 +9,7 @@ const nodemailer = require("nodemailer");
 const User = require("../db/user");
 const Admin = require("../db/admin");
 const Cart = require("../db/cart");
-const Order = require('../db/order');
+const Order = require("../db/order");
 
 // Load admins data from database instead of JSON (keeping JSON as fallback)
 let adminsData = [];
@@ -587,7 +587,8 @@ exports.authenticateLogin = async (req, res) => {
     }
 
     console.log(
-      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.items?.length || 0
+      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${
+        userCart.items?.length || 0
       } items, Orders: ${userOrders.length}`
     );
 
@@ -710,8 +711,8 @@ exports.processRegistration = async (req, res) => {
       id: newUserId,
       username: username.trim(),
       fullname: fullname.trim(),
-      firstname: fullname.trim().split(' ')[0] || fullname.trim(),
-      lastname: fullname.trim().split(' ').slice(1).join(' ') || '',
+      firstname: fullname.trim().split(" ")[0] || fullname.trim(),
+      lastname: fullname.trim().split(" ").slice(1).join(" ") || "",
       email: email.toLowerCase().trim(),
       phone: phone.trim(),
       password: hashedPassword, // Store as 'password' field
@@ -768,13 +769,13 @@ exports.processRegistration = async (req, res) => {
     // Set session expiry (7 days default)
     req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 7; // 7 days
 
-    console.log(
-      `🔐 Auto-login successful for new user: ${newUser.username}`
-    );
+    console.log(`🔐 Auto-login successful for new user: ${newUser.username}`);
 
     // For AJAX requests, return JSON response
-    if (req.headers['content-type']?.includes('application/json') ||
-      req.headers.accept?.includes('application/json')) {
+    if (
+      req.headers["content-type"]?.includes("application/json") ||
+      req.headers.accept?.includes("application/json")
+    ) {
       return res.json({
         success: true,
         message: "Account created successfully! Welcome to Beauty Forum!",
@@ -782,14 +783,13 @@ exports.processRegistration = async (req, res) => {
         user: {
           username: newUser.username,
           email: newUser.email,
-          avatar: newUser.avatar
-        }
+          avatar: newUser.avatar,
+        },
       });
     }
 
     // For regular form submission, redirect to home page
     res.redirect("/");
-
   } catch (error) {
     console.error("❌ Registration error:", error);
 
@@ -800,22 +800,26 @@ exports.processRegistration = async (req, res) => {
 
       if (error.keyPattern?.email) {
         duplicateField = "email";
-        errorMessage = "This email is already registered. Please use a different email or try logging in.";
+        errorMessage =
+          "This email is already registered. Please use a different email or try logging in.";
       } else if (error.keyPattern?.username) {
         duplicateField = "username";
-        errorMessage = "This username is already taken. Please choose a different username.";
+        errorMessage =
+          "This username is already taken. Please choose a different username.";
       } else if (error.keyPattern?.userId) {
         duplicateField = "user ID";
         errorMessage = "Account creation failed. Please try again.";
       }
 
       // For AJAX requests
-      if (req.headers['content-type']?.includes('application/json') ||
-        req.headers.accept?.includes('application/json')) {
+      if (
+        req.headers["content-type"]?.includes("application/json") ||
+        req.headers.accept?.includes("application/json")
+      ) {
         return res.status(400).json({
           success: false,
           error: errorMessage,
-          field: duplicateField
+          field: duplicateField,
         });
       }
 
@@ -826,14 +830,17 @@ exports.processRegistration = async (req, res) => {
       });
     }
 
-    const errorMessage = "An error occurred during registration. Please try again.";
+    const errorMessage =
+      "An error occurred during registration. Please try again.";
 
     // For AJAX requests
-    if (req.headers['content-type']?.includes('application/json') ||
-      req.headers.accept?.includes('application/json')) {
+    if (
+      req.headers["content-type"]?.includes("application/json") ||
+      req.headers.accept?.includes("application/json")
+    ) {
       return res.status(500).json({
         success: false,
-        error: errorMessage
+        error: errorMessage,
       });
     }
 
@@ -914,10 +921,10 @@ exports.getAccount = async (req, res) => {
       // Format date of birth for display
       dobFormatted = accountUser.dob
         ? new Date(accountUser.dob).toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })
         : "Not provided";
 
       // Parse dob for form fields
@@ -980,19 +987,22 @@ exports.getCurrentUser = async (req) => {
 
 // Configure email transporter (supports Mailtrap or Gmail via .env)
 function createTransportFromEnv() {
-  const emailService = (process.env.EMAIL_SERVICE || '').trim(); // optional: 'gmail' to use Gmail service
-  const user = (process.env.EMAIL_USER || '').trim();
-  const pass = (process.env.EMAIL_PASSWORD || '').trim();
+  const emailService = (process.env.EMAIL_SERVICE || "").trim(); // optional: 'gmail' to use Gmail service
+  const user = (process.env.EMAIL_USER || "").trim();
+  const pass = (process.env.EMAIL_PASSWORD || "").trim();
 
-  if (emailService && emailService.toLowerCase() === 'gmail') {
+  if (emailService && emailService.toLowerCase() === "gmail") {
     return nodemailer.createTransport({
-      service: 'gmail',
+      service: "gmail",
       auth: { user, pass },
     });
   }
 
-  const host = (process.env.EMAIL_HOST || 'sandbox.smtp.mailtrap.io').trim();
-  const port = parseInt((process.env.EMAIL_PORT || '2525').toString().trim(), 10);
+  const host = (process.env.EMAIL_HOST || "sandbox.smtp.mailtrap.io").trim();
+  const port = parseInt(
+    (process.env.EMAIL_PORT || "2525").toString().trim(),
+    10
+  );
   const secure = port === 465; // Mailtrap typically uses 2525 (not secure) or 587 (STARTTLS)
 
   return nodemailer.createTransport({
@@ -1009,7 +1019,7 @@ const transporter = createTransportFromEnv();
 transporter.verify((error, success) => {
   if (error) {
     console.error("❌ Email transporter configuration error:", error.message);
-    console.error("EMAIL_SERVICE:", process.env.EMAIL_SERVICE || '(mailtrap)');
+    console.error("EMAIL_SERVICE:", process.env.EMAIL_SERVICE || "(mailtrap)");
     console.error("EMAIL_USER:", process.env.EMAIL_USER);
     console.error("EMAIL_HOST:", process.env.EMAIL_HOST);
     console.error("EMAIL_PORT:", process.env.EMAIL_PORT);
@@ -1072,7 +1082,7 @@ exports.processForgotPassword = async (req, res) => {
     // Send email with 6-digit code
     try {
       await transporter.sendMail({
-        from: 'noreply@beautyforum.local',
+        from: "noreply@beautyforum.local",
         to: email,
         subject: "Password Reset Code - Beauty Forum",
         html: `
@@ -1126,7 +1136,7 @@ exports.processForgotPassword = async (req, res) => {
 
 // Controller function to handle GET '/reset-password' route
 exports.resetPassword = async (req, res) => {
-  const tempToken = (req.query.tempToken || '').trim();
+  const tempToken = (req.query.tempToken || "").trim();
   const codeVerified = !!tempToken;
 
   // If there's a tempToken, verify it's still valid
@@ -1177,13 +1187,11 @@ exports.processResetPassword = async (req, res) => {
       if (wantsJson) {
         return res.status(400).json({
           success: false,
-          message:
-            "Invalid or expired session. Please verify your code again.",
+          message: "Invalid or expired session. Please verify your code again.",
         });
       } else {
         return res.render("reset-password", {
-          error:
-            "Invalid or expired session. Please verify your code again.",
+          error: "Invalid or expired session. Please verify your code again.",
           success: null,
           codeVerified: false,
         });
@@ -1669,6 +1677,7 @@ exports.authStatus = (req, res) => {
       user: {
         username: req.session.user.username,
         userId: req.session.user.userId,
+        id: req.session.user.userId || req.session.user.id, // Add id field for compatibility
         isAdmin: req.session.user.isAdmin || false,
       },
     });
@@ -1685,7 +1694,8 @@ exports.requireAdmin = (req, res, next) => {
     next();
   } else {
     console.warn(
-      `⚠️ Admin access denied for user: ${req.session?.user?.username || "Unknown"
+      `⚠️ Admin access denied for user: ${
+        req.session?.user?.username || "Unknown"
       }`
     );
     // For API requests, return JSON error; for page requests, redirect to login
