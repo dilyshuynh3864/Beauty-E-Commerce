@@ -99,9 +99,9 @@
         </div>
       </div>
 
-      <h2 class="post-title" title="View full post"><%= post.title || 'Untitled Post' %></h2>
+      <h2 class="post-title post-clickable" title="View full post"><%= post.title || 'Untitled Post' %></h2>
 
-      <div class="post-content" title="View full post">
+      <div class="post-content post-clickable" title="View full post">
         <p class="post-text"><%= post.excerpt || post.body || 'No content available' %></p>
         <% if (post.body && post.body.length > 150) { %>
         <p class="post-text-full" style="display: none;"><%= post.body %></p>
@@ -154,6 +154,30 @@
     <% } %>
   </section>
 </main>
+
+<!-- Add CSS for edit mode styling -->
+<style>
+  .discussion-post.edit-mode .post-clickable {
+    cursor: default !important;
+    pointer-events: none;
+  }
+
+  .discussion-post.edit-mode .post-title::after {
+    content: " ✏️ (Editing...)";
+    color: #007bff;
+    font-size: 0.8em;
+    font-weight: normal;
+  }
+
+  .post-clickable {
+    cursor: pointer;
+  }
+
+  .discussion-post.edit-mode {
+    border-left: 4px solid #007bff;
+    background-color: #f8f9ff;
+  }
+</style>
 
 <!-- Header -->
 <script src="/js/header.js"></script>

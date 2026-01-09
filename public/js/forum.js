@@ -1,5 +1,11 @@
 // Navigation functions
 function viewPost(postId) {
+    // Check if edit mode is active
+    if (window.editModeActive) {
+        console.log('Edit mode is active, preventing navigation to post:', postId);
+        return;
+    }
+
     console.log('Navigating to post:', postId);
     window.location.href = `/discussion-page/${postId}`;
 }
@@ -242,6 +248,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const title = post.querySelector('.post-title');
         if (title) {
             title.addEventListener('click', function (e) {
+                // Check if edit mode is active
+                if (window.editModeActive) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+
                 if (!e.target.closest('button, a')) {
                     viewPost(postId);
                 }
@@ -252,6 +265,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const content = post.querySelector('.post-content');
         if (content) {
             content.addEventListener('click', function (e) {
+                // Check if edit mode is active
+                if (window.editModeActive) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return;
+                }
+
                 // Don't redirect if clicking on read-more button
                 if (!e.target.closest('button, a')) {
                     viewPost(postId);

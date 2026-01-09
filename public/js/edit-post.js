@@ -9,6 +9,9 @@
   let currentlyEditing = null;
   let originalPostData = null;
 
+  // Global edit mode state
+  window.editModeActive = false;
+
   /**
    * Initialize edit functionality when DOM is loaded
    */
@@ -124,6 +127,9 @@
     titleInput.select();
 
     currentlyEditing = postId;
+
+    // Set global edit mode state
+    window.editModeActive = true;
 
     console.log(`📝 Entered edit mode for post ${postId}`);
   }
@@ -423,6 +429,9 @@
 
     currentlyEditing = null;
     originalPostData = null;
+
+    // Clear global edit mode state
+    window.editModeActive = false;
   }
 
   /**
