@@ -588,7 +588,7 @@ header {
 }
 
 .form-row {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -599,7 +599,7 @@ header {
   font-weight: bold;
   font-family: Itim;
   font-size: 15px;
-  margin-bottom: 2px;
+  margin-bottom: 0;
 }
 
 .form-row input,
@@ -609,8 +609,9 @@ header {
   border-radius: 7px;
   color: #fff;
   font-size: 15px;
-  padding: 7px 12px;
+  padding: 5px 12px;
   margin-left: 0;
+  height: 35px;
 }
 
 .form-row input::placeholder {
