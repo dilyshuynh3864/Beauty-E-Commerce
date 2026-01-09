@@ -604,10 +604,10 @@ header {
 
 .form-row input,
 .form-row select {
-  background: #d49a9a;
+  background: var(--bg-color);
   border: none;
   border-radius: 7px;
-  color: #fff;
+  color: black;
   font-size: 15px;
   padding: 5px 12px;
   margin-left: 0;
@@ -615,7 +615,34 @@ header {
 }
 
 .form-row input::placeholder {
-  color: #ffe7e7;
+  color: #999;
+  opacity: 1;
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder,
+.form-row select::placeholder {
+  color: #999;
+  opacity: 1;
+  font-style: italic;
+}
+
+/* Style for select placeholder option */
+.form-row select option[value=""],
+.form-row select option:disabled {
+  color: #999;
+  font-style: italic;
+}
+
+.form-row select:invalid,
+.form-row select option[value=""] {
+  color: #999;
+  font-style: italic;
+}
+
+.form-row select:valid {
+  color: black;
+  font-style: normal;
 }
 
 .gender-group label {
@@ -625,7 +652,7 @@ header {
 .main-panel .add-btn,
 .main-panel .edit-btn,
 .main-panel .review-btn {
-  background: #d49a9a;
+  background:#d49a9a;
   border: none;
   border-radius: 7px;
   padding: 7px 18px;
