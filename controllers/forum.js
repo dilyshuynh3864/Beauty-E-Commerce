@@ -978,7 +978,14 @@ exports.postID = async (req, res) => {
 
     console.log("Raw comments for post", postId, ":", rawComments);
 
-    const enrichedComments = await Promise.all(rawComments.map(async (comment) => {
+    // Sort comments by timestamp/created_date (newest first)
+    const sortedComments = rawComments.sort((a, b) => {
+      const dateA = new Date(a.timestamp || a.created_date || 0);
+      const dateB = new Date(b.timestamp || b.created_date || 0);
+      return dateB - dateA; // Descending order (newest first)
+    });
+
+    const enrichedComments = await Promise.all(sortedComments.map(async (comment) => {
       const timestamp =
         comment.timestamp || comment.created_date || new Date().toISOString();
       const userId = comment.user_id || comment.userId || "U2000";
@@ -1035,6 +1042,17 @@ exports.postID = async (req, res) => {
       } else {
         // This is a top-level comment
         topLevelComments.push(comment);
+      }
+    });
+
+    // Sort replies within each comment (newest first as well)
+    topLevelComments.forEach((comment) => {
+      if (comment.replies && comment.replies.length > 0) {
+        comment.replies.sort((a, b) => {
+          const dateA = new Date(a.timestamp);
+          const dateB = new Date(b.timestamp);
+          return dateB - dateA; // Descending order (newest first)
+        });
       }
     });
 
