@@ -2,6 +2,43 @@ var express = require("express");
 var router = express.Router();
 const fs = require("fs");
 const path = require("path");
+const multer = require("multer");
+
+// Configure multer for blog image uploads
+const blogImageStorage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    const uploadDir = path.join(__dirname, '../public/uploads/blog');
+    // Ensure directory exists
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+    }
+    cb(null, uploadDir);
+  },
+  filename: function (req, file, cb) {
+    // Generate unique filename with timestamp and original extension
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    cb(null, 'blog-' + uniqueSuffix + ext);
+  }
+});
+
+// File filter for images only
+const imageFileFilter = (req, file, cb) => {
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+  if (allowedTypes.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only image files (JPEG, PNG, GIF, WebP) are allowed'), false);
+  }
+};
+
+const uploadBlogImage = multer({
+  storage: blogImageStorage,
+  fileFilter: imageFileFilter,
+  limits: {
+    fileSize: 5 * 1024 * 1024 // 5MB max file size
+  }
+});
 
 // Import forum controllers
 const {
@@ -85,6 +122,7 @@ const {
   createBlogPost,
   updateBlogPost,
   deleteBlogPost,
+  restoreBlogPost,
   toggleLike,
   getLikeStatus,
   searchBlogPosts,
@@ -173,8 +211,9 @@ router.post("/api/product/update", requireAdmin, updateProduct);
 
 // Admin blog routes (separate from user management)
 router.get("/admin/blog", requireAdmin, getBlogAdminDashboard);
-router.post("/api/blog-posts", requireAdmin, createBlogPost);
-router.put("/api/blog-posts/:postId", requireAdmin, updateBlogPost);
+router.post("/api/blog-posts", requireAdmin, uploadBlogImage.single('featuredImageFile'), createBlogPost);
+router.put("/api/blog-posts/:postId", requireAdmin, uploadBlogImage.single('featuredImageFile'), updateBlogPost);
+router.put("/api/blog-posts/:postId/restore", requireAdmin, restoreBlogPost);
 router.delete("/api/blog-posts/:postId", requireAdmin, deleteBlogPost);
 
 // Blog like routes

@@ -225,7 +225,9 @@
                             </div>
                             <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
                               <div class="comment-edit-controls">
-                                <button class="comment-edit-btn" data-comment-id="<%= comment.commentId %>">Edit</button>
+                                <% if (comment.userId === user.id) { %>
+                                  <button class="comment-edit-btn" data-comment-id="<%= comment.commentId %>">Edit</button>
+                                <% } %>
                                 <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/delete" class="comment-delete-form">
                                   <button type="submit" class="comment-delete-btn" onclick="return confirm('Are you sure you want to delete this comment?');">Delete</button>
                                 </form>
@@ -237,10 +239,10 @@
                         </div>
                         <div class="comment-actions-modern">
                           <button class="reply-btn-modern" data-comment-id="<%= comment.commentId %>">REPLY</button>
-                          <button class="vote-btn-modern upvote" data-comment-id="<%= comment.commentId %>" data-vote-type="up">
+                          <button class="vote-btn-modern upvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= comment.commentId %>" data-vote-type="up" <%= user ? '' : 'data-requires-login="true"' %>>
                             👍 <span class="vote-count"><%= comment.upvotes ? comment.upvotes.length : 0 %></span>
                           </button>
-                          <button class="vote-btn-modern downvote" data-comment-id="<%= comment.commentId %>" data-vote-type="down">
+                          <button class="vote-btn-modern downvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= comment.commentId %>" data-vote-type="down" <%= user ? '' : 'data-requires-login="true"' %>>
                             👎 <span class="vote-count"><%= comment.downvotes ? comment.downvotes.length : 0 %></span>
                           </button>
                         </div>
@@ -308,10 +310,10 @@
                                   <p class="comment-text"><%= reply.text %></p>
                                 </div>
                                 <div class="comment-actions-modern reply-actions">
-                                  <button class="vote-btn-modern upvote" data-comment-id="<%= reply.commentId %>" data-vote-type="up">
+                                  <button class="vote-btn-modern upvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= reply.commentId %>" data-vote-type="up" <%= user ? '' : 'data-requires-login="true"' %>>
                                     👍 <span class="vote-count"><%= reply.upvotes ? reply.upvotes.length : 0 %></span>
                                   </button>
-                                  <button class="vote-btn-modern downvote" data-comment-id="<%= reply.commentId %>" data-vote-type="down">
+                                  <button class="vote-btn-modern downvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= reply.commentId %>" data-vote-type="down" <%= user ? '' : 'data-requires-login="true"' %>>
                                     👎 <span class="vote-count"><%= reply.downvotes ? reply.downvotes.length : 0 %></span>
                                   </button>
                                 </div>
@@ -320,7 +322,7 @@
                           </div>
                         <% } %>
                         
-                        <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
+                        <% if (user && comment.userId === user.id) { %>
                           <div class="comment-edit-form" id="edit-form-<%= comment.commentId %>">
                             <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/edit">
                               <textarea name="commentText" required><%= comment.text %></textarea>
@@ -644,6 +646,15 @@
       e.preventDefault();
       e.stopPropagation();
       
+      // Check if user needs to log in
+      if (this.dataset.requiresLogin === 'true') {
+        const shouldLogin = confirm('You must be logged in to like comments.\n\nWould you like to go to the login page?');
+        if (shouldLogin) {
+          window.location.href = '/login';
+        }
+        return;
+      }
+      
       const commentId = this.dataset.commentId;
       const voteType = this.dataset.voteType;
       
@@ -662,6 +673,15 @@
         });
         
         const data = await response.json();
+        
+        // Handle login requirement from server
+        if (response.status === 401 && data.requiresLogin) {
+          const shouldLogin = confirm('You must be logged in to like comments.\n\nWould you like to go to the login page?');
+          if (shouldLogin) {
+            window.location.href = '/login';
+          }
+          return;
+        }
         
         if (response.ok && data.success) {
           // Update vote counts in the UI
