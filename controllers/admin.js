@@ -151,7 +151,7 @@ exports.getUserManagementPage = async (req, res) => {
             role = 'all',
             status = 'all',
             page = 1,
-            limit = 10
+            limit = 1000 // Load all users for client-side pagination
         } = req.query;
 
         // Build search query

@@ -183,22 +183,12 @@
         </table>
       </div>
 
-      <!-- Pagination -->
-      <% if (pagination.total > 1) { %>
-      <div class="pagination-container">
-        <% if (pagination.hasPrev) { %>
-        <a href="?page=<%= pagination.prev %>&search=<%= filters.search %>&role=<%= filters.role %>&status=<%= filters.status %>" class="pagination-btn">« Previous</a>
-        <% } %>
-
-        <span class="pagination-info">
-          Page <%= pagination.current %> of <%= pagination.total %>
-        </span>
-
-        <% if (pagination.hasNext) { %>
-        <a href="?page=<%= pagination.next %>&search=<%= filters.search %>&role=<%= filters.role %>&status=<%= filters.status %>" class="pagination-btn">Next »</a>
-        <% } %>
+      <!-- Client-side Pagination -->
+      <div class="pagination-container" id="clientPagination">
+        <button class="pagination-btn" id="prevPage">« Previous</button>
+        <span class="pagination-info" id="pageInfo">Page 1 of 1</span>
+        <button class="pagination-btn" id="nextPage">Next »</button>
       </div>
-      <% } %>
     </section>
 
   </div>

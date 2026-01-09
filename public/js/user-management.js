@@ -7,6 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
     console.log('👥 User Management panel initialized');
     loadUserData();
     initializeColumnFilters();
+    
+    // Initialize pagination on page load
+    setTimeout(() => {
+        updatePagination();
+    }, 100);
 });
 
 // Initialize column filters
@@ -14,9 +19,102 @@ function initializeColumnFilters() {
     const filters = document.querySelectorAll('.column-filter');
     
     filters.forEach(filter => {
-        filter.addEventListener('input', filterTable);
-        filter.addEventListener('change', filterTable);
+        filter.addEventListener('input', filterAndPaginate);
+        filter.addEventListener('change', filterAndPaginate);
     });
+    
+    // Initialize pagination
+    initializePagination();
+}
+
+// Pagination variables
+let currentPage = 1;
+const rowsPerPage = 10;
+
+// Initialize pagination controls
+function initializePagination() {
+    const prevBtn = document.getElementById('prevPage');
+    const nextBtn = document.getElementById('nextPage');
+    const paginationContainer = document.getElementById('clientPagination');
+    
+    console.log('Initializing pagination...', { prevBtn, nextBtn, paginationContainer });
+    
+    if (prevBtn && nextBtn && paginationContainer) {
+        prevBtn.addEventListener('click', () => {
+            console.log('Previous clicked, current page:', currentPage);
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            const visibleRows = getVisibleRows();
+            const totalPages = Math.ceil(visibleRows.length / rowsPerPage);
+            console.log('Next clicked, current page:', currentPage, 'total pages:', totalPages, 'visible rows:', visibleRows.length);
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePagination();
+            }
+        });
+    } else {
+        console.error('Pagination elements not found!');
+    }
+}
+
+// Get all visible (not filtered out) rows
+function getVisibleRows() {
+    const table = document.querySelector('.admin-table tbody');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    return rows.filter(row => !row.hasAttribute('data-filtered'));
+}
+
+// Update pagination display
+function updatePagination() {
+    const visibleRows = getVisibleRows();
+    const totalPages = Math.ceil(visibleRows.length / rowsPerPage);
+    const startIndex = (currentPage - 1) * rowsPerPage;
+    const endIndex = startIndex + rowsPerPage;
+    
+    console.log('Updating pagination:', { currentPage, totalPages, visibleRowsCount: visibleRows.length, startIndex, endIndex });
+    
+    // Show/hide all rows based on pagination
+    const table = document.querySelector('.admin-table tbody');
+    const allRows = Array.from(table.querySelectorAll('tr'));
+    
+    allRows.forEach((row, index) => {
+        // Skip filtered rows
+        if (row.hasAttribute('data-filtered')) {
+            row.style.display = 'none';
+            return;
+        }
+        
+        // Find position in visible rows
+        const visibleIndex = visibleRows.indexOf(row);
+        if (visibleIndex >= startIndex && visibleIndex < endIndex) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    
+    // Update pagination controls
+    const prevBtn = document.getElementById('prevPage');
+    const nextBtn = document.getElementById('nextPage');
+    const pageInfo = document.getElementById('pageInfo');
+    
+    if (prevBtn) prevBtn.disabled = currentPage === 1;
+    if (nextBtn) nextBtn.disabled = currentPage >= totalPages || totalPages === 0;
+    if (pageInfo) pageInfo.textContent = `Page ${currentPage} of ${totalPages || 1}`;
+    
+    console.log('Pagination buttons state:', { prevDisabled: prevBtn?.disabled, nextDisabled: nextBtn?.disabled });
+}
+
+// Filter and paginate
+function filterAndPaginate() {
+    filterTable();
+    currentPage = 1; // Reset to first page after filter
+    updatePagination();
 }
 
 // Filter table based on column inputs
@@ -31,14 +129,37 @@ function filterTable() {
     const joinedSort = document.getElementById('joined-sort');
     const lastLoginSort = document.getElementById('lastlogin-sort');
     
+    // Determine which sort to apply
+    let sortApplied = false;
+    
     if (userIdSort && userIdSort.value) {
         sortByUserId(rows, userIdSort.value);
+        sortApplied = true;
+        // Reset other sorts
+        if (usernameSort) usernameSort.value = '';
+        if (joinedSort) joinedSort.value = '';
+        if (lastLoginSort) lastLoginSort.value = '';
     } else if (usernameSort && usernameSort.value) {
         sortByUsername(rows, usernameSort.value);
+        sortApplied = true;
+        // Reset other sorts
+        if (userIdSort) userIdSort.value = '';
+        if (joinedSort) joinedSort.value = '';
+        if (lastLoginSort) lastLoginSort.value = '';
     } else if (joinedSort && joinedSort.value) {
         sortByDate(rows, joinedSort.value, 5); // Column 5 is Joined
+        sortApplied = true;
+        // Reset other sorts
+        if (userIdSort) userIdSort.value = '';
+        if (usernameSort) usernameSort.value = '';
+        if (lastLoginSort) lastLoginSort.value = '';
     } else if (lastLoginSort && lastLoginSort.value) {
         sortByDate(rows, lastLoginSort.value, 6); // Column 6 is Last Login
+        sortApplied = true;
+        // Reset other sorts
+        if (userIdSort) userIdSort.value = '';
+        if (usernameSort) usernameSort.value = '';
+        if (joinedSort) joinedSort.value = '';
     }
     
     // Get filter values (excluding sort columns)
@@ -51,7 +172,7 @@ function filterTable() {
         };
     });
     
-    // Filter each row
+    // Filter each row (make visible based on filter criteria)
     rows.forEach(row => {
         let showRow = true;
         
@@ -75,8 +196,13 @@ function filterTable() {
             }
         });
         
-        // Show/hide row based on filter match
-        row.style.display = showRow ? '' : 'none';
+        // Mark row for filtering (pagination will handle final display)
+        if (showRow) {
+            row.removeAttribute('data-filtered');
+        } else {
+            row.setAttribute('data-filtered', 'true');
+            row.style.display = 'none';
+        }
     });
 }
 
