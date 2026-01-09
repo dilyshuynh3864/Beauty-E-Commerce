@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const isVoted = button.classList.contains("voted");
       const action = isVoted ? "unlike" : "like";
 
-      // Send vote to server
+      // Send vote to server - now saves to database
       const response = await fetch("/api/vote", {
         method: "POST",
         headers: {
@@ -79,7 +79,13 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (error) {
       console.error("Vote error:", error);
       showNotification(`Vote failed: ${error.message}`, "error");
-      button.innerHTML = originalContent;
+
+      // Restore original content on error
+      const countSpan = button.querySelector(".vote-count");
+      if (countSpan) {
+        const originalCount = button.getAttribute("data-original-count") || "0";
+        countSpan.textContent = originalCount;
+      }
     } finally {
       button.disabled = false;
     }
@@ -116,6 +122,8 @@ document.addEventListener("DOMContentLoaded", function () {
               votesData.post.count,
               votesData.post.hasVoted
             );
+            // Store original count for error recovery
+            postVoteBtn.setAttribute("data-original-count", votesData.post.count);
             console.log("Updated post vote button:", votesData.post);
           }
 
@@ -135,6 +143,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 commentData.count,
                 commentData.hasVoted
               );
+              // Store original count for error recovery
+              commentVoteBtn.setAttribute("data-original-count", commentData.count);
               console.log(
                 `Updated comment ${commentId} vote button:`,
                 commentData
