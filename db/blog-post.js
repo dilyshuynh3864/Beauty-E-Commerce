@@ -6,7 +6,12 @@ const blogCommentSchema = new mongoose.Schema({
     userId: { type: String, required: true },
     userName: { type: String, required: true },
     text: { type: String, required: true },
-    timestamp: { type: Date, default: Date.now }
+    timestamp: { type: Date, default: Date.now },
+    // Vote tracking for likes/dislikes
+    upvotes: { type: [String], default: [] },      // Array of userIds who upvoted
+    downvotes: { type: [String], default: [] },    // Array of userIds who downvoted
+    // Reply support - if set, this comment is a reply to another comment
+    parentCommentId: { type: String, default: null }
 }, { _id: false });
 
 const blogPostSchema = new mongoose.Schema({

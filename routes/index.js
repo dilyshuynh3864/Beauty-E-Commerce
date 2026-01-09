@@ -88,6 +88,9 @@ const {
   toggleLike,
   getLikeStatus,
   searchBlogPosts,
+  voteComment,
+  addReply,
+  getCommentVotes,
 } = require("../controllers/blog");
 
 const {
@@ -150,8 +153,14 @@ router.get("/blog-profiles", getBlogProfiles);
 router.get("/blog-page/:authorId", getBlogPage);
 router.get("/blog-content/:postId", getBlogContent);
 router.post("/blog-content/:postId/comment", addComment);
+// Reply route must come before edit/delete routes (more specific path)
+router.post("/blog-content/:postId/comment/:parentCommentId/reply", addReply);
 router.post("/blog-content/:postId/comment/:commentId/edit", editComment);
 router.post("/blog-content/:postId/comment/:commentId/delete", deleteComment);
+
+// Blog comment vote routes
+router.post("/api/blog-posts/:postId/comment/:commentId/vote", voteComment);
+router.get("/api/blog-posts/:postId/comment/:commentId/votes", getCommentVotes);
 
 // Blog search API route (filtering and sorting)
 router.get("/api/blog-posts/search", searchBlogPosts);

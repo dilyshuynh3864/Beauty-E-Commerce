@@ -228,6 +228,34 @@
     // Update comment count
     document.getElementById('comment-count').textContent = productReviews.length;
 
+    // Define sortComments function
+    function sortComments(sortType) {
+      const commentItems = Array.from(document.querySelectorAll('.comment-item'));
+
+      if (commentItems.length === 0) return;
+
+      commentItems.sort((a, b) => {
+        const timeA = new Date(a.dataset.timestamp).getTime();
+        const timeB = new Date(b.dataset.timestamp).getTime();
+        const ratingA = parseInt(a.dataset.rating) || 0;
+        const ratingB = parseInt(b.dataset.rating) || 0;
+
+        if (sortType === 'newest') {
+          return timeB - timeA;
+        } else if (sortType === 'oldest') {
+          return timeA - timeB;
+        } else if (sortType === 'highest-rating') {
+          return ratingB - ratingA;
+        }
+        return 0;
+      });
+
+      // Re-append sorted comments to the comments list
+      commentItems.forEach(item => {
+        commentsList.appendChild(item);
+      });
+    }
+
     // Check if user is logged in
     fetch('/api/check-auth')
       .then(res => res.json())
@@ -311,6 +339,9 @@
               editForm.style.display = 'none';
             });
           });
+
+          // Sort comments by newest first (default)
+          sortComments('newest');
         }
 
         // Show comment form or login prompt
@@ -381,40 +412,13 @@
       });
     }
 
-    // Sort comments
+    // Sort comments on radio button change
     document.querySelectorAll('input[name="sort-comments"]').forEach(radio => {
       radio.addEventListener('change', (e) => {
         const sortType = e.target.value;
         sortComments(sortType);
       });
     });
-
-    function sortComments(sortType) {
-      const commentItems = Array.from(document.querySelectorAll('.comment-item'));
-
-      if (commentItems.length === 0) return;
-
-      commentItems.sort((a, b) => {
-        const timeA = new Date(a.dataset.timestamp).getTime();
-        const timeB = new Date(b.dataset.timestamp).getTime();
-        const ratingA = parseInt(a.dataset.rating) || 0;
-        const ratingB = parseInt(b.dataset.rating) || 0;
-
-        if (sortType === 'newest') {
-          return timeB - timeA;
-        } else if (sortType === 'oldest') {
-          return timeA - timeB;
-        } else if (sortType === 'highest-rating') {
-          return ratingB - ratingA;
-        }
-        return 0;
-      });
-
-      // Re-append sorted comments to the comments list
-      commentItems.forEach(item => {
-        commentsList.appendChild(item);
-      });
-    }
 
     // Add to cart functionality
     const addToCartBtn = document.getElementById('add-to-cart-btn');
