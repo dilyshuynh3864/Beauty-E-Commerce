@@ -53,23 +53,17 @@
           <!-- Social Share Buttons - Fixed Right Side -->
           <div class="post-actions">
             <div class="share-buttons">
-              <button class="share-btn" onclick="sharePost('facebook')" aria-label="Share on Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
-              </button>
-              <button class="share-btn" onclick="sharePost('twitter')" aria-label="Share on Twitter">
+              <button class="share-btn share-twitter" onclick="sharePost('twitter')" aria-label="Share on Twitter" title="Share on Twitter">
                 <i class="fa-brands fa-x-twitter"></i>
               </button>
-              <button class="share-btn" onclick="sharePost('google')" aria-label="Share on Google">
-                <i class="fa-brands fa-google"></i>
+              <button class="share-btn share-facebook" onclick="sharePost('facebook')" aria-label="Share on Facebook" title="Share on Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
               </button>
-              <button class="share-btn" onclick="sharePost('flipboard')" aria-label="Share on Flipboard">
-                <i class="fa-brands fa-flipboard"></i>
+              <button class="share-btn share-linkedin" onclick="sharePost('linkedin')" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
               </button>
-              <button class="share-btn" onclick="sharePost('pinterest')" aria-label="Share on Pinterest">
-                <i class="fa-brands fa-pinterest-p"></i>
-              </button>
-              <button class="share-btn" onclick="copyLink()" aria-label="Copy link">
-                <i class="fa-solid fa-plus"></i>
+              <button class="share-btn share-copy" onclick="copyLink()" aria-label="Copy link" title="Copy link to clipboard">
+                <i class="fa-solid fa-link"></i>
               </button>
             </div>
           </div>
@@ -97,43 +91,60 @@
           <!-- Post Body with Formatted Content -->
           <div class="post-article-body" id="post-body">
             <%- 
-              // Parse the markdown-style content into proper HTML
-              post.body
-                .split('\n')
-                .map(line => {
-                  // Handle headings
-                  if (line.startsWith('## ')) {
-                    const text = line.slice(3).trim();
-                    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-                    return `<h2 class="section-heading" id="${id}">${text}</h2>`;
-                  }
-                  if (line.startsWith('### ')) {
-                    const text = line.slice(4).trim();
-                    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-                    return `<h3 class="subsection-heading" id="${id}">${text}</h3>`;
-                  }
-                  // Handle bullet points
-                  if (line.trim().startsWith('- ')) {
-                    return `<li class="bullet-point">${line.trim().slice(2)}</li>`;
-                  }
-                  // Handle numbered lists
-                  if (/^\d+\.\s/.test(line.trim())) {
-                    return `<li class="numbered-point">${line.trim().replace(/^\d+\.\s/, '')}</li>`;
-                  }
-                  // Handle bold text within paragraphs
-                  let processedLine = line
+              (function() {
+                // Helper function to process inline formatting (bold, italic, links, images)
+                function processInlineFormatting(text) {
+                  var urlRegex = new RegExp('(https?:\\/\\/[^\\s<]+)', 'g');
+                  return text
                     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                    .replace(/\*(.+?)\*/g, '<em>$1</em>');
-                  // Handle regular paragraphs (non-empty lines)
-                  if (processedLine.trim()) {
-                    return `<p>${processedLine}</p>`;
-                  }
-                  return '';
-                })
-                .join('')
-                // Wrap consecutive list items in ul/ol tags
-                .replace(/(<li class="bullet-point">.*?<\/li>)+/g, '<ul class="content-list">$&</ul>')
-                .replace(/(<li class="numbered-point">.*?<\/li>)+/g, '<ol class="content-list numbered">$&</ol>')
+                    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="blog-inline-image">')
+                    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="blog-link">$1</a>')
+                    .replace(urlRegex, function(match, url, offset, string) {
+                      // Only convert if not already inside an href or src
+                      var before = string.substring(Math.max(0, offset - 10), offset);
+                      if (before.includes('href="') || before.includes('src="')) return match;
+                      return '<a href="' + url + '" class="blog-link">' + url + '</a>';
+                    });
+                }
+                
+                // Parse the markdown-style content into proper HTML
+                return post.body
+                  .split('\n')
+                  .map(function(line) {
+                    // Handle headings
+                    if (line.startsWith('## ')) {
+                      var text = line.slice(3).trim();
+                      var id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                      return '<h2 class="section-heading" id="' + id + '">' + processInlineFormatting(text) + '</h2>';
+                    }
+                    if (line.startsWith('### ')) {
+                      var text = line.slice(4).trim();
+                      var id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                      return '<h3 class="subsection-heading" id="' + id + '">' + processInlineFormatting(text) + '</h3>';
+                    }
+                    // Handle bullet points - apply inline formatting to content
+                    if (line.trim().startsWith('- ')) {
+                      var content = line.trim().slice(2);
+                      return '<li class="bullet-point">' + processInlineFormatting(content) + '</li>';
+                    }
+                    // Handle numbered lists - apply inline formatting to content
+                    if (/^\d+\.\s/.test(line.trim())) {
+                      var content = line.trim().replace(/^\d+\.\s/, '');
+                      return '<li class="numbered-point">' + processInlineFormatting(content) + '</li>';
+                    }
+                    // Handle regular paragraphs (non-empty lines)
+                    var processedLine = processInlineFormatting(line);
+                    if (processedLine.trim()) {
+                      return '<p>' + processedLine + '</p>';
+                    }
+                    return '';
+                  })
+                  .join('')
+                  // Wrap consecutive list items in ul/ol tags
+                  .replace(/(<li class="bullet-point">.*?<\/li>)+/g, '<ul class="content-list">$&</ul>')
+                  .replace(/(<li class="numbered-point">.*?<\/li>)+/g, '<ol class="content-list numbered">$&</ol>');
+              })()
             %>
           </div>
 
@@ -183,30 +194,27 @@
                         <label for="sort-most-liked">Most Liked</label>
                       </div>
                     </div>
-                    <button class="notification-btn" title="Get notified of new comments">
-                      🔔
-                    </button>
                   </div>
                 </div>
                 
                 <div id="comments-container" class="comments-list-modern">
                 <% 
                   // Filter out replies (comments with parentCommentId) - they'll be shown nested under their parent
-                  const topLevelComments = post.comments ? post.comments.filter(c => !c.parentCommentId) : [];
+                  var topLevelComments = post.comments ? post.comments.filter(function(c) { return !c.parentCommentId; }) : [];
                   if (topLevelComments.length > 0) { 
                 %>
-                  <% topLevelComments.forEach((comment, index) => { 
-                    const username = comment.userName || 'Anonymous';
-                    const initials = username.substring(0, 2).toUpperCase();
-                    const colors = ['#5BCEFA', '#F5A9B8', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
-                    const bgColor = colors[index % colors.length];
-                    const timeAgo = (() => {
-                      const now = new Date();
-                      const commentDate = new Date(comment.timestamp);
-                      const diffMs = now - commentDate;
-                      const diffMins = Math.floor(diffMs / 60000);
-                      const diffHours = Math.floor(diffMs / 3600000);
-                      const diffDays = Math.floor(diffMs / 86400000);
+                  <% topLevelComments.forEach(function(comment, index) { 
+                    var username = comment.userName || 'Anonymous';
+                    var initials = username.substring(0, 2).toUpperCase();
+                    var colors = ['#5BCEFA', '#F5A9B8', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
+                    var bgColor = colors[index % colors.length];
+                    var timeAgo = (function() {
+                      var now = new Date();
+                      var commentDate = new Date(comment.timestamp);
+                      var diffMs = now - commentDate;
+                      var diffMins = Math.floor(diffMs / 60000);
+                      var diffHours = Math.floor(diffMs / 3600000);
+                      var diffDays = Math.floor(diffMs / 86400000);
                       if (diffMins < 1) return 'just now';
                       if (diffMins < 60) return diffMins + ' min ago';
                       if (diffHours < 24) return diffHours + ' hr ago';
@@ -225,7 +233,9 @@
                             </div>
                             <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
                               <div class="comment-edit-controls">
-                                <button class="comment-edit-btn" data-comment-id="<%= comment.commentId %>">Edit</button>
+                                <% if (comment.userId === user.id) { %>
+                                  <button class="comment-edit-btn" data-comment-id="<%= comment.commentId %>">Edit</button>
+                                <% } %>
                                 <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/delete" class="comment-delete-form">
                                   <button type="submit" class="comment-delete-btn" onclick="return confirm('Are you sure you want to delete this comment?');">Delete</button>
                                 </form>
@@ -237,10 +247,10 @@
                         </div>
                         <div class="comment-actions-modern">
                           <button class="reply-btn-modern" data-comment-id="<%= comment.commentId %>">REPLY</button>
-                          <button class="vote-btn-modern upvote" data-comment-id="<%= comment.commentId %>" data-vote-type="up">
+                          <button class="vote-btn-modern upvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= comment.commentId %>" data-vote-type="up" <%= user ? '' : 'data-requires-login="true"' %>>
                             👍 <span class="vote-count"><%= comment.upvotes ? comment.upvotes.length : 0 %></span>
                           </button>
-                          <button class="vote-btn-modern downvote" data-comment-id="<%= comment.commentId %>" data-vote-type="down">
+                          <button class="vote-btn-modern downvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= comment.commentId %>" data-vote-type="down" <%= user ? '' : 'data-requires-login="true"' %>>
                             👎 <span class="vote-count"><%= comment.downvotes ? comment.downvotes.length : 0 %></span>
                           </button>
                         </div>
@@ -264,22 +274,22 @@
                         
                         <!-- Replies to this comment -->
                         <% 
-                          const replies = post.comments.filter(c => c.parentCommentId === comment.commentId);
+                          var replies = post.comments.filter(function(c) { return c.parentCommentId === comment.commentId; });
                           if (replies && replies.length > 0) { 
                         %>
                           <div class="comment-replies-container">
-                            <% replies.forEach((reply, replyIndex) => { 
-                              const replyUsername = reply.userName || 'Anonymous';
-                              const replyInitials = replyUsername.substring(0, 2).toUpperCase();
-                              const replyColors = ['#F5A9B8', '#5BCEFA', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
-                              const replyBgColor = replyColors[(index + replyIndex + 1) % replyColors.length];
-                              const replyTimeAgo = (() => {
-                                const now = new Date();
-                                const replyDate = new Date(reply.timestamp);
-                                const diffMs = now - replyDate;
-                                const diffMins = Math.floor(diffMs / 60000);
-                                const diffHours = Math.floor(diffMs / 3600000);
-                                const diffDays = Math.floor(diffMs / 86400000);
+                            <% replies.forEach(function(reply, replyIndex) { 
+                              var replyUsername = reply.userName || 'Anonymous';
+                              var replyInitials = replyUsername.substring(0, 2).toUpperCase();
+                              var replyColors = ['#F5A9B8', '#5BCEFA', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
+                              var replyBgColor = replyColors[(index + replyIndex + 1) % replyColors.length];
+                              var replyTimeAgo = (function() {
+                                var now = new Date();
+                                var replyDate = new Date(reply.timestamp);
+                                var diffMs = now - replyDate;
+                                var diffMins = Math.floor(diffMs / 60000);
+                                var diffHours = Math.floor(diffMs / 3600000);
+                                var diffDays = Math.floor(diffMs / 86400000);
                                 if (diffMins < 1) return 'just now';
                                 if (diffMins < 60) return diffMins + ' min ago';
                                 if (diffHours < 24) return diffHours + ' hr ago';
@@ -308,10 +318,10 @@
                                   <p class="comment-text"><%= reply.text %></p>
                                 </div>
                                 <div class="comment-actions-modern reply-actions">
-                                  <button class="vote-btn-modern upvote" data-comment-id="<%= reply.commentId %>" data-vote-type="up">
+                                  <button class="vote-btn-modern upvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= reply.commentId %>" data-vote-type="up" <%= user ? '' : 'data-requires-login="true"' %>>
                                     👍 <span class="vote-count"><%= reply.upvotes ? reply.upvotes.length : 0 %></span>
                                   </button>
-                                  <button class="vote-btn-modern downvote" data-comment-id="<%= reply.commentId %>" data-vote-type="down">
+                                  <button class="vote-btn-modern downvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= reply.commentId %>" data-vote-type="down" <%= user ? '' : 'data-requires-login="true"' %>>
                                     👎 <span class="vote-count"><%= reply.downvotes ? reply.downvotes.length : 0 %></span>
                                   </button>
                                 </div>
@@ -320,7 +330,7 @@
                           </div>
                         <% } %>
                         
-                        <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
+                        <% if (user && comment.userId === user.id) { %>
                           <div class="comment-edit-form" id="edit-form-<%= comment.commentId %>">
                             <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/edit">
                               <textarea name="commentText" required><%= comment.text %></textarea>
@@ -341,8 +351,11 @@
           <!-- Add Comment Form - LOGIN REQUIRED -->
           <% if (user) { %>
             <form class="comment-form" action="/blog-content/<%= post.postId %>/comment" method="POST">
-              <textarea name="commentText" placeholder="Add your comment..." required></textarea>
-              <button type="submit">Post Comment</button>
+              <textarea name="commentText" id="commentTextarea" placeholder="Add your comment..." required maxlength="2000"></textarea>
+              <div class="comment-form-footer">
+                <span class="char-counter" id="charCounter">0 / 2000 characters</span>
+                <button type="submit">Post Comment</button>
+              </div>
             </form>
           <% } else { %>
             <div class="login-prompt">
@@ -350,6 +363,32 @@
             </div>
           <% } %>
         </section>
+
+        <!-- Related Posts Section -->
+        <% if (locals.relatedPosts && relatedPosts.length > 0) { %>
+        <section class="related-posts-section">
+          <h3 class="related-posts-title">
+            <i class="fa-solid fa-newspaper"></i>
+            Related Posts in <%= post.category.charAt(0).toUpperCase() + post.category.slice(1) %>
+          </h3>
+          <div class="related-posts-grid">
+            <% relatedPosts.forEach(function(relatedPost) { %>
+              <a href="/blog-content/<%= relatedPost.postId %>" class="related-post-card">
+                <div class="related-post-image">
+                  <img src="<%= relatedPost.featuredImage %>" alt="<%= relatedPost.title %>" onerror="this.src='/images/default-blog.png'">
+                </div>
+                <div class="related-post-info">
+                  <span class="related-post-category"><%= relatedPost.category %></span>
+                  <h4 class="related-post-title"><%= relatedPost.title %></h4>
+                  <span class="related-post-date">
+                    <%= new Date(relatedPost.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+                  </span>
+                </div>
+              </a>
+            <% }); %>
+          </div>
+        </section>
+        <% } %>
       </main>
       </div>
     </div>
@@ -427,7 +466,7 @@
   // ============================================
   function sharePost(platform) {
     const url = encodeURIComponent(window.location.href);
-    const title = encodeURIComponent('<%= post.title %>');
+    const title = encodeURIComponent(<%- JSON.stringify(post.title) %>);
     
     let shareUrl;
     switch (platform) {
@@ -449,7 +488,10 @@
 
   function copyLink() {
     navigator.clipboard.writeText(window.location.href).then(() => {
-      // Show feedback
+      // Show toast notification
+      showToast('Link copied to clipboard');
+      
+      // Also update button icon temporarily
       const btn = event.target.closest('.share-btn');
       const originalIcon = btn.innerHTML;
       btn.innerHTML = '<i class="fa-solid fa-check"></i>';
@@ -461,11 +503,65 @@
     });
   }
 
+  // Toast notification function
+  function showToast(message) {
+    // Remove existing toast if any
+    const existingToast = document.querySelector('.toast-notification');
+    if (existingToast) {
+      existingToast.remove();
+    }
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    // Trigger animation
+    setTimeout(() => toast.classList.add('show'), 10);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
   // Initialize on page load
   document.addEventListener('DOMContentLoaded', () => {
     generateTableOfContents();
     updateReadingProgress();
+    initCommentCharCounter();
   });
+
+  // ============================================
+  // COMMENT CHARACTER COUNTER
+  // ============================================
+  function initCommentCharCounter() {
+    const textarea = document.getElementById('commentTextarea');
+    const counter = document.getElementById('charCounter');
+    
+    if (!textarea || !counter) return;
+    
+    const maxLength = 2000;
+    
+    function updateCounter() {
+      const currentLength = textarea.value.length;
+      counter.textContent = `${currentLength} / ${maxLength} characters`;
+      
+      // Change color based on usage
+      if (currentLength > maxLength * 0.9) {
+        counter.style.color = '#e74c3c'; // Red when near limit
+      } else if (currentLength > maxLength * 0.75) {
+        counter.style.color = '#f39c12'; // Orange when getting close
+      } else {
+        counter.style.color = '#666'; // Default gray
+      }
+    }
+    
+    textarea.addEventListener('input', updateCounter);
+    updateCounter(); // Initial count
+  }
 
   // Update progress on scroll
   window.addEventListener('scroll', updateReadingProgress);
@@ -644,6 +740,15 @@
       e.preventDefault();
       e.stopPropagation();
       
+      // Check if user needs to log in
+      if (this.dataset.requiresLogin === 'true') {
+        const shouldLogin = confirm('You must be logged in to like comments.\n\nWould you like to go to the login page?');
+        if (shouldLogin) {
+          window.location.href = '/login';
+        }
+        return;
+      }
+      
       const commentId = this.dataset.commentId;
       const voteType = this.dataset.voteType;
       
@@ -662,6 +767,15 @@
         });
         
         const data = await response.json();
+        
+        // Handle login requirement from server
+        if (response.status === 401 && data.requiresLogin) {
+          const shouldLogin = confirm('You must be logged in to like comments.\n\nWould you like to go to the login page?');
+          if (shouldLogin) {
+            window.location.href = '/login';
+          }
+          return;
+        }
         
         if (response.ok && data.success) {
           // Update vote counts in the UI

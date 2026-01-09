@@ -16,78 +16,242 @@
 <div class="container">
   <div class="admin-dashboard">
     <h1 class="admin-title">📝 Blog Post Management</h1>
-        <p class="admin-subtitle">Manage your blog posts - Create, Edit, and Delete</p>
+    <p class="admin-subtitle">Manage all blog posts - Create, Edit, Delete, and Monitor</p>
 
-        <!-- Admin Navigation Links -->
-        <div class="admin-nav-links">
-          <a href="/blog-page/<%= adminId %>" class="admin-btn view-public-btn">
-            <span class="btn-icon">👁️</span>
-            View My Public Blog
-          </a>
-          <a href="/blog-profiles" class="admin-btn view-all-btn">
-            <span class="btn-icon">📚</span>
-            View All Blogs
-          </a>
+    <!-- Statistics Cards -->
+    <div class="stats-cards">
+      <div class="stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-info">
+          <span class="stat-value"><%= stats.totalPosts %></span>
+          <span class="stat-label">Total Posts</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">✅</span>
+        <div class="stat-info">
+          <span class="stat-value"><%= stats.publishedPosts %></span>
+          <span class="stat-label">Published</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📝</span>
+        <div class="stat-info">
+          <span class="stat-value"><%= stats.draftPosts %></span>
+          <span class="stat-label">Drafts</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🗑️</span>
+        <div class="stat-info">
+          <span class="stat-value"><%= stats.deletedPosts %></span>
+          <span class="stat-label">Deleted</span>
+        </div>
+      </div>
+      <div class="stat-card highlight">
+        <span class="stat-icon">👤</span>
+        <div class="stat-info">
+          <span class="stat-value"><%= stats.myPosts %></span>
+          <span class="stat-label">My Posts</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Navigation Links -->
+    <div class="admin-nav-links">
+      <a href="/blog-page/<%= adminId %>" class="admin-btn view-public-btn">
+        <span class="btn-icon">👁️</span>
+        View My Public Blog
+      </a>
+      <a href="/blog-profiles" class="admin-btn view-all-btn">
+        <span class="btn-icon">📚</span>
+        View All Blogs
+      </a>
+    </div>
+
+    <!-- Create New Post Button -->
+    <button class="admin-btn create-post-btn" id="create-post-btn">
+      <span class="btn-icon">➕</span>
+      Create New Post
+    </button>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <h3 class="filters-title">🔍 Filter & Search</h3>
+      <form id="filter-form" class="filters-form" method="GET" action="/admin/blog">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="filter-ownership">Show Posts</label>
+            <select name="filter" id="filter-ownership">
+              <option value="all" <%= filters.filter === 'all' ? 'selected' : '' %>>All Posts</option>
+              <option value="mine" <%= filters.filter === 'mine' ? 'selected' : '' %>>My Posts Only</option>
+              <option value="others" <%= filters.filter === 'others' ? 'selected' : '' %>>Others' Posts</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-status">Status</label>
+            <select name="status" id="filter-status">
+              <option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>All Status</option>
+              <option value="published" <%= filters.status === 'published' ? 'selected' : '' %>>Published</option>
+              <option value="draft" <%= filters.status === 'draft' ? 'selected' : '' %>>Drafts</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-category">Category</label>
+            <select name="category" id="filter-category">
+              <option value="all" <%= filters.category === 'all' ? 'selected' : '' %>>All Categories</option>
+              <option value="makeup" <%= filters.category === 'makeup' ? 'selected' : '' %>>Makeup</option>
+              <option value="skincare" <%= filters.category === 'skincare' ? 'selected' : '' %>>Skincare</option>
+              <option value="bodycare" <%= filters.category === 'bodycare' ? 'selected' : '' %>>Body Care</option>
+              <option value="haircare" <%= filters.category === 'haircare' ? 'selected' : '' %>>Hair Care</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-search">Search</label>
+            <input type="text" name="search" id="filter-search" placeholder="Search by title..." value="<%= filters.search %>">
+          </div>
         </div>
 
-        <!-- Create New Post Button -->
-        <button class="admin-btn create-post-btn" id="create-post-btn">
-          <span class="btn-icon">➕</span>
-          Create New Post
-        </button>
+        <div class="filter-row">
+          <div class="filter-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="showDeleted" value="true" <%= filters.showDeleted === 'true' ? 'checked' : '' %>>
+              <span>Show Deleted Posts</span>
+            </label>
+          </div>
 
-        <!-- Create/Edit Post Form (Hidden by default) -->
-        <div class="post-form-container" id="post-form-container">
-          <div class="post-form-overlay" id="post-form-overlay"></div>
-          <div class="post-form-modal">
-            <div class="post-form-header">
-              <h2 id="form-title">Create New Blog Post</h2>
-              <button class="close-form-btn" id="close-form-btn">&times;</button>
-            </div>
+          <div class="filter-actions">
+            <button type="submit" class="filter-btn apply-btn">
+              <span>🔍</span> Apply Filters
+            </button>
+            <a href="/admin/blog" class="filter-btn reset-btn">
+              <span>↩️</span> Reset
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
 
-            <form id="post-form" class="post-form">
-              <input type="hidden" id="post-id" value="">
+    <!-- Create/Edit Post Form (Hidden by default) -->
+    <div class="post-form-container" id="post-form-container">
+      <div class="post-form-overlay" id="post-form-overlay"></div>
+      <div class="post-form-modal">
+        <div class="post-form-header">
+          <h2 id="form-title">Create New Blog Post</h2>
+          <button class="close-form-btn" id="close-form-btn">&times;</button>
+        </div>
 
-              <div class="form-group">
-                <label for="post-title">Post Title *</label>
-                <input type="text" id="post-title" name="title" required placeholder="Enter post title">
+        <form id="post-form" class="post-form">
+          <input type="hidden" id="post-id" value="">
+
+          <div class="form-group">
+            <label for="post-title">Post Title * <span class="char-count" id="title-count">(0/200)</span></label>
+            <input type="text" id="post-title" name="title" required placeholder="Enter post title" maxlength="200">
+          </div>
+
+          <div class="form-group">
+            <label for="post-category">Category *</label>
+            <select id="post-category" name="category" required>
+              <option value="">-- Select Category --</option>
+              <option value="makeup">Makeup</option>
+              <option value="skincare">Skincare</option>
+              <option value="bodycare">Body Care</option>
+              <option value="haircare">Hair Care</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="post-summary">Summary <span class="char-count" id="summary-count">(0/500)</span></label>
+            <input type="text" id="post-summary" name="summary" placeholder="Brief summary of the post (auto-generated if empty)" maxlength="500">
+          </div>
+
+          <div class="form-group">
+            <label>Featured Image</label>
+            <div class="image-upload-options">
+              <div class="upload-tabs">
+                <button type="button" class="upload-tab active" data-tab="upload">📁 Upload File</button>
+                <button type="button" class="upload-tab" data-tab="url">🔗 Image URL</button>
               </div>
-
-              <div class="form-group">
-                <label for="post-category">Category *</label>
-                <select id="post-category" name="category" required>
-                  <option value="">-- Select Category --</option>
-                  <option value="makeup">Makeup</option>
-                  <option value="skincare">Skincare</option>
-                  <option value="bodycare">Body Care</option>
-                  <option value="haircare">Hair Care</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="post-summary">Summary</label>
-                <input type="text" id="post-summary" name="summary" placeholder="Brief summary of the post">
-              </div>
-
-              <div class="form-group">
-                <label for="post-image">Featured Image URL</label>
-                <input type="url" id="post-image" name="featuredImage" placeholder="https://example.com/image.png">
-              </div>
-
-              <div class="form-group">
-                <label for="post-body">Post Content *</label>
-                <div class="formatting-guide">
-                  <p class="guide-title"><i class="fa-solid fa-lightbulb"></i> Formatting Tips:</p>
-                  <ul class="guide-list">
-                    <li><strong>## Heading</strong> - Creates a section heading</li>
-                    <li><strong>### Subheading</strong> - Creates a subheading</li>
-                    <li><strong>- Item</strong> - Creates a bullet point</li>
-                    <li><strong>1. Item</strong> - Creates a numbered list</li>
-                    <li><strong>**bold**</strong> - Makes text bold</li>
-                    <li><strong>*italic*</strong> - Makes text italic</li>
-                  </ul>
+              
+              <div class="upload-tab-content active" id="tab-upload">
+                <input type="file" id="post-image-file" name="featuredImageFile" accept="image/jpeg,image/png,image/gif,image/webp">
+                <small class="form-hint">Upload an image from your device (JPEG, PNG, GIF, WebP). Max 5MB.</small>
+                <div id="image-preview" class="image-preview" style="display: none;">
+                  <img id="preview-img" src="" alt="Preview">
+                  <button type="button" class="remove-image-btn" id="remove-image-btn">✕ Remove</button>
                 </div>
-                <textarea id="post-body" name="body" required placeholder="Write your post content here...
+              </div>
+              
+              <div class="upload-tab-content" id="tab-url">
+                <input type="url" id="post-image" name="featuredImage" placeholder="https://example.com/image.png">
+                <small class="form-hint">Enter a valid image URL (must start with http:// or https://).</small>
+              </div>
+            </div>
+            <small class="form-hint">Leave empty for default image.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="post-body">Post Content * <span class="char-count" id="body-count">(0/50000)</span></label>
+            
+            <!-- Formatting Toolbar -->
+            <div class="formatting-toolbar">
+              <button type="button" class="toolbar-btn" onclick="insertFormat('## ', '')" title="Heading">
+                <i class="fa-solid fa-heading"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('### ', '')" title="Subheading">
+                H3
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('**', '**')" title="Bold">
+                <i class="fa-solid fa-bold"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('*', '*')" title="Italic">
+                <i class="fa-solid fa-italic"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('- ', '')" title="Bullet List">
+                <i class="fa-solid fa-list-ul"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('1. ', '')" title="Numbered List">
+                <i class="fa-solid fa-list-ol"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertLink()" title="Insert Link">
+                <i class="fa-solid fa-link"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertImageToBody()" title="Insert Image">
+                <i class="fa-solid fa-image"></i>
+              </button>
+              <span class="toolbar-divider"></span>
+              <button type="button" class="toolbar-btn preview-btn" onclick="togglePreview()" title="Preview">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+            </div>
+            
+            <div class="formatting-guide">
+              <p class="guide-title"><i class="fa-solid fa-lightbulb"></i> Formatting Tips:</p>
+              <ul class="guide-list">
+                <li><strong>## Heading</strong> - Creates a section heading</li>
+                <li><strong>### Subheading</strong> - Creates a subheading</li>
+                <li><strong>- Item</strong> - Creates a bullet point</li>
+                <li><strong>1. Item</strong> - Creates a numbered list</li>
+                <li><strong>**bold**</strong> - Makes text bold</li>
+                <li><strong>*italic*</strong> - Makes text italic</li>
+                <li><strong>[text](url)</strong> - Creates a link</li>
+                <li><strong>![alt](url)</strong> - Inserts an image</li>
+              </ul>
+            </div>
+            
+            <!-- Preview Panel (hidden by default) -->
+            <div id="content-preview" class="content-preview" style="display: none;">
+              <div class="preview-header">
+                <span>📖 Preview</span>
+                <button type="button" class="close-preview-btn" onclick="togglePreview()">&times;</button>
+              </div>
+              <div id="preview-content" class="preview-body"></div>
+            </div>
+            
+            <textarea id="post-body" name="body" required placeholder="Write your post content here...
 
 Example format:
 ## Introduction
@@ -104,77 +268,306 @@ Start with a hook to engage your readers.
 3. Third step explanation
 
 ## Conclusion
-Summarize and include a call to action." rows="15"></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="submit-btn">Save Post</button>
-                <button type="button" class="cancel-btn" id="cancel-form-btn">Cancel</button>
-              </div>
-
-              <div id="form-message" class="form-message" style="display: none;"></div>
-            </form>
+Summarize and include a call to action." rows="15" maxlength="50000"></textarea>
           </div>
-        </div>
 
-        <!-- Posts List -->
-        <div class="posts-list">
-          <h2 class="posts-list-title">Your Posts (<%= posts.length %>)</h2>
+          <div class="form-group">
+            <label for="post-status">Publish Status</label>
+            <select id="post-status" name="status">
+              <option value="published">📢 Publish Now</option>
+              <option value="draft">📝 Save as Draft</option>
+            </select>
+            <small class="form-hint">Drafts are only visible to you in the admin dashboard.</small>
+          </div>
 
-          <% if (posts && posts.length > 0) { %>
-            <% posts.forEach(post => { %>
-              <div class="post-item">
-                <div class="post-item-image">
-                  <img src="<%= post.featuredImage %>" alt="<%= post.title %>">
-                </div>
-                <div class="post-item-content">
-                  <h3 class="post-item-title"><%= post.title %></h3>
-                  <div class="post-item-meta">
-                    <span class="post-item-category"><%= post.category %></span>
-                    <span class="post-item-date">📅 <%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></span>
-                    <% if (post.createdAt !== post.updatedAt) { %>
-                      <span class="post-item-edited">✏️ Edited <%= new Date(post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></span>
-                    <% } %>
-                  </div>
-                  <p class="post-item-summary"><%= post.summary %></p>
-                </div>
-                <div class="post-item-actions">
-                  <button class="action-btn edit-btn" 
-                    data-post-id="<%= post.postId %>" 
-                    data-post-title="<%= post.title.replace(/"/g, '&quot;') %>" 
-                    data-post-category="<%= post.category %>" 
-                    data-post-summary="<%= post.summary.replace(/"/g, '&quot;') %>" 
-                    data-post-image="<%= post.featuredImage.replace(/"/g, '&quot;') %>"
-                    data-post-body="<%= post.body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') %>">
-                    <span class="action-icon">✏️</span>
-                    Edit
-                  </button>
-                  <a href="/blog-content/<%= post.postId %>" class="action-btn view-btn">
-                    <span class="action-icon">👁️</span>
-                    View
-                  </a>
-                  <button class="action-btn delete-btn" data-post-id="<%= post.postId %>" data-post-title="<%= post.title %>">
-                    <span class="action-icon">🗑️</span>
-                    Delete
-                  </button>
-                </div>
-              </div>
-            <% }); %>
-          <% } else { %>
-            <div class="empty-posts-state">
-              <p class="empty-icon">📭</p>
-              <p>You haven't created any blog posts yet.</p>
-              <p class="empty-hint">Click "Create New Post" above to get started!</p>
-            </div>
-          <% } %>
-        </div>
+          <div class="form-actions">
+            <button type="submit" class="submit-btn" id="submit-btn">Publish Post</button>
+            <button type="button" class="cancel-btn" id="cancel-form-btn">Cancel</button>
+          </div>
+
+          <div id="form-message" class="form-message" style="display: none;"></div>
+        </form>
       </div>
     </div>
+
+    <!-- Posts List -->
+    <div class="posts-list">
+      <div class="posts-list-header">
+        <h2 class="posts-list-title">
+          <% if (filters.filter === 'mine') { %>
+            Your Posts
+          <% } else if (filters.filter === 'others') { %>
+            Other Admins' Posts
+          <% } else { %>
+            All Posts
+          <% } %>
+          (<%= pagination.totalPosts %>)
+        </h2>
+        <div class="posts-per-page">
+          <label for="limit-select">Show:</label>
+          <select id="limit-select" onchange="changeLimit(this.value)">
+            <option value="10" <%= pagination.limit === 10 ? 'selected' : '' %>>10</option>
+            <option value="25" <%= pagination.limit === 25 ? 'selected' : '' %>>25</option>
+            <option value="50" <%= pagination.limit === 50 ? 'selected' : '' %>>50</option>
+          </select>
+        </div>
+      </div>
+
+      <% if (posts && posts.length > 0) { %>
+        <% posts.forEach(post => { %>
+          <div class="post-item <%= post.isDeleted ? 'deleted' : '' %> <%= post.status === 'draft' ? 'draft' : '' %>">
+            <div class="post-item-image">
+              <img src="<%= post.featuredImage %>" alt="<%= post.title %>" onerror="this.src='/images/default-blog.png'">
+              <% if (post.isDeleted) { %>
+                <span class="post-badge deleted-badge">🗑️ Deleted</span>
+              <% } else if (post.status === 'draft') { %>
+                <span class="post-badge draft-badge">📝 Draft</span>
+              <% } %>
+            </div>
+            <div class="post-item-content">
+              <h3 class="post-item-title"><%= post.title %></h3>
+              <div class="post-item-meta">
+                <span class="post-item-category"><%= post.category %></span>
+                <span class="post-item-author" title="Author">
+                  👤 <%= post.authorName %>
+                  <% if (post.isOwner) { %>
+                    <span class="owner-badge">(You)</span>
+                  <% } %>
+                </span>
+                <span class="post-item-date">📅 <%= new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></span>
+                <% if (new Date(post.createdAt).getTime() !== new Date(post.updatedAt).getTime()) { %>
+                  <span class="post-item-edited">✏️ Edited <%= new Date(post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></span>
+                <% } %>
+              </div>
+              <div class="post-item-stats">
+                <span class="stat">❤️ <%= post.likeCount %> likes</span>
+                <span class="stat">💬 <%= post.commentCount %> comments</span>
+              </div>
+              <p class="post-item-summary"><%= post.summary %></p>
+            </div>
+            <div class="post-item-actions">
+              <% if (post.isDeleted && post.isOwner) { %>
+                <!-- Deleted post actions -->
+                <button class="action-btn restore-btn" 
+                  data-post-id="<%= post.postId %>" 
+                  data-post-title="<%= post.title.replace(/"/g, '&quot;') %>">
+                  <span class="action-icon">♻️</span>
+                  Restore
+                </button>
+                <button class="action-btn delete-permanent-btn" 
+                  data-post-id="<%= post.postId %>" 
+                  data-post-title="<%= post.title.replace(/"/g, '&quot;') %>">
+                  <span class="action-icon">🗑️</span>
+                  Delete Forever
+                </button>
+              <% } else if (post.isOwner) { %>
+                <!-- Owner actions - can edit and delete -->
+                <button class="action-btn edit-btn" 
+                  data-post-id="<%= post.postId %>" 
+                  data-post-title="<%= post.title.replace(/"/g, '&quot;') %>" 
+                  data-post-category="<%= post.category %>" 
+                  data-post-summary="<%= (post.summary || '').replace(/"/g, '&quot;') %>" 
+                  data-post-image="<%= (post.featuredImage || '').replace(/"/g, '&quot;') %>"
+                  data-post-body="<%= post.body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') %>"
+                  data-post-status="<%= post.status || 'published' %>">
+                  <span class="action-icon">✏️</span>
+                  Edit
+                </button>
+                <a href="/blog-content/<%= post.postId %>" class="action-btn view-btn">
+                  <span class="action-icon">👁️</span>
+                  View
+                </a>
+                <button class="action-btn delete-btn" data-post-id="<%= post.postId %>" data-post-title="<%= post.title.replace(/"/g, '&quot;') %>">
+                  <span class="action-icon">🗑️</span>
+                  Delete
+                </button>
+              <% } else { %>
+                <!-- Non-owner - can only view -->
+                <a href="/blog-content/<%= post.postId %>" class="action-btn view-btn">
+                  <span class="action-icon">👁️</span>
+                  View
+                </a>
+                <span class="action-hint">Only the author can edit/delete</span>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+
+        <!-- Pagination -->
+        <% if (pagination.total > 1) { %>
+          <div class="pagination">
+            <% if (pagination.hasPrev) { %>
+              <a href="/admin/blog?page=<%= pagination.current - 1 %>&limit=<%= pagination.limit %>&filter=<%= filters.filter %>&status=<%= filters.status %>&category=<%= filters.category %>&search=<%= filters.search %>&showDeleted=<%= filters.showDeleted %>" class="pagination-btn prev-btn">
+                ← Previous
+              </a>
+            <% } %>
+            
+            <span class="pagination-info">
+              Page <%= pagination.current %> of <%= pagination.total %>
+            </span>
+            
+            <% if (pagination.hasNext) { %>
+              <a href="/admin/blog?page=<%= pagination.current + 1 %>&limit=<%= pagination.limit %>&filter=<%= filters.filter %>&status=<%= filters.status %>&category=<%= filters.category %>&search=<%= filters.search %>&showDeleted=<%= filters.showDeleted %>" class="pagination-btn next-btn">
+                Next →
+              </a>
+            <% } %>
+          </div>
+        <% } %>
+
+      <% } else { %>
+        <div class="empty-posts-state">
+          <p class="empty-icon">📭</p>
+          <% if (filters.filter !== 'all' || filters.status !== 'all' || filters.category !== 'all' || filters.search) { %>
+            <p>No posts match your current filters.</p>
+            <p class="empty-hint"><a href="/admin/blog">Clear all filters</a> to see all posts.</p>
+          <% } else { %>
+            <p>No blog posts have been created yet.</p>
+            <p class="empty-hint">Click "Create New Post" above to get started!</p>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
 
 <!-- Header functions -->
 <script src="/js/header.js"></script>
 
 <!-- Admin Blog Management -->
 <script src="/js/admin-blog.js"></script>
+
+<script>
+function changeLimit(value) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('limit', value);
+  url.searchParams.set('page', '1');
+  window.location.href = url.toString();
+}
+
+// ============================================
+// FORMATTING TOOLBAR FUNCTIONS
+// ============================================
+
+// Insert formatting at cursor position
+function insertFormat(prefix, suffix) {
+  const textarea = document.getElementById('post-body');
+  if (!textarea) return;
+  
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selectedText = textarea.value.substring(start, end);
+  const beforeText = textarea.value.substring(0, start);
+  const afterText = textarea.value.substring(end);
+  
+  // Check if we need a newline before (for headings/lists)
+  let finalPrefix = prefix;
+  if ((prefix === '## ' || prefix === '### ' || prefix === '- ' || prefix === '1. ') && 
+      start > 0 && beforeText[beforeText.length - 1] !== '\n') {
+    finalPrefix = '\n' + prefix;
+  }
+  
+  // Insert the formatted text
+  textarea.value = beforeText + finalPrefix + selectedText + suffix + afterText;
+  
+  // Set cursor position
+  const newCursorPos = start + finalPrefix.length + selectedText.length + suffix.length;
+  textarea.setSelectionRange(newCursorPos, newCursorPos);
+  textarea.focus();
+  
+  // Trigger input event to update character count
+  textarea.dispatchEvent(new Event('input'));
+}
+
+// Insert image markdown
+function insertImageToBody() {
+  const url = prompt('Enter image URL:');
+  if (url && url.trim()) {
+    const alt = prompt('Enter image description (alt text):', 'Image');
+    insertFormat(`![${alt || 'Image'}](${url.trim()})`, '');
+  }
+}
+
+// Insert link markdown
+function insertLink() {
+  const textarea = document.getElementById('post-body');
+  const selectedText = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd);
+  
+  const linkText = prompt('Enter link text:', selectedText || 'Click here');
+  if (!linkText) return;
+  
+  const url = prompt('Enter URL (e.g., /review?id=P1000 or https://example.com):');
+  if (url && url.trim()) {
+    // Replace selected text or insert at cursor
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const beforeText = textarea.value.substring(0, start);
+    const afterText = textarea.value.substring(end);
+    
+    textarea.value = beforeText + `[${linkText}](${url.trim()})` + afterText;
+    
+    // Set cursor position after inserted link
+    const newPos = start + `[${linkText}](${url.trim()})`.length;
+    textarea.setSelectionRange(newPos, newPos);
+    textarea.focus();
+    textarea.dispatchEvent(new Event('input'));
+  }
+}
+
+// Toggle preview panel
+function togglePreview() {
+  const preview = document.getElementById('content-preview');
+  const previewContent = document.getElementById('preview-content');
+  const textarea = document.getElementById('post-body');
+  
+  if (!preview || !previewContent || !textarea) return;
+  
+  if (preview.style.display === 'none') {
+    // Show preview
+    preview.style.display = 'block';
+    
+    // Convert markdown to HTML for preview
+    let html = textarea.value
+      .split('\n')
+      .map(line => {
+        // Handle headings
+        if (line.startsWith('## ')) {
+          return `<h2>${line.slice(3).trim()}</h2>`;
+        }
+        if (line.startsWith('### ')) {
+          return `<h3>${line.slice(4).trim()}</h3>`;
+        }
+        // Handle bullet points
+        if (line.trim().startsWith('- ')) {
+          return `<li>${line.trim().slice(2)}</li>`;
+        }
+        // Handle numbered lists
+        if (/^\d+\.\s/.test(line.trim())) {
+          return `<li>${line.trim().replace(/^\d+\.\s/, '')}</li>`;
+        }
+        // Handle images
+        line = line.replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" style="max-width:100%;height:auto;margin:10px 0;">');
+        // Handle links [text](url)
+        line = line.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:#5bcefa;text-decoration:underline;">$1</a>');
+        // Handle plain URLs
+        line = line.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#5bcefa;text-decoration:underline;">$1</a>');
+        // Handle bold and italic
+        line = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        line = line.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        // Regular paragraphs
+        if (line.trim()) {
+          return `<p>${line}</p>`;
+        }
+        return '';
+      })
+      .join('')
+      .replace(/(<li>.*?<\/li>)+/g, '<ul>$&</ul>');
+    
+    previewContent.innerHTML = html || '<p style="color:#999;">Start typing to see preview...</p>';
+  } else {
+    // Hide preview
+    preview.style.display = 'none';
+  }
+}
+</script>
 
 <%- include('partials/footer') %>

@@ -93,11 +93,16 @@ exports.getBlogPage = async (req, res) => {
             return res.status(404).render("error", { message: "Author not found" });
         }
 
-        // Build query for filtering posts
+        // Build query for filtering posts - exclude deleted and draft posts
+        // Handle old posts that don't have status/isDeleted fields (treat as published/not deleted)
         let query = {
             $or: [
                 { authorId: author.username },
                 { authorId: author.id }
+            ],
+            $and: [
+                { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                { $or: [{ status: 'published' }, { status: { $exists: false } }] }
             ]
         };
 
@@ -163,8 +168,19 @@ exports.getBlogContent = async (req, res) => {
         const { postId } = req.params;
         const { commentSort = 'newest' } = req.query;
 
-        // Find the post
-        const post = await BlogPost.findOne({ postId });
+        // Find the post (exclude deleted and draft posts for non-admins)
+        // Handle old posts that don't have status/isDeleted fields (treat as published/not deleted)
+        const isUserAdmin = isAdmin(req);
+        let query = { postId };
+        
+        if (!isUserAdmin) {
+            query.$and = [
+                { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                { $or: [{ status: 'published' }, { status: { $exists: false } }] }
+            ];
+        }
+
+        const post = await BlogPost.findOne(query);
 
         if (!post) {
             return res.status(404).render("error", { message: "Blog post not found" });
@@ -205,12 +221,34 @@ exports.getBlogContent = async (req, res) => {
             likeCount
         };
 
+        // Fetch related posts (same category, excluding current post, max 3)
+        let relatedPosts = [];
+        try {
+            relatedPosts = await BlogPost.find({
+                postId: { $ne: postId },
+                category: post.category,
+                $and: [
+                    { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                    { $or: [{ status: 'published' }, { status: { $exists: false } }] }
+                ]
+            })
+            .sort({ createdAt: -1 })
+            .limit(3)
+            .select('postId title category featuredImage createdAt summary');
+            
+            console.log(`✅ Found ${relatedPosts.length} related posts in category: ${post.category}`);
+        } catch (relatedError) {
+            console.error('⚠️ Error fetching related posts:', relatedError);
+            // Continue without related posts
+        }
+
         console.log(`✅ Retrieved blog post ${postId} with ${enrichedComments.length} comments`);
 
         res.render("blog-content", {
             post: enrichedPost,
             user: req.session?.user || null,
-            currentCommentSort: commentSort
+            currentCommentSort: commentSort,
+            relatedPosts: relatedPosts
         });
     } catch (error) {
         console.error('❌ Error fetching blog content:', error);
@@ -306,9 +344,9 @@ exports.editComment = async (req, res) => {
             return res.status(404).render("error", { message: "Comment not found" });
         }
 
-        // Authorization check
+        // Authorization check - only the comment owner can edit (admins cannot edit others' comments)
         const currentUserId = req.session.user.id;
-        if (comment.userId !== currentUserId && !req.session.user.isAdmin) {
+        if (comment.userId !== currentUserId) {
             return res.status(403).render("error", { message: "You can only edit your own comments" });
         }
 
@@ -386,10 +424,60 @@ function isAdmin(req) {
     return req.session && req.session.user && req.session.user.isAdmin === true;
 }
 
+// Helper: Sanitize HTML to prevent XSS
+function sanitizeHtml(str) {
+    if (!str) return '';
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+// Helper: Validate image URL
+function isValidImageUrl(url) {
+    if (!url) return true; // Empty is OK, will use default
+    try {
+        const parsed = new URL(url);
+        return ['http:', 'https:'].includes(parsed.protocol);
+    } catch {
+        return false;
+    }
+}
+
+// Helper: Validate input lengths
+function validatePostInput(title, body, summary, category) {
+    const errors = [];
+    
+    if (!title || title.trim().length === 0) {
+        errors.push('Title is required');
+    } else if (title.length > 200) {
+        errors.push('Title must be 200 characters or less');
+    }
+    
+    if (!body || body.trim().length === 0) {
+        errors.push('Body content is required');
+    } else if (body.length > 50000) {
+        errors.push('Body content must be 50,000 characters or less');
+    }
+    
+    if (summary && summary.length > 500) {
+        errors.push('Summary must be 500 characters or less');
+    }
+    
+    const validCategories = ['makeup', 'skincare', 'bodycare', 'haircare'];
+    if (!category || !validCategories.includes(category.toLowerCase())) {
+        errors.push('Please select a valid category');
+    }
+    
+    return errors;
+}
+
 /**
  * GET /admin/blog
  * Admin dashboard for managing blog posts
- * Demonstrates: Filtering posts by admin (One-to-Many relationship)
+ * Shows all posts from all admins with filtering and pagination
  */
 exports.getAdminDashboard = async (req, res) => {
     try {
@@ -400,7 +488,22 @@ exports.getAdminDashboard = async (req, res) => {
         const adminId = req.session?.user?.id;
         const adminUserId = req.session?.user?.userId;
 
-        // Find admin in database
+        // Get query parameters
+        const { 
+            page = 1, 
+            limit = 10, 
+            filter = 'all', // 'all', 'mine', 'others'
+            status = 'all', // 'all', 'published', 'draft'
+            category = 'all',
+            search = '',
+            showDeleted = 'false'
+        } = req.query;
+
+        const pageNum = parseInt(page) || 1;
+        const limitNum = parseInt(limit) || 10;
+        const skip = (pageNum - 1) * limitNum;
+
+        // Find current admin in database
         const admin = await Admin.findOne({
             $or: [
                 { id: adminUserId },
@@ -412,27 +515,125 @@ exports.getAdminDashboard = async (req, res) => {
             return res.status(403).render("error", { message: "Admin profile not found" });
         }
 
-        // Get all posts by this admin with sorting (newest first)
-        const adminPosts = await BlogPost.find({
-            $or: [
+        // Build query for posts
+        let query = {};
+        
+        // Filter by deletion status - handle old posts without isDeleted field
+        if (showDeleted !== 'true') {
+            query.$or = [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }];
+        }
+
+        // Filter by ownership
+        if (filter === 'mine') {
+            query.$or = [
                 { authorId: adminId },
                 { authorId: admin.username }
-            ]
-        }).sort({ createdAt: -1 });
+            ];
+        } else if (filter === 'others') {
+            query.$and = [
+                { authorId: { $ne: adminId } },
+                { authorId: { $ne: admin.username } }
+            ];
+        }
+
+        // Filter by status
+        if (status !== 'all') {
+            query.status = status;
+        }
+
+        // Filter by category
+        if (category !== 'all') {
+            query.category = category.toLowerCase();
+        }
+
+        // Search by title
+        if (search && search.trim()) {
+            query.title = { $regex: search.trim(), $options: 'i' };
+        }
+
+        // Get total count for pagination
+        const totalPosts = await BlogPost.countDocuments(query);
+        const totalPages = Math.ceil(totalPosts / limitNum);
+
+        // Get posts with pagination (newest first)
+        const posts = await BlogPost.find(query)
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limitNum);
+
+        // Get all admins for author lookup
+        const allAdmins = await Admin.find({});
+        const adminMap = {};
+        allAdmins.forEach(a => {
+            adminMap[a.id] = a;
+            adminMap[a.username] = a;
+        });
 
         // Enrich posts with author data
-        const enrichedPosts = await Promise.all(
-            adminPosts.map(post => enrichPostWithAuthorData(post))
-        );
+        const enrichedPosts = posts.map(post => {
+            const postObj = post.toObject ? post.toObject() : post;
+            const author = adminMap[post.authorId];
+            return {
+                ...postObj,
+                authorName: author ? author.name : "Unknown Author",
+                authorUsername: author ? author.username : post.authorId,
+                isOwner: post.authorId === adminId || post.authorId === admin.username,
+                likeCount: post.likes ? post.likes.length : 0,
+                commentCount: post.comments ? post.comments.length : 0
+            };
+        });
 
-        console.log(`✅ Admin dashboard loaded with ${enrichedPosts.length} posts`);
+        // Get statistics - handle old posts that may not have status/isDeleted fields
+        const stats = {
+            totalPosts: await BlogPost.countDocuments({ 
+                $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] 
+            }),
+            publishedPosts: await BlogPost.countDocuments({ 
+                $and: [
+                    { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                    { $or: [{ status: 'published' }, { status: { $exists: false } }] }
+                ]
+            }),
+            draftPosts: await BlogPost.countDocuments({ 
+                $and: [
+                    { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                    { status: 'draft' }
+                ]
+            }),
+            deletedPosts: await BlogPost.countDocuments({ isDeleted: true }),
+            myPosts: await BlogPost.countDocuments({ 
+                $and: [
+                    { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                    { $or: [{ authorId: adminId }, { authorId: admin.username }] }
+                ]
+            })
+        };
+
+        console.log(`✅ Admin dashboard loaded with ${enrichedPosts.length} posts (page ${pageNum}/${totalPages})`);
 
         res.render("admin-blog", {
             posts: enrichedPosts,
             admin,
             adminId,
             adminName: admin.name,
-            user: req.session?.user || null
+            user: req.session?.user || null,
+            allAdmins: allAdmins,
+            pagination: {
+                current: pageNum,
+                total: totalPages,
+                limit: limitNum,
+                totalPosts,
+                hasNext: pageNum < totalPages,
+                hasPrev: pageNum > 1
+            },
+            filters: {
+                filter,
+                status,
+                category,
+                search,
+                showDeleted
+            },
+            stats
         });
     } catch (error) {
         console.error('❌ Error loading admin dashboard:', error);
@@ -444,6 +645,7 @@ exports.getAdminDashboard = async (req, res) => {
  * POST /api/blog-posts
  * Creates a new blog post
  * Demonstrates: Creating data with relationship to Admin
+ * Supports both URL and file upload for featured image
  */
 exports.createBlogPost = async (req, res) => {
     try {
@@ -451,10 +653,33 @@ exports.createBlogPost = async (req, res) => {
             return res.status(403).json({ error: "Only admins can create blog posts" });
         }
 
-        const { title, body, category, featuredImage, summary } = req.body;
+        const { title, body, category, featuredImage, summary, status = 'published' } = req.body;
 
-        if (!title || !body || !category) {
-            return res.status(400).json({ error: "Title, body, and category are required" });
+        // Validate input
+        const validationErrors = validatePostInput(title, body, summary, category);
+        if (validationErrors.length > 0) {
+            return res.status(400).json({ error: validationErrors.join(', ') });
+        }
+
+        // Determine featured image - prioritize uploaded file over URL
+        let finalFeaturedImage = '/images/default-blog.png';
+        
+        if (req.file) {
+            // File was uploaded
+            finalFeaturedImage = '/uploads/blog/' + req.file.filename;
+            console.log(`📷 Image uploaded: ${finalFeaturedImage}`);
+        } else if (featuredImage && featuredImage.trim()) {
+            // URL provided - validate it
+            if (!isValidImageUrl(featuredImage)) {
+                return res.status(400).json({ error: "Invalid image URL. Must be a valid http or https URL." });
+            }
+            finalFeaturedImage = featuredImage;
+        }
+
+        // Validate status
+        const validStatuses = ['draft', 'published'];
+        if (!validStatuses.includes(status)) {
+            return res.status(400).json({ error: "Invalid status. Use 'draft' or 'published'." });
         }
 
         const adminId = req.session?.user?.id;
@@ -462,26 +687,30 @@ exports.createBlogPost = async (req, res) => {
             return res.status(403).json({ error: "Admin session not found. Please log in again." });
         }
 
+        // Sanitize inputs
         const newPost = new BlogPost({
             postId: `BLOG${Date.now()}`,
             authorId: adminId,
-            category,
+            category: category.toLowerCase(),
             title: title.trim(),
-            summary: summary ? summary.trim() : title.trim(),
+            summary: summary ? summary.trim() : title.trim().substring(0, 200),
             body: body.trim(),
-            featuredImage: featuredImage || '/images/default-blog.png',
+            featuredImage: finalFeaturedImage,
+            status: status,
             createdAt: new Date(),
-            updatedAt: new Date()
+            updatedAt: new Date(),
+            isDeleted: false
         });
 
         await newPost.save();
 
-        console.log(`✅ Blog post ${newPost.postId} created by admin ${adminId}`);
+        console.log(`✅ Blog post ${newPost.postId} created by admin ${adminId} (status: ${status})`);
 
         res.status(201).json({
             success: true,
-            message: "Blog post created successfully",
-            postId: newPost.postId
+            message: status === 'draft' ? "Blog post saved as draft" : "Blog post published successfully",
+            postId: newPost.postId,
+            status: newPost.status
         });
 
     } catch (error) {
@@ -493,11 +722,12 @@ exports.createBlogPost = async (req, res) => {
 /**
  * PUT /api/blog-posts/:postId
  * Updates an existing blog post
+ * Supports both URL and file upload for featured image
  */
 exports.updateBlogPost = async (req, res) => {
     try {
         const { postId } = req.params;
-        const { title, body, category, featuredImage, summary } = req.body;
+        const { title, body, category, featuredImage, summary, status } = req.body;
 
         if (!isAdmin(req)) {
             return res.status(403).json({ error: "Only admins can edit blog posts" });
@@ -508,39 +738,70 @@ exports.updateBlogPost = async (req, res) => {
             return res.status(403).json({ error: "Admin session not found. Please log in again." });
         }
 
-        const post = await BlogPost.findOne({ postId });
+        const post = await BlogPost.findOne({ postId, isDeleted: { $ne: true } });
         if (!post) {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
+        // Check ownership - admins can only edit their own posts
         if (post.authorId !== adminId) {
             return res.status(403).json({ error: "You can only edit your own blog posts" });
         }
 
-        if (!title || !body || !category) {
-            return res.status(400).json({ error: "Title, body, and category are required" });
+        // Validate input
+        const validationErrors = validatePostInput(title, body, summary, category);
+        if (validationErrors.length > 0) {
+            return res.status(400).json({ error: validationErrors.join(', ') });
+        }
+
+        // Determine featured image - prioritize uploaded file over URL
+        let finalFeaturedImage = post.featuredImage; // Keep existing by default
+        
+        if (req.file) {
+            // File was uploaded
+            finalFeaturedImage = '/uploads/blog/' + req.file.filename;
+            console.log(`📷 Image uploaded: ${finalFeaturedImage}`);
+        } else if (featuredImage && featuredImage.trim()) {
+            // URL provided - validate it
+            if (!isValidImageUrl(featuredImage)) {
+                return res.status(400).json({ error: "Invalid image URL. Must be a valid http or https URL." });
+            }
+            finalFeaturedImage = featuredImage;
+        }
+
+        // Validate status if provided
+        if (status) {
+            const validStatuses = ['draft', 'published'];
+            if (!validStatuses.includes(status)) {
+                return res.status(400).json({ error: "Invalid status. Use 'draft' or 'published'." });
+            }
         }
 
         // Update using MongoDB updateOne
+        const updateData = {
+            title: title.trim(),
+            body: body.trim(),
+            category: category.toLowerCase(),
+            summary: summary ? summary.trim() : title.trim().substring(0, 200),
+            featuredImage: finalFeaturedImage,
+            updatedAt: new Date()
+        };
+
+        // Only update status if provided
+        if (status) {
+            updateData.status = status;
+        }
+
         await BlogPost.updateOne(
             { postId },
-            {
-                $set: {
-                    title: title.trim(),
-                    body: body.trim(),
-                    category,
-                    summary: summary ? summary.trim() : title.trim(),
-                    featuredImage: featuredImage || post.featuredImage,
-                    updatedAt: new Date()
-                }
-            }
+            { $set: updateData }
         );
 
         console.log(`✅ Blog post ${postId} updated by admin ${adminId}`);
 
         res.json({
             success: true,
-            message: "Blog post updated successfully"
+            message: status === 'draft' ? "Blog post saved as draft" : "Blog post updated successfully"
         });
 
     } catch (error) {
@@ -551,12 +812,13 @@ exports.updateBlogPost = async (req, res) => {
 
 /**
  * DELETE /api/blog-posts/:postId
- * Deletes a blog post and its associated comments and likes
- * Demonstrates: Cascading delete across related collections
+ * Soft deletes a blog post (sets isDeleted flag)
+ * Demonstrates: Soft delete pattern
  */
 exports.deleteBlogPost = async (req, res) => {
     try {
         const { postId } = req.params;
+        const { permanent = false } = req.body; // Option for permanent delete
 
         if (!isAdmin(req)) {
             return res.status(403).json({ error: "Only admins can delete blog posts" });
@@ -572,23 +834,94 @@ exports.deleteBlogPost = async (req, res) => {
             return res.status(404).json({ error: "Blog post not found" });
         }
 
+        // Check ownership - admins can only delete their own posts
         if (post.authorId !== adminId) {
             return res.status(403).json({ error: "You can only delete your own blog posts" });
         }
 
-        // Delete the post (comments and likes are embedded, so they're deleted with the post)
-        await BlogPost.deleteOne({ postId });
+        if (permanent) {
+            // Permanent delete - completely remove from database
+            await BlogPost.deleteOne({ postId });
+            console.log(`✅ Blog post ${postId} permanently deleted by admin ${adminId}`);
+            
+            res.json({
+                success: true,
+                message: "Blog post permanently deleted"
+            });
+        } else {
+            // Soft delete - just mark as deleted
+            await BlogPost.updateOne(
+                { postId },
+                { 
+                    $set: { 
+                        isDeleted: true,
+                        deletedAt: new Date()
+                    } 
+                }
+            );
 
-        console.log(`✅ Blog post ${postId} and related data deleted by admin ${adminId}`);
+            console.log(`✅ Blog post ${postId} soft-deleted by admin ${adminId}`);
 
-        res.json({
-            success: true,
-            message: "Blog post deleted successfully"
-        });
+            res.json({
+                success: true,
+                message: "Blog post moved to trash"
+            });
+        }
 
     } catch (error) {
         console.error('❌ Error deleting blog post:', error);
         res.status(500).json({ error: "Failed to delete blog post" });
+    }
+};
+
+/**
+ * PUT /api/blog-posts/:postId/restore
+ * Restores a soft-deleted blog post
+ */
+exports.restoreBlogPost = async (req, res) => {
+    try {
+        const { postId } = req.params;
+
+        if (!isAdmin(req)) {
+            return res.status(403).json({ error: "Only admins can restore blog posts" });
+        }
+
+        const adminId = req.session?.user?.id;
+        if (!adminId) {
+            return res.status(403).json({ error: "Admin session not found. Please log in again." });
+        }
+
+        const post = await BlogPost.findOne({ postId, isDeleted: true });
+        if (!post) {
+            return res.status(404).json({ error: "Deleted blog post not found" });
+        }
+
+        // Check ownership
+        if (post.authorId !== adminId) {
+            return res.status(403).json({ error: "You can only restore your own blog posts" });
+        }
+
+        // Restore the post
+        await BlogPost.updateOne(
+            { postId },
+            { 
+                $set: { 
+                    isDeleted: false,
+                    deletedAt: null
+                } 
+            }
+        );
+
+        console.log(`✅ Blog post ${postId} restored by admin ${adminId}`);
+
+        res.json({
+            success: true,
+            message: "Blog post restored successfully"
+        });
+
+    } catch (error) {
+        console.error('❌ Error restoring blog post:', error);
+        res.status(500).json({ error: "Failed to restore blog post" });
     }
 };
 
@@ -765,6 +1098,7 @@ exports.searchBlogPosts = async (req, res) => {
  * POST /api/blog-posts/:postId/comment/:commentId/vote
  * Vote (upvote/downvote) on a comment
  * Demonstrates: Embedded vote arrays in comment subdocument
+ * Requires: User must be logged in
  */
 exports.voteComment = async (req, res) => {
     try {
@@ -773,12 +1107,17 @@ exports.voteComment = async (req, res) => {
 
         console.log(`Vote request: postId=${postId}, commentId=${commentId}, voteType=${voteType}`);
 
+        // Check if user is logged in - required for voting
+        if (!req.session || !req.session.user) {
+            return res.status(401).json({ error: "You must be logged in to vote on comments", requiresLogin: true });
+        }
+
         if (!voteType || !['up', 'down'].includes(voteType)) {
             return res.status(400).json({ error: "Invalid vote type. Use 'up' or 'down'" });
         }
 
-        // Get user ID (anonymous if not logged in)
-        const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
+        // Get user ID (must be logged in)
+        const userId = req.session.user.id;
 
         // Find the post
         const post = await BlogPost.findOne({ postId });
