@@ -53,23 +53,10 @@
           <!-- Social Share Buttons - Fixed Right Side -->
           <div class="post-actions">
             <div class="share-buttons">
-              <button class="share-btn" onclick="sharePost('facebook')" aria-label="Share on Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
-              </button>
-              <button class="share-btn" onclick="sharePost('twitter')" aria-label="Share on Twitter">
-                <i class="fa-brands fa-x-twitter"></i>
-              </button>
-              <button class="share-btn" onclick="sharePost('google')" aria-label="Share on Google">
-                <i class="fa-brands fa-google"></i>
-              </button>
-              <button class="share-btn" onclick="sharePost('flipboard')" aria-label="Share on Flipboard">
-                <i class="fa-brands fa-flipboard"></i>
-              </button>
-              <button class="share-btn" onclick="sharePost('pinterest')" aria-label="Share on Pinterest">
-                <i class="fa-brands fa-pinterest-p"></i>
-              </button>
-              <button class="share-btn" onclick="copyLink()" aria-label="Copy link">
-                <i class="fa-solid fa-plus"></i>
+              <!-- add a copy link button with icon-->
+               
+              <button class="share-btn" onclick="copyLink()" aria-label="Copy link" title="Copy link to clipboard">
+                <i class="fa-solid fa-link"></i> 
               </button>
             </div>
           </div>
@@ -183,9 +170,6 @@
                         <label for="sort-most-liked">Most Liked</label>
                       </div>
                     </div>
-                    <button class="notification-btn" title="Get notified of new comments">
-                      🔔
-                    </button>
                   </div>
                 </div>
                 
