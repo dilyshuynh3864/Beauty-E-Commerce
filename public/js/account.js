@@ -11,6 +11,13 @@ document.addEventListener('DOMContentLoaded', function () {
   initializeAddCardForm();
   initializeAddAddressForm();
 
+  // Check if there's a section parameter in URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const section = urlParams.get('section');
+  if (section) {
+    showPanel(section);
+  }
+
   console.log('✅ Account page script initialized');
 });
 
@@ -752,7 +759,7 @@ function initializeAddAddressForm() {
 
         if (result.success) {
           alert('Address added successfully!');
-          window.location.reload();
+          window.location.href = '/account?section=address';
         } else {
           alert(result.message || 'Failed to add address');
         }
@@ -799,7 +806,7 @@ function initializeEditAddressForm() {
 
       if (result.success) {
         alert('Address updated successfully!');
-        window.location.reload();
+        window.location.href = '/account?section=address';
       } else {
         alert(result.message || 'Failed to update address');
       }
@@ -899,7 +906,7 @@ window.deleteAddress = async function(addressIndex) {
 
     if (result.success) {
       alert('Address deleted successfully!');
-      window.location.reload();
+      window.location.href = '/account?section=address';
     } else {
       alert(result.message || 'Failed to delete address');
     }
