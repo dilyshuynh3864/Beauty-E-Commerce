@@ -1,6 +1,7 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
 <link rel="stylesheet" href="/css/discussion-post.css" />
 <link rel="stylesheet" href="/css/vote.css" />
+<link rel="stylesheet" href="/css/inline-edit.css" />
 
 <!-- Dynamic Breadcrumbs -->
 <%- include('partials/breadcrumbs', { breadcrumbs: [ { text: 'Discussion Forum',
@@ -40,13 +41,10 @@ null} ] }) %>
           </span>
           <% } %>
 
-          <!-- Edit button - FORUM STYLE -->
+          <!-- Edit button - Updated for inline editing -->
           <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
           <div class="discussion-actions">
             <button class="action-btn edit-btn" title="Edit Post" data-post-id="<%= post.postId %>">Edit</button>
-            <% if (locals.user.isAdmin) { %>
-            <button class="action-btn delete-btn" title="Delete Post" data-post-id="<%= post.postId %>">Delete</button>
-            <% } %>
           </div>
           <% } %>
         </div>
@@ -55,9 +53,8 @@ null} ] }) %>
       <h1 class="post-title"><%= post.title || 'Untitled Post' %></h1>
 
       <div class="post-content">
-        <div class="post-text-full">
-          <%= post.body || 'No content available' %>
-        </div>
+        <div class="post-text"><%= post.body || 'No content available' %></div>
+        <div class="post-text-full" style="display: none;"><%= post.body || 'No content available' %></div>
 
         <!-- Post Images (if any) -->
         <% if (post.images && post.images.length > 0) { %>

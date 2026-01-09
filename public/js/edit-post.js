@@ -360,30 +360,55 @@
     // Update title
     titleElement.textContent = newTitle;
 
-    // Update content
-    const excerpt = newContent.length > 150 ? newContent.substring(0, 150) + '...' : newContent;
-    contentElement.textContent = excerpt;
+    // Check if we're on discussion page (single post view) or forum page (post list)
+    const isDiscussionPage = window.location.pathname.includes('discussion-page') ||
+      document.querySelector('.comments-section-reddit') !== null;
 
-    if (fullContentElement) {
-      fullContentElement.textContent = newContent;
-    } else if (newContent.length > 150) {
-      // Create full content element if it didn't exist before
-      const fullContent = document.createElement('p');
-      fullContent.className = 'post-text-full';
-      fullContent.style.display = 'none';
-      fullContent.textContent = newContent;
-      contentElement.parentNode.appendChild(fullContent);
+    if (isDiscussionPage) {
+      // Discussion page: show full content, no excerpts
+      if (contentElement) {
+        contentElement.textContent = newContent;
+        contentElement.style.display = 'block';
+      }
 
-      // Add read more button
-      const readMoreBtn = document.createElement('button');
-      readMoreBtn.className = 'read-more-btn';
-      readMoreBtn.textContent = 'Read more...';
-      readMoreBtn.onclick = function (event) {
-        toggleContent(this, postId);
-        event.stopPropagation();
-      };
-      fullContent.parentNode.appendChild(readMoreBtn);
+      if (fullContentElement) {
+        fullContentElement.textContent = newContent;
+        fullContentElement.style.display = 'none'; // Keep hidden as post-text shows full content
+      }
+
+      // Remove any read-more buttons that might exist
+      const readMoreBtn = post.querySelector('.read-more-btn');
+      if (readMoreBtn) {
+        readMoreBtn.remove();
+      }
+    } else {
+      // Forum page: use excerpt logic
+      const excerpt = newContent.length > 150 ? newContent.substring(0, 150) + '...' : newContent;
+      contentElement.textContent = excerpt;
+
+      if (fullContentElement) {
+        fullContentElement.textContent = newContent;
+      } else if (newContent.length > 150) {
+        // Create full content element if it didn't exist before
+        const fullContent = document.createElement('p');
+        fullContent.className = 'post-text-full';
+        fullContent.style.display = 'none';
+        fullContent.textContent = newContent;
+        contentElement.parentNode.appendChild(fullContent);
+
+        // Add read more button
+        const readMoreBtn = document.createElement('button');
+        readMoreBtn.className = 'read-more-btn';
+        readMoreBtn.textContent = 'Read more...';
+        readMoreBtn.onclick = function (event) {
+          toggleContent(this, postId);
+          event.stopPropagation();
+        };
+        fullContent.parentNode.appendChild(readMoreBtn);
+      }
     }
+
+    console.log(`✅ Updated post display - Discussion page: ${isDiscussionPage}, Content length: ${newContent.length}`);
   }
 
   /**
