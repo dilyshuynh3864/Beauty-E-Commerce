@@ -1227,6 +1227,18 @@ header.post-header,
   color: #e74c3c;
 }
 
+.vote-btn-modern.voted {
+  font-weight: 700;
+}
+
+.vote-btn-modern.upvote.voted {
+  color: #2ecc71;
+}
+
+.vote-btn-modern.downvote.voted {
+  color: #e74c3c;
+}
+
 .vote-btn-modern .vote-count {
   font-weight: 500;
 }
@@ -1288,5 +1300,152 @@ header.post-header,
 
   .comment-time-modern {
     font-size: 12px;
+  }
+}
+
+/* =============================================
+   REPLY FORM STYLES
+   ============================================= */
+
+.reply-form-container {
+  margin-left: 55px;
+  margin-top: 15px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 3px solid var(--color-primary, #5bcefa);
+}
+
+.reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reply-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.reply-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary, #5bcefa);
+}
+
+.reply-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.reply-submit-btn {
+  background: var(--color-primary, #5bcefa);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reply-submit-btn:hover {
+  background: #3da8d9;
+}
+
+.reply-cancel-btn {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reply-cancel-btn:hover {
+  background: #f0f0f0;
+  border-color: #ccc;
+}
+
+.login-prompt-small {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.login-prompt-small a {
+  color: var(--color-primary, #5bcefa);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-prompt-small a:hover {
+  text-decoration: underline;
+}
+
+/* =============================================
+   NESTED REPLIES STYLES
+   ============================================= */
+
+.comment-replies-container {
+  margin-left: 55px;
+  margin-top: 15px;
+  border-left: 2px solid #e0e0e0;
+  padding-left: 20px;
+}
+
+.comment-reply-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-reply-item:last-child {
+  border-bottom: none;
+}
+
+.comment-reply-item .comment-header-modern {
+  padding-bottom: 8px;
+}
+
+.comment-reply-item .comment-avatar-modern.reply-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.comment-reply-item .comment-body-modern {
+  padding-left: 42px;
+}
+
+.comment-reply-item .comment-actions-modern.reply-actions {
+  padding-left: 42px;
+  margin-top: 8px;
+}
+
+/* Mobile responsiveness for replies */
+@media (max-width: 768px) {
+  .reply-form-container {
+    margin-left: 20px;
+    padding: 12px;
+  }
+
+  .comment-replies-container {
+    margin-left: 20px;
+    padding-left: 15px;
+  }
+
+  .comment-reply-item .comment-body-modern,
+  .comment-reply-item .comment-actions-modern.reply-actions {
+    padding-left: 38px;
   }
 }

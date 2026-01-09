@@ -760,3 +760,210 @@ exports.searchBlogPosts = async (req, res) => {
         res.status(500).json({ error: "Failed to search blog posts" });
     }
 };
+
+/**
+ * POST /api/blog-posts/:postId/comment/:commentId/vote
+ * Vote (upvote/downvote) on a comment
+ * Demonstrates: Embedded vote arrays in comment subdocument
+ */
+exports.voteComment = async (req, res) => {
+    try {
+        const { postId, commentId } = req.params;
+        const { voteType } = req.body; // 'up' or 'down'
+
+        console.log(`Vote request: postId=${postId}, commentId=${commentId}, voteType=${voteType}`);
+
+        if (!voteType || !['up', 'down'].includes(voteType)) {
+            return res.status(400).json({ error: "Invalid vote type. Use 'up' or 'down'" });
+        }
+
+        // Get user ID (anonymous if not logged in)
+        const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
+
+        // Find the post
+        const post = await BlogPost.findOne({ postId });
+        if (!post) {
+            console.log(`Post not found: ${postId}`);
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        // Find the comment
+        const commentIndex = post.comments.findIndex(c => c.commentId === commentId);
+        if (commentIndex === -1) {
+            console.log(`Comment not found: ${commentId}`);
+            return res.status(404).json({ error: "Comment not found" });
+        }
+
+        // Get comment and ensure arrays exist
+        let upvotes = Array.isArray(post.comments[commentIndex].upvotes) 
+            ? [...post.comments[commentIndex].upvotes] 
+            : [];
+        let downvotes = Array.isArray(post.comments[commentIndex].downvotes) 
+            ? [...post.comments[commentIndex].downvotes] 
+            : [];
+
+        const hasUpvoted = upvotes.includes(userId);
+        const hasDownvoted = downvotes.includes(userId);
+
+        if (voteType === 'up') {
+            if (hasUpvoted) {
+                // Remove upvote (toggle off)
+                upvotes = upvotes.filter(id => id !== userId);
+            } else {
+                // Add upvote and remove downvote if exists
+                upvotes.push(userId);
+                downvotes = downvotes.filter(id => id !== userId);
+            }
+        } else { // voteType === 'down'
+            if (hasDownvoted) {
+                // Remove downvote (toggle off)
+                downvotes = downvotes.filter(id => id !== userId);
+            } else {
+                // Add downvote and remove upvote if exists
+                downvotes.push(userId);
+                upvotes = upvotes.filter(id => id !== userId);
+            }
+        }
+
+        // Update the comment using MongoDB atomic update
+        await BlogPost.updateOne(
+            { postId, "comments.commentId": commentId },
+            {
+                $set: {
+                    "comments.$.upvotes": upvotes,
+                    "comments.$.downvotes": downvotes
+                }
+            }
+        );
+
+        console.log(`✅ Vote ${voteType} on comment ${commentId} by user ${userId}`);
+
+        res.json({
+            success: true,
+            upvotes: upvotes.length,
+            downvotes: downvotes.length,
+            hasUpvoted: upvotes.includes(userId),
+            hasDownvoted: downvotes.includes(userId)
+        });
+
+    } catch (error) {
+        console.error('❌ Error voting on comment:', error);
+        res.status(500).json({ error: "Failed to vote on comment" });
+    }
+};
+
+/**
+ * POST /blog-content/:postId/comment/:parentCommentId/reply
+ * Add a reply to an existing comment
+ * Demonstrates: Nested comments with parent reference
+ */
+exports.addReply = async (req, res) => {
+    try {
+        const { postId, parentCommentId } = req.params;
+        const { commentText } = req.body;
+
+        console.log(`Reply request: postId=${postId}, parentCommentId=${parentCommentId}, body=`, req.body);
+
+        // Check if user is logged in
+        if (!req.session || !req.session.user) {
+            console.log('Reply rejected: User not logged in');
+            return res.status(401).json({ error: "You must be logged in to reply" });
+        }
+
+        // Validate comment text
+        if (!commentText || commentText.trim().length === 0) {
+            console.log('Reply rejected: Empty comment text');
+            return res.status(400).json({ error: "Reply cannot be empty" });
+        }
+
+        // Check if the blog post exists
+        const post = await BlogPost.findOne({ postId });
+        if (!post) {
+            console.log(`Reply rejected: Post not found ${postId}`);
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        // Check if the parent comment exists
+        const parentComment = post.comments.find(c => c.commentId === parentCommentId);
+        if (!parentComment) {
+            console.log(`Reply rejected: Parent comment not found ${parentCommentId}`);
+            return res.status(404).json({ error: "Parent comment not found" });
+        }
+
+        const userId = req.session.user.id;
+        const userName = req.session.user.username;
+
+        // Create new reply comment
+        const newReply = {
+            commentId: `REP${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            userId,
+            userName,
+            text: commentText.trim(),
+            timestamp: new Date(),
+            parentCommentId: parentCommentId,
+            upvotes: [],
+            downvotes: []
+        };
+
+        // Add reply to comments array
+        const result = await BlogPost.updateOne(
+            { postId },
+            { $push: { comments: newReply } }
+        );
+
+        if (result.modifiedCount === 0) {
+            console.error(`❌ Failed to add reply to post ${postId}`);
+            return res.status(500).json({ error: "Failed to save reply" });
+        }
+
+        console.log(`✅ Reply added to comment ${parentCommentId} on post ${postId} by user ${userName}`);
+        
+        // Return the new reply for AJAX updates
+        res.json({
+            success: true,
+            reply: {
+                ...newReply,
+                timeAgo: 'just now'
+            }
+        });
+
+    } catch (error) {
+        console.error('❌ Error adding reply:', error);
+        res.status(500).json({ error: "An error occurred while posting your reply." });
+    }
+};
+
+/**
+ * GET /api/blog-posts/:postId/comment/:commentId/votes
+ * Get vote status for a comment
+ */
+exports.getCommentVotes = async (req, res) => {
+    try {
+        const { postId, commentId } = req.params;
+
+        const post = await BlogPost.findOne({ postId });
+        if (!post) {
+            return res.status(404).json({ error: "Blog post not found" });
+        }
+
+        const comment = post.comments.find(c => c.commentId === commentId);
+        if (!comment) {
+            return res.status(404).json({ error: "Comment not found" });
+        }
+
+        const userId = req.session && req.session.user ? req.session.user.id : `anon-${req.ip}`;
+        const upvotes = comment.upvotes || [];
+        const downvotes = comment.downvotes || [];
+
+        res.json({
+            upvotes: upvotes.length,
+            downvotes: downvotes.length,
+            hasUpvoted: upvotes.includes(userId),
+            hasDownvoted: downvotes.includes(userId)
+        });
+
+    } catch (error) {
+        console.error('❌ Error getting comment votes:', error);
+        res.status(500).json({ error: "Failed to get comment votes" });
+    }
+};
