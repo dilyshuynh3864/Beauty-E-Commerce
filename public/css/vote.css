@@ -181,3 +181,258 @@
         left: 10px;
     }
 }
+
+/* Vote Button Styling */
+.vote-btn,
+.vote-comment {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.vote-btn:hover,
+.vote-comment:hover {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Voted state - red/pink color */
+.vote-btn.voted,
+.vote-comment.voted {
+    color: #ff4757 !important;
+    background-color: #fff5f5;
+}
+
+.vote-btn.voted:hover,
+.vote-comment.voted:hover {
+    background-color: #ffe6e6;
+    color: #ff3742 !important;
+}
+
+/* Vote count styling */
+.vote-count {
+    font-weight: 500;
+    font-size: 13px;
+}
+
+/* Disabled state during voting */
+.vote-btn:disabled,
+.vote-comment:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Vote Login Modal Styling */
+.vote-login-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(2px);
+}
+
+.vote-login-modal {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 420px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vote-login-modal .modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vote-login-modal .modal-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.vote-login-modal .modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.vote-login-modal .modal-close-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.vote-login-modal .modal-body {
+    padding: 30px 20px;
+}
+
+.login-prompt-content {
+    text-align: center;
+}
+
+.login-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,
+    50%,
+    100% {
+        transform: scale(1);
+    }
+
+    25%,
+    75% {
+        transform: scale(1.1);
+    }
+}
+
+.login-prompt-content p {
+    color: #333;
+    font-size: 16px;
+    margin: 0 0 10px 0;
+    line-height: 1.5;
+}
+
+.login-subtext {
+    color: #666 !important;
+    font-size: 14px !important;
+}
+
+.vote-login-modal .modal-actions {
+    padding: 0 20px 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.vote-login-modal .btn-secondary,
+.vote-login-modal .btn-primary {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.vote-login-modal .btn-secondary {
+    background-color: #f8f9fa;
+    color: #666;
+    border: 1px solid #dee2e6;
+}
+
+.vote-login-modal .btn-secondary:hover {
+    background-color: #e9ecef;
+    color: #333;
+}
+
+.vote-login-modal .btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.vote-login-modal .btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* Vote Notification Styling */
+.vote-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+    z-index: 10001;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.vote-notification.success {
+    background-color: #28a745;
+}
+
+.vote-notification.error {
+    background-color: #dc3545;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vote-login-modal {
+        margin: 20px;
+        width: calc(100% - 40px);
+    }
+
+    .vote-login-modal .modal-actions {
+        flex-direction: column;
+    }
+
+    .vote-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        text-align: center;
+    }
+}
+
+/* Forum page specific vote button styling */
+.discussion-post .post-actions .vote-btn {
+    background-color: transparent;
+    border: 1px solid #ddd;
+}
+
+.discussion-post .post-actions .vote-btn:hover {
+    border-color: #ff4757;
+    background-color: #fff5f5;
+}
+
+.discussion-post .post-actions .vote-btn.voted {
+    border-color: #ff4757;
+    background-color: #fff5f5;
+}

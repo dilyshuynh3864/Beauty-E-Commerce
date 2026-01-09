@@ -1,8 +1,7 @@
 <%- include ('partials/head') %> <%- include ('partials/nav') %>
-<link rel="stylesheet" href="/css/discussion-page.css" />
 <link rel="stylesheet" href="/css/discussion-post.css" />
-<link rel="stylesheet" href="/css/discussion_forum.css" />
 <link rel="stylesheet" href="/css/vote.css" />
+<link rel="stylesheet" href="/css/inline-edit.css" />
 
 <!-- Dynamic Breadcrumbs -->
 <%- include('partials/breadcrumbs', { breadcrumbs: [ { text: 'Discussion Forum',
@@ -42,13 +41,10 @@ null} ] }) %>
           </span>
           <% } %>
 
-          <!-- Edit button - FORUM STYLE -->
+          <!-- Edit button - Updated for inline editing -->
           <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
           <div class="discussion-actions">
             <button class="action-btn edit-btn" title="Edit Post" data-post-id="<%= post.postId %>">Edit</button>
-            <% if (locals.user.isAdmin) { %>
-            <button class="action-btn delete-btn" title="Delete Post" data-post-id="<%= post.postId %>">Delete</button>
-            <% } %>
           </div>
           <% } %>
         </div>
@@ -57,9 +53,8 @@ null} ] }) %>
       <h1 class="post-title"><%= post.title || 'Untitled Post' %></h1>
 
       <div class="post-content">
-        <div class="post-text-full">
-          <%= post.body || 'No content available' %>
-        </div>
+        <div class="post-text"><%= post.body || 'No content available' %></div>
+        <div class="post-text-full" style="display: none;"><%= post.body || 'No content available' %></div>
 
         <!-- Post Images (if any) -->
         <% if (post.images && post.images.length > 0) { %>
@@ -73,27 +68,17 @@ null} ] }) %>
         <% } %>
       </div>
 
-      <!-- Post Stats - FORUM STYLE -->
-      <div class="post-stats">
-        <span class="comment-count">
-          💬 <%= post.commentCount || 0 %> comment<%= (post.commentCount || 0) !== 1 ? 's' : '' %>
-        </span>
-        <span class="post-date">📅 <%= post.createdAt ? new Date(post.createdAt).toLocaleDateString() : 'Unknown date' %></span>
-        <span class="post-id">#<%= post.postId || 'UNKNOWN' %></span>
-      </div>
-
       <!-- Post Actions with Vote Button - FORUM STYLE -->
       <div class="post-actions">
-        <button class="vote-btn" data-post-id="<%= post.postId %>" title="Like this post">
-          ❤️ <span class="vote-count">0</span>
+        <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
+          🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="scrollToComments()">
           💬 Reply
         </button>
         <button class="share-btn" onclick="sharePost('<%= post.postId %>')">
-          📤 Share
+          Share
         </button>
-        <a href="/forum" class="btn-primary back-btn">← Back to Forum</a>
       </div>
     </article>
 
@@ -139,8 +124,8 @@ null} ] }) %>
 
         <!-- Comment Actions with Vote Button -->
         <div class="comment-actions">
-          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="Like this comment">
-            ❤️ <span class="vote-count">0</span>
+          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="<%= locals.user ? 'Like this comment' : 'Login to like this comment' %>">
+            🤍 <span class="vote-count">0</span>
           </button>
           <button class="comment-btn reply-comment" data-comment-id="<%= comment.comment_id %>">
             💬 Reply
@@ -176,13 +161,54 @@ null} ] }) %>
               <p><%= reply.text %></p>
             </div>
             <div class="comment-actions">
-              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="Like this reply">
-                ❤️ <span class="vote-count">0</span>
+              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="<%= locals.user ? 'Like this reply' : 'Login to like this reply' %>">
+                🤍 <span class="vote-count">0</span>
               </button>
-              <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>">
+              <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>" data-parent-comment-id="<%= comment.comment_id %>">
                 💬 Reply
               </button>
             </div>
+
+            <!-- Nested replies to replies -->
+            <% if (reply.replies && reply.replies.length > 0) { %>
+            <div class="comment-replies nested-replies">
+              <% reply.replies.forEach((nestedReply) => { %>
+              <div class="comment-reply nested-reply" data-comment-id="<%= nestedReply.comment_id %>">
+                <div class="comment-header">
+                  <div class="comment-header-left">
+                    <img src="<%= nestedReply.user && nestedReply.user.avatar ? nestedReply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= nestedReply.user.username %> Avatar" class="comment-avatar" />
+                    <span class="comment-username"><%= nestedReply.user.username %></span>
+                    <span class="comment-time"><%= nestedReply.timeAgo %></span>
+                    <span class="comment-date">• <%= nestedReply.formattedDate %></span>
+                  </div>
+                  <% if (locals.user && (locals.user.userId === nestedReply.userId || locals.user.isAdmin)) { %>
+                  <div class="comment-header-right">
+                    <button class="action-btn edit-btn edit-comment" data-comment-id="<%= nestedReply.comment_id %>" title="Edit Comment">
+                      Edit
+                    </button>
+                    <% if (locals.user.isAdmin) { %>
+                    <button class="action-btn delete-btn delete-comment" data-comment-id="<%= nestedReply.comment_id %>" data-post-id="<%= post.postId %>" title="Delete Comment">
+                      Delete
+                    </button>
+                    <% } %>
+                  </div>
+                  <% } %>
+                </div>
+                <div class="comment-body">
+                  <p><%= nestedReply.text %></p>
+                </div>
+                <div class="comment-actions">
+                  <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= nestedReply.comment_id %>" title="<%= locals.user ? 'Like this nested reply' : 'Login to like this nested reply' %>">
+                    🤍 <span class="vote-count">0</span>
+                  </button>
+                  <button class="comment-btn reply-comment" data-comment-id="<%= nestedReply.comment_id %>" data-parent-comment-id="<%= reply.comment_id %>">
+                    💬 Reply
+                  </button>
+                </div>
+              </div>
+              <% }); %>
+            </div>
+            <% } %>
           </div>
           <% }); %>
         </div>
@@ -244,20 +270,22 @@ null} ] }) %>
 <div id="loginPromptModal" class="comment-modal" style="display: none">
   <div class="modal-content-comment">
     <div class="modal-header">
-      <h3>🔐 Login Required</h3>
+      <h3>Login Required</h3>
       <span class="close-login-prompt-modal">&times;</span>
     </div>
     <div class="modal-body">
-      <p style="text-align: center; margin-bottom: 20px; color: #666">
-        You need to be logged in to add comments.
-      </p>
-      <div class="comment-form-actions">
-        <button type="button" class="btn-secondary" onclick="closeLoginPromptModal()">
-          Cancel
-        </button>
-        <button type="button" class="btn-primary" onclick="goToLogin()">
-          Go to Login
-        </button>
+      <div class="login-prompt-content">
+        <div class="login-prompt-icon">🔐</div>
+        <h4>Please log in to comment</h4>
+        <p>You need to be logged in to participate in discussions and leave comments.</p>
+        <div class="login-prompt-actions">
+          <button type="button" class="btn-primary" onclick="goToLogin()">
+            Go to Login
+          </button>
+          <button type="button" class="btn-secondary" onclick="closeLoginPromptModal()">
+            Cancel
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -274,9 +302,6 @@ null} ] }) %>
 
 <!-- Edit -->
 <script src="/js/edit-post.js"></script>
-
-<!-- Add new post -->
-<script src="/js/add-post.js"></script>
 
 <!-- Delete post -->
 <script src="/js/delete-post.js"></script>

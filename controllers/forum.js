@@ -363,6 +363,8 @@ exports.getForum = async (req, res) => {
         images: post.images || [],
         createdAt: post.created_date,
         comments: post.comments || [],
+        votes: post.votes || [],
+        voteCount: post.votes ? post.votes.length : 0,
         user: {
           username: username,
           avatar: avatar,
@@ -910,6 +912,8 @@ exports.postID = async (req, res) => {
           comment.body ||
           "No comment text",
         timestamp,
+        votes: comment.votes || [],
+        voteCount: comment.votes ? comment.votes.length : 0,
         user: {
           username: commentUsername,
           avatar: commentAvatar,
@@ -920,29 +924,49 @@ exports.postID = async (req, res) => {
       };
     }));
 
-    // Build nested comment structure
+    // Build nested comment structure - enhanced for multiple levels
     const commentMap = {};
     const topLevelComments = [];
 
-    // First pass: create a map of all comments
+    // First pass: create a map of all comments and initialize replies arrays
     enrichedComments.forEach((comment) => {
+      comment.replies = []; // Initialize replies array
       commentMap[comment.comment_id] = comment;
     });
 
-    // Second pass: organize into nested structure
+    // Second pass: organize into nested structure with support for multiple levels
     enrichedComments.forEach((comment) => {
       if (comment.parent_comment_id && commentMap[comment.parent_comment_id]) {
         // This is a reply, add it to parent's replies array
-        commentMap[comment.parent_comment_id].replies.push(comment);
+        const parent = commentMap[comment.parent_comment_id];
+        parent.replies.push(comment);
+
+        // Sort replies by timestamp (oldest first for natural conversation flow)
+        parent.replies.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
       } else {
         // This is a top-level comment
         topLevelComments.push(comment);
       }
     });
 
+    // Sort top-level comments by timestamp (newest first)
+    topLevelComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+    // Function to count all comments including nested replies
+    function countAllComments(comments) {
+      let count = 0;
+      comments.forEach(comment => {
+        count++; // Count the comment itself
+        if (comment.replies && comment.replies.length > 0) {
+          count += countAllComments(comment.replies); // Recursively count replies
+        }
+      });
+      return count;
+    }
+
     // Calculate comment counts
     const topLevelCount = topLevelComments.length;
-    const totalWithReplies = enrichedComments.length;
+    const totalWithReplies = countAllComments(topLevelComments);
 
     console.log("Calculated comment counts:", {
       topLevelCount,
@@ -958,6 +982,8 @@ exports.postID = async (req, res) => {
       images: post.images || [],
       createdAt: post.created_date,
       comments: topLevelComments,
+      votes: post.votes || [],
+      voteCount: post.votes ? post.votes.length : 0,
       user: {
         username,
         avatar: avatar,
@@ -976,6 +1002,7 @@ exports.postID = async (req, res) => {
       username: enrichedPost.user.username,
       commentCount: enrichedPost.commentCount,
       totalComments: enrichedPost.totalCommentCount,
+      voteCount: enrichedPost.voteCount,
     });
 
     res.render("discussion-page", {
@@ -993,7 +1020,7 @@ exports.postID = async (req, res) => {
   }
 };
 
-// Controller function to handle the '/api/vote' route
+// Controller function to handle the '/api/vote' route - Updated for database persistence
 exports.postVote = async (req, res) => {
   try {
     const { postId, commentId, action } = req.body;
@@ -1014,46 +1041,87 @@ exports.postVote = async (req, res) => {
       });
     }
 
-    if (!global.votes) {
-      global.votes = {};
+    // Get user ID from session - require authentication
+    if (!req.session || !req.session.user) {
+      return res.status(401).json({
+        success: false,
+        error: "You must be logged in to vote",
+      });
     }
 
-    const voteKey = commentId ? `comment_${commentId}` : `post_${postId}`;
+    const userId = req.session.user.userId;
 
-    const userId = req.ip || "anonymous";
-
-    if (!global.votes[voteKey]) {
-      global.votes[voteKey] = {
-        count: 0,
-        voters: new Set(),
-      };
+    // Find the post
+    const post = await Post.findOne({ post_id: parseInt(postId) });
+    if (!post) {
+      return res.status(404).json({
+        success: false,
+        error: "Post not found",
+      });
     }
 
-    const voteData = global.votes[voteKey];
-    const hasVoted = voteData.voters.has(userId);
+    let voteTarget, voteArray, targetName;
+
+    if (commentId) {
+      // Voting on a comment
+      const comment = post.comments.find(c => c.comment_id === parseInt(commentId));
+      if (!comment) {
+        return res.status(404).json({
+          success: false,
+          error: "Comment not found",
+        });
+      }
+      voteTarget = comment;
+      voteArray = comment.votes || [];
+      targetName = "comment";
+    } else {
+      // Voting on the post
+      voteTarget = post;
+      voteArray = post.votes || [];
+      targetName = "post";
+    }
+
+    // Initialize votes array if it doesn't exist
+    if (!voteArray) {
+      voteArray = [];
+    }
+
+    // Check if user has already voted
+    const existingVoteIndex = voteArray.findIndex(vote => vote.userId === userId);
+    const hasVoted = existingVoteIndex !== -1;
 
     if (action === "like") {
       if (!hasVoted) {
-        voteData.voters.add(userId);
-        voteData.count++;
+        // Add new vote
+        voteArray.push({
+          userId: userId,
+          timestamp: new Date()
+        });
       }
     } else if (action === "unlike") {
       if (hasVoted) {
-        voteData.voters.delete(userId);
-        voteData.count--;
+        // Remove existing vote
+        voteArray.splice(existingVoteIndex, 1);
       }
     }
 
+    // Update the vote array and count
+    voteTarget.votes = voteArray;
+    voteTarget.voteCount = voteArray.length;
+
+    // Save to database
+    await post.save();
+
     const responseData = {
       success: true,
-      type: commentId ? "comment" : "post",
+      type: targetName,
       itemId: commentId || postId,
-      count: voteData.count,
-      hasVoted: voteData.voters.has(userId),
+      count: voteArray.length,
+      hasVoted: voteArray.some(vote => vote.userId === userId),
       action: action,
     };
 
-    console.log("Vote processed:", responseData);
+    console.log("Vote processed and saved to database:", responseData);
 
     res.json(responseData);
   } catch (error) {
@@ -1066,41 +1134,43 @@ exports.postVote = async (req, res) => {
   }
 };
 
-// Controller function to handle the '/api/post/:postId/votes' route for specific post votes and its comments
-exports.exclusiveVote = (req, res) => {
+// Controller function to handle the '/api/post/:postId/votes' route - Updated for database
+exports.exclusiveVote = async (req, res) => {
   try {
     const { postId } = req.params;
 
-    if (!global.votes) {
-      global.votes = {};
+    const post = await Post.findOne({ post_id: parseInt(postId) });
+    if (!post) {
+      return res.status(404).json({ error: "Post not found" });
     }
 
-    const userId = req.ip || "anonymous";
+    const userId = req.session?.user?.userId;
     const result = {
       post: { count: 0, hasVoted: false },
       comments: {},
     };
 
-    const postVoteKey = `post_${postId}`;
-    if (global.votes[postVoteKey]) {
-      const postVoteData = global.votes[postVoteKey];
+    // Check post votes
+    if (post.votes && Array.isArray(post.votes)) {
       result.post = {
-        count: postVoteData.count,
-        hasVoted: postVoteData.voters.has(userId),
+        count: post.votes.length,
+        hasVoted: userId ? post.votes.some(vote => vote.userId === userId) : false,
       };
     }
 
-    Object.keys(global.votes).forEach((key) => {
-      if (key.startsWith("comment_")) {
-        const voteData = global.votes[key];
-        result.comments[key] = {
-          count: voteData.count,
-          hasVoted: voteData.voters.has(userId),
-        };
-      }
-    });
+    // Check comment votes
+    if (post.comments && Array.isArray(post.comments)) {
+      post.comments.forEach(comment => {
+        if (comment.votes && Array.isArray(comment.votes)) {
+          result.comments[`comment_${comment.comment_id}`] = {
+            count: comment.votes.length,
+            hasVoted: userId ? comment.votes.some(vote => vote.userId === userId) : false,
+          };
+        }
+      });
+    }
 
-    console.log(`Fetched votes for post ${postId}:`, {
+    console.log(`Fetched votes for post ${postId} from database:`, {
       postVotes: result.post.count,
       commentVotes: Object.keys(result.comments).length,
     });

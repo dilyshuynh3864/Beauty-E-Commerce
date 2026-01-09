@@ -587,8 +587,7 @@ exports.authenticateLogin = async (req, res) => {
     }
 
     console.log(
-      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${
-        userCart.items?.length || 0
+      `✅ Successful login: ${user.username} (${user.email}) - Cart: ${userCart.items?.length || 0
       } items, Orders: ${userOrders.length}`
     );
 
@@ -921,10 +920,10 @@ exports.getAccount = async (req, res) => {
       // Format date of birth for display
       dobFormatted = accountUser.dob
         ? new Date(accountUser.dob).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
         : "Not provided";
 
       // Parse dob for form fields
@@ -1671,18 +1670,29 @@ exports.verifyCurrentPassword = async (req, res) => {
 
 // Controller function to check authentication status /api/check-auth
 exports.authStatus = (req, res) => {
-  if (req.session && req.session.user) {
-    res.json({
-      authenticated: true,
-      user: {
-        username: req.session.user.username,
-        userId: req.session.user.userId,
-        id: req.session.user.userId || req.session.user.id, // Add id field for compatibility
-        isAdmin: req.session.user.isAdmin || false,
-      },
+  try {
+    if (req.session && req.session.user) {
+      res.json({
+        authenticated: true,
+        user: {
+          userId: req.session.user.userId,
+          username: req.session.user.username,
+          email: req.session.user.email,
+          isAdmin: req.session.user.isAdmin || false
+        }
+      });
+    } else {
+      res.json({
+        authenticated: false,
+        user: null
+      });
+    }
+  } catch (error) {
+    console.error('Auth status check error:', error);
+    res.status(500).json({
+      authenticated: false,
+      error: 'Failed to check authentication status'
     });
-  } else {
-    res.json({ authenticated: false });
   }
 };
 
@@ -1694,8 +1704,7 @@ exports.requireAdmin = (req, res, next) => {
     next();
   } else {
     console.warn(
-      `⚠️ Admin access denied for user: ${
-        req.session?.user?.username || "Unknown"
+      `⚠️ Admin access denied for user: ${req.session?.user?.username || "Unknown"
       }`
     );
     // For API requests, return JSON error; for page requests, redirect to login

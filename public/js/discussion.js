@@ -71,11 +71,17 @@ function closeCommentModal() {
 
 // Login prompt modal functions
 function openLoginPromptModal() {
-  document.getElementById("loginPromptModal").style.display = "flex";
+  const loginModal = document.getElementById("loginPromptModal");
+  if (loginModal) {
+    loginModal.style.display = "flex";
+  }
 }
 
 function closeLoginPromptModal() {
-  document.getElementById("loginPromptModal").style.display = "none";
+  const loginModal = document.getElementById("loginPromptModal");
+  if (loginModal) {
+    loginModal.style.display = "none";
+  }
 }
 
 function goToLogin() {
@@ -84,13 +90,14 @@ function goToLogin() {
 
 // Add comment functionality
 document.addEventListener("DOMContentLoaded", function () {
+  // Check authentication status when page loads
+  checkAuthenticationStatus();
+
   const addCommentBtn = document.getElementById("addCommentBtn");
   const addFirstCommentBtn = document.getElementById("addFirstCommentBtn");
   const commentForm = document.getElementById("commentForm");
   const closeBtn = document.querySelector(".close-comment-modal");
-  const closeLoginPromptBtn = document.querySelector(
-    ".close-login-prompt-modal"
-  );
+  const closeLoginPromptBtn = document.querySelector(".close-login-prompt-modal");
 
   if (addCommentBtn) {
     addCommentBtn.addEventListener("click", openCommentModal);
@@ -161,6 +168,13 @@ document.addEventListener("DOMContentLoaded", function () {
             window.replyingToCommentId = null;
 
             closeCommentModal();
+
+            // Reinitialize edit buttons for the new comment
+            if (window.reinitializeEditButtons) {
+              setTimeout(() => {
+                window.reinitializeEditButtons();
+              }, 100);
+            }
           } else {
             showNotification(data.error || "Failed to post comment", "error");
           }
@@ -176,23 +190,25 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Close modal when clicking outside
-  document
-    .getElementById("commentModal")
-    .addEventListener("click", function (e) {
+  const commentModal = document.getElementById("commentModal");
+  if (commentModal) {
+    commentModal.addEventListener("click", function (e) {
       if (e.target === this) {
         closeCommentModal();
       }
     });
+  }
 
-  document
-    .getElementById("loginPromptModal")
-    .addEventListener("click", function (e) {
+  const loginPromptModal = document.getElementById("loginPromptModal");
+  if (loginPromptModal) {
+    loginPromptModal.addEventListener("click", function (e) {
       if (e.target === this) {
         closeLoginPromptModal();
       }
     });
+  }
 
-  // Reply functionality for comments
+  // Reply functionality for comments - enhanced to handle nested replies
   document.addEventListener("click", function (e) {
     if (e.target.classList.contains("reply-comment")) {
       // Check if user is authenticated
@@ -202,38 +218,97 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const commentId = e.target.getAttribute("data-comment-id");
+      const parentCommentId = e.target.getAttribute("data-parent-comment-id") || commentId;
+
       console.log("Replying to comment:", commentId);
-      // Store the parent comment ID in a global variable
+      console.log("Parent comment ID:", parentCommentId);
+
+      // Store both the comment being replied to and the top-level parent
       window.replyingToCommentId = commentId;
+      window.parentCommentId = parentCommentId;
+
       // Update modal title to indicate it's a reply
-      const modalTitle = document.querySelector(
-        "#commentModal .modal-header h3"
-      );
+      const modalTitle = document.querySelector("#commentModal .modal-header h3");
       if (modalTitle) {
-        modalTitle.textContent = "Add a Reply";
+        const replyingToUser = e.target.closest('.comment-thread, .comment-reply')?.querySelector('.comment-username')?.textContent || 'comment';
+        modalTitle.textContent = `Reply to ${replyingToUser}`;
       }
+
       // Open the comment modal for reply
       openCommentModal();
-    }
-
-    if (e.target.classList.contains("edit-comment")) {
-      const commentId = e.target.getAttribute("data-comment-id");
-      const commentThread = e.target.closest(".comment-thread");
-      console.log("Editing comment:", commentId);
-      toggleCommentEditMode(commentThread);
-    }
-
-    if (e.target.classList.contains("delete-comment")) {
-      const commentId = e.target.getAttribute("data-comment-id");
-      if (confirm("Are you sure you want to delete this comment?")) {
-        console.log("Deleting comment:", commentId);
-        showNotification("Delete comment feature coming soon!", "info");
-      }
     }
   });
 });
 
-// Function to add a comment to the page dynamically
+/**
+ * Check authentication status from server
+ */
+async function checkAuthenticationStatus() {
+  try {
+    const response = await fetch('/api/check-auth');
+    const data = await response.json();
+
+    // Set global authentication status
+    window.isUserAuthenticated = data.authenticated || false;
+    window.currentUser = data.user || null;
+
+    console.log('Authentication status:', window.isUserAuthenticated ? 'Logged in' : 'Not logged in');
+
+    // Update UI based on authentication status
+    updateUIForAuthStatus();
+  } catch (error) {
+    console.error('Failed to check authentication status:', error);
+    window.isUserAuthenticated = false;
+    window.currentUser = null;
+  }
+}
+
+/**
+ * Update UI elements based on authentication status
+ */
+function updateUIForAuthStatus() {
+  const addCommentBtn = document.getElementById("addCommentBtn");
+  const addFirstCommentBtn = document.getElementById("addFirstCommentBtn");
+  const replyButtons = document.querySelectorAll(".reply-comment");
+
+  if (!window.isUserAuthenticated) {
+    // Update button text to indicate login required
+    if (addCommentBtn) {
+      addCommentBtn.innerHTML = '🔐 Login to Comment';
+      addCommentBtn.title = 'You must be logged in to leave a comment';
+    }
+
+    if (addFirstCommentBtn) {
+      addFirstCommentBtn.innerHTML = '🔐 Login to Comment';
+      addFirstCommentBtn.title = 'You must be logged in to leave a comment';
+    }
+
+    // Update reply buttons
+    replyButtons.forEach(btn => {
+      btn.innerHTML = '🔐 Login to Reply';
+      btn.title = 'You must be logged in to reply';
+    });
+  } else {
+    // Restore original button text for authenticated users
+    if (addCommentBtn) {
+      addCommentBtn.innerHTML = '💬 Add Comment';
+      addCommentBtn.title = 'Add a comment to this discussion';
+    }
+
+    if (addFirstCommentBtn) {
+      addFirstCommentBtn.innerHTML = '💬 Add the first comment';
+      addFirstCommentBtn.title = 'Be the first to comment on this post';
+    }
+
+    // Update reply buttons
+    replyButtons.forEach(btn => {
+      btn.innerHTML = '💬 Reply';
+      btn.title = 'Reply to this comment';
+    });
+  }
+}
+
+// Function to add a comment to the page dynamically - enhanced for nested replies
 function addCommentToPage(commentData, parentCommentId) {
   const commentsSection = document.getElementById("commentsSection");
 
@@ -252,7 +327,7 @@ function addCommentToPage(commentData, parentCommentId) {
     year: "numeric",
   });
 
-  // Create comment HTML
+  // Create comment HTML with proper edit button classes
   const commentHTML = `
     <div class="comment-reply" data-comment-id="${commentData.comment_id}">
       <div class="comment-header">
@@ -291,6 +366,7 @@ function addCommentToPage(commentData, parentCommentId) {
         <button
           class="comment-btn reply-comment"
           data-comment-id="${commentData.comment_id}"
+          ${parentCommentId ? `data-parent-comment-id="${parentCommentId}"` : ''}
         >
           💬 Reply
         </button>
@@ -300,19 +376,42 @@ function addCommentToPage(commentData, parentCommentId) {
 
   // If this is a reply to an existing comment
   if (parentCommentId) {
-    const parentComment = document.querySelector(
-      `.comment-thread[data-comment-id="${parentCommentId}"]`
-    );
-    if (parentComment) {
-      // Find or create the replies container
-      let repliesContainer = parentComment.querySelector(".comment-replies");
-      if (!repliesContainer) {
-        repliesContainer = document.createElement("div");
-        repliesContainer.className = "comment-replies";
-        parentComment.appendChild(repliesContainer);
+    // First try to find the specific comment being replied to
+    let targetComment = document.querySelector(`.comment-thread[data-comment-id="${parentCommentId}"], .comment-reply[data-comment-id="${parentCommentId}"]`);
+
+    if (targetComment) {
+      // Check if we're replying to a nested reply
+      if (targetComment.classList.contains('comment-reply') && !targetComment.classList.contains('comment-thread')) {
+        // This is a reply to a reply - add it as a nested reply
+        let nestedRepliesContainer = targetComment.querySelector(".nested-replies");
+        if (!nestedRepliesContainer) {
+          // Create nested replies container
+          nestedRepliesContainer = document.createElement("div");
+          nestedRepliesContainer.className = "comment-replies nested-replies";
+          targetComment.appendChild(nestedRepliesContainer);
+        }
+
+        // Add nested reply class to the new comment
+        const nestedCommentHTML = commentHTML.replace(
+          'class="comment-reply"',
+          'class="comment-reply nested-reply"'
+        );
+        nestedRepliesContainer.insertAdjacentHTML("beforeend", nestedCommentHTML);
+      } else {
+        // This is a reply to a top-level comment
+        let repliesContainer = targetComment.querySelector(".comment-replies:not(.nested-replies)");
+        if (!repliesContainer) {
+          // Create replies container
+          repliesContainer = document.createElement("div");
+          repliesContainer.className = "comment-replies";
+          targetComment.appendChild(repliesContainer);
+        }
+        repliesContainer.insertAdjacentHTML("beforeend", commentHTML);
       }
-      // Add the reply to the replies container
-      repliesContainer.insertAdjacentHTML("beforeend", commentHTML);
+
+      // Update reply buttons to include parent comment ID for proper nesting
+      updateReplyButtonsForNesting(targetComment);
+
       return;
     }
   }
@@ -323,13 +422,49 @@ function addCommentToPage(commentData, parentCommentId) {
     'class="comment-thread"'
   );
 
-  // Insert the new comment at the end of comments section (before any footer/pagination)
+  // Insert the new comment at the end of comments section
   const commentsHeader = commentsSection.querySelector(".comments-header");
   if (commentsHeader) {
     commentsHeader.insertAdjacentHTML("afterend", topLevelCommentHTML);
   } else {
     commentsSection.insertAdjacentHTML("beforeend", topLevelCommentHTML);
   }
+
+  // Reinitialize edit buttons for the new comment
+  if (window.reinitializeEditButtons) {
+    setTimeout(() => {
+      window.reinitializeEditButtons();
+    }, 100);
+  }
+}
+
+/**
+ * Update reply buttons in a comment tree to maintain proper parent relationships
+ */
+function updateReplyButtonsForNesting(commentElement) {
+  const topLevelCommentId = commentElement.dataset.commentId;
+
+  // Update reply buttons in direct replies
+  const directReplies = commentElement.querySelectorAll('.comment-replies:not(.nested-replies) > .comment-reply');
+  directReplies.forEach(reply => {
+    const replyButton = reply.querySelector('.reply-comment');
+    if (replyButton) {
+      replyButton.setAttribute('data-parent-comment-id', topLevelCommentId);
+    }
+  });
+
+  // Update reply buttons in nested replies
+  const nestedReplies = commentElement.querySelectorAll('.nested-replies .nested-reply');
+  nestedReplies.forEach(nestedReply => {
+    const replyButton = nestedReply.querySelector('.reply-comment');
+    if (replyButton) {
+      // For nested replies, set the parent as the direct parent reply
+      const parentReply = nestedReply.closest('.comment-reply:not(.nested-reply)');
+      if (parentReply) {
+        replyButton.setAttribute('data-parent-comment-id', parentReply.dataset.commentId);
+      }
+    }
+  });
 }
 
 // Function to update comment count
@@ -372,212 +507,12 @@ function getTimeAgo(date) {
   return date.toLocaleDateString();
 }
 
-// Comment edit functionality
-function toggleCommentEditMode(commentThread) {
-  const isEditing = commentThread.classList.contains("editing");
-
-  if (!isEditing) {
-    enterCommentEditMode(commentThread);
-  } else {
-    saveCommentEditChanges(commentThread);
-  }
-}
-
-function enterCommentEditMode(commentThread) {
-  console.log("Entering comment edit mode...");
-
-  // Add editing class
-  commentThread.classList.add("editing");
-
-  // Get current content
-  const commentBody = commentThread.querySelector(".comment-body p");
-  const editButton = commentThread.querySelector(".edit-comment");
-
-  // Store original content
-  const originalText = commentBody.textContent;
-  commentBody.setAttribute("data-original-text", originalText);
-
-  // Replace text with textarea
-  const textTextarea = document.createElement("textarea");
-  textTextarea.value = originalText.trim();
-  textTextarea.className = "edit-comment-input";
-  textTextarea.rows = 3;
-  commentBody.style.display = "none";
-  commentBody.parentNode.insertBefore(textTextarea, commentBody);
-
-  // Change button text and add cancel button
-  editButton.textContent = "Save";
-  editButton.classList.add("save-comment");
-
-  // Add cancel button
-  const cancelButton = document.createElement("button");
-  cancelButton.textContent = "Cancel";
-  cancelButton.className = "action-btn cancel-btn cancel-comment";
-  cancelButton.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    cancelCommentEdit(commentThread);
-  });
-
-  editButton.parentNode.insertBefore(cancelButton, editButton.nextSibling);
-
-  // Add delete button
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Delete";
-  deleteButton.className = "action-btn delete-btn-edit delete-comment-btn";
-  deleteButton.style.backgroundColor = "#dc3545";
-  deleteButton.style.marginLeft = "10px";
-  deleteButton.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    deleteCommentFromEdit(commentThread);
-  });
-
-  cancelButton.parentNode.insertBefore(deleteButton, cancelButton.nextSibling);
-
-  // Focus on textarea
-  textTextarea.focus();
-  textTextarea.select();
-
-  console.log("Comment edit mode activated");
-}
-
-function saveCommentEditChanges(commentThread) {
-  console.log("Saving comment changes...");
-
-  // Get input elements
-  const textTextarea = commentThread.querySelector(".edit-comment-input");
-  const commentBody = commentThread.querySelector(".comment-body p");
-  const editButton = commentThread.querySelector(".edit-comment");
-  const cancelButton = commentThread.querySelector(".cancel-comment");
-
-  // Get new value
-  const newText = textTextarea.value.trim();
-
-  // Validate input
-  if (!newText) {
-    showNotification("Comment text cannot be empty", "error");
-    return;
-  }
-
-  if (newText.length < 3) {
-    showNotification("Comment must be at least 3 characters long", "error");
-    return;
-  }
-
-  // Get comment and post IDs
-  const commentId = commentThread.getAttribute("data-comment-id");
-  const postElement = document.querySelector(".discussion-post");
-  const postId = postElement ? postElement.getAttribute("data-post-id") : null;
-
-  if (!postId || !commentId) {
-    showNotification("Error: Could not identify comment", "error");
-    return;
-  }
-
-  // Save to server
-  saveCommentToServer(postId, commentId, newText, commentThread, {
-    textTextarea,
-    commentBody,
-    editButton,
-    cancelButton,
-  });
-}
-
-function cancelCommentEdit(commentThread) {
-  console.log("Canceling comment edit...");
-
-  // Get input elements
-  const textTextarea = commentThread.querySelector(".edit-comment-input");
-  const commentBody = commentThread.querySelector(".comment-body p");
-  const editButton = commentThread.querySelector(".edit-comment");
-  const cancelButton = commentThread.querySelector(".cancel-comment");
-  const deleteButton = commentThread.querySelector(".delete-comment-btn");
-
-  // Show original element
-  commentBody.style.display = "block";
-
-  // Remove input element
-  if (textTextarea) textTextarea.remove();
-
-  // Reset button
-  editButton.textContent = "Edit";
-  editButton.classList.remove("save-comment");
-
-  // Remove cancel and delete buttons
-  if (cancelButton) cancelButton.remove();
-  if (deleteButton) deleteButton.remove();
-
-  // Remove editing class
-  commentThread.classList.remove("editing");
-
-  console.log("Comment edit canceled");
-}
-
-function saveCommentToServer(postId, commentId, text, commentThread, elements) {
-  const { textTextarea, commentBody, editButton, cancelButton } = elements;
-
-  fetch(`/api/posts/${postId}/comments/${commentId}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ text }),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      if (data.success) {
-        // Update content
-        commentBody.textContent = text;
-
-        // Show original element
-        commentBody.style.display = "block";
-
-        // Remove input element
-        if (textTextarea) textTextarea.remove();
-
-        // Reset button
-        editButton.textContent = "Edit";
-        editButton.classList.remove("save-comment");
-
-        // Remove cancel button
-        if (cancelButton) cancelButton.remove();
-
-        // Remove editing class
-        commentThread.classList.remove("editing");
-
-        // Add visual feedback
-        commentThread.classList.add("just-edited");
-        setTimeout(() => {
-          commentThread.classList.remove("just-edited");
-        }, 2000);
-
-        showNotification("Comment updated successfully!", "success");
-        console.log("Comment saved successfully");
-      } else {
-        showNotification(
-          data.error || "Failed to update comment. Please try again.",
-          "error"
-        );
-      }
-    })
-    .catch((error) => {
-      console.error("Error:", error);
-      showNotification(
-        "An error occurred while updating the comment.",
-        "error"
-      );
-    });
-}
-
 // Notification system
 function showNotification(message, type = "info") {
   const notification = document.createElement("div");
   notification.className = `notification ${type}`;
   notification.innerHTML = `
-        <span class="notification-icon">${
-          type === "success" ? "✅" : type === "error" ? "❌" : "ℹ️"
-        }</span>
+        <span class="notification-icon">${type === "success" ? "✅" : type === "error" ? "❌" : "ℹ️"}</span>
         <span class="notification-text">${message}</span>
     `;
 
@@ -586,13 +521,12 @@ function showNotification(message, type = "info") {
         top: 20px;
         right: 20px;
         z-index: 1001;
-        background: ${
-          type === "success"
-            ? "#28a745"
-            : type === "error"
-            ? "#dc3545"
-            : "#17a2b8"
-        };
+        background: ${type === "success"
+      ? "#28a745"
+      : type === "error"
+        ? "#dc3545"
+        : "#17a2b8"
+    };
         color: white;
         padding: 12px 20px;
         border-radius: 8px;
@@ -613,66 +547,4 @@ function showNotification(message, type = "info") {
     notification.style.transform = "translateX(100%)";
     setTimeout(() => notification.remove(), 300);
   }, 3000);
-}
-
-function deleteCommentFromEdit(commentThread) {
-  const commentId = commentThread.getAttribute("data-comment-id");
-  const postElement = document.querySelector(".discussion-post");
-  const postId = postElement ? postElement.getAttribute("data-post-id") : null;
-  const commentText =
-    commentThread.querySelector(".comment-body p").textContent;
-
-  if (!postId || !commentId) {
-    showNotification("Error: Could not identify comment", "error");
-    return;
-  }
-
-  const confirmMsg = `Are you sure you want to permanently delete this comment?\n\n"${commentText.substring(
-    0,
-    100
-  )}${commentText.length > 100 ? "..." : ""}"\n\nThis action cannot be undone.`;
-
-  if (confirm(confirmMsg)) {
-    // Show deleting state
-    commentThread.style.opacity = "0.5";
-    commentThread.style.pointerEvents = "none";
-
-    fetch(`/api/posts/${postId}/comments/${commentId}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.success) {
-          // Animate removal
-          commentThread.style.transition = "all 0.3s ease-out";
-          commentThread.style.height = "0";
-          commentThread.style.margin = "0";
-          commentThread.style.padding = "0";
-          commentThread.style.opacity = "0";
-          commentThread.style.transform = "translateX(-100%)";
-
-          setTimeout(() => {
-            commentThread.remove();
-            updateCommentCount();
-            showNotification("Comment deleted successfully", "success");
-          }, 300);
-        } else {
-          commentThread.style.opacity = "1";
-          commentThread.style.pointerEvents = "auto";
-          showNotification(data.error || "Failed to delete comment", "error");
-        }
-      })
-      .catch((error) => {
-        console.error("Error deleting comment:", error);
-        commentThread.style.opacity = "1";
-        commentThread.style.pointerEvents = "auto";
-        showNotification(
-          "An error occurred while deleting the comment",
-          "error"
-        );
-      });
-  }
 }

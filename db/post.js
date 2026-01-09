@@ -7,7 +7,15 @@ const commentSchema = new mongoose.Schema({
   user_id: String,
   comment_text: String,
   timestamp: { type: Date, default: Date.now },
-  parent_comment_id: Number
+  parent_comment_id: Number,
+  votes: {
+    type: [{
+      userId: { type: String, required: true },
+      timestamp: { type: Date, default: Date.now }
+    }],
+    default: []
+  },
+  voteCount: { type: Number, default: 0 }
 });
 
 // Define the post schema
@@ -20,7 +28,15 @@ const postSchema = new mongoose.Schema({
   created_date: { type: Date, default: Date.now },
   updated_date: { type: Date, default: Date.now },
   images: [String],
-  comments: [commentSchema]
+  comments: [commentSchema],
+  votes: {
+    type: [{
+      userId: { type: String, required: true },
+      timestamp: { type: Date, default: Date.now }
+    }],
+    default: []
+  },
+  voteCount: { type: Number, default: 0 }
 });
 
 // Create the post model directly from individual posts

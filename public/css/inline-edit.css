@@ -1,0 +1,508 @@
+/* Inline Edit Styles */
+.post-editing {
+    background-color: #fef8f8;
+    border: 2px solid #e74c3c;
+    border-radius: 8px;
+    position: relative;
+}
+
+.post-editing .post-title,
+.post-editing .post-content {
+    margin-bottom: 8px;
+}
+
+.inline-edit-title {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background: white;
+    resize: vertical;
+    min-height: 50px;
+    font-family: inherit;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inline-edit-title:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.inline-edit-content {
+    width: 100%;
+    padding: 16px;
+    font-size: 1rem;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background: white;
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+    line-height: 1.6;
+    margin-top: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inline-edit-content:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.inline-edit-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #dee2e6;
+    justify-content: flex-start;
+}
+
+.inline-edit-btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 100px;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.inline-edit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-save {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.btn-save:hover:not(:disabled) {
+    background: #218838;
+    border-color: #1e7e34;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-cancel {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.btn-delete:hover:not(:disabled) {
+    background: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Loading state */
+.inline-edit-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.inline-edit-loading .inline-edit-btn {
+    opacity: 0.5;
+}
+
+/* Character count */
+.character-count {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.character-count.warning {
+    color: #ffc107;
+}
+
+.character-count.error {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Validation errors */
+.inline-edit-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-edit-error::before {
+    content: '⚠️';
+    flex-shrink: 0;
+}
+
+/* Success message */
+.inline-edit-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inline-edit-success::before {
+    content: '✅';
+    flex-shrink: 0;
+}
+
+/* Animation for edit mode transition */
+.post-edit-transition {
+    transition: all 0.3s ease;
+}
+
+/* Hide read more button during edit */
+.post-editing .read-more-btn {
+    display: none;
+}
+
+/* Hide post actions during edit */
+.post-editing .post-actions {
+    display: none;
+}
+
+/* Edit button active state */
+.edit-btn.editing {
+    background: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+.edit-btn.editing:hover {
+    background: #c82333 !important;
+    border-color: #bd2130 !important;
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.notification.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.notification.redirect {
+    background: #d1ecf1;
+    color: #0c5460;
+    border-left: 4px solid #17a2b8;
+}
+
+.notification-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.notification-text {
+    flex: 1;
+}
+
+.redirect-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #17a2b8;
+    width: 0%;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Progress bar animation */
+@keyframes progressFill {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* Comment editing styles */
+.comment-thread.comment-editing,
+.comment-reply.comment-editing {
+    border: 2px solid #007bff;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.15);
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+}
+
+.inline-edit-comment {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.9rem;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    background: white;
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.inline-edit-comment:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.comment-edit-actions {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #dee2e6;
+    gap: 8px;
+}
+
+.comment-edit-actions .inline-edit-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    min-width: 80px;
+}
+
+/* Comment editing visual feedback */
+.edit-comment.editing {
+    background: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+.edit-comment.editing:hover {
+    background: #c82333 !important;
+    border-color: #bd2130 !important;
+}
+
+/* Hide comment actions during edit */
+.comment-editing .comment-actions {
+    display: none;
+}
+
+/* Comment loading state */
+.comment-thread.inline-edit-loading,
+.comment-reply.inline-edit-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.comment-thread.inline-edit-loading::after,
+.comment-reply.inline-edit-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+    border-radius: 8px;
+}
+
+/* Responsive adjustments for comments */
+@media (max-width: 768px) {
+    .inline-edit-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .inline-edit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .inline-edit-title {
+        font-size: 1.25rem;
+    }
+
+    .notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+
+    .comment-edit-actions {
+        flex-direction: column;
+    }
+
+    .comment-edit-actions .inline-edit-btn {
+        width: 100%;
+    }
+
+    .inline-edit-comment {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .inline-edit-title,
+    .inline-edit-content {
+        padding: 12px;
+    }
+
+    .character-count {
+        font-size: 0.8rem;
+    }
+
+    .comment-thread.comment-editing,
+    .comment-reply.comment-editing {
+        padding: 8px;
+    }
+
+    .inline-edit-comment {
+        min-height: 60px;
+    }
+}
+
+/* Animation for post deletion */
+.discussion-post.deleting {
+    transition: all 0.5s ease-out;
+    opacity: 0.5;
+    transform: scale(0.95);
+    filter: grayscale(100%);
+}
+
+/* Focus management */
+.inline-edit-title:focus,
+.inline-edit-content:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Loading state for buttons */
+.inline-edit-btn:disabled {
+    position: relative;
+}
+
+.inline-edit-btn:disabled::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Accessibility improvements */
+.inline-edit-title:focus-visible,
+.inline-edit-content:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.inline-edit-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+
+    .inline-edit-title,
+    .inline-edit-content {
+        border-width: 3px;
+    }
+
+    .notification {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+
+    .discussion-post.post-edit-transition,
+    .inline-edit-title,
+    .inline-edit-content,
+    .inline-edit-btn,
+    .notification {
+        transition: none;
+    }
+
+    .notification {
+        transform: none;
+        opacity: 1;
+    }
+}
