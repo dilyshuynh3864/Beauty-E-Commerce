@@ -71,11 +71,17 @@ function closeCommentModal() {
 
 // Login prompt modal functions
 function openLoginPromptModal() {
-  document.getElementById("loginPromptModal").style.display = "flex";
+  const loginModal = document.getElementById("loginPromptModal");
+  if (loginModal) {
+    loginModal.style.display = "flex";
+  }
 }
 
 function closeLoginPromptModal() {
-  document.getElementById("loginPromptModal").style.display = "none";
+  const loginModal = document.getElementById("loginPromptModal");
+  if (loginModal) {
+    loginModal.style.display = "none";
+  }
 }
 
 function goToLogin() {
@@ -88,9 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const addFirstCommentBtn = document.getElementById("addFirstCommentBtn");
   const commentForm = document.getElementById("commentForm");
   const closeBtn = document.querySelector(".close-comment-modal");
-  const closeLoginPromptBtn = document.querySelector(
-    ".close-login-prompt-modal"
-  );
+  const closeLoginPromptBtn = document.querySelector(".close-login-prompt-modal");
 
   if (addCommentBtn) {
     addCommentBtn.addEventListener("click", openCommentModal);
@@ -161,6 +165,13 @@ document.addEventListener("DOMContentLoaded", function () {
             window.replyingToCommentId = null;
 
             closeCommentModal();
+
+            // Reinitialize edit buttons for the new comment
+            if (window.reinitializeEditButtons) {
+              setTimeout(() => {
+                window.reinitializeEditButtons();
+              }, 100);
+            }
           } else {
             showNotification(data.error || "Failed to post comment", "error");
           }
@@ -176,23 +187,25 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Close modal when clicking outside
-  document
-    .getElementById("commentModal")
-    .addEventListener("click", function (e) {
+  const commentModal = document.getElementById("commentModal");
+  if (commentModal) {
+    commentModal.addEventListener("click", function (e) {
       if (e.target === this) {
         closeCommentModal();
       }
     });
+  }
 
-  document
-    .getElementById("loginPromptModal")
-    .addEventListener("click", function (e) {
+  const loginPromptModal = document.getElementById("loginPromptModal");
+  if (loginPromptModal) {
+    loginPromptModal.addEventListener("click", function (e) {
       if (e.target === this) {
         closeLoginPromptModal();
       }
     });
+  }
 
-  // Reply functionality for comments
+  // Reply functionality for comments - only handle reply buttons, let edit-post.js handle edit buttons
   document.addEventListener("click", function (e) {
     if (e.target.classList.contains("reply-comment")) {
       // Check if user is authenticated
@@ -206,30 +219,14 @@ document.addEventListener("DOMContentLoaded", function () {
       // Store the parent comment ID in a global variable
       window.replyingToCommentId = commentId;
       // Update modal title to indicate it's a reply
-      const modalTitle = document.querySelector(
-        "#commentModal .modal-header h3"
-      );
+      const modalTitle = document.querySelector("#commentModal .modal-header h3");
       if (modalTitle) {
         modalTitle.textContent = "Add a Reply";
       }
       // Open the comment modal for reply
       openCommentModal();
     }
-
-    if (e.target.classList.contains("edit-comment")) {
-      const commentId = e.target.getAttribute("data-comment-id");
-      const commentThread = e.target.closest(".comment-thread");
-      console.log("Editing comment:", commentId);
-      toggleCommentEditMode(commentThread);
-    }
-
-    if (e.target.classList.contains("delete-comment")) {
-      const commentId = e.target.getAttribute("data-comment-id");
-      if (confirm("Are you sure you want to delete this comment?")) {
-        console.log("Deleting comment:", commentId);
-        showNotification("Delete comment feature coming soon!", "info");
-      }
-    }
+    // Remove edit and delete handlers - let edit-post.js handle these
   });
 });
 
@@ -252,7 +249,7 @@ function addCommentToPage(commentData, parentCommentId) {
     year: "numeric",
   });
 
-  // Create comment HTML
+  // Create comment HTML with proper edit button classes
   const commentHTML = `
     <div class="comment-reply" data-comment-id="${commentData.comment_id}">
       <div class="comment-header">
@@ -330,6 +327,13 @@ function addCommentToPage(commentData, parentCommentId) {
   } else {
     commentsSection.insertAdjacentHTML("beforeend", topLevelCommentHTML);
   }
+
+  // Reinitialize edit buttons for the new comment
+  if (window.reinitializeEditButtons) {
+    setTimeout(() => {
+      window.reinitializeEditButtons();
+    }, 100);
+  }
 }
 
 // Function to update comment count
@@ -372,212 +376,12 @@ function getTimeAgo(date) {
   return date.toLocaleDateString();
 }
 
-// Comment edit functionality
-function toggleCommentEditMode(commentThread) {
-  const isEditing = commentThread.classList.contains("editing");
-
-  if (!isEditing) {
-    enterCommentEditMode(commentThread);
-  } else {
-    saveCommentEditChanges(commentThread);
-  }
-}
-
-function enterCommentEditMode(commentThread) {
-  console.log("Entering comment edit mode...");
-
-  // Add editing class
-  commentThread.classList.add("editing");
-
-  // Get current content
-  const commentBody = commentThread.querySelector(".comment-body p");
-  const editButton = commentThread.querySelector(".edit-comment");
-
-  // Store original content
-  const originalText = commentBody.textContent;
-  commentBody.setAttribute("data-original-text", originalText);
-
-  // Replace text with textarea
-  const textTextarea = document.createElement("textarea");
-  textTextarea.value = originalText.trim();
-  textTextarea.className = "edit-comment-input";
-  textTextarea.rows = 3;
-  commentBody.style.display = "none";
-  commentBody.parentNode.insertBefore(textTextarea, commentBody);
-
-  // Change button text and add cancel button
-  editButton.textContent = "Save";
-  editButton.classList.add("save-comment");
-
-  // Add cancel button
-  const cancelButton = document.createElement("button");
-  cancelButton.textContent = "Cancel";
-  cancelButton.className = "action-btn cancel-btn cancel-comment";
-  cancelButton.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    cancelCommentEdit(commentThread);
-  });
-
-  editButton.parentNode.insertBefore(cancelButton, editButton.nextSibling);
-
-  // Add delete button
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Delete";
-  deleteButton.className = "action-btn delete-btn-edit delete-comment-btn";
-  deleteButton.style.backgroundColor = "#dc3545";
-  deleteButton.style.marginLeft = "10px";
-  deleteButton.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    deleteCommentFromEdit(commentThread);
-  });
-
-  cancelButton.parentNode.insertBefore(deleteButton, cancelButton.nextSibling);
-
-  // Focus on textarea
-  textTextarea.focus();
-  textTextarea.select();
-
-  console.log("Comment edit mode activated");
-}
-
-function saveCommentEditChanges(commentThread) {
-  console.log("Saving comment changes...");
-
-  // Get input elements
-  const textTextarea = commentThread.querySelector(".edit-comment-input");
-  const commentBody = commentThread.querySelector(".comment-body p");
-  const editButton = commentThread.querySelector(".edit-comment");
-  const cancelButton = commentThread.querySelector(".cancel-comment");
-
-  // Get new value
-  const newText = textTextarea.value.trim();
-
-  // Validate input
-  if (!newText) {
-    showNotification("Comment text cannot be empty", "error");
-    return;
-  }
-
-  if (newText.length < 3) {
-    showNotification("Comment must be at least 3 characters long", "error");
-    return;
-  }
-
-  // Get comment and post IDs
-  const commentId = commentThread.getAttribute("data-comment-id");
-  const postElement = document.querySelector(".discussion-post");
-  const postId = postElement ? postElement.getAttribute("data-post-id") : null;
-
-  if (!postId || !commentId) {
-    showNotification("Error: Could not identify comment", "error");
-    return;
-  }
-
-  // Save to server
-  saveCommentToServer(postId, commentId, newText, commentThread, {
-    textTextarea,
-    commentBody,
-    editButton,
-    cancelButton,
-  });
-}
-
-function cancelCommentEdit(commentThread) {
-  console.log("Canceling comment edit...");
-
-  // Get input elements
-  const textTextarea = commentThread.querySelector(".edit-comment-input");
-  const commentBody = commentThread.querySelector(".comment-body p");
-  const editButton = commentThread.querySelector(".edit-comment");
-  const cancelButton = commentThread.querySelector(".cancel-comment");
-  const deleteButton = commentThread.querySelector(".delete-comment-btn");
-
-  // Show original element
-  commentBody.style.display = "block";
-
-  // Remove input element
-  if (textTextarea) textTextarea.remove();
-
-  // Reset button
-  editButton.textContent = "Edit";
-  editButton.classList.remove("save-comment");
-
-  // Remove cancel and delete buttons
-  if (cancelButton) cancelButton.remove();
-  if (deleteButton) deleteButton.remove();
-
-  // Remove editing class
-  commentThread.classList.remove("editing");
-
-  console.log("Comment edit canceled");
-}
-
-function saveCommentToServer(postId, commentId, text, commentThread, elements) {
-  const { textTextarea, commentBody, editButton, cancelButton } = elements;
-
-  fetch(`/api/posts/${postId}/comments/${commentId}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ text }),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      if (data.success) {
-        // Update content
-        commentBody.textContent = text;
-
-        // Show original element
-        commentBody.style.display = "block";
-
-        // Remove input element
-        if (textTextarea) textTextarea.remove();
-
-        // Reset button
-        editButton.textContent = "Edit";
-        editButton.classList.remove("save-comment");
-
-        // Remove cancel button
-        if (cancelButton) cancelButton.remove();
-
-        // Remove editing class
-        commentThread.classList.remove("editing");
-
-        // Add visual feedback
-        commentThread.classList.add("just-edited");
-        setTimeout(() => {
-          commentThread.classList.remove("just-edited");
-        }, 2000);
-
-        showNotification("Comment updated successfully!", "success");
-        console.log("Comment saved successfully");
-      } else {
-        showNotification(
-          data.error || "Failed to update comment. Please try again.",
-          "error"
-        );
-      }
-    })
-    .catch((error) => {
-      console.error("Error:", error);
-      showNotification(
-        "An error occurred while updating the comment.",
-        "error"
-      );
-    });
-}
-
 // Notification system
 function showNotification(message, type = "info") {
   const notification = document.createElement("div");
   notification.className = `notification ${type}`;
   notification.innerHTML = `
-        <span class="notification-icon">${
-          type === "success" ? "✅" : type === "error" ? "❌" : "ℹ️"
-        }</span>
+        <span class="notification-icon">${type === "success" ? "✅" : type === "error" ? "❌" : "ℹ️"}</span>
         <span class="notification-text">${message}</span>
     `;
 
@@ -586,13 +390,12 @@ function showNotification(message, type = "info") {
         top: 20px;
         right: 20px;
         z-index: 1001;
-        background: ${
-          type === "success"
-            ? "#28a745"
-            : type === "error"
-            ? "#dc3545"
-            : "#17a2b8"
-        };
+        background: ${type === "success"
+      ? "#28a745"
+      : type === "error"
+        ? "#dc3545"
+        : "#17a2b8"
+    };
         color: white;
         padding: 12px 20px;
         border-radius: 8px;
@@ -613,66 +416,4 @@ function showNotification(message, type = "info") {
     notification.style.transform = "translateX(100%)";
     setTimeout(() => notification.remove(), 300);
   }, 3000);
-}
-
-function deleteCommentFromEdit(commentThread) {
-  const commentId = commentThread.getAttribute("data-comment-id");
-  const postElement = document.querySelector(".discussion-post");
-  const postId = postElement ? postElement.getAttribute("data-post-id") : null;
-  const commentText =
-    commentThread.querySelector(".comment-body p").textContent;
-
-  if (!postId || !commentId) {
-    showNotification("Error: Could not identify comment", "error");
-    return;
-  }
-
-  const confirmMsg = `Are you sure you want to permanently delete this comment?\n\n"${commentText.substring(
-    0,
-    100
-  )}${commentText.length > 100 ? "..." : ""}"\n\nThis action cannot be undone.`;
-
-  if (confirm(confirmMsg)) {
-    // Show deleting state
-    commentThread.style.opacity = "0.5";
-    commentThread.style.pointerEvents = "none";
-
-    fetch(`/api/posts/${postId}/comments/${commentId}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.success) {
-          // Animate removal
-          commentThread.style.transition = "all 0.3s ease-out";
-          commentThread.style.height = "0";
-          commentThread.style.margin = "0";
-          commentThread.style.padding = "0";
-          commentThread.style.opacity = "0";
-          commentThread.style.transform = "translateX(-100%)";
-
-          setTimeout(() => {
-            commentThread.remove();
-            updateCommentCount();
-            showNotification("Comment deleted successfully", "success");
-          }, 300);
-        } else {
-          commentThread.style.opacity = "1";
-          commentThread.style.pointerEvents = "auto";
-          showNotification(data.error || "Failed to delete comment", "error");
-        }
-      })
-      .catch((error) => {
-        console.error("Error deleting comment:", error);
-        commentThread.style.opacity = "1";
-        commentThread.style.pointerEvents = "auto";
-        showNotification(
-          "An error occurred while deleting the comment",
-          "error"
-        );
-      });
-  }
 }
