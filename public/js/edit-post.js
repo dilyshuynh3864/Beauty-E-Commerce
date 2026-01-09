@@ -135,27 +135,23 @@
   }
 
   /**
-   * Create action buttons (Save, Cancel, Delete)
+   * Create action buttons (Delete, Save - reordered)
    */
   function createActionButtons(postId) {
     const container = document.createElement('div');
     container.className = 'inline-edit-actions';
 
     container.innerHTML = `
-            <button class="inline-edit-btn btn-save" data-action="save">
-                💾 Save
-            </button>
-            <button class="inline-edit-btn btn-cancel" data-action="cancel">
-                ❌ Cancel
-            </button>
             <button class="inline-edit-btn btn-delete" data-action="delete">
-                🗑️ Delete
+                Delete
+            </button>
+            <button class="inline-edit-btn btn-save" data-action="save">
+                Save
             </button>
         `;
 
     // Add event listeners
     container.querySelector('[data-action="save"]').addEventListener('click', () => savePost(postId));
-    container.querySelector('[data-action="cancel"]').addEventListener('click', () => cancelEdit(postId));
     container.querySelector('[data-action="delete"]').addEventListener('click', () => deletePost(postId));
 
     return container;
