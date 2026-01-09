@@ -2,17 +2,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // Load existing vote counts on page load
   loadVoteCounts();
 
-  /// Use event delegation for better performance and dynamic content
+  // Use event delegation for better performance and dynamic content
   document.addEventListener("click", function (e) {
     const button = e.target.closest(".vote-btn, .vote-comment");
 
-    if (
-      button &&
-      (button.textContent.includes("❤️") ||
-        button.textContent.includes("🤍") ||
-        button.classList.contains("vote-btn") ||
-        button.classList.contains("vote-comment"))
-    ) {
+    if (button && (button.classList.contains("vote-btn") || button.classList.contains("vote-comment"))) {
       e.preventDefault();
       e.stopPropagation();
       handleVoteClick(button);
@@ -21,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   async function handleVoteClick(button) {
     try {
-      // Check if user is authenticated
+      // Check if user is authenticated - show login prompt if not
       if (!window.isUserAuthenticated || !window.currentUser) {
         showVoteLoginPrompt();
         return;
@@ -39,8 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
       button.disabled = true;
 
       // Get post ID and comment ID
-      const postId =
-        button.getAttribute("data-post-id") ||
+      const postId = button.getAttribute("data-post-id") ||
         button.closest(".discussion-post")?.getAttribute("data-post-id") ||
         button.closest("[data-post-id]")?.getAttribute("data-post-id");
 
@@ -52,12 +45,6 @@ document.addEventListener("DOMContentLoaded", function () {
         button.disabled = false;
         return;
       }
-
-      console.log("Voting on:", {
-        postId: postId,
-        commentId: commentId,
-        type: commentId ? "comment" : "post",
-      });
 
       // Determine if currently voted
       const isVoted = button.classList.contains("voted");
@@ -83,15 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const data = await response.json();
 
       if (data.success) {
-        // Update button state - NO ANIMATION
+        // Update button state with color change and count
         updateVoteButton(button, data.count, data.hasVoted);
-
-        console.log(
-          `Vote ${action} successful for ${data.type} ${data.itemId}:`,
-          data.count
-        );
-
-        // Simple notification without animation
         showNotification(`${data.type} ${action}d successfully!`, "success");
       } else {
         throw new Error(data.error || "Vote failed");
@@ -99,11 +79,8 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (error) {
       console.error("Vote error:", error);
       showNotification(`Vote failed: ${error.message}`, "error");
-
-      // Restore original button state
       button.innerHTML = originalContent;
     } finally {
-      // Re-enable button
       button.disabled = false;
     }
   }
@@ -171,9 +148,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Updated updateVoteButton function for consistency
+  // Updated updateVoteButton function with proper color styling
   function updateVoteButton(button, count, hasVoted) {
-    // Find or create vote count span
     let countSpan = button.querySelector(".vote-count");
     if (!countSpan) {
       countSpan = document.createElement("span");
@@ -184,20 +160,20 @@ document.addEventListener("DOMContentLoaded", function () {
     // Update vote count
     countSpan.textContent = count || 0;
 
-    // Update button state - consistent styling
+    // Update button state with color changes
     if (hasVoted) {
       button.classList.add("voted");
+      button.style.color = "#ff4757"; // Red color for liked state
       button.title = "Click to unlike";
     } else {
       button.classList.remove("voted");
+      button.style.color = "#666"; // Gray color for unliked state
       button.title = "Click to like";
     }
 
-    // Update heart emoji - create proper structure
+    // Update heart emoji with proper structure
     const heartEmoji = hasVoted ? "❤️" : "🤍";
-    button.innerHTML = `${heartEmoji} <span class="vote-count">${
-      count || 0
-    }</span>`;
+    button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
   }
 
   // Simple notification function - NO ANIMATIONS
@@ -221,56 +197,49 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// Login prompt functions (global scope)
+// Enhanced login prompt with better styling
 function showVoteLoginPrompt() {
-  // Remove existing prompt if any
   const existingPrompt = document.getElementById("voteLoginPromptModal");
   if (existingPrompt) {
     existingPrompt.remove();
   }
 
-  // Create login prompt modal
   const promptHTML = `
-    <div class="add-post-modal-overlay" id="voteLoginPromptModal">
-      <div class="add-post-modal" style="max-width: 400px;">
+    <div class="vote-login-modal-overlay" id="voteLoginPromptModal">
+      <div class="vote-login-modal">
         <div class="modal-header">
-          <h3>Login Required</h3>
+          <h3>🔒 Login Required</h3>
           <button class="modal-close-btn" onclick="closeVoteLoginPrompt()">&times;</button>
         </div>
         
-        <div class="modal-body" style="text-align: center; padding: 30px 20px;">
-          <div style="font-size: 48px; margin-bottom: 20px;">🔒</div>
-          <p style="font-size: 16px; color: #666; margin-bottom: 25px;">
-            You need to be logged in to like posts and comments.
-          </p>
+        <div class="modal-body">
+          <div class="login-prompt-content">
+            <div class="login-icon">❤️</div>
+            <p>You need to be logged in to like posts and comments.</p>
+            <p class="login-subtext">Join our community to interact with posts!</p>
+          </div>
         </div>
         
         <div class="modal-actions">
-          <button class="btn-secondary" onclick="closeVoteLoginPrompt()" style="width: 100%;">
+          <button class="btn-secondary" onclick="closeVoteLoginPrompt()">
             Cancel
           </button>
-          <button class="btn-primary" onclick="goToLoginFromVote()" style="width: 100%; margin-top: 10px;">
-            Go to Login Page
+          <button class="btn-primary" onclick="goToLoginFromVote()">
+            Login Now
           </button>
         </div>
       </div>
     </div>
   `;
 
-  // Add modal to page
   document.body.insertAdjacentHTML("beforeend", promptHTML);
 
-  // Close on escape key
   document.addEventListener("keydown", handleVoteLoginPromptEscape);
-
-  // Close on outside click
-  document
-    .getElementById("voteLoginPromptModal")
-    .addEventListener("click", function (e) {
-      if (e.target === this) {
-        closeVoteLoginPrompt();
-      }
-    });
+  document.getElementById("voteLoginPromptModal").addEventListener("click", function (e) {
+    if (e.target === this) {
+      closeVoteLoginPrompt();
+    }
+  });
 }
 
 function closeVoteLoginPrompt() {

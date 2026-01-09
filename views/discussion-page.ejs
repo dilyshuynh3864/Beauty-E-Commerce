@@ -73,14 +73,14 @@ null} ] }) %>
 
       <!-- Post Actions with Vote Button - FORUM STYLE -->
       <div class="post-actions">
-        <button class="vote-btn" data-post-id="<%= post.postId %>" title="Like this post">
-          ❤️ <span class="vote-count">0</span>
+        <button class="vote-btn" data-post-id="<%= post.postId %>" title="<%= locals.user ? 'Like this post' : 'Login to like this post' %>">
+          🤍 <span class="vote-count">0</span>
         </button>
         <button class="comment-btn" onclick="scrollToComments()">
           💬 Reply
         </button>
         <button class="share-btn" onclick="sharePost('<%= post.postId %>')">
-          📤 Share
+          Share
         </button>
       </div>
     </article>
@@ -127,8 +127,8 @@ null} ] }) %>
 
         <!-- Comment Actions with Vote Button -->
         <div class="comment-actions">
-          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="Like this comment">
-            ❤️ <span class="vote-count">0</span>
+          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="<%= locals.user ? 'Like this comment' : 'Login to like this comment' %>">
+            🤍 <span class="vote-count">0</span>
           </button>
           <button class="comment-btn reply-comment" data-comment-id="<%= comment.comment_id %>">
             💬 Reply
@@ -164,8 +164,8 @@ null} ] }) %>
               <p><%= reply.text %></p>
             </div>
             <div class="comment-actions">
-              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="Like this reply">
-                ❤️ <span class="vote-count">0</span>
+              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="<%= locals.user ? 'Like this reply' : 'Login to like this reply' %>">
+                🤍 <span class="vote-count">0</span>
               </button>
               <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>">
                 💬 Reply
@@ -224,29 +224,6 @@ null} ] }) %>
           <button type="submit" class="btn-primary">Post Comment</button>
         </div>
       </form>
-    </div>
-  </div>
-</div>
-
-<!-- Login Prompt Modal -->
-<div id="loginPromptModal" class="comment-modal" style="display: none">
-  <div class="modal-content-comment">
-    <div class="modal-header">
-      <h3>🔐 Login Required</h3>
-      <span class="close-login-prompt-modal">&times;</span>
-    </div>
-    <div class="modal-body">
-      <p style="text-align: center; margin-bottom: 20px; color: #666">
-        You need to be logged in to add comments.
-      </p>
-      <div class="comment-form-actions">
-        <button type="button" class="btn-secondary" onclick="closeLoginPromptModal()">
-          Cancel
-        </button>
-        <button type="button" class="btn-primary" onclick="goToLogin()">
-          Go to Login
-        </button>
-      </div>
     </div>
   </div>
 </div>
