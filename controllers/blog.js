@@ -221,12 +221,34 @@ exports.getBlogContent = async (req, res) => {
             likeCount
         };
 
+        // Fetch related posts (same category, excluding current post, max 3)
+        let relatedPosts = [];
+        try {
+            relatedPosts = await BlogPost.find({
+                postId: { $ne: postId },
+                category: post.category,
+                $and: [
+                    { $or: [{ isDeleted: { $ne: true } }, { isDeleted: { $exists: false } }] },
+                    { $or: [{ status: 'published' }, { status: { $exists: false } }] }
+                ]
+            })
+            .sort({ createdAt: -1 })
+            .limit(3)
+            .select('postId title category featuredImage createdAt summary');
+            
+            console.log(`✅ Found ${relatedPosts.length} related posts in category: ${post.category}`);
+        } catch (relatedError) {
+            console.error('⚠️ Error fetching related posts:', relatedError);
+            // Continue without related posts
+        }
+
         console.log(`✅ Retrieved blog post ${postId} with ${enrichedComments.length} comments`);
 
         res.render("blog-content", {
             post: enrichedPost,
             user: req.session?.user || null,
-            currentCommentSort: commentSort
+            currentCommentSort: commentSort,
+            relatedPosts: relatedPosts
         });
     } catch (error) {
         console.error('❌ Error fetching blog content:', error);

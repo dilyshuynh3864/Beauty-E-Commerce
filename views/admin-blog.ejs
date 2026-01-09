@@ -195,6 +195,39 @@
 
           <div class="form-group">
             <label for="post-body">Post Content * <span class="char-count" id="body-count">(0/50000)</span></label>
+            
+            <!-- Formatting Toolbar -->
+            <div class="formatting-toolbar">
+              <button type="button" class="toolbar-btn" onclick="insertFormat('## ', '')" title="Heading">
+                <i class="fa-solid fa-heading"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('### ', '')" title="Subheading">
+                H3
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('**', '**')" title="Bold">
+                <i class="fa-solid fa-bold"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('*', '*')" title="Italic">
+                <i class="fa-solid fa-italic"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('- ', '')" title="Bullet List">
+                <i class="fa-solid fa-list-ul"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertFormat('1. ', '')" title="Numbered List">
+                <i class="fa-solid fa-list-ol"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertLink()" title="Insert Link">
+                <i class="fa-solid fa-link"></i>
+              </button>
+              <button type="button" class="toolbar-btn" onclick="insertImageToBody()" title="Insert Image">
+                <i class="fa-solid fa-image"></i>
+              </button>
+              <span class="toolbar-divider"></span>
+              <button type="button" class="toolbar-btn preview-btn" onclick="togglePreview()" title="Preview">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+            </div>
+            
             <div class="formatting-guide">
               <p class="guide-title"><i class="fa-solid fa-lightbulb"></i> Formatting Tips:</p>
               <ul class="guide-list">
@@ -204,8 +237,20 @@
                 <li><strong>1. Item</strong> - Creates a numbered list</li>
                 <li><strong>**bold**</strong> - Makes text bold</li>
                 <li><strong>*italic*</strong> - Makes text italic</li>
+                <li><strong>[text](url)</strong> - Creates a link</li>
+                <li><strong>![alt](url)</strong> - Inserts an image</li>
               </ul>
             </div>
+            
+            <!-- Preview Panel (hidden by default) -->
+            <div id="content-preview" class="content-preview" style="display: none;">
+              <div class="preview-header">
+                <span>📖 Preview</span>
+                <button type="button" class="close-preview-btn" onclick="togglePreview()">&times;</button>
+              </div>
+              <div id="preview-content" class="preview-body"></div>
+            </div>
+            
             <textarea id="post-body" name="body" required placeholder="Write your post content here...
 
 Example format:
@@ -397,6 +442,131 @@ function changeLimit(value) {
   url.searchParams.set('limit', value);
   url.searchParams.set('page', '1');
   window.location.href = url.toString();
+}
+
+// ============================================
+// FORMATTING TOOLBAR FUNCTIONS
+// ============================================
+
+// Insert formatting at cursor position
+function insertFormat(prefix, suffix) {
+  const textarea = document.getElementById('post-body');
+  if (!textarea) return;
+  
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selectedText = textarea.value.substring(start, end);
+  const beforeText = textarea.value.substring(0, start);
+  const afterText = textarea.value.substring(end);
+  
+  // Check if we need a newline before (for headings/lists)
+  let finalPrefix = prefix;
+  if ((prefix === '## ' || prefix === '### ' || prefix === '- ' || prefix === '1. ') && 
+      start > 0 && beforeText[beforeText.length - 1] !== '\n') {
+    finalPrefix = '\n' + prefix;
+  }
+  
+  // Insert the formatted text
+  textarea.value = beforeText + finalPrefix + selectedText + suffix + afterText;
+  
+  // Set cursor position
+  const newCursorPos = start + finalPrefix.length + selectedText.length + suffix.length;
+  textarea.setSelectionRange(newCursorPos, newCursorPos);
+  textarea.focus();
+  
+  // Trigger input event to update character count
+  textarea.dispatchEvent(new Event('input'));
+}
+
+// Insert image markdown
+function insertImageToBody() {
+  const url = prompt('Enter image URL:');
+  if (url && url.trim()) {
+    const alt = prompt('Enter image description (alt text):', 'Image');
+    insertFormat(`![${alt || 'Image'}](${url.trim()})`, '');
+  }
+}
+
+// Insert link markdown
+function insertLink() {
+  const textarea = document.getElementById('post-body');
+  const selectedText = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd);
+  
+  const linkText = prompt('Enter link text:', selectedText || 'Click here');
+  if (!linkText) return;
+  
+  const url = prompt('Enter URL (e.g., /review?id=P1000 or https://example.com):');
+  if (url && url.trim()) {
+    // Replace selected text or insert at cursor
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const beforeText = textarea.value.substring(0, start);
+    const afterText = textarea.value.substring(end);
+    
+    textarea.value = beforeText + `[${linkText}](${url.trim()})` + afterText;
+    
+    // Set cursor position after inserted link
+    const newPos = start + `[${linkText}](${url.trim()})`.length;
+    textarea.setSelectionRange(newPos, newPos);
+    textarea.focus();
+    textarea.dispatchEvent(new Event('input'));
+  }
+}
+
+// Toggle preview panel
+function togglePreview() {
+  const preview = document.getElementById('content-preview');
+  const previewContent = document.getElementById('preview-content');
+  const textarea = document.getElementById('post-body');
+  
+  if (!preview || !previewContent || !textarea) return;
+  
+  if (preview.style.display === 'none') {
+    // Show preview
+    preview.style.display = 'block';
+    
+    // Convert markdown to HTML for preview
+    let html = textarea.value
+      .split('\n')
+      .map(line => {
+        // Handle headings
+        if (line.startsWith('## ')) {
+          return `<h2>${line.slice(3).trim()}</h2>`;
+        }
+        if (line.startsWith('### ')) {
+          return `<h3>${line.slice(4).trim()}</h3>`;
+        }
+        // Handle bullet points
+        if (line.trim().startsWith('- ')) {
+          return `<li>${line.trim().slice(2)}</li>`;
+        }
+        // Handle numbered lists
+        if (/^\d+\.\s/.test(line.trim())) {
+          return `<li>${line.trim().replace(/^\d+\.\s/, '')}</li>`;
+        }
+        // Handle images
+        line = line.replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" style="max-width:100%;height:auto;margin:10px 0;">');
+        // Handle links [text](url)
+        line = line.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:#5bcefa;text-decoration:underline;">$1</a>');
+        // Handle plain URLs
+        line = line.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#5bcefa;text-decoration:underline;">$1</a>');
+        // Handle bold and italic
+        line = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        line = line.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        // Regular paragraphs
+        if (line.trim()) {
+          return `<p>${line}</p>`;
+        }
+        return '';
+      })
+      .join('')
+      .replace(/(<li>.*?<\/li>)+/g, '<ul>$&</ul>');
+    
+    previewContent.innerHTML = html || '<p style="color:#999;">Start typing to see preview...</p>';
+  } else {
+    // Hide preview
+    preview.style.display = 'none';
+  }
 }
 </script>
 
