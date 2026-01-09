@@ -90,6 +90,9 @@ function goToLogin() {
 
 // Add comment functionality
 document.addEventListener("DOMContentLoaded", function () {
+  // Check authentication status when page loads
+  checkAuthenticationStatus();
+
   const addCommentBtn = document.getElementById("addCommentBtn");
   const addFirstCommentBtn = document.getElementById("addFirstCommentBtn");
   const commentForm = document.getElementById("commentForm");
@@ -226,9 +229,76 @@ document.addEventListener("DOMContentLoaded", function () {
       // Open the comment modal for reply
       openCommentModal();
     }
-    // Remove edit and delete handlers - let edit-post.js handle these
   });
 });
+
+/**
+ * Check authentication status from server
+ */
+async function checkAuthenticationStatus() {
+  try {
+    const response = await fetch('/api/check-auth');
+    const data = await response.json();
+
+    // Set global authentication status
+    window.isUserAuthenticated = data.authenticated || false;
+    window.currentUser = data.user || null;
+
+    console.log('Authentication status:', window.isUserAuthenticated ? 'Logged in' : 'Not logged in');
+
+    // Update UI based on authentication status
+    updateUIForAuthStatus();
+  } catch (error) {
+    console.error('Failed to check authentication status:', error);
+    window.isUserAuthenticated = false;
+    window.currentUser = null;
+  }
+}
+
+/**
+ * Update UI elements based on authentication status
+ */
+function updateUIForAuthStatus() {
+  const addCommentBtn = document.getElementById("addCommentBtn");
+  const addFirstCommentBtn = document.getElementById("addFirstCommentBtn");
+  const replyButtons = document.querySelectorAll(".reply-comment");
+
+  if (!window.isUserAuthenticated) {
+    // Update button text to indicate login required
+    if (addCommentBtn) {
+      addCommentBtn.innerHTML = '🔐 Login to Comment';
+      addCommentBtn.title = 'You must be logged in to leave a comment';
+    }
+
+    if (addFirstCommentBtn) {
+      addFirstCommentBtn.innerHTML = '🔐 Login to Comment';
+      addFirstCommentBtn.title = 'You must be logged in to leave a comment';
+    }
+
+    // Update reply buttons
+    replyButtons.forEach(btn => {
+      btn.innerHTML = '🔐 Login to Reply';
+      btn.title = 'You must be logged in to reply';
+    });
+  } else {
+    // Restore original button text for authenticated users
+    if (addCommentBtn) {
+      addCommentBtn.innerHTML = '💬 Add Comment';
+      addCommentBtn.title = 'Add a comment to this discussion';
+    }
+
+    if (addFirstCommentBtn) {
+      addFirstCommentBtn.innerHTML = '💬 Add the first comment';
+      addFirstCommentBtn.title = 'Be the first to comment on this post';
+    }
+
+    // Update reply buttons
+    replyButtons.forEach(btn => {
+      btn.innerHTML = '💬 Reply';
+      btn.title = 'Reply to this comment';
+    });
+  }
+}
 
 // Function to add a comment to the page dynamically
 function addCommentToPage(commentData, parentCommentId) {

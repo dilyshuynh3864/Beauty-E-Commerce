@@ -225,6 +225,31 @@ null} ] }) %>
   </div>
 </div>
 
+<!-- Login Prompt Modal -->
+<div id="loginPromptModal" class="comment-modal" style="display: none">
+  <div class="modal-content-comment">
+    <div class="modal-header">
+      <h3>Login Required</h3>
+      <span class="close-login-prompt-modal">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="login-prompt-content">
+        <div class="login-prompt-icon">🔐</div>
+        <h4>Please log in to comment</h4>
+        <p>You need to be logged in to participate in discussions and leave comments.</p>
+        <div class="login-prompt-actions">
+          <button type="button" class="btn-primary" onclick="goToLogin()">
+            Go to Login
+          </button>
+          <button type="button" class="btn-secondary" onclick="closeLoginPromptModal()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Load existing scripts -->
 <script src="/js/header.js"></script>
 

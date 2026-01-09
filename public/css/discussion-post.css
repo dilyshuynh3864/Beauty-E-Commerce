@@ -1006,6 +1006,104 @@
     border-color: #ccc;
 }
 
+/* Login Prompt Modal Styles */
+.login-prompt-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.login-prompt-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.login-prompt-content h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.login-prompt-content p {
+    margin: 0 0 25px 0;
+    color: #666;
+    line-height: 1.5;
+}
+
+.login-prompt-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.login-prompt-actions .btn-primary {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-prompt-actions .btn-primary:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.login-prompt-actions .btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.login-prompt-actions .btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+/* Authentication status indicators */
+.auth-required-btn {
+    position: relative;
+    opacity: 0.7;
+}
+
+.auth-required-btn:hover {
+    opacity: 1;
+}
+
+.auth-required-btn::after {
+    content: ' (Login Required)';
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+/* Responsive adjustments for login prompt */
+@media (max-width: 768px) {
+    .login-prompt-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .login-prompt-actions .btn-primary,
+    .login-prompt-actions .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 /* Mobile responsiveness - KEEP CURRENT SIZING */
 @media (max-width: 1200px) {
     .discussion-container.single-column .discussion-post-section {
