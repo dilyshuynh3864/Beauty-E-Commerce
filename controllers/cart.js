@@ -270,7 +270,6 @@ exports.getPurchase = async (req, res) => {
             fullUserData = await User.findOne({
                 $or: [
                     { userId: userId },
-                    { _id: userId },
                     { username: currentUser.username },
                     { email: currentUser.email }
                 ]

@@ -242,14 +242,22 @@ document.addEventListener('DOMContentLoaded', function() {
     // Confirm button functionality
     const confirmBtn = document.querySelector('.confirm-btn');
     if (confirmBtn) {
-        confirmBtn.addEventListener('click', () => {
+        confirmBtn.addEventListener('click', async () => {
+            console.log('Confirm button clicked');
             const selectedItems = document.querySelectorAll('.cart-item .checkbox:checked');
+            console.log('Selected items:', selectedItems.length);
+            
             if (selectedItems.length === 0) {
                 alert('Please select at least one item to proceed.');
                 return;
             }
+            
+            // Navigate to purchase page
+            console.log('Navigating to /purchase');
             window.location.href = '/purchase';
         });
+    } else {
+        console.error('Confirm button not found!');
     }
 
     // Initialize receipt on page load
