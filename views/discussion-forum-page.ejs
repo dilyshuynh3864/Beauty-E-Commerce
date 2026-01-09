@@ -133,7 +133,7 @@
     <% }); %>
 
     <!-- Load More Section -->
-    <% if (posts.length >= 10) { %>
+    <% if (posts.length === 10) { %>
     <div class="load-more-container">
       <button id="loadMoreBtn" class="btn-load-more">
         <span class="load-text">Load More Posts</span>
@@ -144,6 +144,12 @@
           <span></span><span></span><span></span>
         </div>
         <p>Loading more posts...</p>
+      </div>
+    </div>
+    <% } else if (posts.length > 0 && posts.length < 10) { %>
+    <div class="load-more-container">
+      <div class="end-message">
+        <p>🎉 You've seen all posts! Check back later for new discussions.</p>
       </div>
     </div>
     <% } %>
@@ -232,6 +238,9 @@
 
 <!-- Auth redirect handler -->
 <script src="/js/auth-redirect.js"></script>
+
+<!-- Load more posts functionality -->
+<script src="/js/load-more-posts.js"></script>
 
 <!-- Add new post modal -->
 <script src="/js/add-post-modal.js"></script>

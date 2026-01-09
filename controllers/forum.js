@@ -325,13 +325,13 @@ exports.getForum = async (req, res) => {
     // Load users from database first
     const users = await loadUsersFromDatabase();
 
-    // Fetch posts from database, sorted by creation date (newest first)
+    // Fetch only 10 posts from database, sorted by creation date (newest first)
     const postsData = await Post.find({})
       .sort({ created_date: -1 })
-      .limit(20)
+      .limit(10)
       .exec();
 
-    console.log(`📊 Found ${postsData.length} posts from database`);
+    console.log(`📊 Found ${postsData.length} posts from database (limited to 10)`);
 
     const enrichedPosts = await Promise.all(postsData.map(async (post) => {
       const category = post.category
@@ -406,6 +406,100 @@ exports.getForum = async (req, res) => {
       categories: [],
       error: "Unable to load forum posts",
       user: req.session && req.session.user ? req.session.user : null,
+    });
+  }
+};
+
+// Controller function to load more posts - NEW
+exports.loadMorePosts = async (req, res) => {
+  try {
+    const { skip = 0, limit = 10 } = req.query;
+    const skipNum = parseInt(skip) || 0;
+    const limitNum = parseInt(limit) || 10;
+
+    console.log(`🔍 Loading more posts: skip ${skipNum}, limit ${limitNum}`);
+
+    // Load users from database first
+    const users = await loadUsersFromDatabase();
+
+    // Fetch posts from database with skip and limit for pagination
+    const postsData = await Post.find({})
+      .sort({ created_date: -1 })
+      .skip(skipNum)
+      .limit(limitNum)
+      .exec();
+
+    console.log(`📊 Found ${postsData.length} more posts from database`);
+
+    const enrichedPosts = await Promise.all(postsData.map(async (post) => {
+      const category = post.category
+        ? {
+          name:
+            post.category.charAt(0).toUpperCase() +
+            post.category.slice(1).replace("-", " "),
+          slug: post.category,
+          icon: getCategoryIcon(post.category),
+          color: getCategoryColor(post.category),
+        }
+        : getCategoryFromTitle(post.title);
+
+      // Use imported findUserById function
+      const user = await findUserById(post.user_id);
+
+      const username = user && user.username
+        ? `@${user.username}`
+        : await generateDisplayUsername(post.user_id);
+      const avatar = user && user.avatar ? user.avatar : getRandomAvatar();
+
+      return {
+        postId: post.post_id,
+        userId: post.user_id,
+        title: post.title || 'Untitled Post',
+        body: post.body || 'No content available',
+        images: post.images || [],
+        createdAt: post.created_date,
+        comments: post.comments || [],
+        votes: post.votes || [],
+        voteCount: post.votes ? post.votes.length : 0,
+        user: {
+          username: username,
+          avatar: avatar,
+          userId: post.user_id,
+        },
+        category: category,
+        timeAgo: getTimeAgo(post.created_date || new Date()),
+        commentCount: post.comments ? post.comments.length : 0,
+        formattedDate: new Date(post.created_date || new Date()).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }),
+        excerpt:
+          post.body && post.body.length > 150
+            ? post.body.substring(0, 150) + "..."
+            : post.body || 'No content available',
+      };
+    }));
+
+    // Get total count for determining if there are more posts
+    const totalPosts = await Post.countDocuments({});
+    const hasMore = (skipNum + limitNum) < totalPosts;
+
+    res.json({
+      success: true,
+      posts: enrichedPosts,
+      hasMore: hasMore,
+      totalPosts: totalPosts,
+      currentSkip: skipNum,
+      nextSkip: skipNum + limitNum
+    });
+
+  } catch (error) {
+    console.error("❌ Error loading more posts:", error);
+    res.status(500).json({
+      success: false,
+      error: "Failed to load more posts",
+      details: error.message
     });
   }
 };
@@ -924,49 +1018,29 @@ exports.postID = async (req, res) => {
       };
     }));
 
-    // Build nested comment structure - enhanced for multiple levels
+    // Build nested comment structure
     const commentMap = {};
     const topLevelComments = [];
 
-    // First pass: create a map of all comments and initialize replies arrays
+    // First pass: create a map of all comments
     enrichedComments.forEach((comment) => {
-      comment.replies = []; // Initialize replies array
       commentMap[comment.comment_id] = comment;
     });
 
-    // Second pass: organize into nested structure with support for multiple levels
+    // Second pass: organize into nested structure
     enrichedComments.forEach((comment) => {
       if (comment.parent_comment_id && commentMap[comment.parent_comment_id]) {
         // This is a reply, add it to parent's replies array
-        const parent = commentMap[comment.parent_comment_id];
-        parent.replies.push(comment);
-
-        // Sort replies by timestamp (oldest first for natural conversation flow)
-        parent.replies.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+        commentMap[comment.parent_comment_id].replies.push(comment);
       } else {
         // This is a top-level comment
         topLevelComments.push(comment);
       }
     });
 
-    // Sort top-level comments by timestamp (newest first)
-    topLevelComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-    // Function to count all comments including nested replies
-    function countAllComments(comments) {
-      let count = 0;
-      comments.forEach(comment => {
-        count++; // Count the comment itself
-        if (comment.replies && comment.replies.length > 0) {
-          count += countAllComments(comment.replies); // Recursively count replies
-        }
-      });
-      return count;
-    }
-
     // Calculate comment counts
     const topLevelCount = topLevelComments.length;
-    const totalWithReplies = countAllComments(topLevelComments);
+    const totalWithReplies = enrichedComments.length;
 
     console.log("Calculated comment counts:", {
       topLevelCount,

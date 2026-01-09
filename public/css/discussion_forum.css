@@ -459,15 +459,29 @@
     cursor: pointer;
     transition: all 0.3s ease;
     min-width: 200px;
+    position: relative;
+    overflow: hidden;
 }
 
-.btn-load-more:hover {
+.btn-load-more:hover:not(:disabled) {
     background: var(--hd-color);
     transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(217, 117, 107, 0.3);
+}
+
+.btn-load-more:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-load-more:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .loading-indicator {
     padding: 20px;
+    display: none;
 }
 
 .loading-dots {
@@ -509,9 +523,70 @@
 /* End Message */
 .end-message {
     text-align: center;
-    padding: 40px;
+    padding: 20px;
     color: var(--text-color);
     font-style: italic;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+.end-message p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6c757d;
+}
+
+/* Error message for load more */
+.error-message {
+    animation: slideInFromBottom 0.3s ease-out;
+}
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading state animations */
+.btn-load-more.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn-load-more.loading {
+    color: transparent;
+}
+
+/* Load More Section End */
+
+/* Loading state animations */
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }
 
 /* Empty State */
