@@ -91,11 +91,18 @@
             <%= categoryIcon %> <%= categoryName %>
           </span>
 
-          <% if (locals.user && (locals.user.userId === post.userId || locals.user.isAdmin)) { %>
           <div class="discussion-actions">
-            <button class="action-btn edit-btn" title="Edit Post" onclick="event.stopPropagation();">Edit</button>
+            <% if (locals.user) { %>
+            <% if (locals.user.isAdmin) { %>
+            <!-- Admin gets delete button -->
+            <button class="action-btn delete-btn" title="Delete Post" data-post-id="<%= post.postId %>">Delete</button>
+            <% } else if (locals.user.userId === post.userId) { %>
+            <!-- User gets edit button for their own posts -->
+            <button class="action-btn edit-btn" title="Edit Post" data-post-id="<%= post.postId %>">Edit</button>
+            <% } %>
+            <% } %>
           </div>
-          <% } %>
+
         </div>
       </div>
 
@@ -126,7 +133,7 @@
     <% }); %>
 
     <!-- Load More Section -->
-    <% if (posts.length >= 10) { %>
+    <% if (posts.length >= 10 && totalPosts > 10) { %>
     <div class="load-more-container">
       <button id="loadMoreBtn" class="btn-load-more">
         <span class="load-text">Load More Posts</span>
@@ -137,6 +144,12 @@
           <span></span><span></span><span></span>
         </div>
         <p>Loading more posts...</p>
+      </div>
+    </div>
+    <% } else if (posts.length > 0 && totalPosts <= posts.length) { %>
+    <div class="load-more-container">
+      <div class="end-message">
+        <p>🎉 You've seen all posts! Check back later for new discussions.</p>
       </div>
     </div>
     <% } %>
@@ -155,29 +168,46 @@
   </section>
 </main>
 
-<!-- Add CSS for edit mode styling -->
-<style>
-  .discussion-post.edit-mode .post-clickable {
-    cursor: default !important;
-    pointer-events: none;
-  }
+<!-- Add New Post Modal -->
+<div id="addPostModal" class="add-post-modal-overlay" style="display: none;">
+  <div class="add-post-modal">
+    <div class="modal-header">
+      <h3>Create New Discussion Post</h3>
+      <button class="modal-close-btn" onclick="closeAddPostModal()">&times;</button>
+    </div>
 
-  .discussion-post.edit-mode .post-title::after {
-    content: " ✏️ (Editing...)";
-    color: #007bff;
-    font-size: 0.8em;
-    font-weight: normal;
-  }
+    <div class="modal-body">
+      <form id="addPostForm">
+        <div class="form-group">
+          <label for="newPostTitle">Post Title *</label>
+          <input type="text" id="newPostTitle" class="form-input" placeholder="What would you like to discuss?" maxlength="100" required>
+          <span class="char-count" id="titleCharCount">0/100</span>
+        </div>
 
-  .post-clickable {
-    cursor: pointer;
-  }
+        <div class="form-group">
+          <label for="newPostContent">Post Content *</label>
+          <textarea id="newPostContent" class="form-textarea" placeholder="Share your thoughts, questions, or experiences..." rows="6" maxlength="2000" required></textarea>
+          <span class="char-count" id="contentCharCount">0/2000</span>
+        </div>
 
-  .discussion-post.edit-mode {
-    border-left: 4px solid #007bff;
-    background-color: #f8f9ff;
-  }
-</style>
+        <div class="form-group">
+          <label for="postCategory">Category</label>
+          <select id="postCategory" class="form-select">
+            <option value="skincare">Skincare</option>
+            <option value="makeup">Makeup</option>
+            <option value="haircare">Hair Care</option>
+            <option value="bodycare">Body Care</option>
+          </select>
+        </div>
+        <div id="validationMessage" style="display: none;"></div>
+      </form>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeAddPostModal()">Cancel</button>
+      <button class="btn-primary" id="createPostBtn" onclick="createNewPost()">Create Post</button>
+    </div>
+  </div>
+</div>
 
 <!-- Header -->
 <script src="/js/header.js"></script>
@@ -197,9 +227,6 @@
 <!-- Edit post -->
 <script src="/js/edit-post.js"></script>
 
-<!-- Add new post -->
-<script src="/js/add-post.js"></script>
-
 <!-- Forum -->
 <script src="/js/forum.js"></script>
 
@@ -211,5 +238,11 @@
 
 <!-- Auth redirect handler -->
 <script src="/js/auth-redirect.js"></script>
+
+<!-- Load more posts functionality -->
+<script src="/js/load-more-posts.js"></script>
+
+<!-- Add new post modal -->
+<script src="/js/add-post-modal.js"></script>
 
 <%- include ('partials/footer') %>
