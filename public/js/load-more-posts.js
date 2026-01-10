@@ -69,8 +69,8 @@
         setLoadingState(true);
 
         try {
-            // Use the correct API endpoint
-            const response = await fetch(`/forum/api/posts/load-more?skip=${currentSkip}&limit=10`);
+            // Fix the URL - remove '/forum' prefix if present
+            const response = await fetch(`/api/posts/load-more?skip=${currentSkip}&limit=10`);
 
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -175,7 +175,6 @@
             <div class="post-meta" onclick="event.stopPropagation();">
                 <div class="post-header">
                     <span class="user-info">
-                        <img src="${post.user.avatar}" alt="User Icon" class="user-icon" />
                         <span class="username">${post.user.username}</span>
                         ${post.formattedDate}
                     </span>

@@ -28,137 +28,6 @@ function sharePost(postId) {
     }
 }
 
-// Load more posts functionality
-let currentPage = 1;
-const loadMoreBtn = document.getElementById('loadMoreBtn');
-const loadingIndicator = document.getElementById('loadingIndicator');
-
-if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', loadMorePosts);
-}
-
-async function loadMorePosts() {
-    currentPage++;
-
-    // Show loading state
-    loadMoreBtn.style.display = 'none';
-    loadingIndicator.style.display = 'block';
-
-    try {
-        const response = await fetch(`/api/posts?page=${currentPage}&limit=10`);
-        const data = await response.json();
-
-        if (data.posts && data.posts.length > 0) {
-            appendPostsToContainer(data.posts);
-
-            if (!data.pagination.hasMore) {
-                loadMoreBtn.style.display = 'none';
-                showEndMessage();
-            } else {
-                loadMoreBtn.style.display = 'block';
-            }
-        } else {
-            loadMoreBtn.style.display = 'none';
-            showEndMessage();
-        }
-
-    } catch (error) {
-        console.error('Error loading more posts:', error);
-        showNotification('Failed to load more posts', 'error');
-        loadMoreBtn.style.display = 'block';
-    } finally {
-        loadingIndicator.style.display = 'none';
-    }
-}
-
-function appendPostsToContainer(posts) {
-    const container = document.getElementById('postsContainer');
-
-    posts.forEach(post => {
-        const postHTML = createPostHTML(post);
-        container.insertAdjacentHTML('beforeend', postHTML);
-    });
-
-    // Re-initialize functionality for new posts
-    if (typeof makePostsClickable === 'function') {
-        makePostsClickable();
-    }
-}
-
-function createPostHTML(post) {
-    const excerpt = post.body && post.body.length > 150 ? post.body.substring(0, 150) + '...' : (post.body || 'No content available');
-    const readMoreBtn = post.body && post.body.length > 150 ?
-        `<button class="read-more-btn" onclick="toggleContent(this, '${post.postId}')">Read more...</button>` : '';
-
-    // Ensure category has default values
-    const category = post.category || {
-        name: 'General',
-        slug: 'general',
-        icon: '💬',
-        color: '#6c757d'
-    };
-    const categorySlug = category.slug || 'general';
-    const categoryName = category.name || 'General';
-    const categoryIcon = category.icon || '💬';
-    const categoryColor = category.color || '#6c757d';
-
-    return `
-        <div class="discussion-post" 
-             data-post-id="${post.postId}" 
-             data-category="${categorySlug}"
-             data-user-id="${post.userId || 'unknown'}">
-          
-          <div class="post-meta">
-            <div class="post-header">
-              <span class="user-info">
-                <span class="username">${post.user?.username || '@Unknown'}</span> 
-                <span class="post-time">• ${post.timeAgo || 'Just now'}</span>
-              </span>
-              <div class="post-category-container">
-                <span class="post-category ${categorySlug}" 
-                      style="background-color: ${categoryColor};">
-                  ${categoryIcon} ${categoryName}
-                </span>
-              </div>
-            </div>
-            
-            <div class="discussion-actions">
-              <button class="action-btn edit-btn" title="Edit Post">Edit</button>
-              <button class="action-btn delete-btn" title="Delete Post">Delete</button>
-            </div>
-          </div>
-          
-          <h2 class="post-title">${post.title || 'Untitled Post'}</h2>
-          
-          <div class="post-content">
-            <p class="post-text">${excerpt}</p>
-            <p class="post-text-full" style="display: none;">${post.body || 'No content available'}</p>
-            ${readMoreBtn}
-          </div>
-
-          <div class="post-stats">
-            <span class="comment-count">
-              💬 ${post.commentCount || 0} comment${(post.commentCount || 0) !== 1 ? 's' : ''}
-            </span>
-            <span class="post-date">📅 ${post.createdAt ? new Date(post.createdAt).toLocaleDateString() : 'Unknown date'}</span>
-            <span class="post-id">#${post.postId || 'UNKNOWN'}</span>
-          </div>
-
-          <div class="post-actions">
-            <button class="vote-btn" data-post-id="${post.postId}">
-              ❤️ <span class="vote-count">0</span>
-            </button>
-            <button class="comment-btn" onclick="viewPost('${post.postId}')">
-              💬 Reply
-            </button>
-            <button class="share-btn" onclick="sharePost('${post.postId}')">
-              📤 Share
-            </button>
-          </div>
-        </div>
-    `;
-}
-
 /**
  * Toggle post content expansion
  */
@@ -190,16 +59,6 @@ function toggleContent(button, postId) {
 
 // Make function globally available
 window.toggleContent = toggleContent;
-
-function showEndMessage() {
-    const container = document.getElementById('postsContainer');
-    const endMessageHTML = `
-        <div class="end-message">
-            <p>🎉 You've seen all posts! Check back later for new discussions.</p>
-        </div>
-    `;
-    container.insertAdjacentHTML('beforeend', endMessageHTML);
-}
 
 function showNotification(message, type = 'info') {
     // Create notification element
@@ -298,6 +157,9 @@ function initializeDeleteButtons() {
     });
 }
 
+// Make reinitializeEditButtons globally available for load-more-posts.js
+window.reinitializeEditButtons = initializeDeleteButtons;
+
 /**
  * Delete post function for admin users
  */
@@ -369,3 +231,6 @@ function showEmptyState() {
         `;
     }
 }
+
+// Make showNotification globally available
+window.showNotification = showNotification;
