@@ -273,7 +273,8 @@
 }
 
 .password-input-container .login-input {
-  padding-right: 45px; /* Make space for the toggle button */
+  padding-right: 45px;
+  /* Make space for the toggle button */
   flex: 1;
 }
 
@@ -325,11 +326,11 @@
     padding: 6px;
     touch-action: manipulation;
   }
-  
+
   .password-eye-icon {
     font-size: 16px;
   }
-  
+
   .password-input-container .login-input {
     padding-right: 40px;
   }
@@ -340,11 +341,11 @@
     right: 8px;
     padding: 4px;
   }
-  
+
   .password-eye-icon {
     font-size: 14px;
   }
-  
+
   .password-input-container .login-input {
     padding-right: 35px;
   }

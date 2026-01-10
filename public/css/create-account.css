@@ -116,7 +116,7 @@
   /* Same alignment as error text */
   width: calc(100% - 215px);
   z-index: 5;
-  background:var(--content-color);
+  background: var(--content-color);
   /* Slight background to separate from other elements */
   padding: 8px 0;
   border-radius: 4px;
@@ -392,7 +392,8 @@
 }
 
 .password-input-container input {
-  padding-right: 45px !important; /* Make space for the toggle button */
+  padding-right: 45px !important;
+  /* Make space for the toggle button */
   flex: 1;
 }
 
@@ -551,20 +552,20 @@
     padding: 6px;
     touch-action: manipulation;
   }
-  
+
   .password-eye-icon {
     font-size: 16px;
   }
-  
+
   .password-input-container input {
     padding-right: 40px !important;
   }
-  
+
   .form-row:has(.password-input-container) .input-wrapper {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .form-row:has(.password-input-container) label {
     width: 100%;
     margin-right: 0;
@@ -604,11 +605,11 @@
     right: 8px;
     padding: 4px;
   }
-  
+
   .password-eye-icon {
     font-size: 14px;
   }
-  
+
   .password-input-container input {
     padding-right: 35px !important;
   }

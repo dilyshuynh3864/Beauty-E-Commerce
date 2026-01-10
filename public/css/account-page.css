@@ -1292,7 +1292,8 @@ header {
 }
 
 .password-input-container input {
-  padding-right: 45px !important; /* Make space for the toggle button */
+  padding-right: 45px !important;
+  /* Make space for the toggle button */
   flex: 1;
 }
 
@@ -1355,11 +1356,11 @@ header {
     padding: 6px;
     touch-action: manipulation;
   }
-  
+
   .password-eye-icon {
     font-size: 14px;
   }
-  
+
   .password-input-container input {
     padding-right: 40px !important;
   }
@@ -1370,11 +1371,11 @@ header {
     right: 8px;
     padding: 4px;
   }
-  
+
   .password-eye-icon {
     font-size: 12px;
   }
-  
+
   .password-input-container input {
     padding-right: 35px !important;
   }
