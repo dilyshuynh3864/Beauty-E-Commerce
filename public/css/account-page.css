@@ -116,7 +116,7 @@
   transition: background 0.2s;
 }
 
-.switch-label input:checked + .slider {
+.switch-label input:checked+.slider {
   background-color: #4ade80;
 }
 
@@ -133,7 +133,7 @@
   transition: transform 0.2s;
 }
 
-.switch-label input:checked + .slider:before {
+.switch-label input:checked+.slider:before {
   transform: translateX(18px);
 }
 
@@ -170,7 +170,7 @@ body {
 header {
   background-color: var(--hd-color);
 
-  > div {
+  >div {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -314,7 +314,7 @@ header {
 }
 
 @media (max-width: 768px) {
-  header > div.container {
+  header>div.container {
     flex-direction: row;
     padding: 10px 20px;
     gap: 10px;
@@ -702,6 +702,31 @@ header {
   background: #c58989;
 }
 
+/* Password buttons container */
+.password-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  align-items: center;
+}
+
+.password-buttons .add-btn,
+.password-buttons .edit-btn {
+  flex: 1;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.password-buttons .edit-btn {
+  background: #e5b2b2;
+  color: #333;
+  font-size: 14px;
+}
+
+.password-buttons .edit-btn:hover {
+  background: #d4a5a5;
+}
+
 @media (min-width: 700px) {
   .account-mobile-container {
     padding: 32px 36px 36px 36px;
@@ -738,7 +763,7 @@ header {
   transition: background 0.2s;
 }
 
-.switch-label input:checked + .slider {
+.switch-label input:checked+.slider {
   background-color: #4ade80;
 }
 
@@ -755,7 +780,7 @@ header {
   transition: transform 0.2s;
 }
 
-.switch-label input:checked + .slider:before {
+.switch-label input:checked+.slider:before {
   transform: translateX(18px);
 }
 
@@ -1057,6 +1082,17 @@ header {
   .permission-tag {
     font-size: 11px;
     padding: 3px 6px;
+  }
+
+  .password-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .password-buttons .add-btn,
+  .password-buttons .edit-btn {
+    flex: none;
+    width: 100%;
   }
 }
 
