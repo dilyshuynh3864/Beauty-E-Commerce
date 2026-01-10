@@ -33,10 +33,13 @@
    * Initialize all vote buttons
    */
   function initializeVoteButtons() {
-    voteButtons = document.querySelectorAll('.vote-btn');
-    console.log(`📊 Found ${voteButtons.length} vote buttons`);
+    // Select ALL vote buttons including comment votes
+    voteButtons = document.querySelectorAll('.vote-btn, .vote-comment');
+    console.log(`📊 Found ${voteButtons.length} vote buttons (posts + comments)`);
 
     voteButtons.forEach(button => {
+      // Remove any existing listeners to prevent duplicates
+      button.removeEventListener('click', handleVote);
       button.addEventListener('click', handleVote);
     });
 
@@ -55,7 +58,12 @@
     const postId = button.dataset.postId;
     const commentId = button.dataset.commentId;
 
-    console.log('🖱️ Vote button clicked:', { postId, commentId, authenticated: window.authStatus?.authenticated });
+    console.log('🖱️ Vote button clicked:', {
+      postId,
+      commentId,
+      authenticated: window.authStatus?.authenticated,
+      buttonClasses: button.className
+    });
 
     // Check authentication
     if (!authStatusReady || !window.authStatus || !window.authStatus.authenticated) {
@@ -66,6 +74,7 @@
 
     // Prevent double-clicking
     if (button.disabled) {
+      console.log('⚠️ Button already disabled, skipping');
       return;
     }
 
@@ -120,8 +129,6 @@
    * Update vote button appearance
    */
   function updateVoteButton(button, isVoted, count) {
-    const countSpan = button.querySelector('.vote-count');
-
     if (isVoted) {
       button.classList.add('voted');
       button.innerHTML = `❤️ <span class="vote-count">${count}</span>`;
@@ -146,12 +153,15 @@
     if (!postId) {
       // Forum page - load votes for all visible posts
       const postButtons = document.querySelectorAll('.vote-btn[data-post-id]:not([data-comment-id])');
+      console.log(`📋 Forum page: Loading votes for ${postButtons.length} posts`);
+
       postButtons.forEach(async (button) => {
         const postId = button.dataset.postId;
         await loadPostVotes(postId);
       });
     } else {
       // Single post page - load votes for post and comments
+      console.log(`📋 Post page: Loading votes for post ${postId} and its comments`);
       await loadPostVotes(postId);
     }
   }
@@ -170,21 +180,43 @@
       }
 
       const data = await response.json();
+      console.log(`📊 Vote data for post ${postId}:`, data);
 
       // Update post vote button
       const postButton = document.querySelector(`.vote-btn[data-post-id="${postId}"]:not([data-comment-id])`);
       if (postButton && data.post) {
         updateVoteButton(postButton, data.post.hasVoted, data.post.count);
+        console.log(`✅ Updated post ${postId} vote button: ${data.post.count} votes, hasVoted: ${data.post.hasVoted}`);
       }
 
-      // Update comment vote buttons
+      // Update comment vote buttons - try multiple selectors
       if (data.comments) {
         Object.keys(data.comments).forEach(commentKey => {
           const commentId = commentKey.replace('comment_', '');
-          const commentButton = document.querySelector(`.vote-btn[data-post-id="${postId}"][data-comment-id="${commentId}"]`);
+
+          // Try multiple selectors to find comment vote buttons
+          const selectors = [
+            `.vote-btn[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
+            `.vote-comment[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
+            `[data-comment-id="${commentId}"] .vote-btn`,
+            `[data-comment-id="${commentId}"] .vote-comment`
+          ];
+
+          let commentButton = null;
+          for (const selector of selectors) {
+            commentButton = document.querySelector(selector);
+            if (commentButton) {
+              console.log(`🎯 Found comment button with selector: ${selector}`);
+              break;
+            }
+          }
+
           if (commentButton) {
             const commentData = data.comments[commentKey];
             updateVoteButton(commentButton, commentData.hasVoted, commentData.count);
+            console.log(`✅ Updated comment ${commentId} vote button: ${commentData.count} votes, hasVoted: ${commentData.hasVoted}`);
+          } else {
+            console.warn(`⚠️ Could not find vote button for comment ${commentId}`);
           }
         });
       }
@@ -218,20 +250,20 @@
     const overlay = document.createElement('div');
     overlay.className = 'auth-prompt-overlay';
     overlay.innerHTML = `
-            <div class="auth-prompt">
-                <h3>🔒 Login Required</h3>
-                <p>You need to be logged in to like posts.</p>
-                <p class="auth-prompt-subtitle">Join our community to interact with posts!</p>
-                <div class="auth-prompt-actions">
-                    <button class="btn-secondary" onclick="this.closest('.auth-prompt-overlay').remove()">
-                        Cancel
-                    </button>
-                    <button class="btn-primary" onclick="window.location.href='/login'">
-                        Login Now
-                    </button>
-                </div>
-            </div>
-        `;
+      <div class="auth-prompt">
+        <h3>🔒 Login Required</h3>
+        <p>You need to be logged in to like posts and comments.</p>
+        <p class="auth-prompt-subtitle">Join our community to interact with posts!</p>
+        <div class="auth-prompt-actions">
+          <button class="btn-secondary" onclick="this.closest('.auth-prompt-overlay').remove()">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="window.location.href='/login'">
+            Login Now
+          </button>
+        </div>
+      </div>
+    `;
 
     document.body.appendChild(overlay);
 
@@ -239,16 +271,12 @@
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) {
         overlay.remove();
+        document.body.style.overflow = '';
       }
     });
 
     // Prevent body scrolling
     document.body.style.overflow = 'hidden';
-
-    // Restore scrolling when closed
-    overlay.addEventListener('remove', function () {
-      document.body.style.overflow = '';
-    });
 
     console.log('🔒 Auth prompt displayed');
   }
@@ -260,9 +288,9 @@
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
     notification.innerHTML = `
-            <span class="notification-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
-            <span class="notification-text">${message}</span>
-        `;
+      <span class="notification-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+      <span class="notification-text">${message}</span>
+    `;
 
     document.body.appendChild(notification);
 
@@ -282,7 +310,15 @@
   window.voteDebug = {
     authStatus: () => window.authStatus,
     authReady: () => authStatusReady,
-    reloadVotes: () => loadVoteStates()
+    reloadVotes: () => loadVoteStates(),
+    testCommentVote: (postId, commentId) => {
+      console.log('🧪 Testing comment vote:', { postId, commentId });
+      const button = document.querySelector(`.vote-comment[data-post-id="${postId}"][data-comment-id="${commentId}"]`);
+      console.log('Found button:', button);
+      if (button) {
+        button.click();
+      }
+    }
   };
 
   console.log('💖 Vote system loaded');
