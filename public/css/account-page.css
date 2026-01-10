@@ -1045,6 +1045,97 @@ header {
   content: " ⏳";
 }
 
+/* Password feedback styling */
+.password-feedback {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: fadeInFromTop 0.3s ease;
+}
+
+.password-feedback.success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.password-feedback.error {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.password-feedback.loading {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  border: 1px solid #bee5eb;
+  color: #0c5460;
+}
+
+.password-feedback.general-feedback {
+  margin: 15px 0;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+
+.feedback-message {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.forgot-password-prompt {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.forgot-password-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-password-link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+@keyframes fadeInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced current password input styling */
+#current-password.validating {
+  border-color: #17a2b8 !important;
+  background-color: rgba(23, 162, 184, 0.1) !important;
+}
+
+#current-password.valid {
+  border-color: #28a745 !important;
+  background-color: rgba(40, 167, 69, 0.1) !important;
+}
+
+#current-password.invalid {
+  border-color: #dc3545 !important;
+  background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+/* Password buttons enhanced styling */
+.password-buttons .add-btn:disabled {
+  background: #6c757d !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .admin-stats-grid {
@@ -1094,6 +1185,20 @@ header {
     flex: none;
     width: 100%;
   }
+
+  .password-feedback {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .password-feedback.general-feedback {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .forgot-password-prompt {
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1116,5 +1221,259 @@ header {
 
   .delete-account-icon {
     font-size: 1.5em;
+  }
+
+  .password-feedback {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
+  .forgot-password-prompt {
+    font-size: 10px;
+  }
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  line-height: 20px;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  color: #000;
+  text-decoration: none;
+}
+
+/* Form Styles */
+.form-row-split {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row-half {
+  flex: 1;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-buttons .add-btn,
+.modal-buttons .edit-btn {
+  flex: 1;
+  padding: 10px 18px;
+  font-weight: 500;
+  color: #333;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-buttons .delete-btn {
+  background: #d97676;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.form-buttons .add-btn,
+.form-buttons .edit-btn {
+  flex: 1;
+}
+
+/* Panel Content */
+.panel-content {
+  display: block;
+}
+
+.panel-hidden {
+  display: none;
+}
+
+/* Add Form Container */
+.add-form-container {
+  display: none;
+  margin: 20px 0;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.add-form-container h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+/* Section Labels */
+.section-label {
+  margin-top: 15px;
+}
+
+/* Card Item Styles */
+.card-item {
+  margin: 8px 0;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+}
+
+.card-logo {
+  height: 20px;
+  width: 40px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.card-type-text {
+  display: inline-block;
+  width: 40px;
+  margin-right: 8px;
+}
+
+.card-number {
+  margin-left: auto;
+}
+
+.card-actions {
+  margin-left: 10px;
+}
+
+.card-actions .edit-btn {
+  margin-right: 5px;
+}
+
+/* Address Item Styles */
+.address-item {
+  margin: 8px 0;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.address-text {
+  flex: 1;
+}
+
+.address-actions {
+  margin-left: 10px;
+}
+
+.address-actions .edit-btn {
+  margin-right: 5px;
+}
+
+/* Responsive adjustments for modals */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 10% auto;
+    width: 95%;
+    padding: 20px;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal-buttons .add-btn,
+  .modal-buttons .edit-btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .form-row-split {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-row-half {
+    flex: none;
+  }
+
+  .card-item,
+  .address-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-actions,
+  .address-actions {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    margin: 5% auto;
+    padding: 15px;
+  }
+
+  .add-form-container {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  .card-info {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .card-logo {
+    width: 30px;
+    height: 15px;
   }
 }

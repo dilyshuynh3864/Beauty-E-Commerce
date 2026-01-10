@@ -291,6 +291,12 @@ router.get("/api/check-email", checkEmailExists); // Add this new route
 router.post("/api/verify-password", verifyCurrentPassword);
 router.post("/api/change-password", changePassword);
 
+// Password verification API route
+router.post('/api/verify-current-password', verifyCurrentPassword);
+
+// Change password API route  
+router.post('/api/change-password', changePassword);
+
 // Authentication routes
 router.get("/login", login);
 router.post("/login", authenticateLogin);

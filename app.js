@@ -82,9 +82,7 @@ app.use((req, res, next) => {
 
 // Routes - MUST BE AFTER ALL MIDDLEWARE SETUP BUT BEFORE ERROR HANDLERS
 const indexRouter = require("./routes/index");
-const forumRoutes = require('./routes/forum');
 app.use("/", indexRouter);
-app.use('/forum', forumRoutes);
 
 // Error handling middleware - MUST BE AFTER ALL ROUTES
 app.use((err, req, res, next) => {
