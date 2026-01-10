@@ -116,7 +116,7 @@
   /* Same alignment as error text */
   width: calc(100% - 215px);
   z-index: 5;
-  background:var(--content-color);
+  background: var(--content-color);
   /* Slight background to separate from other elements */
   padding: 8px 0;
   border-radius: 4px;
@@ -383,6 +383,98 @@
   margin: 1rem 0;
 }
 
+/* Password input container for toggle functionality */
+.password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+}
+
+.password-input-container input {
+  padding-right: 45px !important;
+  /* Make space for the toggle button */
+  flex: 1;
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #d49a9a;
+  font-size: 16px;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Adjust form row styling to accommodate password container */
+.form-row:has(.password-input-container) {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+  font-size: 18px;
+  font-family: Itim;
+}
+
+.form-row:has(.password-input-container) .input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.form-row:has(.password-input-container) label {
+  width: 200px;
+  font-weight: bold;
+  color: var(--text-color, #333);
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+/* Ensure password toggle button styling remains unchanged */
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.password-toggle-btn:hover {
+  background: rgba(217, 117, 107, 0.1);
+}
+
+.password-toggle-btn:focus {
+  outline: 2px solid var(--dark-pink, #d9756b);
+  outline-offset: 2px;
+}
+
+.password-toggle-btn.password-toggle-active {
+  background: rgba(217, 117, 107, 0.2);
+  transform: translateY(-50%) scale(0.95);
+}
+
+.password-eye-icon {
+  font-size: 18px;
+  display: block;
+  line-height: 1;
+  user-select: none;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  color: #fff;
+}
+
+.password-toggle-btn:hover .password-eye-icon {
+  opacity: 1;
+}
+
 @media (max-width: 768px) {
   .profile-container {
     margin: 20px;
@@ -477,6 +569,38 @@
   .form-row.password-row {
     margin-bottom: 3rem;
   }
+
+  .password-toggle-btn {
+    right: 10px;
+    padding: 6px;
+    touch-action: manipulation;
+  }
+
+  .password-eye-icon {
+    font-size: 16px;
+  }
+
+  .password-input-container input {
+    padding-right: 40px !important;
+  }
+
+  .form-row:has(.password-input-container) {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 2.5rem;
+  }
+
+  .form-row:has(.password-input-container) .input-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .form-row:has(.password-input-container) label {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -505,5 +629,18 @@
     flex-direction: column;
     gap: 1rem;
     align-items: flex-start;
+  }
+
+  .password-toggle-btn {
+    right: 8px;
+    padding: 4px;
+  }
+
+  .password-eye-icon {
+    font-size: 14px;
+  }
+
+  .password-input-container input {
+    padding-right: 35px !important;
   }
 }

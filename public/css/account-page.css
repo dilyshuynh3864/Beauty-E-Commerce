@@ -116,7 +116,7 @@
   transition: background 0.2s;
 }
 
-.switch-label input:checked + .slider {
+.switch-label input:checked+.slider {
   background-color: #4ade80;
 }
 
@@ -133,7 +133,7 @@
   transition: transform 0.2s;
 }
 
-.switch-label input:checked + .slider:before {
+.switch-label input:checked+.slider:before {
   transform: translateX(18px);
 }
 
@@ -170,7 +170,7 @@ body {
 header {
   background-color: var(--hd-color);
 
-  > div {
+  >div {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -314,7 +314,7 @@ header {
 }
 
 @media (max-width: 768px) {
-  header > div.container {
+  header>div.container {
     flex-direction: row;
     padding: 10px 20px;
     gap: 10px;
@@ -702,6 +702,31 @@ header {
   background: #c58989;
 }
 
+/* Password buttons container */
+.password-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  align-items: center;
+}
+
+.password-buttons .add-btn,
+.password-buttons .edit-btn {
+  flex: 1;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.password-buttons .edit-btn {
+  background: #e5b2b2;
+  color: #333;
+  font-size: 14px;
+}
+
+.password-buttons .edit-btn:hover {
+  background: #d4a5a5;
+}
+
 @media (min-width: 700px) {
   .account-mobile-container {
     padding: 32px 36px 36px 36px;
@@ -738,7 +763,7 @@ header {
   transition: background 0.2s;
 }
 
-.switch-label input:checked + .slider {
+.switch-label input:checked+.slider {
   background-color: #4ade80;
 }
 
@@ -755,8 +780,21 @@ header {
   transition: transform 0.2s;
 }
 
-.switch-label input:checked + .slider:before {
+.switch-label input:checked+.slider:before {
   transform: translateX(18px);
+}
+
+/* Password feedback styling */
+.password-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: fadeInFromTop 0.3s ease;
+  clear: both;
 }
 
 /* Order Card Styles */
@@ -1020,6 +1058,336 @@ header {
   content: " ⏳";
 }
 
+/* Password feedback styling */
+.password-feedback.success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.password-feedback.error {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.password-feedback.loading {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  border: 1px solid #bee5eb;
+  color: #0c5460;
+}
+
+.password-feedback.general-feedback {
+  margin: 15px 0;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+
+.feedback-message {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.forgot-password-prompt {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.forgot-password-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-password-link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+@keyframes fadeInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced current password input styling */
+#current-password.validating {
+  border-color: #17a2b8 !important;
+  background-color: rgba(23, 162, 184, 0.1) !important;
+}
+
+#current-password.valid {
+  border-color: #28a745 !important;
+  background-color: rgba(40, 167, 69, 0.1) !important;
+}
+
+#current-password.invalid {
+  border-color: #dc3545 !important;
+  background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+/* Password buttons enhanced styling */
+.password-buttons .add-btn:disabled {
+  background: #6c757d !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+/* Password requirements styling */
+.password-requirements {
+  display: block;
+  width: 100%;
+  margin: 8px 0 15px 0;
+  background: rgba(248, 249, 250, 0.9);
+  padding: 8px 0;
+  border-radius: 4px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  clear: both;
+}
+
+.password-requirements small {
+  color: #6c757d;
+  font-size: 12px;
+  line-height: 1.4;
+  display: block;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border-left: 3px solid #d4a5a5;
+  margin: 0;
+}
+
+.password-requirements strong {
+  color: var(--text-color, #333);
+  font-weight: 600;
+}
+
+/* Password row styling */
+.form-group.password-row {
+  position: relative;
+  margin-bottom: 2.5rem;
+  font-size: 18px;
+  font-family: Itim;
+}
+
+.form-group.password-row label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-color, #333);
+  width: 100%;
+  font-family: Itim;
+  font-size: 15px;
+}
+
+.form-group.password-row input {
+  width: 100%;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: var(--bg-color);
+  color: black;
+  height: 35px;
+  box-sizing: border-box;
+}
+
+.form-group.password-row input:focus {
+  outline: none;
+  border: 2px solid #d4a5a5;
+  box-shadow: 0 0 0 3px rgba(212, 165, 165, 0.1);
+}
+
+/* Error text styling */
+.error-text {
+  display: none;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #e74c3c;
+  clear: both;
+}
+
+.error-text:not(:empty) {
+  display: block;
+}
+
+/* Hide password requirements when error message is shown */
+.form-group.password-row:has(.error-text:not(:empty)) .password-requirements {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Ensure password requirements are shown when no error is present */
+.form-group.password-row:not(:has(.error-text:not(:empty))) .password-requirements {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Enhanced form validation styling */
+.form-group.has-error input {
+  border: 2px solid #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.05) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.form-group.has-success input {
+  border: 2px solid #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.05) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Regular form groups */
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-color, #333);
+  font-family: Itim;
+  font-size: 15px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: var(--bg-color);
+  color: black;
+  height: 35px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border: 2px solid #d4a5a5;
+  box-shadow: 0 0 0 3px rgba(212, 165, 165, 0.1);
+}
+
+.form-group input.error {
+  border: 2px solid #dc2626;
+}
+
+/* Password input container for toggle functionality */
+.password-input-container {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.password-input-container input {
+  padding-right: 45px !important;
+  /* Make space for the toggle button */
+  width: 100%;
+  display: block;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.password-toggle-btn:hover {
+  background: rgba(212, 165, 165, 0.1);
+}
+
+.password-toggle-btn:focus {
+  outline: 2px solid #d4a5a5;
+  outline-offset: 2px;
+}
+
+.password-toggle-btn.password-toggle-active {
+  background: rgba(212, 165, 165, 0.2);
+  transform: translateY(-50%) scale(0.95);
+}
+
+.password-eye-icon {
+  font-size: 16px;
+  display: block;
+  line-height: 1;
+  user-select: none;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  color: #666;
+}
+
+.password-toggle-btn:hover .password-eye-icon {
+  opacity: 1;
+}
+
+/* Adjust form row styling for password containers */
+.form-row:has(.password-input-container) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.form-row:has(.password-input-container) label {
+  margin-bottom: 4px;
+  display: block;
+  width: 100%;
+}
+
+/* Ensure the toggle button works well on mobile */
+@media (max-width: 768px) {
+  .password-toggle-btn {
+    right: 10px;
+    padding: 6px;
+    touch-action: manipulation;
+  }
+
+  .password-eye-icon {
+    font-size: 14px;
+  }
+
+  .password-input-container input {
+    padding-right: 40px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .password-toggle-btn {
+    right: 8px;
+    padding: 4px;
+  }
+
+  .password-eye-icon {
+    font-size: 12px;
+  }
+
+  .password-input-container input {
+    padding-right: 35px !important;
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .admin-stats-grid {
@@ -1058,6 +1426,49 @@ header {
     font-size: 11px;
     padding: 3px 6px;
   }
+
+  .password-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .password-buttons .add-btn,
+  .password-buttons .edit-btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .password-feedback {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .password-feedback.general-feedback {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .forgot-password-prompt {
+    font-size: 11px;
+  }
+
+  .password-requirements {
+    padding: 4px 0;
+    margin-top: 8px;
+  }
+
+  .password-requirements small {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .error-text {
+    font-size: 11px;
+  }
+
+  .form-group.password-row {
+    margin-bottom: 4rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1080,5 +1491,272 @@ header {
 
   .delete-account-icon {
     font-size: 1.5em;
+  }
+
+  .password-feedback {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
+  .forgot-password-prompt {
+    font-size: 10px;
+  }
+
+  .password-requirements small {
+    font-size: 10px;
+    padding: 5px;
+  }
+
+  .error-text {
+    font-size: 10px;
+  }
+
+  .form-group.password-row {
+    margin-bottom: 3.5rem;
+  }
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  line-height: 20px;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  color: #000;
+  text-decoration: none;
+}
+
+/* Form Styles */
+.form-row-split {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row-half {
+  flex: 1;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-buttons .add-btn,
+.modal-buttons .edit-btn {
+  flex: 1;
+  padding: 10px 18px;
+  font-weight: 500;
+  color: #333;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-buttons .delete-btn {
+  background: #d97676;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.form-buttons .add-btn,
+.form-buttons .edit-btn {
+  flex: 1;
+}
+
+/* Panel Content */
+.panel-content {
+  display: block;
+}
+
+.panel-hidden {
+  display: none;
+}
+
+/* Add Form Container */
+.add-form-container {
+  display: none;
+  margin: 20px 0;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.add-form-container h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+/* Section Labels */
+.section-label {
+  margin-top: 15px;
+}
+
+/* Card Item Styles */
+.card-item {
+  margin: 8px 0;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+}
+
+.card-logo {
+  height: 20px;
+  width: 40px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.card-type-text {
+  display: inline-block;
+  width: 40px;
+  margin-right: 8px;
+}
+
+.card-number {
+  margin-left: auto;
+}
+
+.card-actions {
+  margin-left: 10px;
+}
+
+.card-actions .edit-btn {
+  margin-right: 5px;
+}
+
+/* Address Item Styles */
+.address-item {
+  margin: 8px 0;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.address-text {
+  flex: 1;
+}
+
+.address-actions {
+  margin-left: 10px;
+}
+
+.address-actions .edit-btn {
+  margin-right: 5px;
+}
+
+/* Responsive adjustments for modals */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 10% auto;
+    width: 95%;
+    padding: 20px;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal-buttons .add-btn,
+  .modal-buttons .edit-btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .form-row-split {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-row-half {
+    flex: none;
+  }
+
+  .card-item,
+  .address-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-actions,
+  .address-actions {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    margin: 5% auto;
+    padding: 15px;
+  }
+
+  .add-form-container {
+    padding: 15px;
+    margin: 15px 0;
+  }
+
+  .card-info {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .card-logo {
+    width: 30px;
+    height: 15px;
   }
 }

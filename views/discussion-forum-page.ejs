@@ -73,7 +73,6 @@
       <div class="post-meta" onclick="event.stopPropagation();">
         <div class="post-header">
           <span class="user-info">
-            <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
             <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
             <%= post.formattedDate || 'Unknown date' %>
           </span>
@@ -133,7 +132,7 @@
     <% }); %>
 
     <!-- Load More Section -->
-    <% if (posts.length >= 10 && totalPosts > 10) { %>
+    <% if (posts.length > 0 && totalPosts > posts.length) { %>
     <div class="load-more-container">
       <button id="loadMoreBtn" class="btn-load-more">
         <span class="load-text">Load More Posts</span>
@@ -146,7 +145,7 @@
         <p>Loading more posts...</p>
       </div>
     </div>
-    <% } else if (posts.length > 0 && totalPosts <= posts.length) { %>
+    <% } else if (posts.length > 0) { %>
     <div class="load-more-container">
       <div class="end-message">
         <p>🎉 You've seen all posts! Check back later for new discussions.</p>

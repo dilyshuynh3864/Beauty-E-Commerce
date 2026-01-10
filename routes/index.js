@@ -56,6 +56,7 @@ const {
   requireAuth,
   addForumComment,
   searchPosts,
+  loadMorePosts, 
 } = require("../controllers/forum");
 
 // Import login controllers
@@ -239,6 +240,9 @@ router.get("/api/check-auth", authStatus);
 // API route to search posts
 router.get("/api/posts/search", searchPosts);
 
+// API route to load more posts - add this route
+router.get("/api/posts/load-more", loadMorePosts);
+
 // API route to serve posts
 router.get("/api/posts", apiPost);
 
@@ -290,6 +294,12 @@ router.get("/api/check-username", checkUsernameAvailability);
 router.get("/api/check-email", checkEmailExists); // Add this new route
 router.post("/api/verify-password", verifyCurrentPassword);
 router.post("/api/change-password", changePassword);
+
+// Password verification API route
+router.post('/api/verify-current-password', verifyCurrentPassword);
+
+// Change password API route  
+router.post('/api/change-password', changePassword);
 
 // Authentication routes
 router.get("/login", login);

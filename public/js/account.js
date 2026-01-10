@@ -212,82 +212,265 @@ function initializeDateOfBirthDropdowns() {
   }
 }
 
-// Password change functionality
-function initializePasswordChange() {
-  // Function is already globally available, just log initialization
-  console.log("🔑 Password change functionality ready");
-}
+// Enhanced password change function with validation
+window.changePassword = async function () {
+  const currentPassword = document.getElementById("current-password").value.trim();
+  const newPassword = document.getElementById("new-password").value.trim();
+  const confirmPassword = document.getElementById("confirm-password").value.trim();
 
-// Password change function (called by button)
-window.changePassword = function () {
-  const currentPassword = document.getElementById("current-password").value;
-  const newPassword = document.getElementById("new-password").value;
-  const confirmPassword = document.getElementById("confirm-password").value;
+  // Clear any existing general feedback
+  clearGeneralPasswordFeedback();
+  clearPasswordErrors();
 
-  // Validation
-  if (!currentPassword || !newPassword || !confirmPassword) {
-    showMessage("Please fill in all password fields", "error");
+  // Validate current password first
+  if (!currentPasswordValidated) {
+    if (!currentPassword) {
+      showGeneralPasswordFeedback('Please enter your current password', 'error');
+      document.getElementById('current-password').focus();
+      return;
+    } else {
+      showGeneralPasswordFeedback('Please verify your current password first', 'error');
+      document.getElementById('current-password').focus();
+      return;
+    }
+  }
+
+  // Validate new password
+  const newPasswordValidation = validateNewPassword(newPassword);
+  if (!newPasswordValidation.isValid) {
+    showPasswordError('password-error', newPasswordValidation.message);
+    document.getElementById('new-password').focus();
     return;
   }
 
-  if (newPassword !== confirmPassword) {
-    showMessage("New password and confirmation do not match", "error");
-    return;
-  }
-
-  if (newPassword.length < 8) {
-    showMessage("New password must be at least 8 characters long", "error");
-    return;
-  }
-
-  // Password strength validation
-  if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(newPassword)) {
-    showMessage(
-      "Password must contain at least one uppercase letter, lowercase letter, number, and special character",
-      "error"
-    );
+  // Validate password confirmation
+  const confirmPasswordValidation = validateConfirmPassword(newPassword, confirmPassword);
+  if (!confirmPasswordValidation.isValid) {
+    showPasswordError('confirmPassword-error', confirmPasswordValidation.message);
+    document.getElementById('confirm-password').focus();
     return;
   }
 
   // Show loading state
-  const btn = event.target;
-  const originalText = btn.textContent;
-  btn.textContent = "Updating...";
-  btn.disabled = true;
+  const updateBtn = document.querySelector('.password-buttons .add-btn');
+  const originalText = updateBtn.textContent;
+  updateBtn.textContent = 'Updating...';
+  updateBtn.disabled = true;
 
-  // Make API call to change password
-  fetch("/api/change-password", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      currentPassword,
-      newPassword,
-      confirmPassword,
-    }),
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      if (data.success) {
-        showMessage("Password changed successfully!", "success");
-        // Clear form
-        document.getElementById("current-password").value = "";
-        document.getElementById("new-password").value = "";
-        document.getElementById("confirm-password").value = "";
-      } else {
-        showMessage(data.message || "Failed to change password", "error");
-      }
-    })
-    .catch((error) => {
-      console.error("Password change error:", error);
-      showMessage("Network error. Please try again.", "error");
-    })
-    .finally(() => {
-      btn.textContent = originalText;
-      btn.disabled = false;
+  try {
+    const response = await fetch('/api/change-password', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        currentPassword,
+        newPassword,
+        confirmPassword
+      })
     });
+
+    const data = await response.json();
+
+    if (data.success) {
+      showGeneralPasswordFeedback('✅ Password changed successfully!', 'success');
+
+      // Clear form
+      document.getElementById('current-password').value = '';
+      document.getElementById('new-password').value = '';
+      document.getElementById('confirm-password').value = '';
+
+      // Reset validation state
+      currentPasswordValidated = false;
+      clearCurrentPasswordFeedback();
+      clearPasswordErrors();
+
+      // Auto-hide success message after 5 seconds
+      setTimeout(() => {
+        clearGeneralPasswordFeedback();
+      }, 5000);
+    } else {
+      showGeneralPasswordFeedback(`❌ ${data.message}`, 'error');
+    }
+  } catch (error) {
+    console.error('Password change error:', error);
+    showGeneralPasswordFeedback('❌ An error occurred while changing your password. Please try again.', 'error');
+  } finally {
+    // Reset button state
+    updateBtn.textContent = originalText;
+    updateBtn.disabled = false;
+  }
 };
+
+// Validate new password
+function validateNewPassword(password) {
+  if (!password) {
+    return { isValid: false, message: 'Please enter a new password' };
+  }
+
+  if (password.length < 8) {
+    return { isValid: false, message: 'Password must be at least 8 characters long' };
+  }
+
+  // Password strength validation
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+  if (!passwordRegex.test(password)) {
+    return {
+      isValid: false,
+      message: 'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
+    };
+  }
+
+  return { isValid: true };
+}
+
+// Validate confirm password
+function validateConfirmPassword(newPassword, confirmPassword) {
+  if (!confirmPassword) {
+    return { isValid: false, message: 'Please confirm your new password' };
+  }
+
+  if (newPassword !== confirmPassword) {
+    return { isValid: false, message: 'Passwords do not match' };
+  }
+
+  return { isValid: true };
+}
+
+// Show password-specific error
+function showPasswordError(errorId, message) {
+  const errorElement = document.getElementById(errorId);
+  if (errorElement) {
+    errorElement.textContent = message;
+    errorElement.style.display = 'block';
+
+    // Add error styling to form group
+    const formGroup = errorElement.closest('.form-group, .form-row');
+    if (formGroup) {
+      formGroup.classList.add('has-error');
+      formGroup.classList.remove('has-success');
+    }
+  }
+}
+
+// Clear all password errors
+function clearPasswordErrors() {
+  const errorElements = document.querySelectorAll('#password-error, #confirmPassword-error');
+  errorElements.forEach(element => {
+    element.textContent = '';
+    element.style.display = 'none';
+
+    // Remove error styling from form group
+    const formGroup = element.closest('.form-group, .form-row');
+    if (formGroup) {
+      formGroup.classList.remove('has-error', 'has-success');
+    }
+  });
+}
+
+// Real-time validation for new password field
+function initializeNewPasswordValidation() {
+  const newPasswordInput = document.getElementById('new-password');
+  const confirmPasswordInput = document.getElementById('confirm-password');
+
+  if (newPasswordInput) {
+    newPasswordInput.addEventListener('input', function () {
+      const password = this.value.trim();
+      const errorElement = document.getElementById('password-error');
+      const formGroup = this.closest('.form-group');
+
+      // Clear previous error
+      if (errorElement) {
+        errorElement.textContent = '';
+        errorElement.style.display = 'none';
+      }
+
+      if (formGroup) {
+        formGroup.classList.remove('has-error', 'has-success');
+      }
+
+      // Clear general feedback when typing
+      clearGeneralPasswordFeedback();
+
+      // Validate if there's input
+      if (password.length > 0) {
+        const validation = validateNewPassword(password);
+        if (!validation.isValid) {
+          showPasswordError('password-error', validation.message);
+        } else {
+          // Show success state
+          if (formGroup) {
+            formGroup.classList.add('has-success');
+          }
+        }
+
+        // Re-validate confirm password if it has content
+        const confirmPassword = confirmPasswordInput?.value.trim();
+        if (confirmPassword) {
+          const confirmValidation = validateConfirmPassword(password, confirmPassword);
+          const confirmFormGroup = confirmPasswordInput.closest('.form-group, .form-row');
+
+          if (!confirmValidation.isValid) {
+            showPasswordError('confirmPassword-error', confirmValidation.message);
+          } else {
+            // Clear confirm password error and show success
+            const confirmErrorElement = document.getElementById('confirmPassword-error');
+            if (confirmErrorElement) {
+              confirmErrorElement.textContent = '';
+              confirmErrorElement.style.display = 'none';
+            }
+            if (confirmFormGroup) {
+              confirmFormGroup.classList.remove('has-error');
+              confirmFormGroup.classList.add('has-success');
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Real-time validation for confirm password field
+  if (confirmPasswordInput) {
+    confirmPasswordInput.addEventListener('input', function () {
+      const confirmPassword = this.value.trim();
+      const newPassword = newPasswordInput?.value.trim() || '';
+      const errorElement = document.getElementById('confirmPassword-error');
+      const formGroup = this.closest('.form-group, .form-row');
+
+      // Clear previous error
+      if (errorElement) {
+        errorElement.textContent = '';
+        errorElement.style.display = 'none';
+      }
+
+      if (formGroup) {
+        formGroup.classList.remove('has-error', 'has-success');
+      }
+
+      // Clear general feedback when typing
+      clearGeneralPasswordFeedback();
+
+      // Validate if there's input
+      if (confirmPassword.length > 0) {
+        const validation = validateConfirmPassword(newPassword, confirmPassword);
+        if (!validation.isValid) {
+          showPasswordError('confirmPassword-error', validation.message);
+        } else {
+          // Show success state
+          if (formGroup) {
+            formGroup.classList.add('has-success');
+          }
+        }
+      }
+    });
+  }
+}
+
+// Update the password initialization
+function initializePasswordChange() {
+  console.log("🔑 Password change functionality ready");
+  initializeNewPasswordValidation();
+}
 
 // Initialize notification toggles
 function initializeNotificationToggles() {
@@ -990,5 +1173,172 @@ window.deleteAddress = async function (addressIndex) {
     alert("An error occurred while deleting the address");
   }
 };
+
+// Current password validation functionality
+let currentPasswordValidated = false;
+let currentPasswordTimeout = null;
+
+// Function to validate current password in real-time
+async function validateCurrentPassword() {
+  const currentPasswordInput = document.getElementById('current-password');
+  const currentPassword = currentPasswordInput.value.trim();
+
+  // Clear existing feedback
+  clearCurrentPasswordFeedback();
+
+  if (!currentPassword) {
+    currentPasswordValidated = false;
+    return;
+  }
+
+  if (currentPassword.length < 6) {
+    showCurrentPasswordFeedback('Password must be at least 6 characters', 'error');
+    currentPasswordValidated = false;
+    return;
+  }
+
+  // Show loading state
+  showCurrentPasswordFeedback('Verifying password...', 'loading');
+
+  try {
+    const response = await fetch('/api/verify-current-password', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        currentPassword: currentPassword
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      showCurrentPasswordFeedback('✅ Password verified successfully', 'success');
+      currentPasswordValidated = true;
+    } else {
+      showCurrentPasswordFeedback('❌ Current password is incorrect', 'error', true);
+      currentPasswordValidated = false;
+    }
+  } catch (error) {
+    console.error('Password validation error:', error);
+    showCurrentPasswordFeedback('❌ Error verifying password', 'error');
+    currentPasswordValidated = false;
+  }
+}
+
+// Function to show password feedback
+function showCurrentPasswordFeedback(message, type, showForgotPassword = false) {
+  clearCurrentPasswordFeedback();
+
+  const currentPasswordInput = document.getElementById('current-password');
+  const feedbackContainer = document.createElement('div');
+  feedbackContainer.id = 'current-password-feedback';
+  feedbackContainer.className = `password-feedback ${type}`;
+
+  if (showForgotPassword) {
+    feedbackContainer.innerHTML = `
+            <div class="feedback-message">${message}</div>
+            <div class="forgot-password-prompt">
+                <span>Forgot your password? </span>
+                <a href="/forgot-password" class="forgot-password-link">Reset it here</a>
+            </div>
+        `;
+  } else {
+    feedbackContainer.innerHTML = `<div class="feedback-message">${message}</div>`;
+  }
+
+  // Insert after the current password input
+  currentPasswordInput.parentNode.insertBefore(feedbackContainer, currentPasswordInput.nextSibling);
+}
+
+// Function to clear password feedback
+function clearCurrentPasswordFeedback() {
+  const existingFeedback = document.getElementById('current-password-feedback');
+  if (existingFeedback) {
+    existingFeedback.remove();
+  }
+}
+
+// Function to show general password feedback
+function showGeneralPasswordFeedback(message, type) {
+  clearGeneralPasswordFeedback();
+
+  const passwordPanel = document.getElementById('password-panel');
+  const feedbackContainer = document.createElement('div');
+  feedbackContainer.id = 'general-password-feedback';
+  feedbackContainer.className = `password-feedback ${type} general-feedback`;
+  feedbackContainer.innerHTML = `<div class="feedback-message">${message}</div>`;
+
+  // Insert at the top of the password panel
+  const h2Element = passwordPanel.querySelector('h2');
+  passwordPanel.insertBefore(feedbackContainer, h2Element.nextSibling);
+}
+
+// Function to clear general password feedback
+function clearGeneralPasswordFeedback() {
+  const existingFeedback = document.getElementById('general-password-feedback');
+  if (existingFeedback) {
+    existingFeedback.remove();
+  }
+}
+
+// Event listeners for password validation
+document.addEventListener('DOMContentLoaded', function () {
+  const currentPasswordInput = document.getElementById('current-password');
+
+  if (currentPasswordInput) {
+    // Validate on input with debouncing
+    currentPasswordInput.addEventListener('input', function () {
+      // Clear previous timeout
+      if (currentPasswordTimeout) {
+        clearTimeout(currentPasswordTimeout);
+      }
+
+      // Reset validation state when user types
+      currentPasswordValidated = false;
+
+      // Set new timeout for validation
+      currentPasswordTimeout = setTimeout(() => {
+        validateCurrentPassword();
+      }, 1000); // Wait 1 second after user stops typing
+    });
+
+    // Validate on blur (when user clicks away)
+    currentPasswordInput.addEventListener('blur', function () {
+      if (currentPasswordTimeout) {
+        clearTimeout(currentPasswordTimeout);
+      }
+      validateCurrentPassword();
+    });
+
+    // Clear feedback when field is focused and empty
+    currentPasswordInput.addEventListener('focus', function () {
+      if (!this.value.trim()) {
+        clearCurrentPasswordFeedback();
+        currentPasswordValidated = false;
+      }
+    });
+  }
+
+  // Initialize new password validation
+  initializeNewPasswordValidation();
+
+  // Clear validation state when new password fields change
+  const newPasswordInput = document.getElementById('new-password');
+  const confirmPasswordInput = document.getElementById('confirm-password');
+
+  if (newPasswordInput) {
+    newPasswordInput.addEventListener('focus', function () {
+      clearGeneralPasswordFeedback();
+    });
+  }
+
+  if (confirmPasswordInput) {
+    confirmPasswordInput.addEventListener('focus', function () {
+      clearGeneralPasswordFeedback();
+    });
+  }
+});
 
 console.log("📄 Account page utilities loaded");

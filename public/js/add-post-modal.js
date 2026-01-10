@@ -20,54 +20,8 @@
      * Initialize modal event listeners
      */
     function initializeAddPostModal() {
-        // Try multiple selectors to find the "Add New Post" button
-        const buttonSelectors = [
-            '#addNewPostBtn',
-            '[data-action="add-post"]',
-            '.btn-primary:contains("Add New Post")',
-            'button[title*="Add New Post"]',
-            'a[href*="add-post"]'
-        ];
-
-        let addPostButton = null;
-
-        // Try each selector
-        for (const selector of buttonSelectors) {
-            addPostButton = document.querySelector(selector);
-            if (addPostButton) {
-                console.log(`✅ Found Add New Post button using selector: ${selector}`);
-                break;
-            }
-        }
-
-        // If no button found with selectors, search by text content
-        if (!addPostButton) {
-            const buttons = document.querySelectorAll('button, .btn-primary, a');
-            buttons.forEach(btn => {
-                if (btn.textContent && btn.textContent.trim().toLowerCase().includes('add new post')) {
-                    addPostButton = btn;
-                    console.log('✅ Found Add New Post button by text content');
-                }
-            });
-        }
-
-        // If still not found, look in the sidebar specifically
-        if (!addPostButton) {
-            const sidebar = document.querySelector('.sidebar, .filter-section, .two-column > div:first-child');
-            if (sidebar) {
-                const sidebarButtons = sidebar.querySelectorAll('button, .btn-primary, a');
-                sidebarButtons.forEach(btn => {
-                    if (btn.textContent && (
-                        btn.textContent.trim().toLowerCase().includes('add') ||
-                        btn.textContent.trim().toLowerCase().includes('new post') ||
-                        btn.textContent.trim().toLowerCase().includes('create')
-                    )) {
-                        addPostButton = btn;
-                        console.log('✅ Found Add New Post button in sidebar');
-                    }
-                });
-            }
-        }
+        // Find the "Add New Post" button
+        const addPostButton = document.querySelector('#addNewPostBtn, [data-action="add-post"]');
 
         if (addPostButton) {
             addPostButton.addEventListener('click', function (e) {
@@ -77,23 +31,6 @@
                 openAddPostModal();
             });
             console.log('✅ Add New Post button event listener attached');
-        } else {
-            console.warn('⚠️ Add New Post button not found - creating fallback listener');
-
-            // Create a fallback event listener for any button that might be added later
-            document.addEventListener('click', function (e) {
-                const target = e.target;
-                if (target.tagName === 'BUTTON' || target.classList.contains('btn-primary')) {
-                    const text = target.textContent?.trim().toLowerCase() || '';
-                    if (text.includes('add new post') || text.includes('create post') ||
-                        (text.includes('add') && text.includes('post'))) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        console.log('🖱️ Fallback: Add New Post button clicked');
-                        openAddPostModal();
-                    }
-                }
-            });
         }
 
         // Close modal when clicking outside
@@ -115,31 +52,32 @@
      * Open the add post modal
      */
     function openAddPostModal() {
-        console.log('🔍 Attempting to open add post modal...');
+        console.log('🔍 Checking authentication before opening modal...');
 
         // Check if user is authenticated
-        if (!window.isUserAuthenticated) {
-            console.log('❌ User not authenticated, showing auth required message');
-            showAuthRequiredMessage();
+        if (!window.authStatus || !window.authStatus.authenticated) {
+            console.log('❌ User not authenticated');
+            showLoginRequiredModal();
             return;
         }
 
-        // Show modal - either existing one or create new one
+        console.log('✅ User authenticated, opening modal');
+
         let modal = document.getElementById('addPostModal');
         if (!modal) {
             console.log('📝 Modal not found in DOM, creating new one');
             createModalHTML();
             modal = document.getElementById('addPostModal');
-        }
 
-        if (!modal) {
-            console.error('❌ Failed to create modal');
-            return;
+            if (!modal) {
+                console.error('❌ Failed to create modal');
+                return;
+            }
         }
 
         // Show modal
         modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        document.body.style.overflow = 'hidden';
         isModalOpen = true;
 
         // Initialize form handlers
@@ -157,6 +95,82 @@
     }
 
     /**
+     * Show login required modal
+     */
+    function showLoginRequiredModal() {
+        // Remove existing modal if any
+        const existingModal = document.getElementById('loginRequiredModal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        const modalHTML = `
+            <div id="loginRequiredModal" class="login-required-modal-overlay">
+                <div class="login-required-modal">
+                    <div class="modal-header">
+                        <span class="modal-icon">🔒</span>
+                        <h3>Login Required</h3>
+                        <button class="modal-close-btn" onclick="closeLoginRequiredModal()">&times;</button>
+                    </div>
+                    
+                    <div class="modal-body">
+                        <div class="modal-icon-large">💖</div>
+                        <p class="modal-message">You need to be logged in to create posts.</p>
+                        <p class="modal-sub-message">Join our community to interact with posts!</p>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeLoginRequiredModal()">
+                            Cancel
+                        </button>
+                        <button type="button" class="btn-login" onclick="redirectToLogin()">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+        // Show modal with animation
+        setTimeout(() => {
+            const modal = document.getElementById('loginRequiredModal');
+            if (modal) {
+                modal.classList.add('show');
+            }
+        }, 10);
+
+        // Prevent background scrolling
+        document.body.style.overflow = 'hidden';
+
+        console.log('🔒 Login required modal displayed');
+    }
+
+    /**
+     * Close login required modal
+     */
+    window.closeLoginRequiredModal = function () {
+        const modal = document.getElementById('loginRequiredModal');
+        if (modal) {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.remove();
+                document.body.style.overflow = '';
+            }, 300);
+        }
+        console.log('❌ Login required modal closed');
+    };
+
+    /**
+     * Redirect to login page
+     */
+    window.redirectToLogin = function () {
+        console.log('🔐 Redirecting to login page...');
+        window.location.href = '/login';
+    };
+
+    /**
      * Close the add post modal
      */
     window.closeAddPostModal = function () {
@@ -166,7 +180,7 @@
             setTimeout(() => {
                 modal.style.display = 'none';
                 modal.classList.remove('closing');
-                document.body.style.overflow = ''; // Restore scrolling
+                document.body.style.overflow = '';
                 isModalOpen = false;
                 resetForm();
             }, 300);
@@ -185,7 +199,7 @@
                         <h3>Create New Discussion Post</h3>
                         <button class="modal-close-btn" onclick="closeAddPostModal()">&times;</button>
                     </div>
-                    
+
                     <div class="modal-body">
                         <form id="addPostForm">
                             <div class="form-group">
@@ -223,7 +237,7 @@
                             <div class="validation-message" id="validationMessage" style="display: none;"></div>
                         </form>
                     </div>
-                    
+
                     <div class="modal-actions">
                         <button type="button" class="btn-secondary" onclick="closeAddPostModal()">
                             Cancel
@@ -324,7 +338,7 @@
 
                 setTimeout(() => {
                     closeAddPostModal();
-                    window.location.reload(); // Refresh to show new post
+                    window.location.reload();
                 }, 1500);
             } else {
                 throw new Error(result.error || 'Failed to create post');
@@ -359,12 +373,6 @@
             return false;
         }
 
-        if (title.length > 100) {
-            showValidation('Post title cannot exceed 100 characters.', 'error');
-            document.getElementById('newPostTitle')?.focus();
-            return false;
-        }
-
         if (!content) {
             showValidation('Please enter post content.', 'error');
             document.getElementById('newPostContent')?.focus();
@@ -373,12 +381,6 @@
 
         if (content.length < 10) {
             showValidation('Post content must be at least 10 characters long.', 'error');
-            document.getElementById('newPostContent')?.focus();
-            return false;
-        }
-
-        if (content.length > 2000) {
-            showValidation('Post content cannot exceed 2000 characters.', 'error');
             document.getElementById('newPostContent')?.focus();
             return false;
         }
@@ -421,28 +423,38 @@
             const contentCounter = document.getElementById('contentCharCount');
 
             if (titleCounter) titleCounter.textContent = '0/100';
-            if (contentCounter) titleCounter.textContent = '0/2000';
+            if (contentCounter) contentCounter.textContent = '0/2000';
 
             clearValidation();
         }
     }
 
     /**
-     * Show authentication required message
+     * Show notification helper
      */
-    function showAuthRequiredMessage() {
-        // Create a simple alert or notification
-        if (typeof showNotification === 'function') {
-            showNotification('Please log in to create a post', 'info');
-        } else {
-            alert('Please log in to create a post');
-        }
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+            <span class="notification-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+            <span class="notification-text">${message}</span>
+        `;
 
-        // Optional: redirect to login
+        document.body.appendChild(notification);
+        setTimeout(() => notification.classList.add('show'), 100);
+
         setTimeout(() => {
-            window.location.href = '/login';
-        }, 2000);
+            notification.classList.remove('show');
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
     }
+
+    // Close modal when clicking outside
+    document.addEventListener('click', function (e) {
+        if (e.target.id === 'loginRequiredModal') {
+            closeLoginRequiredModal();
+        }
+    });
 
     console.log('📝 Add Post Modal module loaded');
 })();

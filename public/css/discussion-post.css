@@ -108,17 +108,10 @@
     gap: 10px;
 }
 
-.discussion-container.single-column .post-meta .user-icon {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    margin-right: 5px;
-    background-color: #f7f7f7;
-}
-
 .discussion-container.single-column .post-meta .username {
     font-weight: 600;
     color: var(--dark-pink);
+    font-size: 15px;
 }
 
 .discussion-container.single-column .post-meta .post-time,
@@ -495,17 +488,10 @@
     gap: 10px;
 }
 
-.discussion-container.single-column .comment-avatar {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    margin-right: 5px;
-    background-color: #f7f7f7;
-}
-
 .discussion-container.single-column .comment-username {
     font-weight: 600;
     color: var(--dark-pink);
+    font-size: 15px;
 }
 
 .discussion-container.single-column .comment-time,

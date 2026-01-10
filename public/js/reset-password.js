@@ -148,6 +148,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const formData = new FormData(passwordResetForm);
+        const newPassword = formData.get('password');
+
+        // Check if new password is same as current password before submitting
+        const currentPasswordCheck = await validateAgainstCurrentPassword(newPassword);
+        if (!currentPasswordCheck.isValid) {
+            showFieldError('password', currentPasswordCheck.message);
+            newPasswordInput.focus();
+            return;
+        }
 
         // Show loading state
         setLoadingState(resetBtn, true, 'Resetting Password...');
@@ -161,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 body: JSON.stringify({
                     tempToken: formData.get('tempToken'),
-                    password: formData.get('password'),
+                    password: newPassword,
                     confirmPassword: formData.get('confirmPassword')
                 })
             });
@@ -183,6 +192,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 // Handle specific error cases
                 if (data.message && data.message.includes('same as current')) {
+                    showFieldError('password', 'New password cannot be the same as your current password');
+                } else if (data.message && data.message.includes('same as previous')) {
                     showFieldError('password', 'New password cannot be the same as your previous password');
                 } else {
                     showMessage(data.message || 'Password reset failed', 'error');
@@ -208,10 +219,137 @@ document.addEventListener('DOMContentLoaded', function () {
         if (password.length > 0) {
             setTimeout(() => {
                 if (newPasswordInput.value === password) {
-                    validatePassword();
+                    validateNewPassword();
                 }
             }, 500); // Debounce validation
         }
+    }
+
+    // Enhanced password validation with current password check
+    async function validateNewPassword() {
+        const password = newPasswordInput.value.trim();
+
+        clearFieldError(newPasswordInput);
+
+        if (password.length === 0) {
+            return true; // Don't validate empty field
+        }
+
+        // First do basic password validation
+        const basicValidation = validatePasswordStrength(password);
+        if (!basicValidation.isValid) {
+            showFieldError('password', basicValidation.message);
+            return false;
+        }
+
+        // Then check against current password (with debouncing to avoid too many requests)
+        if (password.length >= 8) {
+            const currentPasswordCheck = await validateAgainstCurrentPassword(password);
+            if (!currentPasswordCheck.isValid) {
+                showFieldError('password', currentPasswordCheck.message);
+                return false;
+            }
+        }
+
+        // All validations passed
+        showFieldSuccess('password', 'Strong password!');
+        return true;
+    }
+
+    // Basic password strength validation
+    function validatePasswordStrength(password) {
+        // Check minimum length
+        if (password.length < 8) {
+            return { isValid: false, message: 'Password must be at least 8 characters long' };
+        }
+
+        // Check for uppercase letter
+        if (!/[A-Z]/.test(password)) {
+            return { isValid: false, message: 'Password must contain at least one uppercase letter' };
+        }
+
+        // Check for lowercase letter
+        if (!/[a-z]/.test(password)) {
+            return { isValid: false, message: 'Password must contain at least one lowercase letter' };
+        }
+
+        // Check for number
+        if (!/[0-9]/.test(password)) {
+            return { isValid: false, message: 'Password must contain at least one number' };
+        }
+
+        // Check for special character
+        if (!/[^A-Za-z0-9]/.test(password)) {
+            return { isValid: false, message: 'Password must contain at least one special character' };
+        }
+
+        return { isValid: true, message: 'Strong password!' };
+    }
+
+    // Validate new password against current password
+    let currentPasswordCheckTimeout;
+    async function validateAgainstCurrentPassword(newPassword) {
+        // Clear any existing timeout
+        if (currentPasswordCheckTimeout) {
+            clearTimeout(currentPasswordCheckTimeout);
+        }
+
+        return new Promise((resolve) => {
+            // Debounce the API call to avoid too many requests
+            currentPasswordCheckTimeout = setTimeout(async () => {
+                try {
+                    const tempToken = document.getElementById('tempToken')?.value;
+                    const email = sessionStorage.getItem('reset_password_email') ||
+                        sessionStorage.getItem('forgot_password_email');
+
+                    if (!tempToken || !email) {
+                        console.warn('Missing tempToken or email for password validation');
+                        resolve({ isValid: true }); // Allow if we can't validate
+                        return;
+                    }
+
+                    const response = await fetch('/validate-new-password', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            newPassword: newPassword,
+                            tempToken: tempToken
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        // If validation endpoint fails, allow password (don't block user)
+                        console.warn('Password validation endpoint failed, allowing password');
+                        resolve({ isValid: true });
+                        return;
+                    }
+
+                    if (data.isSameAsCurrent) {
+                        resolve({
+                            isValid: false,
+                            message: 'New password cannot be the same as your current password. Please choose a different password.'
+                        });
+                    } else {
+                        resolve({ isValid: true });
+                    }
+
+                } catch (error) {
+                    console.error('Error validating against current password:', error);
+                    // If there's an error, don't block the user - allow the password
+                    resolve({ isValid: true });
+                }
+            }, 800); // 800ms debounce
+        });
+    }
+
+    // Legacy validate password function (kept for backward compatibility)
+    function validatePassword() {
+        return validatePasswordStrength(newPasswordInput.value.trim()).isValid;
     }
 
     // Handle password confirmation input
@@ -230,51 +368,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 showFieldError('confirmPassword', 'Passwords do not match');
             }
         }
-    }
-
-    // Validate password field
-    function validatePassword() {
-        const password = newPasswordInput.value.trim();
-
-        clearFieldError(newPasswordInput);
-
-        if (password.length === 0) {
-            return true; // Don't validate empty field
-        }
-
-        // Check minimum length
-        if (password.length < 8) {
-            showFieldError('password', 'Password must be at least 8 characters long');
-            return false;
-        }
-
-        // Check for uppercase letter
-        if (!/[A-Z]/.test(password)) {
-            showFieldError('password', 'Password must contain at least one uppercase letter');
-            return false;
-        }
-
-        // Check for lowercase letter
-        if (!/[a-z]/.test(password)) {
-            showFieldError('password', 'Password must contain at least one lowercase letter');
-            return false;
-        }
-
-        // Check for number
-        if (!/[0-9]/.test(password)) {
-            showFieldError('password', 'Password must contain at least one number');
-            return false;
-        }
-
-        // Check for special character
-        if (!/[^A-Za-z0-9]/.test(password)) {
-            showFieldError('password', 'Password must contain at least one special character');
-            return false;
-        }
-
-        // All validations passed
-        showFieldSuccess('password', 'Strong password!');
-        return true;
     }
 
     // Validate password confirmation
