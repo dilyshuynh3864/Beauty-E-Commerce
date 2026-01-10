@@ -552,7 +552,23 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
                         throw new Error('Failed to clear cart');
                     }
                     
+                    const data = await response.json();
                     console.log('✅ Cart items removed successfully');
+                    
+                    // Update cart count badge
+                    const cartCountElement = document.querySelector('.cart-count');
+                    if (data.remainingCount !== undefined) {
+                        if (data.remainingCount > 0) {
+                            if (cartCountElement) {
+                                cartCountElement.textContent = data.remainingCount;
+                                cartCountElement.style.display = 'inline-block';
+                            }
+                        } else {
+                            if (cartCountElement) {
+                                cartCountElement.style.display = 'none';
+                            }
+                        }
+                    }
                 }
                 
                 alert('Payment processed successfully!');

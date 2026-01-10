@@ -496,19 +496,28 @@ exports.clearCart = async (req, res) => {
       });
       await cart.save();
       const removedCount = originalLength - cart.items.length;
+      const remainingCount = cart.items.reduce((sum, item) => sum + (item.quantity || 0), 0);
       console.log(`✅ Removed ${removedCount} purchased items from cart for user: ${user.username} (ID: ${userId})`);
       console.log('🛒 Remaining cart items:', cart.items.map(item => item.product_id));
+      console.log('🔢 Remaining quantity:', remainingCount);
+      
+      return res.json({
+        success: true,
+        message: 'Cart updated successfully',
+        remainingCount
+      });
     } else {
       // If no specific product IDs provided, clear entire cart (fallback behavior)
       cart.items = [];
       await cart.save();
       console.log(`✅ Cart cleared completely for user: ${user.username} (ID: ${userId})`);
+      
+      return res.json({
+        success: true,
+        message: 'Cart updated successfully',
+        remainingCount: 0
+      });
     }
-
-    res.json({
-      success: true,
-      message: 'Cart updated successfully'
-    });
   } catch (error) {
     console.error('Error clearing cart:', error);
     res.status(500).json({

@@ -333,4 +333,43 @@ router.get("/debug/posts", async (req, res) => {
   }
 });
 
+// Temporary debug route to inspect the current user's cart and product matching
+router.get('/debug/cart', async (req, res) => {
+  try {
+    const user = req.session && req.session.user;
+    if (!user) return res.json({ error: 'Not authenticated' });
+
+    const userId = user.userId || user.id;
+    const Cart = require('../db/cart');
+    const Product = require('../db/product');
+
+    const userCart = (await Cart.findOne({ user_id: userId })) || { items: [] };
+    const productIds = (userCart.items || []).map(i => i.product_id).filter(Boolean);
+
+    const mongoose = require('mongoose');
+    const objectIds = productIds.filter(id => mongoose.Types.ObjectId.isValid(id)).map(id => mongoose.Types.ObjectId(id));
+
+    const productQuery = [];
+    if (productIds.length > 0) productQuery.push({ productId: { $in: productIds } });
+    if (objectIds.length > 0) productQuery.push({ _id: { $in: objectIds } });
+
+    let foundProducts = [];
+    if (productQuery.length > 0) {
+      foundProducts = await Product.find({ $or: productQuery });
+    }
+
+    const foundSet = new Set();
+    foundProducts.forEach(p => {
+      if (p.productId) foundSet.add(String(p.productId));
+      if (p._id) foundSet.add(String(p._id));
+    });
+
+    const missingProductIds = productIds.filter(pid => !foundSet.has(String(pid)));
+
+    res.json({ userCart, productIds, foundProducts, missingProductIds });
+  } catch (error) {
+    res.json({ error: error.message });
+  }
+});
+
 module.exports = router;

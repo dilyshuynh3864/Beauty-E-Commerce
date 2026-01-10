@@ -22,11 +22,12 @@
         <div id="searchResults" class="search-results" aria-live="polite"></div>
       </div>
       <div class="cart-icon" onclick="window.location.href='/cart'">
-        🛒 <% if (locals.user && locals.user.cart && locals.user.cart.items &&
-        locals.user.cart.items.length > 0) { %> <% const totalQuantity =
-        locals.user.cart.items.reduce((sum, item) => sum + (item.quantity || 0),
-        0); %>
-        <span class="cart-count"><%= totalQuantity %></span>
+        🛒 <% 
+            const totalQuantity = (locals.user && locals.user.cart && Array.isArray(locals.user.cart.items))
+              ? locals.user.cart.items.reduce((sum, item) => sum + (item.quantity || 0), 0)
+              : 0;
+            if (totalQuantity > 0) { %>
+              <span class="cart-count"><%= totalQuantity %></span>
         <% } %>
       </div>
       <div class="menu-icon" id="menuToggle">☰</div>

@@ -54,10 +54,55 @@ app.use(async (req, res, next) => {
     if (userId) {
       try {
         const Cart = require('./db/cart');
+        const { Product } = require('./db/product');
         const userCart = await Cart.findOne({ user_id: userId });
 
         if (userCart && userCart.items && userCart.items.length > 0) {
-          req.session.user.cart = userCart;
+          // Validate that cart items reference existing products. Remove any
+          // items that point to products that no longer exist.
+          try {
+            const items = userCart.items || [];
+            const productIdStrings = items.map(i => i.product_id).filter(Boolean);
+
+            // Separate possible ObjectId strings from productId-style strings
+            const mongoose = require('mongoose');
+            const objectIds = productIdStrings
+              .filter(id => mongoose.Types.ObjectId.isValid(id))
+              .map(id => mongoose.Types.ObjectId(id));
+
+            const productQuery = [];
+            if (productIdStrings.length > 0) productQuery.push({ productId: { $in: productIdStrings } });
+            if (objectIds.length > 0) productQuery.push({ _id: { $in: objectIds } });
+
+            let existingProducts = [];
+            if (productQuery.length > 0) {
+              existingProducts = await Product.find({ $or: productQuery });
+            }
+
+            const existingProductIdSet = new Set();
+            existingProducts.forEach(p => {
+              if (p.productId) existingProductIdSet.add(String(p.productId));
+              if (p._id) existingProductIdSet.add(String(p._id));
+            });
+
+            const cleanedItems = items.filter(i => existingProductIdSet.has(String(i.product_id)));
+
+            if (cleanedItems.length !== items.length) {
+              userCart.items = cleanedItems;
+              await userCart.save();
+            }
+
+            req.session.user.cart = userCart;
+            try {
+              const totalQty = (userCart.items || []).reduce((s, it) => s + (it.quantity || 0), 0);
+              console.log(`Session cart synced for user ${userId}: items=${userCart.items.length}, totalQuantity=${totalQty}`);
+            } catch (logErr) {
+              console.log('Session cart synced (failed to compute totals)');
+            }
+          } catch (innerErr) {
+            console.error('Error validating cart items against products:', innerErr);
+            req.session.user.cart = userCart;
+          }
         } else {
           req.session.user.cart = { items: [] };
         }
