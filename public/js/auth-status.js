@@ -1,41 +1,80 @@
 /**
- * Initialize user authentication status from server-rendered data
- * This script should be loaded before other scripts that depend on auth status
+ * Authentication Status Module
+ * Fetches and stores user authentication status globally
  */
 
 (function () {
     'use strict';
 
-    // Get authentication data from data attributes on body element
-    const bodyElement = document.body;
-    const isAuthenticated = bodyElement.getAttribute('data-user-authenticated') === 'true';
-    const userDataStr = bodyElement.getAttribute('data-user-info');
+    // Global auth status object
+    window.authStatus = {
+        authenticated: false,
+        user: null,
+        loading: true
+    };
 
-    // Parse user data if available
-    let userData = null;
-    if (userDataStr && userDataStr !== 'null') {
+    /**
+     * Fetch authentication status from server
+     */
+    async function fetchAuthStatus() {
         try {
-            userData = JSON.parse(userDataStr);
-        } catch (e) {
-            console.error('❌ Failed to parse user data:', e);
-            userData = null;
+            console.log('🔍 Fetching authentication status...');
+
+            const response = await fetch('/api/check-auth', {
+                method: 'GET',
+                credentials: 'same-origin',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // Update global auth status
+            window.authStatus = {
+                authenticated: data.authenticated || false,
+                user: data.user || null,
+                loading: false
+            };
+
+            console.log('✅ Auth status loaded:', window.authStatus);
+
+            // Dispatch custom event for other scripts to listen to
+            const authEvent = new CustomEvent('authStatusLoaded', {
+                detail: window.authStatus
+            });
+            document.dispatchEvent(authEvent);
+
+            return window.authStatus;
+
+        } catch (error) {
+            console.error('❌ Error fetching auth status:', error);
+            window.authStatus = {
+                authenticated: false,
+                user: null,
+                loading: false,
+                error: error.message
+            };
+
+            // Dispatch error event
+            const errorEvent = new CustomEvent('authStatusError', {
+                detail: { error: error.message }
+            });
+            document.dispatchEvent(errorEvent);
+
+            return window.authStatus;
         }
     }
 
-    // Set global variables for authentication status
-    window.isUserAuthenticated = isAuthenticated;
-    window.currentUser = userData;
+    // Fetch auth status immediately when script loads
+    fetchAuthStatus();
 
-    // Log authentication status
-    console.log('🔐 User authentication status:', window.isUserAuthenticated);
-    console.log('👤 Current user:', window.currentUser);
+    // Also expose the fetch function globally for manual refresh
+    window.refreshAuthStatus = fetchAuthStatus;
 
-    // Optional: Dispatch custom event when auth status is loaded
-    const authLoadedEvent = new CustomEvent('authStatusLoaded', {
-        detail: {
-            authenticated: isAuthenticated,
-            user: userData
-        }
-    });
-    document.dispatchEvent(authLoadedEvent);
+    console.log('📝 Auth Status module loaded');
 })();

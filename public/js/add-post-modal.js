@@ -7,12 +7,25 @@
     'use strict';
 
     let isModalOpen = false;
+    let authStatusReady = false;
 
     /**
      * Initialize the add post modal functionality
      */
     document.addEventListener('DOMContentLoaded', function () {
-        initializeAddPostModal();
+        // Wait for auth status to be loaded
+        if (window.authStatus && !window.authStatus.loading) {
+            authStatusReady = true;
+            initializeAddPostModal();
+        } else {
+            // Listen for auth status loaded event
+            document.addEventListener('authStatusLoaded', function () {
+                authStatusReady = true;
+                console.log('✅ Auth status received:', window.authStatus);
+                initializeAddPostModal();
+            });
+        }
+
         console.log('✅ Add Post Modal functionality initialized');
     });
 
@@ -31,6 +44,8 @@
                 openAddPostModal();
             });
             console.log('✅ Add New Post button event listener attached');
+        } else {
+            console.warn('⚠️ Add New Post button not found in DOM');
         }
 
         // Close modal when clicking outside
@@ -53,6 +68,14 @@
      */
     function openAddPostModal() {
         console.log('🔍 Checking authentication before opening modal...');
+        console.log('Current auth status:', window.authStatus);
+
+        // Wait for auth status if still loading
+        if (!authStatusReady || (window.authStatus && window.authStatus.loading)) {
+            console.log('⏳ Auth status still loading, waiting...');
+            setTimeout(openAddPostModal, 100);
+            return;
+        }
 
         // Check if user is authenticated
         if (!window.authStatus || !window.authStatus.authenticated) {
@@ -61,7 +84,7 @@
             return;
         }
 
-        console.log('✅ User authenticated, opening modal');
+        console.log('✅ User authenticated:', window.authStatus.user);
 
         let modal = document.getElementById('addPostModal');
         if (!modal) {
