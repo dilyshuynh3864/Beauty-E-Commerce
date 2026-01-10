@@ -345,11 +345,6 @@ function addCommentToPage(commentData, parentCommentId) {
     <div class="comment-reply" data-comment-id="${commentData.comment_id}">
       <div class="comment-header">
         <div class="comment-header-left">
-          <img
-            src="${commentData.user.avatar}"
-            alt="${commentData.user.username} Avatar"
-            class="comment-avatar"
-          />
           <span class="comment-username">${commentData.user.username}</span>
           <span class="comment-time">${timeAgo}</span>
           <span class="comment-date">• ${formattedDate}</span>
@@ -613,4 +608,19 @@ async function deleteComment(commentId, postId) {
     commentElement.style.pointerEvents = 'auto';
     showNotification('Failed to delete comment. Please try again.', 'error');
   }
+}
+
+function createCommentHTML(comment) {
+  return `
+        <div class="comment-thread">
+            <div class="comment-header">
+                <div class="comment-header-left">
+                    <span class="comment-username">${comment.user?.username || '@Unknown'}</span>
+                    <span class="comment-time">${comment.timeAgo || 'Just now'}</span>
+                </div>
+                <!-- ...existing code... -->
+            </div>
+            <!-- ...existing code... -->
+        </div>
+    `;
 }

@@ -26,12 +26,11 @@ null} ] }) %>
     <!-- Dynamic Post Content - FORUM STYLE -->
     <article class="discussion-post" data-post-id="<%= post.postId %>">
       <div class="post-meta">
-        <div class="user-info">
-          <img src="<%= post.user && post.user.avatar ? post.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="User Icon" class="user-icon" />
-          <span class="username"><%= post.user && post.user.username ? post.user.username :
-            '@Unknown' %></span>
-          <span class="post-time">• <%= post.timeAgo || 'Just now' %></span>
-          <span class="post-date">• <%= post.formattedDate || 'Unknown date' %></span>
+        <div class="post-header">
+          <span class="user-info">
+            <span class="username"><%= post.user && post.user.username ? post.user.username : '@Unknown' %></span>
+            <%= post.formattedDate || 'Unknown date' %>
+          </span>
         </div>
 
         <div class="post-meta-right">
@@ -103,10 +102,8 @@ null} ] }) %>
         <!-- Comment Header -->
         <div class="comment-header">
           <div class="comment-header-left">
-            <img src="<%= comment.user && comment.user.avatar ? comment.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= comment.user.username %> Avatar" class="comment-avatar" />
-            <span class="comment-username"><%= comment.user.username %></span>
-            <span class="comment-time"><%= comment.timeAgo %></span>
-            <span class="comment-date">• <%= comment.formattedDate %></span>
+            <span class="comment-username"><%= comment.user && comment.user.username ? comment.user.username : '@Unknown' %></span>
+            <span class="comment-time"><%= comment.timeAgo || 'Just now' %></span>
           </div>
           <% if (locals.user && (locals.user.userId === comment.userId || locals.user.isAdmin)) { %>
           <div class="comment-header-right">
@@ -150,7 +147,6 @@ null} ] }) %>
           <div class="comment-reply" data-comment-id="<%= reply.comment_id %>">
             <div class="comment-header">
               <div class="comment-header-left">
-                <img src="<%= reply.user && reply.user.avatar ? reply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= reply.user.username %> Avatar" class="comment-avatar" />
                 <span class="comment-username"><%= reply.user.username %></span>
                 <span class="comment-time"><%= reply.timeAgo %></span>
                 <span class="comment-date">• <%= reply.formattedDate %></span>
@@ -190,7 +186,6 @@ null} ] }) %>
               <div class="comment-reply nested-reply" data-comment-id="<%= nestedReply.comment_id %>">
                 <div class="comment-header">
                   <div class="comment-header-left">
-                    <img src="<%= nestedReply.user && nestedReply.user.avatar ? nestedReply.user.avatar : `/images/user-ava-${Math.floor(Math.random() * 6) + 1}.png` %>" alt="<%= nestedReply.user.username %> Avatar" class="comment-avatar" />
                     <span class="comment-username"><%= nestedReply.user.username %></span>
                     <span class="comment-time"><%= nestedReply.timeAgo %></span>
                     <span class="comment-date">• <%= nestedReply.formattedDate %></span>

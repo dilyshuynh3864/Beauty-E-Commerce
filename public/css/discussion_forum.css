@@ -153,14 +153,7 @@
 .username {
     font-weight: 600;
     color: var(--dark-pink);
-}
-
-.user-icon {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    margin-right: 5px;
-    background-color: #f7f7f7;
+    font-size: 15px;
 }
 
 .post-time,
