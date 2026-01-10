@@ -287,7 +287,6 @@ document.addEventListener('DOMContentLoaded', function () {
             suggestionsHtml += `
                 <div class="user-suggestion-item" data-user-id="${user.userId}" data-username="${user.username}">
                     <span class="suggestion-username">@${highlightedUsername}</span>
-                    <span class="suggestion-user-id">${user.userId}</span>
                 </div>
             `;
         });
@@ -590,3 +589,64 @@ document.addEventListener('DOMContentLoaded', function () {
 
     console.log('🔍 User search functionality initialized');
 });
+
+/**
+ * Display user search results
+ */
+function displayUserResults(users) {
+    userResults.innerHTML = '';
+
+    if (users.length === 0) {
+        userResults.innerHTML = '<div class="no-results">No users found</div>';
+        userResults.style.display = 'block';
+        return;
+    }
+
+    users.forEach(user => {
+        const resultItem = document.createElement('div');
+        resultItem.className = 'user-result-item';
+        resultItem.dataset.userId = user.userId;
+
+        // Only display username, no avatar
+        resultItem.innerHTML = `
+            <span class="username">${escapeHtml(user.username)}</span>
+        `;
+
+        resultItem.addEventListener('click', () => selectUser(user));
+        userResults.appendChild(resultItem);
+    });
+
+    userResults.style.display = 'block';
+}
+
+/**
+ * Select a user from search results
+ */
+function selectUser(user) {
+    console.log('👤 User selected:', user);
+
+    // Update the radio button for the selected user
+    const customUserRadio = document.querySelector('input[name="userFilter"][value="custom"]');
+    if (customUserRadio) {
+        customUserRadio.checked = true;
+        customUserRadio.dataset.userId = user.userId;
+        customUserRadio.dataset.username = user.username;
+    }
+
+    // Update the search input to show selected username (without avatar)
+    if (userSearchInput) {
+        userSearchInput.value = user.username;
+    }
+
+    // Hide results
+    if (userResults) {
+        userResults.style.display = 'none';
+    }
+
+    // Trigger filter update
+    if (window.updateForumFilters && typeof window.updateForumFilters === 'function') {
+        window.updateForumFilters();
+    }
+
+    console.log('✅ User filter applied:', user.username);
+}
