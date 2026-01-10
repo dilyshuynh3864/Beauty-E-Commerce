@@ -1136,6 +1136,153 @@ header {
   opacity: 0.7;
 }
 
+/* Password requirements styling */
+.password-requirements {
+  margin: 8px 0 15px 0;
+  position: relative;
+  width: 100%;
+  z-index: 5;
+  background: rgba(248, 249, 250, 0.9);
+  padding: 8px 0;
+  border-radius: 4px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.password-requirements small {
+  color: #6c757d;
+  font-size: 12px;
+  line-height: 1.4;
+  display: block;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border-left: 3px solid #d4a5a5;
+  margin: 0;
+}
+
+.password-requirements strong {
+  color: var(--text-color, #333);
+  font-weight: 600;
+}
+
+/* Password row styling */
+.form-group.password-row {
+  position: relative;
+  margin-bottom: 2.5rem;
+  font-size: 18px;
+  font-family: Itim;
+}
+
+.form-group.password-row label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-color, #333);
+  width: 100%;
+  font-family: Itim;
+  font-size: 15px;
+}
+
+.form-group.password-row input {
+  width: 100%;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: var(--bg-color);
+  color: black;
+  height: 35px;
+  box-sizing: border-box;
+}
+
+.form-group.password-row input:focus {
+  outline: none;
+  border: 2px solid #d4a5a5;
+  box-shadow: 0 0 0 3px rgba(212, 165, 165, 0.1);
+}
+
+/* Error text styling */
+.error-text {
+  display: none;
+  position: relative;
+  top: auto;
+  left: 0;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #e74c3c;
+  z-index: 6;
+}
+
+.error-text:not(:empty) {
+  display: block;
+}
+
+/* Hide password requirements when error message is shown */
+.form-group.password-row:has(.error-text:not(:empty)) .password-requirements {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Ensure password requirements are shown when no error is present */
+.form-group.password-row:not(:has(.error-text:not(:empty))) .password-requirements {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Enhanced form validation styling */
+.form-group.has-error input {
+  border: 2px solid #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.05) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.form-group.has-success input {
+  border: 2px solid #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.05) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Regular form groups */
+.form-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-color, #333);
+  font-family: Itim;
+  font-size: 15px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: var(--bg-color);
+  color: black;
+  height: 35px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border: 2px solid #d4a5a5;
+  box-shadow: 0 0 0 3px rgba(212, 165, 165, 0.1);
+}
+
+.form-group input.error {
+  border: 2px solid #dc2626;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .admin-stats-grid {
@@ -1199,6 +1346,24 @@ header {
   .forgot-password-prompt {
     font-size: 11px;
   }
+
+  .password-requirements {
+    padding: 4px 0;
+    margin-top: 8px;
+  }
+
+  .password-requirements small {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .error-text {
+    font-size: 11px;
+  }
+
+  .form-group.password-row {
+    margin-bottom: 4rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1230,6 +1395,19 @@ header {
 
   .forgot-password-prompt {
     font-size: 10px;
+  }
+
+  .password-requirements small {
+    font-size: 10px;
+    padding: 5px;
+  }
+
+  .error-text {
+    font-size: 10px;
+  }
+
+  .form-group.password-row {
+    margin-bottom: 3.5rem;
   }
 }
 

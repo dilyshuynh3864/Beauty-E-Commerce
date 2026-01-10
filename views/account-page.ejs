@@ -399,13 +399,18 @@
           <label>Current password:</label>
           <input type="password" id="current-password" placeholder="Enter current password" />
         </div>
-        <div class="form-row">
-          <label>New password:</label>
-          <input type="password" id="new-password" placeholder="Enter new password" />
+        <div class="form-group password-row">
+          <label for="new-password" class="login-label">New password:</label>
+          <input type="password" id="new-password" class="login-input" placeholder="Enter new password" minlength="8" required />
+          <span class="error-text" id="password-error"></span>
+          <div class="password-requirements">
+            <small>Password must contain at least 8 characters, including uppercase, lowercase, number, and special character</small>
+          </div>
         </div>
         <div class="form-row">
           <label>Confirm password:</label>
-          <input type="password" id="confirm-password" placeholder="Confirm new password" />
+          <input type="password" id="confirm-password" placeholder="Confirm new password" minlength="8" required />
+          <span class="error-text" id="confirmPassword-error"></span>
         </div>
         <div class="password-buttons">
           <button class="add-btn" onclick="changePassword()">Update password</button>
