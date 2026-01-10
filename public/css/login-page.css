@@ -265,6 +265,91 @@
   font-family: Itim, cursive;
 }
 
+/* Password input container for toggle functionality */
+.password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-container .login-input {
+  padding-right: 45px; /* Make space for the toggle button */
+  flex: 1;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.password-toggle-btn:hover {
+  background: rgba(212, 154, 154, 0.1);
+}
+
+.password-toggle-btn:focus {
+  outline: 2px solid #d49a9a;
+  outline-offset: 2px;
+}
+
+.password-toggle-btn.password-toggle-active {
+  background: rgba(212, 154, 154, 0.2);
+  transform: translateY(-50%) scale(0.95);
+}
+
+.password-eye-icon {
+  font-size: 18px;
+  display: block;
+  line-height: 1;
+  user-select: none;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.password-toggle-btn:hover .password-eye-icon {
+  opacity: 1;
+}
+
+/* Ensure the toggle button works well on mobile */
+@media (max-width: 768px) {
+  .password-toggle-btn {
+    right: 10px;
+    padding: 6px;
+    touch-action: manipulation;
+  }
+  
+  .password-eye-icon {
+    font-size: 16px;
+  }
+  
+  .password-input-container .login-input {
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .password-toggle-btn {
+    right: 8px;
+    padding: 4px;
+  }
+  
+  .password-eye-icon {
+    font-size: 14px;
+  }
+  
+  .password-input-container .login-input {
+    padding-right: 35px;
+  }
+}
+
 @media (max-width: 900px) {
   .container {
     flex-direction: row;
