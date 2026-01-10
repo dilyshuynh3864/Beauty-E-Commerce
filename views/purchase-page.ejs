@@ -181,6 +181,8 @@
  
   window.baseTotal = <%= safeBaseTotal.toFixed(2) %>; 
   window.defaultShippingCost = <%= defaultShippingPrice.toFixed(2) %>;
+  window.purchaseItems = <%- JSON.stringify(typeof purchaseItems !== 'undefined' ? purchaseItems : []) %>;
+  window.isBuyNow = <%= typeof isBuyNow !== 'undefined' ? isBuyNow : false %>;
 </script>
 
 <script src="/js/purchase.js"></script> 

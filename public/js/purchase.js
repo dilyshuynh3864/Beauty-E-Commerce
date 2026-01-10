@@ -517,9 +517,54 @@ function openPopup(title, html, showAddNew, addNewCallback = null, saveCallback 
     // Pay now button handler
     const payNowBtn = document.querySelector('.pay-now-btn');
     if (payNowBtn) {
-        payNowBtn.addEventListener('click', () => {
-            alert('Payment processed successfully!');
-            window.location.href = '/';
+        payNowBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            // Show processing message
+            payNowBtn.disabled = true;
+            payNowBtn.textContent = 'Processing...';
+            
+            try {
+                // Get the product IDs being purchased
+                const purchaseItems = window.purchaseItems || [];
+                console.log('🛍️ Purchase items:', purchaseItems);
+                
+                const productIds = purchaseItems.map(item => {
+                    const id = item.productId || item.product_id || item._id;
+                    console.log('📦 Item:', item.name || item.title, 'ID:', id);
+                    return id;
+                }).filter(Boolean);
+                
+                console.log('🆔 Product IDs to remove:', productIds);
+                console.log('🛒 Is Buy Now?', window.isBuyNow);
+                
+                // Only clear cart if NOT a "Buy Now" purchase (Buy Now items aren't in cart)
+                if (!window.isBuyNow && productIds.length > 0) {
+                    const response = await fetch('/cart/clear', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ productIds })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Failed to clear cart');
+                    }
+                    
+                    console.log('✅ Cart items removed successfully');
+                }
+                
+                alert('Payment processed successfully!');
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Error processing payment:', error);
+                alert('Payment processed but there was an issue clearing your cart. Please check your orders.');
+                window.location.href = '/';
+            } finally {
+                payNowBtn.disabled = false;
+                payNowBtn.textContent = 'Pay Now';
+            }
         });
     }
 

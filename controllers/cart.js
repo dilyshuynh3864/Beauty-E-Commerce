@@ -311,8 +311,9 @@ exports.getPurchase = async (req, res) => {
     let fullUserData = null;
     let purchaseItems = [];
 
-    // Check if this is a direct "Buy Now" purchase
-    const { productId, quantity, buyNow } = req.query;
+    // Check if this is a direct "Buy Now" purchase or selected items from cart
+    const { productId, quantity, buyNow, selectedItems } = req.query;
+    const selectedProductIds = selectedItems ? selectedItems.split(',') : null;
 
     if (isAuthenticated && currentUser) {
       // Load user data from database
@@ -378,7 +379,7 @@ exports.getPurchase = async (req, res) => {
             subtotal = product.price * itemQuantity;
           }
         } else {
-          // Regular checkout - show all cart items
+          // Regular checkout - show cart items (all or selected)
           const userId = currentUser.userId || currentUser.id;
           const userCart = await Cart.findOne({ user_id: userId });
 
@@ -386,7 +387,12 @@ exports.getPurchase = async (req, res) => {
             // Get all products for lookup
             const products = await Product.find({});
 
-            purchaseItems = userCart.items
+            // Filter items if selectedProductIds is provided
+            const itemsToShow = selectedProductIds 
+              ? userCart.items.filter(item => selectedProductIds.includes(item.product_id))
+              : userCart.items;
+
+            purchaseItems = itemsToShow
               .map((item) => {
                 const product = products.find(
                   (p) =>
@@ -405,7 +411,7 @@ exports.getPurchase = async (req, res) => {
               })
               .filter((item) => item !== null);
 
-            subtotal = userCart.items.reduce((sum, item) => {
+            subtotal = itemsToShow.reduce((sum, item) => {
               const product = products.find(
                 (p) =>
                   p.productId === item.product_id ||
@@ -440,5 +446,74 @@ exports.getPurchase = async (req, res) => {
     res
       .status(500)
       .render("error", { message: "Failed to load purchase page" });
+  }
+};
+
+// Controller to clear cart after purchase
+exports.clearCart = async (req, res) => {
+  try {
+    const user = req.session?.user;
+    
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Please login to clear cart'
+      });
+    }
+
+    // Get the product IDs to remove from request body
+    const { productIds } = req.body;
+    
+    console.log('🛒 Clear cart request:');
+    console.log('   User:', user.username);
+    console.log('   Product IDs received:', productIds);
+    console.log('   Is array?', Array.isArray(productIds));
+    console.log('   Length:', productIds?.length);
+
+    // Use same user ID logic as other cart functions
+    const userId = user.userId || user.id;
+    
+    // Find the user's cart
+    const cart = await Cart.findOne({ user_id: userId });
+    
+    if (!cart) {
+      console.log('⚠️ No cart found for user');
+      return res.json({
+        success: true,
+        message: 'No cart to clear'
+      });
+    }
+    
+    console.log('🛒 Current cart items:', cart.items.map(item => item.product_id));
+    
+    if (productIds && Array.isArray(productIds) && productIds.length > 0) {
+      // Remove only the purchased items
+      const originalLength = cart.items.length;
+      cart.items = cart.items.filter(item => {
+        const shouldRemove = productIds.includes(item.product_id);
+        console.log(`   ${item.product_id}: ${shouldRemove ? 'REMOVE' : 'KEEP'}`);
+        return !shouldRemove;
+      });
+      await cart.save();
+      const removedCount = originalLength - cart.items.length;
+      console.log(`✅ Removed ${removedCount} purchased items from cart for user: ${user.username} (ID: ${userId})`);
+      console.log('🛒 Remaining cart items:', cart.items.map(item => item.product_id));
+    } else {
+      // If no specific product IDs provided, clear entire cart (fallback behavior)
+      cart.items = [];
+      await cart.save();
+      console.log(`✅ Cart cleared completely for user: ${user.username} (ID: ${userId})`);
+    }
+
+    res.json({
+      success: true,
+      message: 'Cart updated successfully'
+    });
+  } catch (error) {
+    console.error('Error clearing cart:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to clear cart'
+    });
   }
 };
