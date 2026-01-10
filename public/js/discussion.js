@@ -208,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Reply functionality for comments - enhanced to handle nested replies
+  // Reply functionality for comments - enhanced to handle nested replies and admin delete buttons
   document.addEventListener("click", function (e) {
     if (e.target.classList.contains("reply-comment")) {
       // Check if user is authenticated
@@ -236,6 +236,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Open the comment modal for reply
       openCommentModal();
+    }
+
+    // Handle admin comment deletion
+    if (e.target.classList.contains("delete-comment")) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const commentId = e.target.getAttribute("data-comment-id");
+      const postId = e.target.getAttribute("data-post-id");
+
+      if (commentId && postId) {
+        deleteComment(commentId, postId);
+      }
     }
   });
 });
@@ -547,4 +560,57 @@ function showNotification(message, type = "info") {
     notification.style.transform = "translateX(100%)";
     setTimeout(() => notification.remove(), 300);
   }, 3000);
+}
+
+/**
+ * Delete comment function for admin users
+ */
+async function deleteComment(commentId, postId) {
+  if (!confirm('Are you sure you want to delete this comment? This action cannot be undone.')) {
+    return;
+  }
+
+  const commentElement = document.querySelector(`[data-comment-id="${commentId}"]`);
+  if (!commentElement) {
+    console.error('Comment element not found');
+    return;
+  }
+
+  // Show loading state
+  commentElement.style.opacity = '0.5';
+  commentElement.style.pointerEvents = 'none';
+
+  try {
+    const response = await fetch(`/api/posts/${postId}/comments/${commentId}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      // Animate removal
+      commentElement.style.transition = 'all 0.3s ease-out';
+      commentElement.style.height = '0';
+      commentElement.style.margin = '0';
+      commentElement.style.padding = '0';
+      commentElement.style.opacity = '0';
+      commentElement.style.transform = 'translateX(-100%)';
+
+      setTimeout(() => {
+        commentElement.remove();
+        updateCommentCount();
+        showNotification('Comment deleted successfully', 'success');
+      }, 300);
+    } else {
+      throw new Error(result.error || 'Failed to delete comment');
+    }
+  } catch (error) {
+    console.error('Error deleting comment:', error);
+    commentElement.style.opacity = '1';
+    commentElement.style.pointerEvents = 'auto';
+    showNotification('Failed to delete comment. Please try again.', 'error');
+  }
 }
