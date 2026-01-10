@@ -312,10 +312,19 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Please select at least one item to proceed.");
         return;
       }
+      
+      // Get the product IDs of selected items
+      const selectedProductIds = Array.from(selectedItems).map(checkbox => {
+        const cartItem = checkbox.closest('.cart-item');
+        return cartItem.dataset.productId;
+      }).filter(Boolean);
+      
+      console.log('Selected product IDs:', selectedProductIds);
             
-            // Navigate to purchase page
-            console.log('Navigating to /purchase');
-      window.location.href = "/purchase";
+      // Navigate to purchase page with selected items
+      const params = new URLSearchParams({ selectedItems: selectedProductIds.join(',') });
+      console.log('Navigating to /purchase?' + params.toString());
+      window.location.href = "/purchase?" + params.toString();
     });
     } else {
         console.error('Confirm button not found!');
