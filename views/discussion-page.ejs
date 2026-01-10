@@ -132,7 +132,7 @@ null} ] }) %>
 
         <!-- Comment Actions with Vote Button -->
         <div class="comment-actions">
-          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" title="<%= locals.user ? 'Like this comment' : 'Login to like this comment' %>">
+          <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= comment.comment_id %>" type="button" title="<%= locals.user ? 'Like this comment' : 'Login to like this comment' %>">
             🤍 <span class="vote-count">0</span>
           </button>
           <button class="comment-btn reply-comment" data-comment-id="<%= comment.comment_id %>">
@@ -171,7 +171,7 @@ null} ] }) %>
               <p><%= reply.text %></p>
             </div>
             <div class="comment-actions">
-              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" title="<%= locals.user ? 'Like this reply' : 'Login to like this reply' %>">
+              <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= reply.comment_id %>" type="button" title="<%= locals.user ? 'Like this reply' : 'Login to like this reply' %>">
                 🤍 <span class="vote-count">0</span>
               </button>
               <button class="comment-btn reply-comment" data-comment-id="<%= reply.comment_id %>" data-parent-comment-id="<%= comment.comment_id %>">
@@ -210,7 +210,7 @@ null} ] }) %>
                   <p><%= nestedReply.text %></p>
                 </div>
                 <div class="comment-actions">
-                  <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= nestedReply.comment_id %>" title="<%= locals.user ? 'Like this nested reply' : 'Login to like this nested reply' %>">
+                  <button class="vote-btn vote-comment" data-post-id="<%= post.postId %>" data-comment-id="<%= nestedReply.comment_id %>" type="button" title="<%= locals.user ? 'Like this nested reply' : 'Login to like this nested reply' %>">
                     🤍 <span class="vote-count">0</span>
                   </button>
                   <button class="comment-btn reply-comment" data-comment-id="<%= nestedReply.comment_id %>" data-parent-comment-id="<%= reply.comment_id %>">

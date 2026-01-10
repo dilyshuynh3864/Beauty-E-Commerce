@@ -73,7 +73,7 @@ async function findUserById(userId) {
   }
 }
 
-// Helper function to get user display info - moved from user controller
+// Helper function to get user display info
 async function getUserDisplayInfo(userId) {
   try {
     const user = await findUserById(userId);
@@ -105,7 +105,7 @@ async function getUserDisplayInfo(userId) {
   }
 }
 
-// Helper function to search users - moved from user controller
+// Helper function to search users
 async function searchUsersInDatabase(query) {
   try {
     console.log('🔍 Searching users in database for:', query);

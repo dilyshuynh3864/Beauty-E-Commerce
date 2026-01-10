@@ -33,15 +33,25 @@
    * Initialize all vote buttons
    */
   function initializeVoteButtons() {
-    // Select ALL vote buttons including comment votes
-    voteButtons = document.querySelectorAll('.vote-btn, .vote-comment');
+    // Select ALL vote buttons including comment votes with multiple possible selectors
+    voteButtons = document.querySelectorAll('.vote-btn, .vote-comment, button[data-comment-id].vote-btn, button[data-comment-id].vote-comment');
     console.log(`📊 Found ${voteButtons.length} vote buttons (posts + comments)`);
 
     voteButtons.forEach(button => {
       // Remove any existing listeners to prevent duplicates
-      button.removeEventListener('click', handleVote);
-      button.addEventListener('click', handleVote);
+      const newButton = button.cloneNode(true);
+      button.parentNode.replaceChild(newButton, button);
+      newButton.addEventListener('click', handleVote);
+
+      console.log('🔘 Initialized vote button:', {
+        postId: newButton.dataset.postId,
+        commentId: newButton.dataset.commentId,
+        classes: newButton.className
+      });
     });
+
+    // Re-query after cloning to get fresh references
+    voteButtons = document.querySelectorAll('.vote-btn, .vote-comment, button[data-comment-id].vote-btn, button[data-comment-id].vote-comment');
 
     // Load initial vote states
     loadVoteStates();
@@ -62,7 +72,8 @@
       postId,
       commentId,
       authenticated: window.authStatus?.authenticated,
-      buttonClasses: button.className
+      buttonClasses: button.className,
+      isComment: !!commentId
     });
 
     // Check authentication
@@ -196,18 +207,28 @@
 
           // Try multiple selectors to find comment vote buttons
           const selectors = [
+            `button.vote-btn[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
+            `button.vote-comment[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
             `.vote-btn[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
             `.vote-comment[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
             `[data-comment-id="${commentId}"] .vote-btn`,
-            `[data-comment-id="${commentId}"] .vote-comment`
+            `[data-comment-id="${commentId}"] .vote-comment`,
+            `button[data-comment-id="${commentId}"]`
           ];
 
           let commentButton = null;
           for (const selector of selectors) {
-            commentButton = document.querySelector(selector);
-            if (commentButton) {
-              console.log(`🎯 Found comment button with selector: ${selector}`);
-              break;
+            const buttons = document.querySelectorAll(selector);
+            if (buttons.length > 0) {
+              // Find the button that is specifically for voting (has vote classes)
+              for (const btn of buttons) {
+                if (btn.classList.contains('vote-btn') || btn.classList.contains('vote-comment')) {
+                  commentButton = btn;
+                  console.log(`🎯 Found comment button with selector: ${selector}`);
+                  break;
+                }
+              }
+              if (commentButton) break;
             }
           }
 
@@ -217,6 +238,7 @@
             console.log(`✅ Updated comment ${commentId} vote button: ${commentData.count} votes, hasVoted: ${commentData.hasVoted}`);
           } else {
             console.warn(`⚠️ Could not find vote button for comment ${commentId}`);
+            console.log('Available buttons:', document.querySelectorAll(`[data-comment-id="${commentId}"]`));
           }
         });
       }
@@ -311,13 +333,36 @@
     authStatus: () => window.authStatus,
     authReady: () => authStatusReady,
     reloadVotes: () => loadVoteStates(),
+    reinitialize: () => initializeVoteButtons(),
     testCommentVote: (postId, commentId) => {
       console.log('🧪 Testing comment vote:', { postId, commentId });
-      const button = document.querySelector(`.vote-comment[data-post-id="${postId}"][data-comment-id="${commentId}"]`);
-      console.log('Found button:', button);
-      if (button) {
-        button.click();
+      const selectors = [
+        `button.vote-btn[data-post-id="${postId}"][data-comment-id="${commentId}"]`,
+        `button.vote-comment[data-post-id="${postId}"][data-comment-id="${commentId}"]`
+      ];
+
+      for (const selector of selectors) {
+        const button = document.querySelector(selector);
+        console.log(`Testing selector: ${selector}`, button);
+        if (button) {
+          console.log('Found button, clicking...', button);
+          button.click();
+          return;
+        }
       }
+      console.log('❌ No button found for comment vote');
+    },
+    listAllVoteButtons: () => {
+      const all = document.querySelectorAll('.vote-btn, .vote-comment, button[data-comment-id]');
+      console.log(`Total vote buttons found: ${all.length}`);
+      all.forEach((btn, i) => {
+        console.log(`Button ${i}:`, {
+          postId: btn.dataset.postId,
+          commentId: btn.dataset.commentId,
+          classes: btn.className,
+          text: btn.textContent.trim()
+        });
+      });
     }
   };
 
