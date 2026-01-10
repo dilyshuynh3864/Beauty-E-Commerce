@@ -1,97 +1,294 @@
-# Beauté d'Amies — Group Project (Static Prototype)
+# Group Project WPS 2025C - Friends Forum Application
 
-Short, polished README for the course group project. This repo is a static front-end prototype showing product pages, a blog with author profiles, and responsive/mobile-first layouts.
+A full-stack web forum application with user authentication, posts, comments, and voting system.
 
----
+## Table of Contents
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Running the Application](#running-the-application)
+- [Project Structure](#project-structure)
+- [Technology Stack](#technology-stack)
+- [Troubleshooting](#troubleshooting)
 
-## Quick links
+## Prerequisites
 
-- Live preview (local): `home-page.html`, `blog-profiles.html`, `blog-page.html`, `blog-content.html`
-- Main stylesheet: `style.css` (mobile rules & variables)
+Before installing, ensure you have the following installed on your system:
 
-## Quick start (local preview)
+- **Node.js** (v14.x or higher) - [Download](https://nodejs.org/)
+- **npm** (v6.x or higher) - Comes with Node.js
+- **SQLite3** - Usually comes pre-installed on most systems
+- **Git** - For cloning the repository
 
-1. From repository root start a simple server (Python 3):
-
+Verify installations:
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000/home-page.html (or any page) in your browser
+node --version
+npm --version
+sqlite3 --version
 ```
 
-2. Use browser devtools to preview mobile widths (e.g., Chrome Responsive 360×800).
+## Installation
 
-## What this project demonstrates
-
-- Consistent site shell (shared header, container, and footer) across static pages.
-- Responsive, mobile-first CSS with CSS variables for theme tokens.
-- Blog/profile flows: directory of authors, author post listing, and post detail pages with comments form.
-- Accessibility considerations for interactive cards (keyboard activation, role/tabindex).
-
-## File map (important files)
-
-- `home-page.html` — Landing page, featured products, sample hero and category grid.
-- `blog-profiles.html` — Author/profile directory with clickable cards and mobile view buttons.
-- `blog-page.html` — Author-specific post list and filter/search UI.
-- `blog-content.html` — Single post, featured image, byline, article body and comments form.
-- `style.css` — Primary stylesheet (variables, layout, components, responsive breakpoints).
-- `homepage.css` — Additional homepage-specific styles (kept separate for historical reasons).
-- `images/` — Logo, thumbnails, local icon fallbacks (e.g., `filter.jpg`).
-
-## Design decisions & conventions
-
-- Layout: use a single `.container` (max-width: 1200px) so header, content and footer align.
-- The `.page-container` copies the container padding to ensure content starts/ends under the header's logo/menu.
-- Mobile-first responsive rules placed in `@media (max-width: 480px)` and `@media (max-width: 768px)`.
-- When external resources (CDNs) are unreliable, use local image fallbacks for icons.
-
-## Development tips & local workflow
-
-- Preview: run the Python static server above and load `http://localhost:8000/`.
-- Quick CSS debug: open the page, edit `style.css` in editor, then refresh the browser.
-- Recommended git workflow when collaborating:
+### 1. Clone the Repository
 
 ```bash
-# Stage and commit local changes
-git add .
-git commit -m "Describe changes"
-
-# Rebase on top of remote main to reduce merge commits
-git pull --rebase origin main
-# If conflicts appear, resolve files, then continue:
-git rebase --continue
-
-# Push changes
-git push origin main
+git clone <repository-url>
+cd group-project-wps-2025c-friends-1
 ```
 
-If you're uncomfortable with rebasing, use `git pull --no-rebase` or merge instead; for class work rebasing keeps history linear.
+### 2. Install Dependencies
 
-## Known issues & suggestions for improvement
+```bash
+npm install
+```
 
-- Consolidate `homepage.css` into `style.css` to reduce duplication.
-- Replace incomplete FontAwesome references with a single CDN include or SVG icon set; keep local fallbacks for reliability.
-- Add a small build step (e.g., npm + live-server) if you want auto-reload during development.
+This will install all required packages listed in `package.json`:
+- express (Web framework)
+- express-session (Session management)
+- bcrypt (Password hashing)
+- better-sqlite3 (SQLite database driver)
+- multer (File upload handling)
+- express-validator (Input validation)
 
-## Screenshots & evidence (suggested to include in report)
+### 3. Set Up Environment Variables
 
-- Take screenshots of: desktop homepage, blog-profiles (desktop), blog-page (desktop), blog-content (desktop) and one mobile capture of each (360×800). Name them with clear filenames, e.g. `screenshot-home-desktop.png`, `screenshot-blog-mobile.png`.
+Copy the example environment file:
+```bash
+cp .env.example .env
+```
 
-## Contributors
+Edit `.env` and configure the following variables:
+```env
+# Server Configuration
+PORT=3000
+NODE_ENV=development
 
-- Ngoc Thanh Tu Vo — s4174911
-- Thanh Dung Huynh — s3938224
-- Elly Pham — s4162874
-- Thi Minh Hanh Ho — s4028021
+# Session Secret (Generate a strong random string)
+SESSION_SECRET=your-super-secret-random-string-here
+
+# Database Configuration
+DB_PATH=./database/forum.db
+
+# Upload Configuration
+UPLOAD_DIR=./public/uploads
+MAX_FILE_SIZE=5242880
+
+# Application URL
+APP_URL=http://localhost:3000
+```
+
+**Important**: Generate a strong SESSION_SECRET using:
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### 4. Initialize the Database
+
+The database will be automatically created on first run. To manually initialize:
+
+```bash
+node scripts/init-db.js
+```
+
+This creates:
+- `database/forum.db` - Main database file
+- All necessary tables (users, posts, comments, votes)
+- Sample data (optional)
+
+## Configuration
+
+### Database Configuration
+
+The application uses SQLite3. Configuration in `database/db-config.js`:
+
+```javascript
+{
+  filename: process.env.DB_PATH || './database/forum.db',
+  verbose: console.log // Enable SQL logging in development
+}
+```
+
+### Session Configuration
+
+Configure session settings in your application:
+- Session timeout: 24 hours
+- Cookie security: httpOnly, sameSite
+- Store: MemoryStore (for production, consider using a persistent store)
+
+### File Upload Configuration
+
+Default settings in `.env`:
+- Max file size: 5MB
+- Allowed types: images (jpg, jpeg, png, gif)
+- Storage: `public/uploads/`
+
+## Running the Application
+
+### Development Mode
+
+```bash
+npm run dev
+```
+
+This starts the server with nodemon for auto-restart on file changes.
+
+### Production Mode
+
+```bash
+npm start
+```
+
+### Access the Application
+
+Open your browser and navigate to:
+```
+http://localhost:3000
+```
+
+## Project Structure
+
+```
+group-project-wps-2025c-friends-1/
+├── database/
+│   ├── db-config.js          # Database configuration
+│   ├── forum.db               # SQLite database file
+│   └── schema.sql             # Database schema
+├── public/
+│   ├── css/                   # Stylesheets
+│   ├── js/
+│   │   ├── auth-check.js      # Authentication checking
+│   │   ├── vote.js            # Voting system
+│   │   └── comments.js        # Comment handling
+│   ├── images/                # Static images
+│   └── uploads/               # User uploaded files
+├── routes/
+│   ├── auth.js                # Authentication routes
+│   ├── posts.js               # Post management routes
+│   └── api.js                 # API endpoints
+├── views/
+│   ├── index.html             # Home page
+│   ├── forum.html             # Forum listing
+│   ├── discussion-page.html   # Post detail page
+│   └── login.html             # Login page
+├── middleware/
+│   └── auth.js                # Authentication middleware
+├── scripts/
+│   └── init-db.js             # Database initialization
+├── .env.example               # Environment variables template
+├── .gitignore                 # Git ignore file
+├── package.json               # Node.js dependencies
+├── server.js                  # Main application file
+└── README.md                  # This file
+```
+
+## Technology Stack
+
+### Backend
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **SQLite3** - Database
+- **bcrypt** - Password hashing
+- **express-session** - Session management
+
+### Frontend
+- **Vanilla JavaScript** - No framework
+- **CSS3** - Styling
+- **HTML5** - Markup
+
+### Key Features
+- User authentication (register/login/logout)
+- Post creation and management
+- Comment system
+- Vote/like system
+- File upload support
+- Session-based authentication
+- Input validation and sanitization
+
+## Troubleshooting
+
+### Common Issues
+
+#### 1. Database Connection Error
+```
+Error: Cannot open database
+```
+**Solution**: Ensure the `database/` directory exists and has write permissions:
+```bash
+mkdir -p database
+chmod 755 database
+```
+
+#### 2. Session Store Warning
+```
+WARNING: MemoryStore is not designed for production
+```
+**Solution**: For production, use a persistent session store like `connect-sqlite3`:
+```bash
+npm install connect-sqlite3
+```
+
+#### 3. File Upload Error
+```
+Error: ENOENT: no such file or directory
+```
+**Solution**: Create the uploads directory:
+```bash
+mkdir -p public/uploads
+chmod 755 public/uploads
+```
+
+#### 4. Port Already in Use
+```
+Error: listen EADDRINUSE: address already in use :::3000
+```
+**Solution**: Change the port in `.env` or kill the process using port 3000:
+```bash
+# Windows
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+
+# Linux/Mac
+lsof -ti:3000 | xargs kill -9
+```
+
+#### 5. Module Not Found
+```
+Error: Cannot find module 'express'
+```
+**Solution**: Reinstall dependencies:
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Debug Mode
+
+Enable detailed logging:
+```bash
+NODE_ENV=development npm run dev
+```
+
+### Database Reset
+
+To reset the database:
+```bash
+rm database/forum.db
+node scripts/init-db.js
+```
+
+## Additional Resources
+
+- [Express.js Documentation](https://expressjs.com/)
+- [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices)
+
+## Support
+
+For issues and questions:
+1. Check the [Troubleshooting](#troubleshooting) section
+2. Review application logs in the console
+3. Contact the development team
 
 ## License
 
-Add a license if you plan to publish or open-source the code (e.g., MIT). For course submissions, include any required attribution.
-
----
-
-If you'd like I can:
-
-- Add example screenshot files and embed them in this README.
-- Generate a one‑page milestone PDF from the week-by-week notes.
-- Create a short changelog and suggested commit message to push these changes.
-  Tell me which you'd like next.
+[Your License Here]
