@@ -1,273 +1,289 @@
-document.addEventListener("DOMContentLoaded", function () {
-  // Load existing vote counts on page load
-  loadVoteCounts();
+/**
+ * Vote System (Like/Unlike)
+ * Handles voting on posts and comments with authentication check
+ */
 
-  // Use event delegation for better performance and dynamic content
-  document.addEventListener("click", function (e) {
-    const button = e.target.closest(".vote-btn, .vote-comment");
+(function () {
+  'use strict';
 
-    if (button && (button.classList.contains("vote-btn") || button.classList.contains("vote-comment"))) {
-      e.preventDefault();
-      e.stopPropagation();
-      handleVoteClick(button);
+  let authStatusReady = false;
+  let voteButtons = [];
+
+  /**
+   * Initialize vote system
+   */
+  document.addEventListener('DOMContentLoaded', function () {
+    console.log('🔄 Initializing vote system...');
+
+    // Wait for auth status to be loaded
+    if (window.authStatus && !window.authStatus.loading) {
+      authStatusReady = true;
+      initializeVoteButtons();
+    } else {
+      // Listen for auth status loaded event
+      document.addEventListener('authStatusLoaded', function () {
+        authStatusReady = true;
+        console.log('✅ Auth status received in vote system:', window.authStatus);
+        initializeVoteButtons();
+      });
     }
   });
 
-  async function handleVoteClick(button) {
+  /**
+   * Initialize all vote buttons
+   */
+  function initializeVoteButtons() {
+    voteButtons = document.querySelectorAll('.vote-btn');
+    console.log(`📊 Found ${voteButtons.length} vote buttons`);
+
+    voteButtons.forEach(button => {
+      button.addEventListener('click', handleVote);
+    });
+
+    // Load initial vote states
+    loadVoteStates();
+  }
+
+  /**
+   * Handle vote button click
+   */
+  async function handleVote(event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const button = event.currentTarget;
+    const postId = button.dataset.postId;
+    const commentId = button.dataset.commentId;
+
+    console.log('🖱️ Vote button clicked:', { postId, commentId, authenticated: window.authStatus?.authenticated });
+
+    // Check authentication
+    if (!authStatusReady || !window.authStatus || !window.authStatus.authenticated) {
+      console.log('❌ User not authenticated, showing prompt');
+      showAuthPrompt();
+      return;
+    }
+
+    // Prevent double-clicking
+    if (button.disabled) {
+      return;
+    }
+
+    const isVoted = button.classList.contains('voted');
+    const action = isVoted ? 'unlike' : 'like';
+
+    console.log(`📤 Sending ${action} request for post ${postId}${commentId ? `, comment ${commentId}` : ''}`);
+
+    // Disable button during request
+    button.disabled = true;
+    button.classList.add('voting');
+
     try {
-      // Check if user is authenticated - show login prompt if not
-      if (!window.isUserAuthenticated || !window.currentUser) {
-        showVoteLoginPrompt();
-        return;
-      }
-
-      // Prevent double clicking
-      if (button.disabled) return;
-
-      // Show loading state
-      const originalContent = button.innerHTML;
-      const countSpan = button.querySelector(".vote-count");
-      if (countSpan) {
-        countSpan.textContent = "...";
-      }
-      button.disabled = true;
-
-      // Get post ID and comment ID
-      const postId = button.getAttribute("data-post-id") ||
-        button.closest(".discussion-post")?.getAttribute("data-post-id") ||
-        button.closest("[data-post-id]")?.getAttribute("data-post-id");
-
-      const commentId = button.getAttribute("data-comment-id");
-
-      if (!postId) {
-        console.error("No post ID found for button:", button);
-        button.innerHTML = originalContent;
-        button.disabled = false;
-        return;
-      }
-
-      // Determine if currently voted
-      const isVoted = button.classList.contains("voted");
-      const action = isVoted ? "unlike" : "like";
-
-      // Send vote to server - now saves to database
-      const response = await fetch("/api/vote", {
-        method: "POST",
+      const response = await fetch('/api/vote', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
+        credentials: 'same-origin',
         body: JSON.stringify({
-          postId: parseInt(postId),
+          postId: postId,
           commentId: commentId || null,
-          action: action,
-        }),
+          action: action
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to process vote');
+      }
+
+      if (data.success) {
+        // Update button state
+        updateVoteButton(button, data.hasVoted, data.count);
+        console.log(`✅ Vote ${action} successful:`, data);
+      } else {
+        throw new Error(data.error || 'Vote failed');
+      }
+
+    } catch (error) {
+      console.error('❌ Vote error:', error);
+      showNotification(error.message || 'Failed to process vote. Please try again.', 'error');
+    } finally {
+      // Re-enable button
+      button.disabled = false;
+      button.classList.remove('voting');
+    }
+  }
+
+  /**
+   * Update vote button appearance
+   */
+  function updateVoteButton(button, isVoted, count) {
+    const countSpan = button.querySelector('.vote-count');
+
+    if (isVoted) {
+      button.classList.add('voted');
+      button.innerHTML = `❤️ <span class="vote-count">${count}</span>`;
+    } else {
+      button.classList.remove('voted');
+      button.innerHTML = `🤍 <span class="vote-count">${count}</span>`;
+    }
+
+    // Add animation
+    button.classList.add('voting');
+    setTimeout(() => {
+      button.classList.remove('voting');
+    }, 600);
+  }
+
+  /**
+   * Load vote states for all visible posts/comments
+   */
+  async function loadVoteStates() {
+    const postId = getPostIdFromUrl();
+
+    if (!postId) {
+      // Forum page - load votes for all visible posts
+      const postButtons = document.querySelectorAll('.vote-btn[data-post-id]:not([data-comment-id])');
+      postButtons.forEach(async (button) => {
+        const postId = button.dataset.postId;
+        await loadPostVotes(postId);
+      });
+    } else {
+      // Single post page - load votes for post and comments
+      await loadPostVotes(postId);
+    }
+  }
+
+  /**
+   * Load votes for a specific post and its comments
+   */
+  async function loadPostVotes(postId) {
+    try {
+      const response = await fetch(`/api/post/${postId}/votes`, {
+        credentials: 'same-origin'
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error('Failed to load votes');
       }
 
       const data = await response.json();
 
-      if (data.success) {
-        // Update button state with color change and count
-        updateVoteButton(button, data.count, data.hasVoted);
-        showNotification(`${data.type} ${action}d successfully!`, "success");
-      } else {
-        throw new Error(data.error || "Vote failed");
+      // Update post vote button
+      const postButton = document.querySelector(`.vote-btn[data-post-id="${postId}"]:not([data-comment-id])`);
+      if (postButton && data.post) {
+        updateVoteButton(postButton, data.post.hasVoted, data.post.count);
       }
-    } catch (error) {
-      console.error("Vote error:", error);
-      showNotification(`Vote failed: ${error.message}`, "error");
 
-      // Restore original content on error
-      const countSpan = button.querySelector(".vote-count");
-      if (countSpan) {
-        const originalCount = button.getAttribute("data-original-count") || "0";
-        countSpan.textContent = originalCount;
-      }
-    } finally {
-      button.disabled = false;
-    }
-  }
-
-  async function loadVoteCounts() {
-    try {
-      // Get post ID from current page
-      const postElements = document.querySelectorAll(
-        ".discussion-post[data-post-id]"
-      );
-
-      for (const postElement of postElements) {
-        const postId = postElement.getAttribute("data-post-id");
-
-        if (postId) {
-          console.log("Loading votes for post:", postId);
-
-          const response = await fetch(`/api/post/${postId}/votes`);
-          if (!response.ok) {
-            console.error("Failed to load votes:", response.status);
-            continue;
+      // Update comment vote buttons
+      if (data.comments) {
+        Object.keys(data.comments).forEach(commentKey => {
+          const commentId = commentKey.replace('comment_', '');
+          const commentButton = document.querySelector(`.vote-btn[data-post-id="${postId}"][data-comment-id="${commentId}"]`);
+          if (commentButton) {
+            const commentData = data.comments[commentKey];
+            updateVoteButton(commentButton, commentData.hasVoted, commentData.count);
           }
-
-          const votesData = await response.json();
-
-          // Update post vote button
-          const postVoteBtn = postElement.querySelector(
-            ".vote-btn[data-post-id]"
-          );
-          if (postVoteBtn && votesData.post) {
-            updateVoteButton(
-              postVoteBtn,
-              votesData.post.count,
-              votesData.post.hasVoted
-            );
-            // Store original count for error recovery
-            postVoteBtn.setAttribute("data-original-count", votesData.post.count);
-            console.log("Updated post vote button:", votesData.post);
-          }
-
-          // Update comment vote buttons
-          Object.keys(votesData.comments || {}).forEach((commentKey) => {
-            const commentId = commentKey.replace("comment_", "");
-            const commentVoteBtn = document.querySelector(
-              `[data-comment-id="${commentId}"]`
-            );
-            if (
-              commentVoteBtn &&
-              commentVoteBtn.classList.contains("vote-comment")
-            ) {
-              const commentData = votesData.comments[commentKey];
-              updateVoteButton(
-                commentVoteBtn,
-                commentData.count,
-                commentData.hasVoted
-              );
-              // Store original count for error recovery
-              commentVoteBtn.setAttribute("data-original-count", commentData.count);
-              console.log(
-                `Updated comment ${commentId} vote button:`,
-                commentData
-              );
-            }
-          });
-        }
+        });
       }
+
+      console.log(`✅ Loaded votes for post ${postId}`);
+
     } catch (error) {
-      console.error("Error loading vote counts:", error);
+      console.error(`❌ Error loading votes for post ${postId}:`, error);
     }
   }
 
-  // Updated updateVoteButton function with proper color styling
-  function updateVoteButton(button, count, hasVoted) {
-    let countSpan = button.querySelector(".vote-count");
-    if (!countSpan) {
-      countSpan = document.createElement("span");
-      countSpan.className = "vote-count";
-      button.appendChild(countSpan);
-    }
-
-    // Update vote count
-    countSpan.textContent = count || 0;
-
-    // Update button state with color changes
-    if (hasVoted) {
-      button.classList.add("voted");
-      button.style.color = "#ff4757"; // Red color for liked state
-      button.title = "Click to unlike";
-    } else {
-      button.classList.remove("voted");
-      button.style.color = "#666"; // Gray color for unliked state
-      button.title = "Click to like";
-    }
-
-    // Update heart emoji with proper structure
-    const heartEmoji = hasVoted ? "❤️" : "🤍";
-    button.innerHTML = `${heartEmoji} <span class="vote-count">${count || 0}</span>`;
+  /**
+   * Get post ID from URL
+   */
+  function getPostIdFromUrl() {
+    const path = window.location.pathname;
+    const match = path.match(/\/discussion-page\/(\d+)/);
+    return match ? match[1] : null;
   }
 
-  // Simple notification function - NO ANIMATIONS
-  function showNotification(message, type = "success") {
-    // Remove existing notifications
-    document
-      .querySelectorAll(".vote-notification")
-      .forEach((notif) => notif.remove());
+  /**
+   * Show authentication prompt
+   */
+  function showAuthPrompt() {
+    // Remove existing prompt
+    const existing = document.querySelector('.auth-prompt-overlay');
+    if (existing) {
+      existing.remove();
+    }
 
-    // Create notification element
-    const notification = document.createElement("div");
-    notification.classList.add("vote-notification", type);
-    notification.textContent = message;
+    const overlay = document.createElement('div');
+    overlay.className = 'auth-prompt-overlay';
+    overlay.innerHTML = `
+            <div class="auth-prompt">
+                <h3>🔒 Login Required</h3>
+                <p>You need to be logged in to like posts.</p>
+                <p class="auth-prompt-subtitle">Join our community to interact with posts!</p>
+                <div class="auth-prompt-actions">
+                    <button class="btn-secondary" onclick="this.closest('.auth-prompt-overlay').remove()">
+                        Cancel
+                    </button>
+                    <button class="btn-primary" onclick="window.location.href='/login'">
+                        Login Now
+                    </button>
+                </div>
+            </div>
+        `;
+
+    document.body.appendChild(overlay);
+
+    // Close on overlay click
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) {
+        overlay.remove();
+      }
+    });
+
+    // Prevent body scrolling
+    document.body.style.overflow = 'hidden';
+
+    // Restore scrolling when closed
+    overlay.addEventListener('remove', function () {
+      document.body.style.overflow = '';
+    });
+
+    console.log('🔒 Auth prompt displayed');
+  }
+
+  /**
+   * Show notification
+   */
+  function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+            <span class="notification-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+            <span class="notification-text">${message}</span>
+        `;
 
     document.body.appendChild(notification);
 
-    // Auto remove after 2 seconds
     setTimeout(() => {
-      notification.remove();
-    }, 2000);
+      notification.classList.add('show');
+    }, 100);
+
+    setTimeout(() => {
+      notification.classList.remove('show');
+      setTimeout(() => {
+        notification.remove();
+      }, 300);
+    }, 3000);
   }
-});
 
-// Enhanced login prompt with better styling
-function showVoteLoginPrompt() {
-  const existingPrompt = document.getElementById("voteLoginPromptModal");
-  if (existingPrompt) {
-    existingPrompt.remove();
-  }
+  // Expose for debugging
+  window.voteDebug = {
+    authStatus: () => window.authStatus,
+    authReady: () => authStatusReady,
+    reloadVotes: () => loadVoteStates()
+  };
 
-  const promptHTML = `
-    <div class="vote-login-modal-overlay" id="voteLoginPromptModal">
-      <div class="vote-login-modal">
-        <div class="modal-header">
-          <h3>🔒 Login Required</h3>
-          <button class="modal-close-btn" onclick="closeVoteLoginPrompt()">&times;</button>
-        </div>
-        
-        <div class="modal-body">
-          <div class="login-prompt-content">
-            <div class="login-icon">❤️</div>
-            <p>You need to be logged in to like posts and comments.</p>
-            <p class="login-subtext">Join our community to interact with posts!</p>
-          </div>
-        </div>
-        
-        <div class="modal-actions">
-          <button class="btn-secondary" onclick="closeVoteLoginPrompt()">
-            Cancel
-          </button>
-          <button class="btn-primary" onclick="goToLoginFromVote()">
-            Login Now
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  document.body.insertAdjacentHTML("beforeend", promptHTML);
-
-  document.addEventListener("keydown", handleVoteLoginPromptEscape);
-  document.getElementById("voteLoginPromptModal").addEventListener("click", function (e) {
-    if (e.target === this) {
-      closeVoteLoginPrompt();
-    }
-  });
-}
-
-function closeVoteLoginPrompt() {
-  const modal = document.getElementById("voteLoginPromptModal");
-  if (modal) {
-    modal.remove();
-    document.removeEventListener("keydown", handleVoteLoginPromptEscape);
-  }
-}
-
-function handleVoteLoginPromptEscape(e) {
-  if (e.key === "Escape") {
-    closeVoteLoginPrompt();
-  }
-}
-
-function goToLoginFromVote() {
-  // Store current URL to redirect back after login
-  sessionStorage.setItem("redirectAfterLogin", window.location.pathname);
-  window.location.href = "/login";
-}
+  console.log('💖 Vote system loaded');
+})();
