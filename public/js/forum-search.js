@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
             console.log('📊 Search response data:', data);
 
             if (data.success) {
-                displaySearchResults(data);
+                displaySearchResults(data.posts, query);
             } else {
                 throw new Error(data.error || 'Search failed');
             }
@@ -116,126 +116,133 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function displaySearchResults(data) {
-        console.log('📋 Displaying search results:', data.posts.length, 'posts');
-        hideLoadingState();
-
-        if (data.posts.length === 0) {
-            showEmptySearchResults(data.query);
+    function displaySearchResults(posts, query) {
+        if (!postsContainer) {
+            console.error('Posts container not found');
             return;
         }
 
-        // Generate HTML for search results
-        let resultsHtml = `
-            <div class="search-results-header">
-                <div class="search-info">
-                    <h3>Search Results</h3>
-                    <p>Found ${data.totalResults} result${data.totalResults !== 1 ? 's' : ''} for "<strong>${data.query}</strong>"</p>
-                    <button class="clear-search-btn" onclick="window.clearForumSearch()">
-                        ← Back to all posts
-                    </button>
-                </div>
-            </div>
-        `;
+        // Clear existing posts
+        postsContainer.innerHTML = '';
 
-        // Add each post
-        data.posts.forEach(post => {
-            resultsHtml += generatePostHTML(post, true);
+        // Add search results header
+        const resultsHeader = document.createElement('div');
+        resultsHeader.className = 'search-results-header';
+        resultsHeader.innerHTML = `
+            <h2>👥 Search Results</h2>
+            <p>Found ${posts.length} result${posts.length !== 1 ? 's' : ''} for "${escapeHtml(query)}"</p>
+            <button class="btn-secondary back-to-posts" onclick="clearSearch()">
+                ← Back to all posts
+            </button>
+        `;
+        postsContainer.appendChild(resultsHeader);
+
+        // Display each post
+        posts.forEach(post => {
+            const postElement = createSearchResultPost(post);
+            postsContainer.appendChild(postElement);
+        });
+    }
+
+    /**
+     * Create a search result post element
+     */
+    function createSearchResultPost(post) {
+        const postDiv = document.createElement('div');
+        postDiv.className = 'discussion-post';
+        postDiv.setAttribute('data-post-id', post.postId);
+        postDiv.setAttribute('data-category', post.category.slug);
+        postDiv.setAttribute('data-user-id', post.userId);
+        postDiv.setAttribute('data-created-date', post.createdAt);
+
+        // Make post clickable
+        postDiv.addEventListener('click', function (e) {
+            if (e.target.closest('button, .action-btn, .vote-btn, .comment-btn, .share-btn')) {
+                return;
+            }
+            window.location.href = `/discussion-page/${post.postId}`;
         });
 
-        postsContainer.innerHTML = resultsHtml;
+        // Extract just the username without @ symbol if it exists
+        const displayUsername = post.user && post.user.username
+            ? (post.user.username.startsWith('@') ? post.user.username : `@${post.user.username}`)
+            : '@Unknown';
 
-        // Re-initialize post interactions
-        setTimeout(() => {
-            initializePostInteractions();
-        }, 100);
+        postDiv.innerHTML = `
+            <div class="post-meta" onclick="event.stopPropagation();">
+                <div class="post-header">
+                    <span class="user-info">
+                        <span class="username">${escapeHtml(displayUsername)}</span>
+                        ${post.formattedDate || new Date(post.createdAt).toLocaleDateString()}
+                    </span>
+                </div>
 
-        console.log(`✅ Displayed ${data.posts.length} search results`);
-    }
+                <div class="post-meta-right">
+                    <span class="post-category ${post.category.slug}">
+                        ${post.category.icon} ${post.category.name}
+                    </span>
 
-    function generatePostHTML(post, isSearchResult = false) {
-        const titleContent = isSearchResult ? post.highlightedTitle : post.title;
-        const excerptContent = isSearchResult ? post.highlightedExcerpt : post.excerpt;
-
-        return `
-            <div class="discussion-post" data-post-id="${post.postId}" 
-                 data-category="${post.category.slug}" 
-                 data-user-id="${post.userId}" 
-                 data-created-date="${post.createdAt}">
-                
-                <div class="post-meta" onclick="event.stopPropagation();">
-                    <div class="post-header">
-                        <span class="user-info">
-                            <img src="${post.user.avatar}" alt="User Icon" class="user-icon" />
-                            <span class="username">${post.user.username}</span>
-                            ${post.formattedDate}
-                        </span>
-                    </div>
-                    
-                    <div class="post-meta-right">
-                        <span class="post-category ${post.category.slug}">
-                            ${post.category.icon} ${post.category.name}
-                        </span>
-                        ${window.currentUser && (window.currentUser.userId === post.userId || window.currentUser.isAdmin) ? `
-                            <div class="discussion-actions">
-                                <button class="action-btn edit-btn" title="Edit Post">Edit</button>
-                            </div>
-                        ` : ''}
+                    <div class="discussion-actions">
+                        ${getUserActionsHTML(post)}
                     </div>
                 </div>
+            </div>
 
-                <h2 class="post-title" onclick="window.viewPost && window.viewPost('${post.postId}')" style="cursor: pointer;">${titleContent}</h2>
+            <h2 class="post-title post-clickable" title="View full post">${post.highlightedTitle || escapeHtml(post.title)}</h2>
 
-                <div class="post-content" onclick="window.viewPost && window.viewPost('${post.postId}')" style="cursor: pointer;">
-                    <p class="post-text">${excerptContent}</p>
-                    ${post.body && post.body.length > 150 ? `
-                        <button class="read-more-btn" onclick="event.stopPropagation(); window.toggleContent && window.toggleContent(this, '${post.postId}');">
-                            Read more...
-                        </button>
-                    ` : ''}
-                </div>
+            <div class="post-content post-clickable" title="View full post">
+                <p class="post-text">${post.highlightedExcerpt || escapeHtml(post.excerpt)}</p>
+                ${post.body && post.body.length > 150 ? `
+                    <p class="post-text-full" style="display: none;">${escapeHtml(post.body)}</p>
+                    <button class="read-more-btn" onclick="toggleContent(this, '${post.postId}'); event.stopPropagation();">
+                        Read more...
+                    </button>
+                ` : ''}
+            </div>
 
-                <div class="post-actions">
-                    <button class="vote-btn" data-post-id="${post.postId}" title="${window.currentUser ? 'Like this post' : 'Login to like this post'}">
-                        🤍 <span class="vote-count">0</span>
-                    </button>
-                    <button class="comment-btn" onclick="window.viewPost && window.viewPost('${post.postId}')">
-                        💬 ${post.commentCount}
-                    </button>
-                    <button class="share-btn" onclick="window.sharePost && window.sharePost('${post.postId}')">
-                        Share
-                    </button>
-                </div>
+            <div class="post-actions">
+                <button class="vote-btn" data-post-id="${post.postId}" title="${window.isUserAuthenticated ? 'Like this post' : 'Login to like this post'}">
+                    🤍 <span class="vote-count">${post.voteCount || 0}</span>
+                </button>
+                <button class="comment-btn" onclick="viewPost('${post.postId}')">
+                    💬 ${post.commentCount || 0}
+                </button>
+                <button class="share-btn" onclick="sharePost('${post.postId}')">
+                    Share
+                </button>
             </div>
         `;
+
+        return postDiv;
     }
 
-    function showEmptySearchResults(query) {
-        postsContainer.innerHTML = `
-            <div class="search-results-header">
-                <div class="search-info">
-                    <h3>Search Results</h3>
-                    <p>No results found for "<strong>${query}</strong>"</p>
-                    <button class="clear-search-btn" onclick="window.clearForumSearch()">
-                        ← Back to all posts
-                    </button>
-                </div>
-            </div>
-            <div class="empty-state">
-                <div class="empty-icon">🔍</div>
-                <h3>No Posts Found</h3>
-                <p>Try different keywords or check your spelling.</p>
-                <div class="search-suggestions">
-                    <p><strong>Suggestions:</strong></p>
-                    <ul>
-                        <li>Use different or fewer keywords</li>
-                        <li>Check for typos</li>
-                        <li>Try more general terms like "hair", "skin", "makeup"</li>
-                        <li>Clear filters and try again</li>
-                    </ul>
-                </div>
-            </div>
-        `;
+    /**
+     * Get user-specific action buttons HTML
+     */
+    function getUserActionsHTML(post) {
+        if (!window.isUserAuthenticated || !window.currentUser) {
+            return '';
+        }
+
+        let actionsHTML = '';
+
+        if (window.currentUser.isAdmin) {
+            actionsHTML = `<button class="action-btn delete-btn" title="Delete Post" data-post-id="${post.postId}">Delete</button>`;
+        } else if (window.currentUser.userId === post.userId) {
+            actionsHTML = `<button class="action-btn edit-btn" title="Edit Post" data-post-id="${post.postId}">Edit</button>`;
+        }
+
+        return actionsHTML;
+    }
+
+    /**
+     * Escape HTML to prevent XSS
+     */
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 
     function clearSearch() {

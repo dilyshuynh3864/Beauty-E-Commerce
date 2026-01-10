@@ -1473,3 +1473,23 @@ mark {
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
 }
+
+/* Ensure no avatars show in forum posts */
+.discussion-post .user-info img,
+.discussion-post .user-info .user-icon,
+.discussion-post .user-info .avatar,
+.discussion-post .post-header img {
+    display: none !important;
+}
+
+/* Only show username in post headers */
+.discussion-post .user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.discussion-post .user-info .username {
+    font-weight: 600;
+    color: var(--text-primary, #333);
+}
