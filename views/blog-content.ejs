@@ -201,13 +201,23 @@
                 <% 
                   // Filter out replies (comments with parentCommentId) - they'll be shown nested under their parent
                   var topLevelComments = post.comments ? post.comments.filter(function(c) { return !c.parentCommentId; }) : [];
+                  
+                  // Helper function to generate consistent color based on username
+                  function getUserColor(username) {
+                    var colors = ['#5BCEFA', '#F5A9B8', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
+                    var hash = 0;
+                    for (var i = 0; i < username.length; i++) {
+                      hash = username.charCodeAt(i) + ((hash << 5) - hash);
+                    }
+                    return colors[Math.abs(hash) % colors.length];
+                  }
+                  
                   if (topLevelComments.length > 0) { 
                 %>
                   <% topLevelComments.forEach(function(comment, index) { 
                     var username = comment.userName || 'Anonymous';
                     var initials = username.substring(0, 2).toUpperCase();
-                    var colors = ['#5BCEFA', '#F5A9B8', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
-                    var bgColor = colors[index % colors.length];
+                    var bgColor = getUserColor(username);
                     var timeAgo = (function() {
                       var now = new Date();
                       var commentDate = new Date(comment.timestamp);
@@ -231,9 +241,10 @@
                               <span class="comment-username-modern"><%= username %></span>
                               <span class="comment-time-modern">• <%= timeAgo %></span>
                             </div>
-                            <% if (user && (comment.userId === user.id || user.isAdmin)) { %>
+                            <% var isCommentOwner = user && String(comment.userId) === String(user.id); %>
+                            <% if (user && (isCommentOwner || user.isAdmin)) { %>
                               <div class="comment-edit-controls">
-                                <% if (comment.userId === user.id) { %>
+                                <% if (isCommentOwner && !user.isAdmin) { %>
                                   <button class="comment-edit-btn" data-comment-id="<%= comment.commentId %>">Edit</button>
                                 <% } %>
                                 <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/delete" class="comment-delete-form">
@@ -281,8 +292,7 @@
                             <% replies.forEach(function(reply, replyIndex) { 
                               var replyUsername = reply.userName || 'Anonymous';
                               var replyInitials = replyUsername.substring(0, 2).toUpperCase();
-                              var replyColors = ['#F5A9B8', '#5BCEFA', '#9B59B6', '#3498DB', '#E74C3C', '#2ECC71'];
-                              var replyBgColor = replyColors[(index + replyIndex + 1) % replyColors.length];
+                              var replyBgColor = getUserColor(replyUsername);
                               var replyTimeAgo = (function() {
                                 var now = new Date();
                                 var replyDate = new Date(reply.timestamp);
@@ -306,8 +316,12 @@
                                     <span class="comment-username-modern"><%= replyUsername %></span>
                                     <span class="comment-time-modern">• <%= replyTimeAgo %></span>
                                   </div>
-                                  <% if (user && (reply.userId === user.id || user.isAdmin)) { %>
+                                  <% var isReplyOwner = user && String(reply.userId) === String(user.id); %>
+                                  <% if (user && (isReplyOwner || user.isAdmin)) { %>
                                     <div class="comment-edit-controls">
+                                      <% if (isReplyOwner && !user.isAdmin) { %>
+                                        <button class="comment-edit-btn" data-comment-id="<%= reply.commentId %>">Edit</button>
+                                      <% } %>
                                       <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= reply.commentId %>/delete" class="comment-delete-form">
                                         <button type="submit" class="comment-delete-btn" onclick="return confirm('Delete this reply?');">Delete</button>
                                       </form>
@@ -315,7 +329,7 @@
                                   <% } %>
                                 </div>
                                 <div class="comment-body-modern">
-                                  <p class="comment-text"><%= reply.text %></p>
+                                  <p class="comment-text" id="comment-text-<%= reply.commentId %>"><%= reply.text %></p>
                                 </div>
                                 <div class="comment-actions-modern reply-actions">
                                   <button class="vote-btn-modern upvote <%= user ? '' : 'vote-disabled' %>" data-comment-id="<%= reply.commentId %>" data-vote-type="up" <%= user ? '' : 'data-requires-login="true"' %>>
@@ -325,12 +339,23 @@
                                     👎 <span class="vote-count"><%= reply.downvotes ? reply.downvotes.length : 0 %></span>
                                   </button>
                                 </div>
+                                <% if (isReplyOwner && !user.isAdmin) { %>
+                                  <div class="comment-edit-form" id="edit-form-<%= reply.commentId %>">
+                                    <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= reply.commentId %>/edit">
+                                      <textarea name="commentText" required><%= reply.text %></textarea>
+                                      <div class="comment-edit-form-actions">
+                                        <button type="submit" class="comment-save-btn">Save</button>
+                                        <button type="button" class="comment-cancel-btn" data-comment-id="<%= reply.commentId %>">Cancel</button>
+                                      </div>
+                                    </form>
+                                  </div>
+                                <% } %>
                               </div>
                             <% }); %>
                           </div>
                         <% } %>
                         
-                        <% if (user && comment.userId === user.id) { %>
+                        <% if (isCommentOwner && !user.isAdmin) { %>
                           <div class="comment-edit-form" id="edit-form-<%= comment.commentId %>">
                             <form method="POST" action="/blog-content/<%= post.postId %>/comment/<%= comment.commentId %>/edit">
                               <textarea name="commentText" required><%= comment.text %></textarea>

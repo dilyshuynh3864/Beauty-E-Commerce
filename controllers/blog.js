@@ -344,9 +344,16 @@ exports.editComment = async (req, res) => {
             return res.status(404).render("error", { message: "Comment not found" });
         }
 
-        // Authorization check - only the comment owner can edit (admins cannot edit others' comments)
-        const currentUserId = req.session.user.id;
-        if (comment.userId !== currentUserId) {
+        // Authorization check - only the comment owner can edit
+        // Admins are NOT allowed to edit comments (only delete)
+        const currentUserId = String(req.session.user.id);
+        const isUserAdmin = req.session.user.isAdmin === true;
+        
+        if (isUserAdmin) {
+            return res.status(403).render("error", { message: "Admins can only delete comments, not edit them" });
+        }
+        
+        if (String(comment.userId) !== currentUserId) {
             return res.status(403).render("error", { message: "You can only edit your own comments" });
         }
 
@@ -396,8 +403,8 @@ exports.deleteComment = async (req, res) => {
         }
 
         // Authorization check
-        const currentUserId = req.session.user.id;
-        if (comment.userId !== currentUserId && !req.session.user.isAdmin) {
+        const currentUserId = String(req.session.user.id);
+        if (String(comment.userId) !== currentUserId && !req.session.user.isAdmin) {
             return res.status(403).render("error", { message: "You can only delete your own comments" });
         }
 
